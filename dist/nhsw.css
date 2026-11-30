@@ -3056,7 +3056,7 @@ body {
 .nhsw-code--highlight {
   padding: 2px 0;
   background-color: #ffffff;
-  font-family: "Fira Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-family: "Fira Code", Menlo, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", "Courier New", monospace;
   font-variant-ligatures: none;
 }
 
@@ -3113,7 +3113,7 @@ body {
   padding: 2px 6px;
   border: 1px solid #212b32;
   border-radius: 4px;
-  font-family: "Fira Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-family: "Fira Code", Menlo, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", "Courier New", monospace;
   font-size: 1em;
   font-variant-ligatures: none;
 }
@@ -3411,7 +3411,9 @@ body {
   white-space: pre;
 }
 .nhsw-code-viewer__panel code {
-  font-family: "Courier New", Courier, monospace;
+  font-family: "Fira Code", Menlo, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", "Courier New", monospace;
+  font-variant-ligatures: none;
+  font-weight: 500;
   font-size: 1.1875rem;
   line-height: 1.6;
   color: #212b32;
