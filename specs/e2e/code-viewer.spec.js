@@ -41,7 +41,7 @@ test.describe('Code tabs text size', () => {
 });
 
 test.describe('Code samples', () => {
-  test('all the code is 19px, bold only for Nunjucks keywords and macro names', async ({ page }) => {
+  test('all the code is 19px at medium weight, bold only for Nunjucks keywords and macro names', async ({ page }) => {
     test.slow();
     for (const name of pagesWithCode) {
       await page.goto(`/components/${name}`);
@@ -57,7 +57,7 @@ test.describe('Code samples', () => {
         return { sizes: [...sizes], normal: [...normal], bold: [...bold] };
       });
       expect(found.sizes, name).toEqual(['19px']);
-      expect(found.normal, name).toEqual(['400']);
+      expect(found.normal, name).toEqual(['500']);
       expect(found.bold.filter((weight) => weight !== '700'), name).toEqual([]);
     }
   });
@@ -120,3 +120,17 @@ for (const width of [375, 1440]) {
     }
   });
 }
+
+test('both code tabs are medium weight, with keywords still bold', async ({ page }) => {
+  await page.goto('/components/buttons.html');
+  const preview = page.locator('.nhsw-example-preview').first();
+  for (const tab of ['html', 'njk']) {
+    if (tab === 'html') await preview.locator('[data-tab="html"]').click();
+    else await page.locator('.nhsw-example-preview + .nhsw-code-viewer [id$="-njk-tab"]').first().click();
+    const code = page.locator('.nhsw-example-preview + .nhsw-code-viewer .nhsw-code-viewer__panel:not(.nhsw-code-viewer__panel--hidden) code').first();
+    await expect(code).toHaveCSS('font-weight', '500');
+    await expect(code).toHaveCSS('font-size', '19px');
+    await expect(code).toHaveCSS('font-family', /Menlo.*Cascadia Mono.*Consolas/);
+  }
+  await expect(page.locator('.nhsw-code-token--keyword').first()).toHaveCSS('font-weight', '700');
+});

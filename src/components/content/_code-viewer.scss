@@ -123,7 +123,9 @@
     }
 
     code {
-      font-family: 'Courier New', Courier, monospace;
+      font-family: t.$nhsw-font-family-monospace;
+      font-variant-ligatures: none;
+      font-weight: t.$nhsw-font-weight-medium;
       font-size: t.$nhsw-font-size-body;
       line-height: 1.6;
       color: c.$nhswales-primary-text-colour;
