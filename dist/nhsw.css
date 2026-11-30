@@ -4814,6 +4814,25 @@ body {
   max-width: 68.75rem;
   margin: 0 auto;
 }
+.nhsw-site-header__container--width {
+  padding-right: 0;
+  padding-left: 0;
+  max-width: 960px;
+  margin-left: 16px;
+  margin-right: 16px;
+}
+@media (min-width: 48.0625em) {
+  .nhsw-site-header__container--width {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .nhsw-site-header__container--width {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
 .nhsw-site-header__container--wide {
   padding-right: 0;
   padding-left: 0;
@@ -5050,6 +5069,25 @@ body {
 .nhsw-site-header__nav-container--centered {
   max-width: 68.75rem;
   margin: 0 auto;
+}
+.nhsw-site-header__nav-container--width {
+  padding-right: 0;
+  padding-left: 0;
+  max-width: 960px;
+  margin-left: 16px;
+  margin-right: 16px;
+}
+@media (min-width: 48.0625em) {
+  .nhsw-site-header__nav-container--width {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .nhsw-site-header__nav-container--width {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 .nhsw-site-header__nav-container--wide {
   padding-right: 0;
@@ -5336,6 +5374,31 @@ body {
     padding: 10px 2rem 10px calc(2rem + 4px);
   }
 }
+.nhsw-phase-banner__container--width {
+  box-sizing: border-box;
+  padding-right: 0;
+  padding-left: 0;
+  max-width: 960px;
+  margin-left: 16px;
+  margin-right: 16px;
+}
+@media (min-width: 48.0625em) {
+  .nhsw-phase-banner__container--width {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .nhsw-phase-banner__container--width {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (min-width: 40.0625em) {
+  .nhsw-phase-banner__container--width {
+    padding-left: 4px;
+  }
+}
 .nhsw-phase-banner__container--wide {
   box-sizing: border-box;
   padding-right: 0;
@@ -5584,6 +5647,25 @@ body {
 .nhsw-site-footer__container--centered {
   max-width: 68.75rem;
   margin: 0 auto;
+}
+.nhsw-site-footer__container--width {
+  padding-right: 0;
+  padding-left: 0;
+  max-width: 960px;
+  margin-left: 16px;
+  margin-right: 16px;
+}
+@media (min-width: 48.0625em) {
+  .nhsw-site-footer__container--width {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .nhsw-site-footer__container--width {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 .nhsw-site-footer__container--wide {
   padding-right: 0;
