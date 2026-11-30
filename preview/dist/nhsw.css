@@ -3413,7 +3413,7 @@ body {
 .nhsw-code-viewer__panel code {
   font-family: "Fira Code", Menlo, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", "Courier New", monospace;
   font-variant-ligatures: none;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 1.1875rem;
   line-height: 1.6;
   color: #212b32;
@@ -4814,6 +4814,25 @@ body {
   max-width: 68.75rem;
   margin: 0 auto;
 }
+.nhsw-site-header__container--width {
+  padding-right: 0;
+  padding-left: 0;
+  max-width: 960px;
+  margin-left: 16px;
+  margin-right: 16px;
+}
+@media (min-width: 48.0625em) {
+  .nhsw-site-header__container--width {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .nhsw-site-header__container--width {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
 .nhsw-site-header__container--wide {
   padding-right: 0;
   padding-left: 0;
@@ -4847,7 +4866,6 @@ body {
   flex-flow: row wrap;
   align-items: center;
   gap: 0.75rem 1rem;
-  padding: 1rem 0;
   min-height: 5.5rem;
 }
 
@@ -5050,6 +5068,25 @@ body {
 .nhsw-site-header__nav-container--centered {
   max-width: 68.75rem;
   margin: 0 auto;
+}
+.nhsw-site-header__nav-container--width {
+  padding-right: 0;
+  padding-left: 0;
+  max-width: 960px;
+  margin-left: 16px;
+  margin-right: 16px;
+}
+@media (min-width: 48.0625em) {
+  .nhsw-site-header__nav-container--width {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .nhsw-site-header__nav-container--width {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 .nhsw-site-header__nav-container--wide {
   padding-right: 0;
@@ -5277,6 +5314,9 @@ body {
 }
 
 @media (max-width: 40rem) {
+  .nhsw-site-header__top {
+    padding: 0.75rem 0;
+  }
   .nhsw-site-header__brand {
     align-items: center;
   }
@@ -5334,6 +5374,31 @@ body {
   .nhsw-phase-banner__container {
     margin-right: 2.5rem;
     padding: 10px 2rem 10px calc(2rem + 4px);
+  }
+}
+.nhsw-phase-banner__container--width {
+  box-sizing: border-box;
+  padding-right: 0;
+  padding-left: 0;
+  max-width: 960px;
+  margin-left: 16px;
+  margin-right: 16px;
+}
+@media (min-width: 48.0625em) {
+  .nhsw-phase-banner__container--width {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .nhsw-phase-banner__container--width {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (min-width: 40.0625em) {
+  .nhsw-phase-banner__container--width {
+    padding-left: 4px;
   }
 }
 .nhsw-phase-banner__container--wide {
@@ -5584,6 +5649,25 @@ body {
 .nhsw-site-footer__container--centered {
   max-width: 68.75rem;
   margin: 0 auto;
+}
+.nhsw-site-footer__container--width {
+  padding-right: 0;
+  padding-left: 0;
+  max-width: 960px;
+  margin-left: 16px;
+  margin-right: 16px;
+}
+@media (min-width: 48.0625em) {
+  .nhsw-site-footer__container--width {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .nhsw-site-footer__container--width {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 .nhsw-site-footer__container--wide {
   padding-right: 0;

@@ -14,6 +14,9 @@
                               the OGL logo is drawn inline as SVG, or badgeSrc points at an image instead. Mutually
                               exclusive with organisation/versionText/navigation.
     classes        string  - extra classes
+    containerClasses  string  - extra classes on the inner container, e.g.
+                              "nhsw-site-footer__container--width" to line up with
+                              nhsw-width-container
     attributes     object  - extra HTML attributes
 
   If organisation or versionText is set, renders the no-links org/version block
@@ -25,7 +28,7 @@
 #}
 {%- macro nhswFooter(params) -%}
 <footer class="nhsw-site-footer{% if params.classes %} {{ params.classes }}{% endif %}"{% for name, value in (params.attributes or {}) %} {{ name }}="{{ value }}"{% endfor %}>
-  <div class="nhsw-site-footer__container{% if params.licence %} nhsw-site-footer__container--stacked{% endif %}">
+  <div class="nhsw-site-footer__container{% if params.licence %} nhsw-site-footer__container--stacked{% endif %}{% if params.containerClasses %} {{ params.containerClasses }}{% endif %}">
 {%- if params.organisation or params.versionText %}
 {%- if params.organisation %}
     <p class="nhsw-body-s nhsw-site-footer__org">{{ params.organisation }}</p>

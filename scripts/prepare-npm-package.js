@@ -10,10 +10,13 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 
+const LOGOS = ['nhsw-logo.svg', 'nhsw-logo-dark.svg', 'dhcw-icon.svg', 'dhcw-icon-white.svg'];
+
 const COPIES = [
   ['preview/dist/nhsw.css', 'dist/nhsw.css'],
   ['preview/dist/nhsw.css.map', 'dist/nhsw.css.map'],
   ['preview/dist/nhsw.min.css', 'dist/nhsw.min.css'],
+  ...LOGOS.map((name) => [`preview/assets/${name}`, `dist/assets/${name}`]),
 ];
 
 const REQUIRED = [
@@ -24,6 +27,7 @@ const REQUIRED = [
   'dist/nhsw-behaviours.min.js',
   'dist/nhsw-date-picker.js',
   'dist/nhsw-date-picker.min.js',
+  ...LOGOS.map((name) => `dist/assets/${name}`),
   'src/index.scss',
   'LICENSE',
   'LICENSE-CONTENT.md',
@@ -34,7 +38,8 @@ function copyBuiltAssets(root = ROOT) {
   for (const [from, to] of COPIES) {
     const source = path.join(root, from);
     if (!fs.existsSync(source)) {
-      throw new Error(`${from} is missing: run "npm run build:css" first.`);
+      const advice = from.startsWith('preview/dist/') ? ': run "npm run build:css" first' : '';
+      throw new Error(`${from} is missing${advice}.`);
     }
     fs.mkdirSync(path.dirname(path.join(root, to)), { recursive: true });
     fs.copyFileSync(source, path.join(root, to));
@@ -63,4 +68,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { COPIES, REQUIRED, copyBuiltAssets, missingFiles, main };
+module.exports = { LOGOS, COPIES, REQUIRED, copyBuiltAssets, missingFiles, main };

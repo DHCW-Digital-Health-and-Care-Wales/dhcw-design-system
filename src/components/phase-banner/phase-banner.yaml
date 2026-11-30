@@ -16,6 +16,10 @@ params:
     type: string
     required: false
     description: Banner HTML, for example with a link to a feedback page. Takes precedence over text.
+  - name: containerClasses
+    type: string
+    required: false
+    description: Extra classes on the inner container, e.g. nhsw-phase-banner__container--width to line up with nhsw-width-container.
   - name: classes
     type: string
     required: false

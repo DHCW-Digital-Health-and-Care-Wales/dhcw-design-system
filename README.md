@@ -228,9 +228,14 @@ scripts/    build/render/package tooling used by npm scripts and CI
 ## Releasing
 
 Every merge to `main` that passes CI is automatically tagged and released
-with a patch version bump. For a deliberate minor or major release, run the
-[Release workflow](.github/workflows/release.yml) manually from the Actions
-tab and choose the bump level.
+with a patch version bump, and published to npm. For a deliberate minor or major
+release, run the [Release workflow](.github/workflows/release.yml) manually from
+the Actions tab, choose the bump level and set **publish_npm** to `publish`.
+
+Both workflows publish with
+[npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so no npm
+token is stored. The package's settings on npmjs.com must list `ci.yml` and
+`release.yml` as trusted publishers, each allowed to use `npm publish`.
 
 ## Contributing
 
@@ -247,6 +252,6 @@ Issues and pull requests are welcome. Before adding or changing a component:
 
 - **Code** (Sass, JavaScript, Nunjucks macros and build scripts) is available under the [MIT licence](LICENSE).
 - **Documentation and written content**, such as the text of the guidance pages and examples, is available under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), unless otherwise stated. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
-- **Logos, crests and other branding** (including the Digital Health and Care Wales and NHS Wales logos in `preview/assets`) are not covered by either licence. You must not use them without permission from the owner.
+- **Logos, crests and other branding** (including the Digital Health and Care Wales and NHS Wales logos in `preview/assets`, which the npm package also contains in `dist/assets`) are not covered by either licence. You must not use them without permission from the owner.
 
 © Digital Health and Care Wales

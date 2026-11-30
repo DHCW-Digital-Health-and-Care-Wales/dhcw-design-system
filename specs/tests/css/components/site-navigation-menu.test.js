@@ -120,10 +120,10 @@ describe('code viewer matches the example window design', () => {
     expect(block(css, '\\.nhsw-code-viewer__panel code')).toMatch(/font-size:\s*1\.1875rem/);
   });
 
-  it('shows the code in the monospace font token, at medium weight and without ligatures', () => {
+  it('shows the code in the monospace font token, at regular weight and without ligatures', () => {
     const code = block(css, '\\.nhsw-code-viewer__panel code');
     expect(code).toMatch(/font-family:\s*"Fira Code",\s*Menlo,\s*"Cascadia Mono"/);
-    expect(code).toMatch(/font-weight:\s*500/);
+    expect(code).toMatch(/font-weight:\s*400/);
     expect(code).toMatch(/font-variant-ligatures:\s*none/);
   });
 

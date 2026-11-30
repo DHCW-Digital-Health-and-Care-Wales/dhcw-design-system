@@ -42,6 +42,10 @@ params:
       Government Licence v3.0) below the links, above the copyright, each as
       its own full-width row. the OGL logo is drawn inline as SVG, or badgeSrc points at an image instead.
       Mutually exclusive with organisation/versionText/navigation.
+  - name: containerClasses
+    type: string
+    required: false
+    description: Extra classes on the inner container, e.g. nhsw-site-footer__container--width to line up with nhsw-width-container.
   - name: classes
     type: string
     required: false

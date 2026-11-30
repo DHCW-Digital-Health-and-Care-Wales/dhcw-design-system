@@ -65,6 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
 
     concurrency:
       group: release
@@ -81,6 +82,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
         run: npm ci
@@ -125,3 +127,12 @@ jobs:
             preview/dist/nhsw-behaviours.js
             preview/dist/nhsw-behaviours.min.js
             dist/nhsw-nunjucks-components.zip
+
+      - name: Update npm for trusted publishing
+        run: npm install -g npm@^11.5.1
+
+      - name: Publish to npm
+        run: |
+          ARGS="--access public"
+          if [ "${{ github.event.repository.private }}" = "false" ]; then ARGS="$ARGS --provenance"; fi
+          npm publish $ARGS

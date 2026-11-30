@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const require = createRequire(import.meta.url);
-const { COPIES, REQUIRED, copyBuiltAssets, missingFiles } = require('../../../scripts/prepare-npm-package.js');
+const { LOGOS, COPIES, REQUIRED, copyBuiltAssets, missingFiles } = require('../../../scripts/prepare-npm-package.js');
 
 const ROOT = path.resolve(import.meta.dirname, '../../..');
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
@@ -38,6 +38,25 @@ describe('package.json is ready to publish to npm', () => {
     expect(pkg.sass).toBe('src/index.scss');
     expect(pkg.style).toBe('dist/nhsw.min.css');
     expect(fs.existsSync(path.join(ROOT, pkg.sass))).toBe(true);
+  });
+
+  it('ships the logos the header examples use, copied from the preview site, with the licence that restricts them', () => {
+    expect(LOGOS).toEqual(['nhsw-logo.svg', 'nhsw-logo-dark.svg', 'dhcw-icon.svg', 'dhcw-icon-white.svg']);
+    for (const name of LOGOS) {
+      expect(pkg.files).toContain(`dist/assets/${name}`);
+      expect(COPIES).toContainEqual([`preview/assets/${name}`, `dist/assets/${name}`]);
+      expect(fs.existsSync(path.join(ROOT, 'preview/assets', name)), name).toBe(true);
+    }
+    expect(pkg.files).toContain('LICENSE-CONTENT.md');
+  });
+
+  it('includes every logo that a header code sample points at', () => {
+    const page = fs.readFileSync(path.join(ROOT, 'preview/components/header.html'), 'utf8');
+    const samples = [...page.matchAll(/\{% capture (?:html|njk)_sample %\}([\s\S]*?)\{% endcapture %\}/g)].map((match) => match[1]).join('');
+    const used = [...new Set([...samples.matchAll(/\/assets\/([a-z-]+\.svg)/g)].map((match) => match[1]))];
+
+    expect(used.length).toBeGreaterThan(0);
+    expect(used.filter((name) => !LOGOS.includes(name))).toEqual([]);
   });
 
   it('checks the package files exist before publishing, and can build them', () => {
