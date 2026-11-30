@@ -106,10 +106,12 @@ jobs:
             preview/dist/nhsw-behaviours.min.js
             dist/nhsw-nunjucks-components.zip
 
+      - name: Update npm for trusted publishing
+        if: ${{ inputs.publish_npm != 'none' }}
+        run: npm install -g npm@^11.5.1
+
       - name: Publish to npm
         if: ${{ inputs.publish_npm != 'none' }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           VERSION="${{ steps.version.outputs.version }}"
           if [[ "$VERSION" == *-* ]]; then TAG=rc; else TAG=latest; fi

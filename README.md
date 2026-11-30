@@ -228,9 +228,14 @@ scripts/    build/render/package tooling used by npm scripts and CI
 ## Releasing
 
 Every merge to `main` that passes CI is automatically tagged and released
-with a patch version bump. For a deliberate minor or major release, run the
-[Release workflow](.github/workflows/release.yml) manually from the Actions
-tab and choose the bump level.
+with a patch version bump, and published to npm. For a deliberate minor or major
+release, run the [Release workflow](.github/workflows/release.yml) manually from
+the Actions tab, choose the bump level and set **publish_npm** to `publish`.
+
+Both workflows publish with
+[npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so no npm
+token is stored. The package's settings on npmjs.com must list `ci.yml` and
+`release.yml` as trusted publishers, each allowed to use `npm publish`.
 
 ## Contributing
 

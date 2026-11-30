@@ -69,8 +69,13 @@ describe('Release workflow', () => {
       expect(publish.if).toContain("inputs.publish_npm != 'none'");
     });
 
-    it('authenticates with the NPM_TOKEN secret', () => {
-      expect(publish.env.NODE_AUTH_TOKEN).toBe('${{ secrets.NPM_TOKEN }}');
+    it('authenticates by trusted publishing: no stored token, and an npm new enough to use the id token', () => {
+      expect(publish.env).toBeUndefined();
+      expect(read('.github/workflows/release.yml')).not.toMatch(/NPM_TOKEN|NODE_AUTH_TOKEN/);
+      const update = step('Update npm for trusted publishing');
+      expect(update.run).toContain('npm install -g npm@^11.5.1');
+      expect(update.if).toBe(publish.if);
+      expect(steps.indexOf(update)).toBe(steps.indexOf(publish) - 1);
     });
 
     it('publishes pre-releases to the rc tag and everything else to latest, publicly', () => {
@@ -109,8 +114,13 @@ describe('CI workflow', () => {
     expect(upload.with.path).toBe('test-reports/');
   });
 
-  it('never publishes to npm automatically on a push to main', () => {
-    expect(read('.github/workflows/ci.yml')).not.toContain('npm publish');
+  it('publishes to npm only from the auto-release job, which waits for the tests and runs on pushes to main', () => {
+    expect(ci.jobs.test.steps.some((s) => /npm publish(?![^\n]*--dry-run)/.test(s.run || ''))).toBe(false);
+    const job = ci.jobs['auto-release'];
+    expect(job.needs).toBe('test');
+    expect(job.if).toContain("github.event_name == 'push'");
+    expect(job.if).toContain("github.ref == 'refs/heads/main'");
+    expect(job.if).toContain("!contains(github.event.head_commit.message, 'chore(release):')");
   });
 
   it('has no comments, as the pipeline files are kept comment-free', () => {
@@ -120,6 +130,22 @@ describe('CI workflow', () => {
   describe('auto-release job', () => {
     const autoSteps = ci.jobs['auto-release'].steps;
     const names = autoSteps.map((s) => s.name);
+
+    it('publishes to npm last, after the GitHub release, by trusted publishing', () => {
+      expect(names.slice(-3)).toEqual(['Create GitHub release', 'Update npm for trusted publishing', 'Publish to npm']);
+      expect(ci.jobs['auto-release'].permissions).toEqual({ contents: 'write', 'id-token': 'write' });
+      expect(autoSteps.find((s) => s.name === 'Setup Node').with['registry-url']).toBe('https://registry.npmjs.org');
+      expect(autoSteps.find((s) => s.name === 'Update npm for trusted publishing').run).toContain('npm install -g npm@^11.5.1');
+      const publish = autoSteps.find((s) => s.name === 'Publish to npm');
+      expect(publish.run).toContain('--access public');
+      expect(publish.run).toContain('npm publish');
+      expect(publish.env).toBeUndefined();
+      expect(read('.github/workflows/ci.yml')).not.toMatch(/NPM_TOKEN|NODE_AUTH_TOKEN/);
+    });
+
+    it('prepares the npm package files, including the logos, before publishing', () => {
+      expect(names.indexOf('Copy built CSS into dist')).toBeLessThan(names.indexOf('Publish to npm'));
+    });
 
     it('copies the built CSS into dist after building and before committing', () => {
       const copy = autoSteps.find((s) => s.name === 'Copy built CSS into dist');
