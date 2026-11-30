@@ -5221,7 +5221,7 @@ body {
 }
 
 .nhsw-site-header__hero {
-  padding: 3rem 0 4rem;
+  padding: 3rem 0;
 }
 
 .nhsw-site-header__hero-title {
@@ -5251,9 +5251,6 @@ body {
     line-height: 1.75rem;
   }
 }
-.nhsw-site-header__hero--large {
-  padding: 40px 0;
-}
 @media (min-width: 48.0625em) {
   .nhsw-site-header__hero--large {
     max-width: 66.6667%;
@@ -5261,11 +5258,9 @@ body {
 }
 .nhsw-site-header__hero--large .nhsw-site-header__hero-title {
   max-width: 27ch;
-  margin-bottom: 20px;
 }
 .nhsw-site-header__hero--large .nhsw-site-header__hero-text {
   max-width: none;
-  margin-bottom: 20px;
 }
 @media (min-width: 40.0625em) {
   .nhsw-site-header__hero--large .nhsw-site-header__hero-text {
