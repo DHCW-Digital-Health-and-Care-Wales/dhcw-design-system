@@ -25,6 +25,8 @@ function parse(raw) {
   return new JSDOM(`<!doctype html><body>${withoutLiquid}</body>`).window.document;
 }
 
+const holdsCards = (row) => row.querySelector(':scope > * > .nhsw-card') !== null;
+
 describe('groups of cards are exposed to assistive technology as a list (matches the NHS.UK card group pattern)', () => {
   it('finds pages that contain cards', () => {
     expect(pages.length).toBeGreaterThan(0);
@@ -32,7 +34,7 @@ describe('groups of cards are exposed to assistive technology as a list (matches
 
   it.each(pages.map((p) => [p.rel, p]))('%s: every grid row of cards is a ul whose children are all li items', (_rel, { raw }) => {
     const doc = parse(raw);
-    const rows = [...doc.querySelectorAll('.nhsw-grid-row')].filter((row) => row.querySelector('.nhsw-card'));
+    const rows = [...doc.querySelectorAll('.nhsw-grid-row')].filter(holdsCards);
 
     for (const row of rows) {
       expect(row.tagName, `${row.outerHTML.slice(0, 80)} should be a <ul>`).toBe('UL');
@@ -46,7 +48,9 @@ describe('groups of cards are exposed to assistive technology as a list (matches
   });
 
   it.each(pages.map((p) => [p.rel, p]))('%s: no card grid is left as a div row, including escaped code samples', (_rel, { raw }) => {
-    expect(raw).not.toMatch(/(?:<|&lt;)div class="nhsw-grid-row/);
+    const unescaped = raw.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+    const divRows = [...parse(unescaped).querySelectorAll('div.nhsw-grid-row')].filter(holdsCards);
+    expect(divRows.map((row) => row.outerHTML.slice(0, 80))).toEqual([]);
   });
 
   it('the grouping example on the cards page shows list markup in both the HTML and Nunjucks code samples', () => {

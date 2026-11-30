@@ -20,6 +20,17 @@ $nhsw-colour-phase-banner-tag-background: #cce0f1;
     }
   }
 
+  &__container--width {
+    box-sizing: border-box;
+    padding-right: 0;
+    padding-left: 0;
+    @include layout.nhsw-container;
+
+    @include b.nhsw-from-tablet {
+      padding-left: 4px;
+    }
+  }
+
   &__container--wide {
     box-sizing: border-box;
     padding-right: 0;
