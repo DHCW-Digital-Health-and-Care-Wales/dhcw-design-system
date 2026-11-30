@@ -99,11 +99,13 @@ describe('site header top bar', () => {
     expect(header).not.toMatch(/border-bottom/);
   });
 
-  it('logo is 3rem tall and the top bar has vertical padding around it', () => {
+  it('logo is 3rem tall and the top bar adds no padding to its height, except on a small screen where its rows would touch the edges', () => {
     const logo = css.match(/\.nhsw-site-header__logo img,\n\.nhsw-site-header__logo svg \{([^}]*)\}/);
     expect(logo[1]).toMatch(/height:\s*3rem/);
     const top = block(css, '\\.nhsw-site-header__top');
-    expect(top).toMatch(/padding:\s*1rem 0/);
+    expect(top).not.toMatch(/padding/);
+    expect(top).toMatch(/min-height:\s*5\.5rem/);
+    expect(css).toMatch(/@media \(max-width: 40rem\)\s*\{\s*\.nhsw-site-header__top\s*\{\s*padding:\s*0\.75rem 0/);
   });
 
   it('service name title has no divider border and is regular weight, not bold', () => {

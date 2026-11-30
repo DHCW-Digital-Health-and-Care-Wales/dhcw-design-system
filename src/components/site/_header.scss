@@ -48,7 +48,6 @@
   flex-flow: row wrap;
   align-items: center;
   gap: 0.75rem 1rem;
-  padding: 1rem 0;
   min-height: 5.5rem;
 }
 
@@ -527,6 +526,10 @@
 }
 
 @media (max-width: 40rem) {
+  .nhsw-site-header__top {
+    padding: 0.75rem 0;
+  }
+
   .nhsw-site-header__brand {
     align-items: center;
   }

@@ -3413,7 +3413,7 @@ body {
 .nhsw-code-viewer__panel code {
   font-family: "Fira Code", Menlo, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", "Courier New", monospace;
   font-variant-ligatures: none;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 1.1875rem;
   line-height: 1.6;
   color: #212b32;
@@ -4866,7 +4866,6 @@ body {
   flex-flow: row wrap;
   align-items: center;
   gap: 0.75rem 1rem;
-  padding: 1rem 0;
   min-height: 5.5rem;
 }
 
@@ -5315,6 +5314,9 @@ body {
 }
 
 @media (max-width: 40rem) {
+  .nhsw-site-header__top {
+    padding: 0.75rem 0;
+  }
   .nhsw-site-header__brand {
     align-items: center;
   }

@@ -34,3 +34,23 @@ for (const width of [320, 375]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+for (const url of ['/components/buttons.html', '/prototype-kit/guides.html', '/examples/header-default.html']) {
+  test(`the header top bar is 88px tall on a wide screen on ${url}`, async ({ page }) => {
+    for (const width of [700, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(url);
+      expect((await page.locator('.nhsw-site-header__top').boundingBox()).height, `${width}px`).toBe(88);
+    }
+  });
+}
+
+test('on a phone the logo and search box keep 12px clear of the top and bottom of the header', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/components/buttons.html');
+  const top = await page.locator('.nhsw-site-header__top').boundingBox();
+  const brand = await page.locator('.nhsw-site-header__brand').boundingBox();
+  const search = await page.locator('.nhsw-site-header__search').boundingBox();
+  expect(Math.round(brand.y - top.y)).toBeGreaterThanOrEqual(12);
+  expect(Math.round(top.y + top.height - (search.y + search.height))).toBeGreaterThanOrEqual(12);
+});
