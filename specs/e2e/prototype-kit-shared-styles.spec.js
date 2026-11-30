@@ -44,6 +44,34 @@ test('the prototype kit landing page uses the large hero from the library', asyn
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/prototype-kit/index.html');
   const hero = page.locator('.nhsw-site-header__hero--large');
-  await expect(hero).toHaveCSS('padding-top', '40px');
+  await expect(hero).toHaveCSS('padding-top', '48px');
   await expect(hero.locator('.nhsw-site-header__hero-text')).toHaveCSS('font-size', '26px');
+});
+
+for (const url of ['/index.html', '/prototype-kit/index.html']) {
+  test(`the hero on ${url} has 48px above and below, 24px under its title and 32px under its text`, async ({ page }) => {
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(url);
+      const hero = page.locator('.nhsw-site-header__hero');
+      await expect(hero).toHaveCSS('padding-top', '48px');
+      await expect(hero).toHaveCSS('padding-bottom', '48px');
+      await expect(hero.locator('.nhsw-site-header__hero-title')).toHaveCSS('margin-bottom', '24px');
+      await expect(hero.locator('.nhsw-site-header__hero-text')).toHaveCSS('margin-bottom', '32px');
+    }
+  });
+}
+
+test('the prototype kit has the same footer as the rest of the site', async ({ page }) => {
+  const footer = async (url) => {
+    await page.goto(url);
+    return {
+      text: (await page.locator('.nhsw-site-footer').innerText()).replace(/\s+/g, ' ').trim(),
+      links: await page.locator('.nhsw-site-footer a').evaluateAll((links) => links.map((link) => [link.textContent.trim(), link.href])),
+    };
+  };
+  const site = await footer('/get-started/start-prototyping.html');
+  for (const url of ['/prototype-kit/index.html', '/prototype-kit/guides.html', '/prototype-kit/create-a-new-prototype/publish-and-share.html']) {
+    expect(await footer(url), url).toEqual(site);
+  }
 });

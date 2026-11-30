@@ -7,8 +7,10 @@
   <meta name="description" content="{{ page.description | default: page.title | escape }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/dhcw-icon.svg' | relative_url }}">
   {% include head-assets.html %}
+  {% if site.clarity_enabled %}{% include cookie-banner-head.html %}{% endif %}
 </head>
 <body>
+  {% if site.clarity_enabled %}{% include cookie-banner.html %}{% endif %}
   <a class="nhsw-skip-link" href="#maincontent">Skip to main content</a>
   {% include prototype-kit-header.html %}
   {% include prototype-kit-nav.html %}
@@ -16,8 +18,9 @@
 
   {{ content }}
 
-  {% include prototype-kit-footer.html %}
+  {% include site-footer.html %}
 
   <script src="{{ '/dist/nhsw-behaviours.min.js' | relative_url }}"></script>
+  {% if site.clarity_enabled %}<script src="{{ '/assets/nhsw-cookie-consent.js' | relative_url }}"></script>{% endif %}
 </body>
 </html>

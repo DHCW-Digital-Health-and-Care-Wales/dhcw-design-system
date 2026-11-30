@@ -538,7 +538,7 @@ Supports:
 A keyboard key in a dark outline, such as Enter (macro: `nhswKbd`, `src/components/kbd/`).
 
 ## Prototype kit pages
-The prototype kit website in `preview/prototype-kit/` uses the same components, spacing and layouts as the rest of the site. It has no page styles of its own: do not add any. The landing page hero uses `nhsw-site-header__hero--large` (a wider lead paragraph in larger text, 40px above and below), which is also available through `nhswHeader` as `hero.large`.
+The prototype kit website in `preview/prototype-kit/` uses the same components, spacing and layouts as the rest of the site. It has no page styles of its own: do not add any. It uses the same footer include as the rest of the site. Every hero has 48px above and below, 24px under its title and 32px under its text. The landing page hero uses `nhsw-site-header__hero--large` (a wider lead paragraph in larger text), which is also available through `nhswHeader` as `hero.large`.
 
 ## nhsw-patient-header
 Patient banner shown above the page content, from the Figma banner: a white bar with 20px above and below and 32px of space after it, in 16px text. `nhsw-patient-header__inner` holds the rows (8px gap, 8px 40px 16px padding from desktop). A row (`nhsw-patient-header__row`, `--identity` for the first) holds the patient name (`nhsw-patient-header__name`, 26px bold) and a `nhsw-patient-header__details` description list of `nhsw-patient-header__item` entries (bold term, value), separated by 1px dividers. Further rows can hold items such as adverse reactions, with a `nhsw-link` such as View or change.

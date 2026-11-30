@@ -55,7 +55,6 @@ describe('the prototype kit uses the wide container', () => {
   it.each([
     ['preview/_includes/prototype-kit-header.html', 'nhsw-site-header__container--wide'],
     ['preview/_includes/prototype-kit-nav.html', 'nhsw-site-header__nav-container--wide'],
-    ['preview/_includes/prototype-kit-footer.html', 'nhsw-site-footer__container--wide'],
     ['preview/_layouts/prototype-kit-guide.html', 'class="nhsw-wide-container"'],
     ['preview/prototype-kit/index.html', 'class="nhsw-wide-container"'],
     ['preview/prototype-kit/index.html', 'nhsw-site-header__container--wide'],
