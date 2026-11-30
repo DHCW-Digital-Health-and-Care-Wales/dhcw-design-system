@@ -29,6 +29,10 @@
     "dist/nhsw-behaviours.min.js",
     "dist/nhsw-date-picker.js",
     "dist/nhsw-date-picker.min.js",
+    "dist/assets/nhsw-logo.svg",
+    "dist/assets/nhsw-logo-dark.svg",
+    "dist/assets/dhcw-icon.svg",
+    "dist/assets/dhcw-icon-white.svg",
     "LICENSE",
     "LICENSE-CONTENT.md",
     "README.md"

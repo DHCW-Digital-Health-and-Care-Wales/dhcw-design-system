@@ -247,6 +247,6 @@ Issues and pull requests are welcome. Before adding or changing a component:
 
 - **Code** (Sass, JavaScript, Nunjucks macros and build scripts) is available under the [MIT licence](LICENSE).
 - **Documentation and written content**, such as the text of the guidance pages and examples, is available under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), unless otherwise stated. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
-- **Logos, crests and other branding** (including the Digital Health and Care Wales and NHS Wales logos in `preview/assets`) are not covered by either licence. You must not use them without permission from the owner.
+- **Logos, crests and other branding** (including the Digital Health and Care Wales and NHS Wales logos in `preview/assets`, which the npm package also contains in `dist/assets`) are not covered by either licence. You must not use them without permission from the owner.
 
 © Digital Health and Care Wales
