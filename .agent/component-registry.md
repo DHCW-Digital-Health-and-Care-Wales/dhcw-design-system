@@ -178,7 +178,8 @@ Dropdown select component.
 
 Supports:
 - nhsw-select--xs / -s / -m / -l / -xl
-- nhsw-select--full
+- nhsw-select--full / --three-quarters / --two-thirds / --half / --third / --quarter (fluid widths; full width on small screens)
+- nhsw-select--width-2 / -3 / -4 / -5 / -10 / -20 (fixed widths holding that many characters beside the arrow)
 - nhsw-is-invalid
 
 Requires:

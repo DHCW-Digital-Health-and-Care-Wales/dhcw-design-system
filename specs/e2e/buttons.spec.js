@@ -23,7 +23,6 @@ test.describe('Button group', () => {
 
   test('tabbing between buttons shows the pinned yellow focus outline', async ({ page }) => {
     await page.goto('/examples/button-grouping.html');
-    await page.keyboard.press('Tab'); // header brand link
     await page.keyboard.press('Tab'); // first button in the group
     const button = page.locator('.nhsw-button-group .nhsw-button').first();
     await expect(button).toBeFocused();

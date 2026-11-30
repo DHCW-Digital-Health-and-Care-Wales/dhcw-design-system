@@ -44,3 +44,34 @@ describe('select shares the standard input styling (border, background, placehol
     expect(css).not.toMatch(/min-width:\s*(?:4|8|12|16|24)rem\s*;/);
   });
 });
+
+describe('select sizes', () => {
+  const css = compileProbe(`@use "components/forms/select";`);
+  const input = compileProbe(`@use "components/forms/input";`);
+
+  it('has the same padding above and below as a text input, so the two are the same height', () => {
+    expect(block(input, '\\.nhsw-input')).toMatch(/padding:\s*8px;/);
+    expect(css).toMatch(/\.nhsw-select\s*\{[^}]*padding:\s*8px 32px 8px 8px/);
+  });
+
+  it.each([
+    ['three-quarters', '75%'],
+    ['two-thirds', '66\\.6667%'],
+    ['half', '50%'],
+    ['third', '33\\.3333%'],
+    ['quarter', '25%'],
+  ])('--%s is full width on a small screen and %s of its container from tablet', (name, width) => {
+    expect(block(css, `\\.nhsw-select--${name}`)).toMatch(/width:\s*100%/);
+    expect(css).toMatch(new RegExp(`@media[^{]*\\{\\s*\\.nhsw-select--${name}\\s*\\{\\s*width:\\s*${width};\\s*min-width:\\s*0`));
+  });
+});
+
+describe('fixed width selects', () => {
+  const css = compileProbe(`@use "components/forms/select";`);
+
+  it.each([20, 10, 5, 4, 3, 2])('--width-%i holds that many characters beside the arrow, matching the text input widths', (characters) => {
+    const rule = block(css, `\\.nhsw-select--width-${characters}`);
+    expect(rule).toMatch(new RegExp(`width:\\s*calc\\(${characters} \\* 1\\.25rem \\+ 44px\\)`));
+    expect(rule).toMatch(/min-width:\s*0/);
+  });
+});

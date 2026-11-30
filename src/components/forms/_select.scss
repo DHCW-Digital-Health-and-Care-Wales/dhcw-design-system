@@ -6,9 +6,10 @@ $nhsw-select-min-width: 12rem;
 $nhsw-select-icon-width: 10px;
 $nhsw-select-icon-height: 16px;
 $nhsw-select-icon-offset: 8px;
-$nhsw-select-padding-y: 6px;
+$nhsw-select-padding-y: 8px;
 $nhsw-select-padding-left: 8px;
 $nhsw-select-padding-right: 32px;
+$nhsw-select-horizontal-overhead: $nhsw-select-padding-left + $nhsw-select-padding-right + 4px;
 
 $nhsw-select-widths: (
   "xs": 4rem,
@@ -16,6 +17,14 @@ $nhsw-select-widths: (
   "m": 12rem,
   "l": 16rem,
   "xl": 24rem
+);
+
+$nhsw-select-fluid-widths: (
+  "three-quarters": 75%,
+  "two-thirds": 66.6667%,
+  "half": 50%,
+  "third": 33.3333%,
+  "quarter": 25%
 );
 
 @mixin nhsw-select-arrow {
@@ -49,6 +58,24 @@ $nhsw-select-widths: (
       @include b.nhsw-from-tablet {
         min-width: min(#{$width}, 100%);
       }
+    }
+  }
+
+  @each $name, $width in $nhsw-select-fluid-widths {
+    &--#{$name} {
+      width: 100%;
+
+      @include b.nhsw-from-tablet {
+        width: $width;
+        min-width: 0;
+      }
+    }
+  }
+
+  @each $name, $characters in base.$nhsw-input-character-widths {
+    &--width-#{$name} {
+      width: calc(#{$characters} * #{base.$nhsw-input-character-unit} + #{$nhsw-select-horizontal-overhead});
+      min-width: 0;
     }
   }
 

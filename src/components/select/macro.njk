@@ -13,7 +13,9 @@
     errorMessage  object  - { text, html, visuallyHiddenText, classes, attributes }
     items         array   - [{ value, text, selected, disabled }] - value is optional; if
                              omitted the option has no value attribute (its text is used)
-    classes       string  - width modifiers: nhsw-select--xs/-s/-m/-l/-xl
+    classes       string  - width modifiers: nhsw-select--xs/-s/-m/-l/-xl, or fluid widths
+                            nhsw-select--full/--three-quarters/--two-thirds/--half/--third/--quarter, or fixed widths
+                            nhsw-select--width-20/-10/-5/-4/-3/-2
     attributes    object  - extra HTML attributes on the <select>
     disabled      bool
     formGroup     object  - { classes } - extra classes on the wrapping nhsw-form-group

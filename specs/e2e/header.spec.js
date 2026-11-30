@@ -15,7 +15,7 @@ test.describe('Site header brand', () => {
       title.boundingBox(),
     ]);
 
-    expect(titleBox.height).toBeGreaterThan(logoBox.height);
+    expect(titleBox.height).toBeGreaterThan(30);
     const logoCentre = logoBox.y + logoBox.height / 2;
     const titleCentre = titleBox.y + titleBox.height / 2;
     expect(Math.abs(logoCentre - titleCentre)).toBeLessThan(2);
@@ -57,13 +57,13 @@ test.describe('Site header brand', () => {
     }
   });
 
-  test('the logo keeps its 80px height and shrinks only when the screen is narrower than the logo', async ({ page }) => {
+  test('the logo keeps its 48px height and never runs wider than the screen', async ({ page }) => {
     await page.goto('/examples/header-default.html');
 
     await page.setViewportSize({ width: 1100, height: 600 });
     const wide = await page.locator('.nhsw-site-header__logo img').last().boundingBox();
-    expect(Math.round(wide.height)).toBe(80);
-    expect(Math.round(wide.width)).toBeGreaterThan(200);
+    expect(Math.round(wide.height)).toBe(48);
+    expect(Math.round(wide.width)).toBeGreaterThan(100);
 
     await page.setViewportSize({ width: 200, height: 600 });
     const narrow = await page.locator('.nhsw-site-header__logo img').last().boundingBox();

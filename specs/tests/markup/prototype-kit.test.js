@@ -102,6 +102,13 @@ describe('prototype kit pages', () => {
     expect(unlinked.map((page) => page.url)).toEqual([]);
   });
 
+  it('sends every Service Desk link to the Service Desk email address', () => {
+    const links = pages.flatMap((page) => [...page.body.matchAll(/<a [^>]*href="([^"]*)"[^>]*>Service Desk<\/a>/g)].map((match) => [page.url, match[1]]));
+
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.filter(([, href]) => href !== 'mailto:it.servicedesk@wales.nhs.uk')).toEqual([]);
+  });
+
   it('only has text in place of a screenshot where one still needs a signed-in account', () => {
     const waiting = pages.filter((page) => /SCREENSHOT[^<]*[\])]/.test(page.body)).map((page) => page.url);
 

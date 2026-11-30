@@ -136,7 +136,7 @@ tabs:
       &lt;/div&gt;
       &lt;div class="nhsw-date-input__item"&gt;
         &lt;label class="nhsw-label nhsw-date-input__label" for="dob-error-year"&gt;Year&lt;/label&gt;
-        &lt;input id="dob-error-year" name="dob-error-year" class="nhsw-input nhsw-date-input__input nhsw-date-input__input--year nhsw-is-invalid" type="text" inputmode="numeric" maxlength="4" autocomplete="bday-year" value="2000" aria-invalid="true"&gt;
+        &lt;input id="dob-error-year" name="dob-error-year" class="nhsw-input nhsw-date-input__input nhsw-date-input__input--year nhsw-is-invalid" type="text" inputmode="numeric" maxlength="4" autocomplete="bday-year" value="2090" aria-invalid="true"&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/fieldset&gt;
@@ -149,7 +149,7 @@ tabs:
   fieldset: { legend: { text: "What is your date of birth?", classes: "nhsw-h2" } },
   hint: { text: "For example, 15 3 1984" },
   errorMessage: { text: "The date of birth must be in the past" },
-  values: { day: "1", month: "12", year: "2000" }
+  values: { day: "1", month: "12", year: "2090" }
 }) }}{% endraw %}{% endcapture %}
     {% include code-viewer.html id="di-error-1" html=html_sample njk=njk_sample toggleable=true %}
       <p class="nhsw-body">Use this error message when a user has entered a date, but the date does not meet the validation rules.</p>

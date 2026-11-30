@@ -310,8 +310,8 @@ describe('select examples show the dropdown options', () => {
   });
 
   it('every HTML and Nunjucks sample on the page lists the same five options', () => {
-    expect(page.match(/&lt;option value="south-wales"&gt;South Wales&lt;\/option&gt;/g)).toHaveLength(3);
-    expect(page.match(/\{ value: "south-wales", text: "South Wales" \}/g)).toHaveLength(3);
+    expect(page.match(/&lt;option value="south-wales"&gt;South Wales&lt;\/option&gt;/g)).toHaveLength(10);
+    expect(page.match(/\{ value: "south-wales", text: "South Wales" \}/g)).toHaveLength(4);
   });
 });
 

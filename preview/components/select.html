@@ -191,6 +191,310 @@ tabs:
   </section>
 
 
+  <section class="preview-section preview-section--no-divider">
+    <h3 class="nhsw-h3">Fixed width selects</h3>
+
+    {% capture example_body %}{% raw %}
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-fw-20">20 character width</label>
+        <select id="sel-fw-20" class="nhsw-select nhsw-select--width-20">
+          <option>Swansea Bay</option>
+          <option>Cardiff and Vale</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-fw-10">10 character width</label>
+        <select id="sel-fw-10" class="nhsw-select nhsw-select--width-10">
+          <option>Swansea</option>
+          <option>Wrexham</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-fw-5">5 character width</label>
+        <select id="sel-fw-5" class="nhsw-select nhsw-select--width-5">
+          <option>Powys</option>
+          <option>Gwent</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-fw-4">4 character width</label>
+        <select id="sel-fw-4" class="nhsw-select nhsw-select--width-4">
+          <option>2025</option>
+          <option>2026</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-fw-3">3 character width</label>
+        <select id="sel-fw-3" class="nhsw-select nhsw-select--width-3">
+          <option>Yes</option>
+          <option>No</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-fw-2">2 character width</label>
+        <select id="sel-fw-2" class="nhsw-select nhsw-select--width-2">
+          <option>01</option>
+          <option>02</option>
+        </select>
+      </div>
+    {% endraw %}{% endcapture %}
+    {% include example-preview.html id="sel-fixed" open_url="/examples/select-fixed-widths.html" body=example_body %}
+
+    {% capture html_sample %}{% raw %}&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="width-20"&gt;20 character width&lt;/label&gt;
+  &lt;select id="width-20" name="width-20" class="nhsw-select nhsw-select--width-20"&gt;
+    &lt;option value="swansea-bay"&gt;Swansea Bay&lt;/option&gt;
+    &lt;option value="cardiff-and-vale"&gt;Cardiff and Vale&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="width-10"&gt;10 character width&lt;/label&gt;
+  &lt;select id="width-10" name="width-10" class="nhsw-select nhsw-select--width-10"&gt;
+    &lt;option value="swansea"&gt;Swansea&lt;/option&gt;
+    &lt;option value="wrexham"&gt;Wrexham&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="width-5"&gt;5 character width&lt;/label&gt;
+  &lt;select id="width-5" name="width-5" class="nhsw-select nhsw-select--width-5"&gt;
+    &lt;option value="powys"&gt;Powys&lt;/option&gt;
+    &lt;option value="gwent"&gt;Gwent&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="width-4"&gt;4 character width&lt;/label&gt;
+  &lt;select id="width-4" name="width-4" class="nhsw-select nhsw-select--width-4"&gt;
+    &lt;option value="2025"&gt;2025&lt;/option&gt;
+    &lt;option value="2026"&gt;2026&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="width-3"&gt;3 character width&lt;/label&gt;
+  &lt;select id="width-3" name="width-3" class="nhsw-select nhsw-select--width-3"&gt;
+    &lt;option value="yes"&gt;Yes&lt;/option&gt;
+    &lt;option value="no"&gt;No&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="width-2"&gt;2 character width&lt;/label&gt;
+  &lt;select id="width-2" name="width-2" class="nhsw-select nhsw-select--width-2"&gt;
+    &lt;option value="01"&gt;01&lt;/option&gt;
+    &lt;option value="02"&gt;02&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;{% endraw %}{% endcapture %}
+    {% capture njk_sample %}{% raw %}{% from "select/macro.njk" import nhswSelect %}
+
+{{ nhswSelect({
+  id: "width-20",
+  label: { text: "20 character width", classes: "nhsw-label--regular" },
+  classes: "nhsw-select--width-20",
+  items: [{ value: "swansea-bay", text: "Swansea Bay" }, { value: "cardiff-and-vale", text: "Cardiff and Vale" }]
+}) }}
+{{ nhswSelect({
+  id: "width-10",
+  label: { text: "10 character width", classes: "nhsw-label--regular" },
+  classes: "nhsw-select--width-10",
+  items: [{ value: "swansea", text: "Swansea" }, { value: "wrexham", text: "Wrexham" }]
+}) }}
+{{ nhswSelect({
+  id: "width-5",
+  label: { text: "5 character width", classes: "nhsw-label--regular" },
+  classes: "nhsw-select--width-5",
+  items: [{ value: "powys", text: "Powys" }, { value: "gwent", text: "Gwent" }]
+}) }}
+{{ nhswSelect({
+  id: "width-4",
+  label: { text: "4 character width", classes: "nhsw-label--regular" },
+  classes: "nhsw-select--width-4",
+  items: [{ value: "2025", text: "2025" }, { value: "2026", text: "2026" }]
+}) }}
+{{ nhswSelect({
+  id: "width-3",
+  label: { text: "3 character width", classes: "nhsw-label--regular" },
+  classes: "nhsw-select--width-3",
+  items: [{ value: "yes", text: "Yes" }, { value: "no", text: "No" }]
+}) }}
+{{ nhswSelect({
+  id: "width-2",
+  label: { text: "2 character width", classes: "nhsw-label--regular" },
+  classes: "nhsw-select--width-2",
+  items: [{ value: "01", text: "01" }, { value: "02", text: "02" }]
+}) }}{% endraw %}{% endcapture %}
+    {% include code-viewer.html id="sel-fixed" html=html_sample njk=njk_sample toggleable=true %}
+    <p class="nhsw-body">Use fixed width selects when the options have a short, known length.</p>
+    <p class="nhsw-body">On fixed width selects, the width will remain fixed on all screens unless it is wider than the viewport, in which case it will shrink to fit.</p>
+  </section>
+
+  <section class="preview-section preview-section--no-divider">
+    <h3 class="nhsw-h3">Fluid width selects</h3>
+
+    {% capture example_body %}{% raw %}
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-flw-regular">Regular width</label>
+        <select id="sel-flw-regular" class="nhsw-select">
+          <option>Choose region</option>
+          <option>North Wales</option>
+          <option>Mid Wales</option>
+          <option>West Wales</option>
+          <option>South Wales</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-flw-full">Full width</label>
+        <select id="sel-flw-full" class="nhsw-select nhsw-select--full">
+          <option>Choose region</option>
+          <option>North Wales</option>
+          <option>Mid Wales</option>
+          <option>West Wales</option>
+          <option>South Wales</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-flw-34">Three-quarters width</label>
+        <select id="sel-flw-34" class="nhsw-select nhsw-select--three-quarters">
+          <option>Choose region</option>
+          <option>North Wales</option>
+          <option>Mid Wales</option>
+          <option>West Wales</option>
+          <option>South Wales</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-flw-23">Two-thirds width</label>
+        <select id="sel-flw-23" class="nhsw-select nhsw-select--two-thirds">
+          <option>Choose region</option>
+          <option>North Wales</option>
+          <option>Mid Wales</option>
+          <option>West Wales</option>
+          <option>South Wales</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-flw-12">One-half width</label>
+        <select id="sel-flw-12" class="nhsw-select nhsw-select--half">
+          <option>Choose region</option>
+          <option>North Wales</option>
+          <option>Mid Wales</option>
+          <option>West Wales</option>
+          <option>South Wales</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-flw-14">One-quarter width</label>
+        <select id="sel-flw-14" class="nhsw-select nhsw-select--quarter">
+          <option>Choose region</option>
+          <option>North Wales</option>
+          <option>Mid Wales</option>
+          <option>West Wales</option>
+          <option>South Wales</option>
+        </select>
+      </div>
+      <div class="nhsw-form-group">
+        <label class="nhsw-label nhsw-label--regular" for="sel-flw-13">One-third width</label>
+        <select id="sel-flw-13" class="nhsw-select nhsw-select--third">
+          <option>Choose region</option>
+          <option>North Wales</option>
+          <option>Mid Wales</option>
+          <option>West Wales</option>
+          <option>South Wales</option>
+        </select>
+      </div>
+    {% endraw %}{% endcapture %}
+    {% include example-preview.html id="sel-fluid" open_url="/examples/select-fluid-widths.html" body=example_body %}
+
+    {% capture html_sample %}{% raw %}&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="region-regular"&gt;Regular width&lt;/label&gt;
+  &lt;select id="region-regular" name="region-regular" class="nhsw-select"&gt;
+    &lt;option value=""&gt;Choose region&lt;/option&gt;
+    &lt;option value="north-wales"&gt;North Wales&lt;/option&gt;
+    &lt;option value="mid-wales"&gt;Mid Wales&lt;/option&gt;
+    &lt;option value="west-wales"&gt;West Wales&lt;/option&gt;
+    &lt;option value="south-wales"&gt;South Wales&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="region-full"&gt;Full width&lt;/label&gt;
+  &lt;select id="region-full" name="region-full" class="nhsw-select nhsw-select--full"&gt;
+    &lt;option value=""&gt;Choose region&lt;/option&gt;
+    &lt;option value="north-wales"&gt;North Wales&lt;/option&gt;
+    &lt;option value="mid-wales"&gt;Mid Wales&lt;/option&gt;
+    &lt;option value="west-wales"&gt;West Wales&lt;/option&gt;
+    &lt;option value="south-wales"&gt;South Wales&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="region-34"&gt;Three-quarters width&lt;/label&gt;
+  &lt;select id="region-34" name="region-34" class="nhsw-select nhsw-select--three-quarters"&gt;
+    &lt;option value=""&gt;Choose region&lt;/option&gt;
+    &lt;option value="north-wales"&gt;North Wales&lt;/option&gt;
+    &lt;option value="mid-wales"&gt;Mid Wales&lt;/option&gt;
+    &lt;option value="west-wales"&gt;West Wales&lt;/option&gt;
+    &lt;option value="south-wales"&gt;South Wales&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="region-23"&gt;Two-thirds width&lt;/label&gt;
+  &lt;select id="region-23" name="region-23" class="nhsw-select nhsw-select--two-thirds"&gt;
+    &lt;option value=""&gt;Choose region&lt;/option&gt;
+    &lt;option value="north-wales"&gt;North Wales&lt;/option&gt;
+    &lt;option value="mid-wales"&gt;Mid Wales&lt;/option&gt;
+    &lt;option value="west-wales"&gt;West Wales&lt;/option&gt;
+    &lt;option value="south-wales"&gt;South Wales&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="region-12"&gt;One-half width&lt;/label&gt;
+  &lt;select id="region-12" name="region-12" class="nhsw-select nhsw-select--half"&gt;
+    &lt;option value=""&gt;Choose region&lt;/option&gt;
+    &lt;option value="north-wales"&gt;North Wales&lt;/option&gt;
+    &lt;option value="mid-wales"&gt;Mid Wales&lt;/option&gt;
+    &lt;option value="west-wales"&gt;West Wales&lt;/option&gt;
+    &lt;option value="south-wales"&gt;South Wales&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="region-14"&gt;One-quarter width&lt;/label&gt;
+  &lt;select id="region-14" name="region-14" class="nhsw-select nhsw-select--quarter"&gt;
+    &lt;option value=""&gt;Choose region&lt;/option&gt;
+    &lt;option value="north-wales"&gt;North Wales&lt;/option&gt;
+    &lt;option value="mid-wales"&gt;Mid Wales&lt;/option&gt;
+    &lt;option value="west-wales"&gt;West Wales&lt;/option&gt;
+    &lt;option value="south-wales"&gt;South Wales&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="nhsw-form-group"&gt;
+  &lt;label class="nhsw-label nhsw-label--regular" for="region-13"&gt;One-third width&lt;/label&gt;
+  &lt;select id="region-13" name="region-13" class="nhsw-select nhsw-select--third"&gt;
+    &lt;option value=""&gt;Choose region&lt;/option&gt;
+    &lt;option value="north-wales"&gt;North Wales&lt;/option&gt;
+    &lt;option value="mid-wales"&gt;Mid Wales&lt;/option&gt;
+    &lt;option value="west-wales"&gt;West Wales&lt;/option&gt;
+    &lt;option value="south-wales"&gt;South Wales&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;{% endraw %}{% endcapture %}
+    {% capture njk_sample %}{% raw %}{% from "select/macro.njk" import nhswSelect %}
+
+{% set regions = [
+  { value: "", text: "Choose region" },
+  { value: "north-wales", text: "North Wales" },
+  { value: "mid-wales", text: "Mid Wales" },
+  { value: "west-wales", text: "West Wales" },
+  { value: "south-wales", text: "South Wales" }
+] %}
+
+{{ nhswSelect({ id: "region-regular", label: { text: "Regular width", classes: "nhsw-label--regular" }, items: regions }) }}
+{{ nhswSelect({ id: "region-full", label: { text: "Full width", classes: "nhsw-label--regular" }, classes: "nhsw-select--full", items: regions }) }}
+{{ nhswSelect({ id: "region-34", label: { text: "Three-quarters width", classes: "nhsw-label--regular" }, classes: "nhsw-select--three-quarters", items: regions }) }}
+{{ nhswSelect({ id: "region-23", label: { text: "Two-thirds width", classes: "nhsw-label--regular" }, classes: "nhsw-select--two-thirds", items: regions }) }}
+{{ nhswSelect({ id: "region-12", label: { text: "One-half width", classes: "nhsw-label--regular" }, classes: "nhsw-select--half", items: regions }) }}
+{{ nhswSelect({ id: "region-14", label: { text: "One-quarter width", classes: "nhsw-label--regular" }, classes: "nhsw-select--quarter", items: regions }) }}
+{{ nhswSelect({ id: "region-13", label: { text: "One-third width", classes: "nhsw-label--regular" }, classes: "nhsw-select--third", items: regions }) }}{% endraw %}{% endcapture %}
+    {% include code-viewer.html id="sel-fluid" html=html_sample njk=njk_sample toggleable=true %}
+    <p class="nhsw-body">Use width override classes to change the width of a select in relation to its parent container, for example, to two-thirds.</p>
+    <p class="nhsw-body">Fluid width selects will resize with the viewport.</p>
+
+  </section>
+
   <p class="nhsw-body nhsw-back-to-top"><a class="nhsw-link" href="#maincontent"><svg class="nhsw-link__icon" width="15" height="17" viewBox="0 0 15 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8.07136 0.292892C7.68084 -0.0976315 7.04767 -0.0976314 6.65715 0.292892L0.29319 6.65685C-0.0973348 7.04738 -0.0973348 7.68054 0.29319 8.07107C0.683714 8.46159 1.31688 8.46159 1.7074 8.07107L7.36426 2.41421L13.0211 8.07107C13.4116 8.46159 14.0448 8.46159 14.4353 8.07107C14.8258 7.68054 14.8258 7.04738 14.4353 6.65685L8.07136 0.292892ZM7.36426 17L8.36426 17L8.36426 1L7.36426 1L6.36426 1L6.36426 17L7.36426 17Z" fill="#0E1B2F"/></svg> Back to top</a></p>
 
 </div>

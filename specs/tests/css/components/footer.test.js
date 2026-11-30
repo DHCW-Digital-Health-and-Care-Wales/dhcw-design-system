@@ -42,9 +42,11 @@ describe('site footer matches Figma Footer component', () => {
     expect(version).toMatch(/color:\s*#4c6272/);
   });
 
-  it('licence text is 19px, and the copyright line is grey to match', () => {
-    const licenceText = block(css, '\\.nhsw-site-footer__licence-text');
-    expect(licenceText).toMatch(/font-size:\s*1\.1875rem/);
+  it('all footer text is 16px, and the copyright line is grey to match the licence text', () => {
+    const footer = block(css, '\\.nhsw-site-footer');
+    expect(footer).toMatch(/font-size:\s*1rem/);
+    expect(footer).toMatch(/line-height:\s*1\.5rem/);
+    expect(css).not.toMatch(/font-size:\s*1\.1875rem/);
     const copyright = block(css, '\\.nhsw-site-footer__copyright');
     expect(copyright).toMatch(/color:\s*#4c6272/);
   });
@@ -64,9 +66,8 @@ describe('site footer matches Figma Footer component', () => {
     expect(block(css, '\\.nhsw-site-footer__licence\\b')).toMatch(/margin:\s*0 0 3rem/);
   });
 
-  it('on mobile the links stack vertically, and the links and licence text are 16px', () => {
-    expect(css).toMatch(/@media \(max-width: 40\.0624em\)\s*\{\s*\.nhsw-site-footer__container--stacked \.nhsw-site-footer__links\s*\{[^}]*flex-direction:\s*column[^}]*font-size:\s*1rem/);
-    expect(css).toMatch(/@media \(max-width: 40\.0624em\)\s*\{\s*\.nhsw-site-footer__licence-text\s*\{[^}]*font-size:\s*1rem/);
+  it('on mobile the links stack vertically', () => {
+    expect(css).toMatch(/@media \(max-width: 40\.0624em\)\s*\{\s*\.nhsw-site-footer__container--stacked \.nhsw-site-footer__links\s*\{[^}]*flex-direction:\s*column/);
   });
 });
 

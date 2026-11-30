@@ -30,7 +30,7 @@ params:
   - name: classes
     type: string
     required: false
-    description: Width modifiers nhsw-select--xs/-s/-m/-l/-xl.
+    description: "Width modifiers nhsw-select--xs/-s/-m/-l/-xl, or fluid widths nhsw-select--full/--three-quarters/--two-thirds/--half/--third/--quarter, or fixed widths nhsw-select--width-20/-10/-5/-4/-3/-2."
   - name: attributes
     type: object
     required: false

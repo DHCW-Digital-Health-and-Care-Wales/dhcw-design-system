@@ -1,7 +1,5 @@
 @use "../../foundations/input-base" as base;
 
-$nhsw-input-character-unit: 1.25rem;
-
 // box-sizing: border-box means width includes padding and border, so a flat
 // characters * unit calc leaves less room for typed content than the number
 // of characters implies. Add that fixed overhead back so the content area
@@ -10,15 +8,6 @@ $nhsw-input-character-unit: 1.25rem;
 // rather than a wider border, so this doesn't need to account for a focus-only
 // increase.
 $nhsw-input-horizontal-overhead: 20px;
-
-$nhsw-input-character-widths: (
-  "20": 20,
-  "10": 10,
-  "5": 5,
-  "4": 4,
-  "3": 3,
-  "2": 2
-);
 
 .nhsw-input {
   @include base.nhsw-input-base;
@@ -53,9 +42,9 @@ $nhsw-input-character-widths: (
     max-width: 25%;
   }
 
-  @each $name, $characters in $nhsw-input-character-widths {
+  @each $name, $characters in base.$nhsw-input-character-widths {
     &--width-#{$name} {
-      width: calc(#{$characters} * #{$nhsw-input-character-unit} + #{$nhsw-input-horizontal-overhead});
+      width: calc(#{$characters} * #{base.$nhsw-input-character-unit} + #{$nhsw-input-horizontal-overhead});
       max-width: 100%;
     }
   }

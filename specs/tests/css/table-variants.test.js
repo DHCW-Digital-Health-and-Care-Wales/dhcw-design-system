@@ -8,10 +8,11 @@ const page = fs.readFileSync(path.join(root, 'preview/components/table.html'), '
 const variants = page.slice(page.indexOf('id="panel-variants"'), page.indexOf('<!-- Examples -->'));
 
 describe('Table Variants tab matches the design', () => {
-  it('has only Displaying missing data and Session row, with the two session row examples', () => {
+  it('has only Displaying missing data, with the session row left off until it has been tested', () => {
     expect([...variants.matchAll(/<h([234]) class="nhsw-h\1">([^<]*)<\/h\1>/g)].map((m) => m[2])).toEqual([
-      'Table variants', 'Displaying missing data', 'Session row', 'Standard session row', 'Session row with location',
+      'Table variants', 'Displaying missing data',
     ]);
+    expect(page).not.toMatch(/session[- ]row/i);
   });
 
   it('names the secondary text colour utility and styles it dark grey', () => {

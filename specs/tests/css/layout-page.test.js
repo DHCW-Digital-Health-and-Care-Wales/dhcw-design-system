@@ -121,8 +121,13 @@ describe('Layout example fixes from design review', () => {
     expect(block(css, '\\.nhsw-back-link \\+ \\.nhsw-h1')).toMatch(/margin-top:\s*40px/);
   });
 
-  it('the example pages line the logo up with the page content using the fluid header container', () => {
-    expect(read('preview/_layouts/example.html')).toContain('nhsw-site-header__container--fluid');
+  it('the example pages show only the example, with no site header or footer around it', () => {
+    const layout = read('preview/_layouts/example.html');
+    expect(layout).not.toMatch(/nhsw-site-header|nhsw-site-footer|<header|<footer/);
+    expect(layout).toMatch(/<main class="nhsw-main-wrapper" id="maincontent">[\s\S]*\{\{ content \}\}[\s\S]*<\/main>/);
+  });
+
+  it('the fluid header container lines the logo up with fluid page content', () => {
     const css = compileProbe(`@use "components/site/header";`);
     expect(block(css, '\\.nhsw-site-header__container--fluid')).toMatch(/padding:\s*0 16px/);
     expect(css).toMatch(/\.nhsw-site-header__container--fluid\s*\{\s*padding:\s*0 40px/);

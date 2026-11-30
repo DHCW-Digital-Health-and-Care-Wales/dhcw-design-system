@@ -1,10 +1,13 @@
 @use "../../tokens/colours" as c;
+@use "../../tokens/typography" as t;
 @use "../../utilities/breakpoints" as b;
 @use "../../foundations/layout" as layout;
 
 .nhsw-site-footer {
   margin-top: 4rem;
   background-color: c.$nhswales-page-background-white;
+  font-size: t.$nhsw-font-size-body-small;
+  line-height: t.$nhsw-line-height-body-small;
 }
 
 .nhsw-site-footer__container {
@@ -35,7 +38,6 @@
       @include b.nhsw-below-tablet {
         flex-direction: column;
         gap: 1rem;
-        font-size: 1rem;
       }
     }
   }
@@ -69,11 +71,6 @@
 .nhsw-site-footer__licence-text {
   margin: 0;
   color: c.$nhswales-secondary-text-colour;
-  font-size: 1.1875rem;
-
-  @include b.nhsw-below-tablet {
-    font-size: 1rem;
-  }
 }
 
 .nhsw-site-footer__org {

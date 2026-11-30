@@ -1,6 +1,17 @@
 ﻿@use "../tokens/colours" as c;
 @use "../utilities/focus-ring" as u;
 
+$nhsw-input-character-unit: 1.25rem;
+
+$nhsw-input-character-widths: (
+  "20": 20,
+  "10": 10,
+  "5": 5,
+  "4": 4,
+  "3": 3,
+  "2": 2
+);
+
 @mixin nhsw-input-base {
     -webkit-appearance: none;
     appearance: none;
