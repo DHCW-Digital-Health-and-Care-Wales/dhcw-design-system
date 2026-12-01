@@ -30,6 +30,8 @@ Please note that our organisation is called Digital Health and Care Wales, so br
 
 Use tokens from `src/tokens/_colours.scss`. Never hard-code a hex value or invent a colour.
 
+Colour tokens are defined in `src/tokens/colours.tokens.json` (W3C design token format). `src/tokens/_colours.scss` is generated from it by `npm run build:tokens`, which `npm run build:css` also runs. To add or change a colour, edit the JSON and rebuild. Do not edit the Sass file by hand.
+
 Core tokens (named as on the docs site's Colours page):
 
 | Use | Token | Value |

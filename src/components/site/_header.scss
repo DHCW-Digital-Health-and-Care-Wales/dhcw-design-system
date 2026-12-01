@@ -6,7 +6,7 @@
 
 .nhsw-site-header {
   background-color: c.$nhswales-page-background-blue;
-  color: #ffffff;
+  color: c.$nhswales-exceptional-text-colour;
 }
 
 .nhsw-site-header__container {
@@ -62,7 +62,7 @@
   gap: 0.75rem 1.25rem;
   min-width: 0;
   margin-right: auto;
-  color: #ffffff;
+  color: c.$nhswales-exceptional-text-colour;
   text-decoration: none;
 }
 
@@ -91,7 +91,7 @@
   flex: 1 1 6rem;
   min-width: 0;
   max-width: 54ch;
-  color: #ffffff;
+  color: c.$nhswales-exceptional-text-colour;
   font-family: t.$nhsw-font-family-base;
   font-size: t.$nhsw-font-size-body;
   line-height: 1.1;
@@ -216,7 +216,7 @@
   border: 0;
   border-radius: 0 0.25rem 0.25rem 0;
   background-color: c.$nhswales-link-colour;
-  color: #ffffff;
+  color: c.$nhswales-exceptional-text-colour;
   cursor: pointer;
 
   &:hover {
@@ -462,7 +462,7 @@
 
 .nhsw-site-header__hero-band {
   background-color: c.$nhswales-page-background-blue;
-  color: #ffffff;
+  color: c.$nhswales-exceptional-text-colour;
 }
 
 .nhsw-site-header__hero {
@@ -472,7 +472,7 @@
 .nhsw-site-header__hero-title {
   max-width: 38ch;
   margin: 0 0 1.5rem;
-  color: #ffffff;
+  color: c.$nhswales-exceptional-text-colour;
   font-size: t.$nhsw-font-size-h1-mobile;
   line-height: t.$nhsw-line-height-h1-mobile;
   font-weight: t.$nhsw-font-weight-bold;
@@ -481,7 +481,7 @@
 .nhsw-site-header__hero-text {
   max-width: 36rem;
   margin: 0 0 2rem;
-  color: #ffffff;
+  color: c.$nhswales-exceptional-text-colour;
   font-size: t.$nhsw-font-size-body-mobile;
   line-height: t.$nhsw-line-height-body-mobile;
 }

@@ -1208,6 +1208,27 @@
   max-width: none;
 }
 
+.nhsw-template {
+  font-size: 1rem;
+}
+
+.nhsw-template__body {
+  font-family: Roboto, Arial, sans-serif;
+  color: #212b32;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+}
+@media (min-width: 40.0625em) {
+  .nhsw-template__body {
+    font-size: 1.1875rem;
+    line-height: 1.75rem;
+  }
+}
+.nhsw-template__body {
+  margin: 0;
+}
+
 html {
   font-size: 1rem;
 }
@@ -4197,6 +4218,10 @@ body {
 
 .nhsw-back-link + .nhsw-h1 {
   margin-top: 40px;
+}
+
+.nhsw-template__body {
+  background-color: #f0f4f5;
 }
 
 body {

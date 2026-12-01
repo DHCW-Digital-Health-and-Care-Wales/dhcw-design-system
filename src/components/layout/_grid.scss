@@ -1,10 +1,19 @@
 @use "../../foundations/layout" as layout;
+@use "../../tokens/colours" as c;
+@use "../../tokens/options" as o;
 @use "../../tokens/spacing" as s;
 @use "../../utilities/breakpoints" as b;
 
-body {
-    background-color: #f0f4f5;
+.nhsw-template__body {
+  background-color: c.$nhswales-page-background-grey;
 }
+
+@if o.$nhsw-page-styles {
+  body {
+    background-color: c.$nhswales-page-background-grey;
+  }
+}
+
 .nhsw-width-container {
   @include layout.nhsw-container;
 }

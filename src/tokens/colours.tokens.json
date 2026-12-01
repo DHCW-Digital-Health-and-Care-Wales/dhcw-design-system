@@ -1,0 +1,258 @@
+{
+  "$type": "color",
+  "nhswales-primary-text-colour": {
+    "$value": "#212b32"
+  },
+  "nhswales-secondary-text-colour": {
+    "$value": "#4c6272"
+  },
+  "nhswales-exceptional-text-colour": {
+    "$value": "#ffffff"
+  },
+  "nhswales-blue-text-colour": {
+    "$value": "#1b365d"
+  },
+  "nhswales-code-colour": {
+    "$value": "#d4351c"
+  },
+  "nhswales-link-colour": {
+    "$value": "#005aa8"
+  },
+  "nhswales-primary-button": {
+    "$value": "#1b365d"
+  },
+  "nhsw-colour-search-button-hover": {
+    "$value": "#edf4fa"
+  },
+  "nhsw-colour-button-primary-hover": {
+    "$value": "#32598a"
+  },
+  "nhsw-colour-button-primary-hover-box-shadow": {
+    "$value": "#32598a"
+  },
+  "nhsw-colour-button-primary-active": {
+    "$value": "#21355C"
+  },
+  "nhswales-primary-button-interrupt": {
+    "$value": "#364a73"
+  },
+  "nhswales-secondary-button": {
+    "$value": "#4c6272"
+  },
+  "nhsw-colour-button-secondary-hover": {
+    "$value": "#F2F2F2"
+  },
+  "nhsw-colour-button-secondary-hover-box-shadow": {
+    "$value": "#212B32"
+  },
+  "nhsw-colour-button-secondary-active": {
+    "$value": "#32414C"
+  },
+  "nhsw-colour-button-outline": {
+    "$value": "#FFFFFF"
+  },
+  "nhsw-colour-button-outline-hover": {
+    "$value": "#F2F2F2"
+  },
+  "nhsw-colour-button-outline-hover-box-shadow": {
+    "$value": "#4C6272"
+  },
+  "nhsw-colour-button-outline-hover-border": {
+    "$value": "#4C6272"
+  },
+  "nhsw-colour-button-outline-active": {
+    "$value": "#FFFFFF"
+  },
+  "nhswales-delete-button": {
+    "$value": "#d5281b"
+  },
+  "nhsw-colour-code-attribute": {
+    "$value": "#007f3b"
+  },
+  "nhsw-colour-code-function": {
+    "$value": "#990000"
+  },
+  "nhsw-colour-button-delete-hover": {
+    "$value": "#902419"
+  },
+  "nhsw-colour-button-delete-hover-box-shadow": {
+    "$value": "#760000"
+  },
+  "nhsw-colour-button-delete-active": {
+    "$value": "#651911"
+  },
+  "nhswales-exceptional-button-light": {
+    "$value": "#f5bb6b"
+  },
+  "nhsw-colour-button-exceptional-light-hover": {
+    "$value": "#E3B36A"
+  },
+  "nhsw-colour-button-exceptional-light-active": {
+    "$value": "#EFBD70"
+  },
+  "nhswales-page-background-grey": {
+    "$value": "#f0f4f5"
+  },
+  "nhsw-colour-file-upload-status-background": {
+    "$value": "#dbe0e3"
+  },
+  "nhswales-page-background-white": {
+    "$value": "#ffffff"
+  },
+  "nhswales-page-background-blue": {
+    "$value": "#1b365d"
+  },
+  "nhswales-site-navigation-reverse-background": {
+    "$value": "#004281"
+  },
+  "nhswales-primary-border-colour": {
+    "$value": "#212b32"
+  },
+  "nhswales-secondary-border-colour": {
+    "$value": "#4c6272"
+  },
+  "nhswales-grey-border-colour": {
+    "$value": "#d8dde0"
+  },
+  "nhswales-gold-border-colour": {
+    "$value": "#aa8630"
+  },
+  "nhsw-colour-choice-hover-ring": {
+    "$value": "#afb8bf"
+  },
+  "nhswales-primary-button-shadow": {
+    "$value": "#0e1b2f"
+  },
+  "nhswales-exceptional-button-shadow": {
+    "$value": "#554318"
+  },
+  "nhswales-focus-colour": {
+    "$value": "#ffeb3b"
+  },
+  "nhsw-colour-warning-callout-background": {
+    "$value": "#fff9c4"
+  },
+  "nhsw-colour-warning-callout-heading": {
+    "$value": "#ffeb3b"
+  },
+  "nhsw-colour-input-text": {
+    "$value": "{nhswales-primary-text-colour}"
+  },
+  "nhsw-colour-input-placeholder": {
+    "$value": "{nhswales-secondary-text-colour}"
+  },
+  "nhsw-colour-input-background": {
+    "$value": "{nhswales-page-background-white}"
+  },
+  "nhsw-colour-input-border": {
+    "$value": "{nhswales-secondary-border-colour}"
+  },
+  "nhsw-colour-input-border-hover": {
+    "$value": "{nhswales-primary-border-colour}"
+  },
+  "nhsw-colour-input-focus": {
+    "$value": "{nhswales-focus-colour}"
+  },
+  "nhsw-colour-input-invalid": {
+    "$value": "{nhswales-delete-button}"
+  },
+  "nhsw-colour-input-disabled-background": {
+    "$value": "{nhswales-page-background-grey}"
+  },
+  "nhsw-colour-input-disabled-text": {
+    "$value": "{nhswales-secondary-text-colour}"
+  },
+  "nhswales-link-visited-colour": {
+    "$value": "#330072"
+  },
+  "nhswales-link-hover-colour": {
+    "$value": "#7c2855"
+  },
+  "nhswales-link-active-colour": {
+    "$value": "#002f5c"
+  },
+  "nhswales-focus-text-colour": {
+    "$value": "#212b32"
+  },
+  "nhsw-colour-site-header-background": {
+    "$value": "#005eb8"
+  },
+  "nhsw-colour-site-header-border": {
+    "$value": "#337ec6"
+  },
+  "nhsw-colour-site-footer-background": {
+    "$value": "#d8dde0"
+  },
+  "nhsw-colour-site-footer-border": {
+    "$value": "#005eb8"
+  },
+  "nhsw-colour-tag-default-background": {
+    "$value": "#183154"
+  },
+  "nhsw-colour-tag-grey-background": {
+    "$value": "#dbe0e3"
+  },
+  "nhsw-colour-tag-grey-text": {
+    "$value": "#354550"
+  },
+  "nhsw-colour-tag-green-background": {
+    "$value": "#cce5d8"
+  },
+  "nhsw-colour-tag-green-text": {
+    "$value": "#004c23"
+  },
+  "nhsw-colour-tag-aqua-green-background": {
+    "$value": "#ccedeb"
+  },
+  "nhsw-colour-tag-aqua-green-text": {
+    "$value": "#00524d"
+  },
+  "nhsw-colour-tag-blue-background": {
+    "$value": "#ccdff1"
+  },
+  "nhsw-colour-tag-blue-text": {
+    "$value": "#004281"
+  },
+  "nhsw-colour-tag-purple-background": {
+    "$value": "#d6cce3"
+  },
+  "nhsw-colour-tag-purple-text": {
+    "$value": "#240050"
+  },
+  "nhsw-colour-tag-pink-background": {
+    "$value": "#efd3e3"
+  },
+  "nhsw-colour-tag-pink-text": {
+    "$value": "#57133a"
+  },
+  "nhsw-colour-tag-red-background": {
+    "$value": "#f7d4d1"
+  },
+  "nhsw-colour-tag-red-text": {
+    "$value": "#6b140e"
+  },
+  "nhsw-colour-tag-orange-background": {
+    "$value": "#ffdc8e"
+  },
+  "nhsw-colour-tag-orange-text": {
+    "$value": "#4d3708"
+  },
+  "nhsw-colour-tag-yellow-background": {
+    "$value": "#fff59d"
+  },
+  "nhsw-colour-tag-yellow-text": {
+    "$value": "#4d4712"
+  },
+  "nhsw-colour-tag-dhcw-blue-background": {
+    "$value": "#004281"
+  },
+  "nhsw-colour-tag-no-colour-border": {
+    "$value": "#aeb7bd"
+  },
+  "nhsw-colour-panel-background": {
+    "$value": "#007f3b"
+  },
+  "nhsw-colour-search-submit-hover": {
+    "$value": "#003087"
+  }
+}

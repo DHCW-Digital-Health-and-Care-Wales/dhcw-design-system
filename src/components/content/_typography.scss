@@ -1,13 +1,25 @@
 @use "../../foundations/typography" as type;
 @use "../../tokens/colours" as c;
+@use "../../tokens/options" as o;
 
-html {
+.nhsw-template {
   font-size: 1rem;
 }
 
-body {
+.nhsw-template__body {
   @include type.nhsw-page-base;
   margin: 0;
+}
+
+@if o.$nhsw-page-styles {
+  html {
+    font-size: 1rem;
+  }
+
+  body {
+    @include type.nhsw-page-base;
+    margin: 0;
+  }
 }
 
 .nhsw-h1 {

@@ -11,14 +11,15 @@ test.describe('Behaviours can be torn down and started again, as a single-page a
     await page.goto('/examples/site-navigation-default.html');
     await expect(toggle(page)).toBeVisible();
     const shownBefore = await barLinks(page).count();
+    const total = await page.locator(`${NAV} a`).count();
 
     await page.evaluate(() => window.NhswBehaviours.destroy());
     await expect(toggle(page)).toBeHidden();
-    await expect(barLinks(page)).toHaveCount(3);
+    await expect(barLinks(page)).toHaveCount(total);
 
     await page.setViewportSize({ width: 300, height: 700 });
     await page.setViewportSize({ width: 320, height: 700 });
-    await expect(barLinks(page)).toHaveCount(3);
+    await expect(barLinks(page)).toHaveCount(total);
 
     await page.evaluate(() => window.NhswBehaviours.initAll());
     await expect(toggle(page)).toBeVisible();

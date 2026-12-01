@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import { contrastRatio } from '../support/contrast.js';
+
+const tokens = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../../src/tokens/colours.tokens.json'), 'utf8'));
+const token = (name) => {
+  const value = tokens[name].$value;
+  const reference = value.match(/^\{([^}]+)\}$/);
+  return reference ? token(reference[1]) : value;
+};
 
 // WCAG 2.2 SC 1.4.3 requires a 4.5:1 contrast ratio for normal-weight text
 // (none of the pairs below qualify for the relaxed 3:1 "large text" threshold).
@@ -10,29 +19,22 @@ import { contrastRatio } from '../support/contrast.js';
 const AA_NORMAL_TEXT = 4.5;
 
 describe('tag variants meet WCAG AA contrast (1.4.3)', () => {
+  const coloured = ['grey', 'green', 'aqua-green', 'blue', 'purple', 'pink', 'red', 'orange', 'yellow'];
   const variants = {
-    'default (navy bg, white text)': ['#183154', '#ffffff'],
-    white: ['#ffffff', '#212b32'],
-    grey: ['#dbe0e3', '#354550'],
-    green: ['#cce5d8', '#004c23'],
-    'aqua-green': ['#ccedeb', '#00524d'],
-    blue: ['#ccdff1', '#004281'],
-    purple: ['#d6cce3', '#240050'],
-    pink: ['#efd3e3', '#57133a'],
-    red: ['#f7d4d1', '#6b140e'],
-    orange: ['#ffdc8e', '#4d3708'],
-    yellow: ['#fff59d', '#4d4712'],
-    'dhcw-blue (navy bg, white text)': ['#004281', '#ffffff'],
+    'default (navy bg, white text)': ['nhsw-colour-tag-default-background', 'nhswales-exceptional-text-colour'],
+    white: ['nhswales-page-background-white', 'nhswales-primary-text-colour'],
+    ...Object.fromEntries(coloured.map((name) => [name, [`nhsw-colour-tag-${name}-background`, `nhsw-colour-tag-${name}-text`]])),
+    'dhcw-blue (navy bg, white text)': ['nhsw-colour-tag-dhcw-blue-background', 'nhswales-exceptional-text-colour'],
   };
 
   it.each(Object.entries(variants))('%s text/background pair is >= 4.5:1', (name, [bg, text]) => {
-    expect(contrastRatio(bg, text)).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
+    expect(contrastRatio(token(bg), token(text))).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
   });
 });
 
 describe('panel text meets WCAG AA contrast (1.4.3)', () => {
   it('default (green) background against white text is >= 4.5:1', () => {
-    expect(contrastRatio('#007f3b', '#ffffff')).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
+    expect(contrastRatio(token('nhsw-colour-panel-background'), token('nhswales-exceptional-text-colour'))).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
   });
 
   it('--navy background against white text is >= 4.5:1', () => {

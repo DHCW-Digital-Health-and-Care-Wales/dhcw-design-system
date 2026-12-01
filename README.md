@@ -22,7 +22,8 @@ behaviour without re-implementing it each time — in the spirit of
 
 ## Installation
 
-Every merge to `main` creates a new release. Check the
+Releases follow [semantic versioning](https://semver.org/) and are published when the
+release pull request is merged (see [`CONTRIBUTING.md`](CONTRIBUTING.md)). Check the
 [latest release](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/releases/latest)
 for the current version number and use it in place of `vX.Y.Z` below.
 
@@ -236,6 +237,20 @@ Each page needs a skip link, the site header, `<main class="nhsw-main-wrapper"
 id="maincontent">` with a width container inside, and the site footer. The
 [page templates](https://dhcw-digital-health-and-care-wales.github.io/dhcw-design-system/patterns/page-templates.html)
 show complete public-facing and staff dashboard examples.
+
+### Page styles
+
+By default `nhsw.css` styles `html` and `body` directly: the root font size, the
+body margin and text style, and the grey page background. If your app sets its
+own base styles, for example with Tailwind, add `nhsw-template` to `<html>` and
+`nhsw-template__body` to `<body>` to get the same styles from classes, and leave
+the bare rules out when you compile from Sass:
+
+```scss
+@use "dhcw-design-system/src" as nhsw with ($nhsw-page-styles: false);
+```
+
+The compiled `nhsw.css` always includes the bare rules.
 
 ### Using AI coding agents
 

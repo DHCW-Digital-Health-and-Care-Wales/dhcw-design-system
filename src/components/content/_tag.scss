@@ -5,8 +5,8 @@
   max-width: 100%;
   margin: 0 4px 4px 0;
   padding: 4px 8px;
-  border: 1px solid #183154;
-  background-color: #183154;
+  border: 1px solid c.$nhsw-colour-tag-default-background;
+  background-color: c.$nhsw-colour-tag-default-background;
   color: c.$nhswales-exceptional-text-colour;
   font-size: 0.875rem;
   font-weight: 700;
@@ -20,74 +20,74 @@
   outline-offset: -2px;
 
   &--white {
-    background-color: #ffffff;
+    background-color: c.$nhswales-page-background-white;
     border-color: c.$nhswales-primary-text-colour;
     color: c.$nhswales-primary-text-colour;
   }
 
   &--grey {
-    background-color: #dbe0e3;
-    border-color: #354550;
-    color: #354550;
+    background-color: c.$nhsw-colour-tag-grey-background;
+    border-color: c.$nhsw-colour-tag-grey-text;
+    color: c.$nhsw-colour-tag-grey-text;
   }
 
   &--green {
-    background-color: #cce5d8;
-    border-color: #004c23;
-    color: #004c23;
+    background-color: c.$nhsw-colour-tag-green-background;
+    border-color: c.$nhsw-colour-tag-green-text;
+    color: c.$nhsw-colour-tag-green-text;
   }
 
   &--aqua-green {
-    background-color: #ccedeb;
-    border-color: #00524d;
-    color: #00524d;
+    background-color: c.$nhsw-colour-tag-aqua-green-background;
+    border-color: c.$nhsw-colour-tag-aqua-green-text;
+    color: c.$nhsw-colour-tag-aqua-green-text;
   }
 
   &--blue {
-    background-color: #ccdff1;
-    border-color: #004281;
-    color: #004281;
+    background-color: c.$nhsw-colour-tag-blue-background;
+    border-color: c.$nhsw-colour-tag-blue-text;
+    color: c.$nhsw-colour-tag-blue-text;
   }
 
   &--purple {
-    background-color: #d6cce3;
-    border-color: #240050;
-    color: #240050;
+    background-color: c.$nhsw-colour-tag-purple-background;
+    border-color: c.$nhsw-colour-tag-purple-text;
+    color: c.$nhsw-colour-tag-purple-text;
   }
 
   &--pink {
-    background-color: #efd3e3;
-    border-color: #57133a;
-    color: #57133a;
+    background-color: c.$nhsw-colour-tag-pink-background;
+    border-color: c.$nhsw-colour-tag-pink-text;
+    color: c.$nhsw-colour-tag-pink-text;
   }
 
   &--red {
-    background-color: #f7d4d1;
-    border-color: #6b140e;
-    color: #6b140e;
+    background-color: c.$nhsw-colour-tag-red-background;
+    border-color: c.$nhsw-colour-tag-red-text;
+    color: c.$nhsw-colour-tag-red-text;
   }
 
   &--orange {
-    background-color: #ffdc8e;
-    border-color: #4d3708;
-    color: #4d3708;
+    background-color: c.$nhsw-colour-tag-orange-background;
+    border-color: c.$nhsw-colour-tag-orange-text;
+    color: c.$nhsw-colour-tag-orange-text;
   }
 
   &--yellow {
-    background-color: #fff59d;
-    border-color: #4d4712;
-    color: #4d4712;
+    background-color: c.$nhsw-colour-tag-yellow-background;
+    border-color: c.$nhsw-colour-tag-yellow-text;
+    color: c.$nhsw-colour-tag-yellow-text;
   }
 
   &--dhcw-blue {
-    background-color: #004281;
-    border-color: #004281;
+    background-color: c.$nhsw-colour-tag-dhcw-blue-background;
+    border-color: c.$nhsw-colour-tag-dhcw-blue-background;
     color: c.$nhswales-exceptional-text-colour;
   }
 
   &--no-colour {
     background-color: transparent;
-    border-color: #aeb7bd;
+    border-color: c.$nhsw-colour-tag-no-colour-border;
     color: inherit;
   }
 
