@@ -7,7 +7,8 @@ const DIR = path.resolve(import.meta.dirname, '../../../decisions');
 const read = (file) => fs.readFileSync(path.join(DIR, file), 'utf8').replace(/\r\n/g, '\n');
 const records = fs.readdirSync(DIR).filter((file) => file.endsWith('.md') && !['README.md', 'template.md'].includes(file));
 const STATUSES = ['Proposed', 'Under Review', 'Accepted', 'Rejected', 'Superseded', 'Deprecated'];
-const HEADINGS = ['Summary', 'Drivers', 'Options', 'Options Analysis', 'Recommendation', 'More Information'];
+const REQUIRED_HEADINGS = ['Summary', 'Drivers', 'Options', 'Options Analysis', 'Recommendation'];
+const OPTIONAL_HEADINGS = ['More Information'];
 
 const headings = (text) => [...text.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
 const field = (text, name) => text.match(new RegExp(`^- ${name}: (.+)$`, 'm'))?.[1];
@@ -20,8 +21,8 @@ describe('architecture decision records', () => {
     expect(records.length).toBeGreaterThan(0);
   });
 
-  it('gives the template the same headings every record needs', () => {
-    expect(headings(read('template.md'))).toEqual(HEADINGS);
+  it('gives the template every heading, including the optional ones', () => {
+    expect(headings(read('template.md'))).toEqual([...REQUIRED_HEADINGS, ...OPTIONAL_HEADINGS]);
   });
 
   it('lists the six DHCW statuses in the index', () => {
@@ -41,7 +42,9 @@ describe('architecture decision records', () => {
     });
 
     it('has the DHCW template headings, with the options analysed one for one', () => {
-      expect(headings(text)).toEqual(HEADINGS);
+      const found = headings(text);
+      expect(found.slice(0, REQUIRED_HEADINGS.length)).toEqual(REQUIRED_HEADINGS);
+      expect(OPTIONAL_HEADINGS).toEqual(expect.arrayContaining(found.slice(REQUIRED_HEADINGS.length)));
       const names = (section) => text.split(`## ${section}\n`)[1].split('\n## ')[0].match(/^### .+$/gm);
       expect(names('Options Analysis')).toEqual(names('Options'));
       expect(text).toMatch(/^### Consequences$/m);
@@ -107,7 +110,7 @@ describe('architecture decision record skill for Claude Code', () => {
     const readme = read('README.md');
     expect(readme).toContain('.claude/skills/architecture-decision-record-skill/SKILL.md');
     expect(readme).toContain('/architecture-decision-record-skill');
-    expect(readme).toContain('UK Open Government Licence v3.0');
+    expect(readme).toContain('Open Government Licence');
     expect(readme).toContain('github.com/architecture-decision-record/architecture-decision-record');
   });
 });

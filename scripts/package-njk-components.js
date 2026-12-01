@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const archiver = require('archiver');
+const { ZipArchive } = require('archiver');
 
 const ROOT = path.join(__dirname, '..');
 const COMPONENTS_SRC = path.join(ROOT, 'src', 'components');
@@ -70,7 +70,7 @@ function main({ outFile = OUT_FILE } = {}) {
 
   return new Promise((resolve, reject) => {
     const output = fs.createWriteStream(outFile);
-    const archive = archiver('zip', { zlib: { level: 9 } });
+    const archive = new ZipArchive({ zlib: { level: 9 } });
 
     output.on('close', () => {
       console.log(`Wrote ${path.relative(ROOT, outFile)} (${archive.pointer()} bytes)`);
