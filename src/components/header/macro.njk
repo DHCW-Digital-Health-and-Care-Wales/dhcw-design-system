@@ -35,7 +35,7 @@
 {%- set search = params.search if params.search is defined else true -%}
 {%- set searchInputId = params.searchInputId or "site-search" -%}
 <header class="nhsw-site-header{% if params.classes %} {{ params.classes }}{% endif %}"{% for name, value in (params.attributes or {}) %} {{ name }}="{{ value }}"{% endfor %}>
-  <div class="nhsw-site-header__container">
+  <div class="nhsw-site-header__container{% if params.containerClasses %} {{ params.containerClasses }}{% endif %}">
 {%- if params.phaseBanner %}
     {{ nhswPhaseBanner({ tag: params.phaseBanner.tag, text: params.phaseBanner.text, html: params.phaseBanner.html, classes: "nhsw-phase-banner--reverse" }) | indent(4) }}
 {%- endif %}
@@ -67,7 +67,7 @@
 {%- endif %}
 {%- if params.hero %}
 <div class="nhsw-site-header__hero-band">
-  <div class="nhsw-site-header__container{% if params.hero.centered %} nhsw-site-header__container--centered{% endif %}">
+  <div class="nhsw-site-header__container{% if params.hero.centered %} nhsw-site-header__container--centered{% endif %}{% if params.containerClasses %} {{ params.containerClasses }}{% endif %}">
     <div class="nhsw-site-header__hero{% if params.hero.large %} nhsw-site-header__hero--large{% endif %}">
       <h1 class="nhsw-site-header__hero-title">{{ params.hero.title }}</h1>
 {%- if params.hero.html or params.hero.text %}

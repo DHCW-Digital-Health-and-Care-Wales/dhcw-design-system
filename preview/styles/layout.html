@@ -256,6 +256,93 @@ breadcrumb_parent_url: /styles.html
 &lt;/main&gt;{% endraw %}{% endcapture %}
 {% include code-viewer.html id="layout-mobile" html=html_sample njk=njk_sample toggleable=true %}
 
+<h2 class="nhsw-h2" id="section-break">Section break</h2>
+<p class="nhsw-body">Use a section break to separate the content on a page into distinct sections.</p>
+<p class="nhsw-body">A section break adds space between two sections of content. It can also show a thin line.</p>
+
+<h3 class="nhsw-h3">When to use a section break</h3>
+<p class="nhsw-body">Use a section break to:</p>
+<ul class="nhsw-body">
+  <li>separate sections of content that cover different topics</li>
+  <li>give users a clear pause between sections on a long page</li>
+</ul>
+
+<h3 class="nhsw-h3">When not to use a section break</h3>
+<p class="nhsw-body">Do not use a section break:</p>
+<ul class="nhsw-body">
+  <li>to separate items in a list or a group of related content, use spacing instead</li>
+  <li>as decoration</li>
+  <li>instead of a heading, because headings give the page its structure</li>
+</ul>
+
+<h3 class="nhsw-h3">How to use a section break</h3>
+<p class="nhsw-body">Use an <code class="nhsw-code">hr</code> element with the <code class="nhsw-code">nhsw-section-break</code> class. Add a size class to set the space above and below it.</p>
+<ul class="nhsw-body">
+  <li><code class="nhsw-code">nhsw-section-break--m</code> adds 16px on mobile and 24px from the tablet breakpoint</li>
+  <li><code class="nhsw-code">nhsw-section-break--l</code> adds 32px on mobile and 40px from the tablet breakpoint</li>
+  <li><code class="nhsw-code">nhsw-section-break--xl</code> adds 48px on mobile and 56px from the tablet breakpoint</li>
+</ul>
+<p class="nhsw-body">Add <code class="nhsw-code">nhsw-section-break--visible</code> to show a 1px grey line. Without it, the section break only adds space.</p>
+<p class="nhsw-body">Start each section with a heading, and do not rely on the line alone to show where one section ends and the next begins.</p>
+
+<h4 class="nhsw-h4">Section break with a line</h4>
+{% capture example_body %}
+<iframe class="nhsw-example-preview__frame" src="{{ '/examples/layout-section-break.html' | relative_url }}" title="Section break example" loading="lazy"></iframe>
+{% endcapture %}
+{% include example-preview.html id="layout-section-break" open_url="/examples/layout-section-break.html" body=example_body %}
+
+{% capture html_sample %}{% raw %}&lt;h2 class="nhsw-h2"&gt;Appointments&lt;/h2&gt;
+&lt;p class="nhsw-body"&gt;View, change or cancel your upcoming appointments.&lt;/p&gt;
+&lt;hr class="nhsw-section-break nhsw-section-break--l nhsw-section-break--visible"&gt;
+&lt;h2 class="nhsw-h2"&gt;Prescriptions&lt;/h2&gt;
+&lt;p class="nhsw-body"&gt;Order a repeat prescription or check the status of an order.&lt;/p&gt;{% endraw %}{% endcapture %}
+{% capture njk_sample %}{% raw %}&lt;h2 class="nhsw-h2"&gt;Appointments&lt;/h2&gt;
+&lt;p class="nhsw-body"&gt;View, change or cancel your upcoming appointments.&lt;/p&gt;
+&lt;hr class="nhsw-section-break nhsw-section-break--l nhsw-section-break--visible"&gt;
+&lt;h2 class="nhsw-h2"&gt;Prescriptions&lt;/h2&gt;
+&lt;p class="nhsw-body"&gt;Order a repeat prescription or check the status of an order.&lt;/p&gt;{% endraw %}{% endcapture %}
+{% include code-viewer.html id="layout-section-break" html=html_sample njk=njk_sample toggleable=true %}
+
+<h4 class="nhsw-h4">Section break sizes</h4>
+{% capture example_body %}
+<iframe class="nhsw-example-preview__frame" src="{{ '/examples/layout-section-break-sizes.html' | relative_url }}" title="Section break sizes example" loading="lazy"></iframe>
+{% endcapture %}
+{% include example-preview.html id="layout-section-break-sizes" open_url="/examples/layout-section-break-sizes.html" body=example_body %}
+
+{% capture html_sample %}{% raw %}&lt;p class="nhsw-body"&gt;Content before a medium section break.&lt;/p&gt;
+&lt;hr class="nhsw-section-break nhsw-section-break--m nhsw-section-break--visible"&gt;
+&lt;p class="nhsw-body"&gt;Content before a large section break.&lt;/p&gt;
+&lt;hr class="nhsw-section-break nhsw-section-break--l nhsw-section-break--visible"&gt;
+&lt;p class="nhsw-body"&gt;Content before an extra large section break.&lt;/p&gt;
+&lt;hr class="nhsw-section-break nhsw-section-break--xl nhsw-section-break--visible"&gt;
+&lt;p class="nhsw-body"&gt;Content after the last section break.&lt;/p&gt;{% endraw %}{% endcapture %}
+{% capture njk_sample %}{% raw %}&lt;p class="nhsw-body"&gt;Content before a medium section break.&lt;/p&gt;
+&lt;hr class="nhsw-section-break nhsw-section-break--m nhsw-section-break--visible"&gt;
+&lt;p class="nhsw-body"&gt;Content before a large section break.&lt;/p&gt;
+&lt;hr class="nhsw-section-break nhsw-section-break--l nhsw-section-break--visible"&gt;
+&lt;p class="nhsw-body"&gt;Content before an extra large section break.&lt;/p&gt;
+&lt;hr class="nhsw-section-break nhsw-section-break--xl nhsw-section-break--visible"&gt;
+&lt;p class="nhsw-body"&gt;Content after the last section break.&lt;/p&gt;{% endraw %}{% endcapture %}
+{% include code-viewer.html id="layout-section-break-sizes" html=html_sample njk=njk_sample toggleable=true %}
+
+<h4 class="nhsw-h4">Section break without a line</h4>
+{% capture example_body %}
+<iframe class="nhsw-example-preview__frame" src="{{ '/examples/layout-section-break-no-line.html' | relative_url }}" title="Section break without a line example" loading="lazy"></iframe>
+{% endcapture %}
+{% include example-preview.html id="layout-section-break-no-line" open_url="/examples/layout-section-break-no-line.html" body=example_body %}
+
+{% capture html_sample %}{% raw %}&lt;h2 class="nhsw-h2"&gt;Appointments&lt;/h2&gt;
+&lt;p class="nhsw-body"&gt;View, change or cancel your upcoming appointments.&lt;/p&gt;
+&lt;hr class="nhsw-section-break nhsw-section-break--l"&gt;
+&lt;h2 class="nhsw-h2"&gt;Prescriptions&lt;/h2&gt;
+&lt;p class="nhsw-body"&gt;Order a repeat prescription or check the status of an order.&lt;/p&gt;{% endraw %}{% endcapture %}
+{% capture njk_sample %}{% raw %}&lt;h2 class="nhsw-h2"&gt;Appointments&lt;/h2&gt;
+&lt;p class="nhsw-body"&gt;View, change or cancel your upcoming appointments.&lt;/p&gt;
+&lt;hr class="nhsw-section-break nhsw-section-break--l"&gt;
+&lt;h2 class="nhsw-h2"&gt;Prescriptions&lt;/h2&gt;
+&lt;p class="nhsw-body"&gt;Order a repeat prescription or check the status of an order.&lt;/p&gt;{% endraw %}{% endcapture %}
+{% include code-viewer.html id="layout-section-break-no-line" html=html_sample njk=njk_sample toggleable=true %}
+
 <h2 class="nhsw-h2">Accessibility</h2>
 <p class="nhsw-body">Make sure page layouts, grids and content structures are accessible to all users.</p>
 <ul class="nhsw-body">

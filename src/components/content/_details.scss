@@ -1,15 +1,16 @@
 @use "../../tokens/colours" as c;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-details {
   color: c.$nhswales-primary-text-colour;
-  margin-bottom: 16px;
+  margin-bottom: s.$nhsw-space-16;
   font-size: 1rem;
   line-height: 1.5;
   display: block;
 
   @include b.nhsw-from-tablet {
-    margin-bottom: 24px;
+    margin-bottom: s.$nhsw-space-24;
     font-size: 1.1875rem;
     line-height: 1.47368;
   }
@@ -18,7 +19,7 @@
     color: c.$nhswales-link-colour;
     cursor: pointer;
     display: inline-block;
-    padding-left: 24px;
+    padding-left: s.$nhsw-space-24;
     position: relative;
 
     &:hover {
@@ -77,9 +78,9 @@
 
   &__text {
     border-left: 4px solid c.$nhswales-grey-border-colour;
-    margin-top: 8px;
-    padding: 16px;
-    padding-left: 20px;
+    margin-top: s.$nhsw-space-8;
+    padding: s.$nhsw-space-16;
+    padding-left: s.$nhsw-space-20;
 
     > *:first-child {
       margin-top: 0;

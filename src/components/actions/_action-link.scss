@@ -3,6 +3,7 @@
 @use "../../utilities/breakpoints" as b;
 @use "../../utilities/focus-ring" as u;
 
+@use "../../tokens/spacing" as s;
 $nhsw-colour-action-link-hover-text: c.$nhswales-link-hover-colour;
 
 .nhsw-action-link {
@@ -10,7 +11,7 @@ $nhsw-colour-action-link-hover-text: c.$nhswales-link-hover-colour;
   align-items: flex-start;
   width: fit-content;
   max-width: 100%;
-  margin-bottom: 24px;
+  margin-bottom: s.$nhsw-space-24;
   color: c.$nhswales-link-colour;
   text-decoration: none;
 
@@ -45,7 +46,7 @@ $nhsw-colour-action-link-hover-text: c.$nhswales-link-hover-colour;
     flex-shrink: 0;
     width: 32px;
     height: 32px;
-    margin-right: 8px;
+    margin-right: s.$nhsw-space-8;
     fill: c.$nhswales-link-colour;
   }
 

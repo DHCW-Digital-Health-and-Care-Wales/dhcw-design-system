@@ -1,11 +1,12 @@
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 .nhsw-skip-link {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 100;
-  padding: 12px 16px;
+  padding: s.$nhsw-space-12 s.$nhsw-space-16;
   background-color: c.$nhswales-focus-colour;
   color: c.$nhswales-focus-text-colour;
   font-weight: 700;

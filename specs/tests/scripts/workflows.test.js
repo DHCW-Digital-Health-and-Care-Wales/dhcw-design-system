@@ -9,7 +9,6 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const load = (rel) => loadYaml(read(rel));
 
 const ci = load('.github/workflows/ci.yml');
-const pkg = JSON.parse(read('package.json'));
 
 const DIST_FILES = [
   'dist/nhsw.css',
@@ -44,118 +43,93 @@ describe('CI workflow: tests', () => {
   it('has no comments, as the pipeline files are kept comment-free', () => {
     expect(read('.github/workflows/ci.yml')).not.toMatch(/^\s*#/m);
   });
+
+  it('only cancels superseded runs for pull requests, so a push to main cannot stop a release part way', () => {
+    expect(ci.concurrency['cancel-in-progress']).toContain("github.event_name == 'pull_request'");
+  });
 });
 
-describe('semantic versioning with release-please', () => {
-  const config = JSON.parse(read('release-please-config.json'));
-  const manifest = JSON.parse(read('.release-please-manifest.json'));
-  const root = config.packages['.'];
-
-  it('has no manual release workflow and no release on every merge, which could publish a version of its own', () => {
+describe('releasing on every push to main, with a version worked out from the commit messages', () => {
+  it('has no release pull request, no manual release workflow and no release token', () => {
     expect(fs.existsSync(path.join(ROOT, '.github/workflows/release.yml'))).toBe(false);
-    expect(ci.jobs['auto-release']).toBeUndefined();
-    expect(read('.github/workflows/ci.yml')).not.toMatch(/npm version/);
+    expect(fs.existsSync(path.join(ROOT, 'release-please-config.json'))).toBe(false);
+    expect(fs.existsSync(path.join(ROOT, '.release-please-manifest.json'))).toBe(false);
+    expect(read('.github/workflows/ci.yml')).not.toMatch(/release-please|RELEASE_PLEASE/i);
   });
 
-  it('releases the root npm package, with v-prefixed tags and a changelog', () => {
-    expect(root['release-type']).toBe('node');
-    expect(root['include-v-in-tag']).toBe(true);
-    expect(root['include-component-in-tag']).toBe(false);
-    expect(root['changelog-path']).toBe('CHANGELOG.md');
+  it('works out the next version with the script in the repository', () => {
+    expect(fs.existsSync(path.join(ROOT, 'scripts/next-version.js'))).toBe(true);
+    expect(stepNamed(ci.jobs.version, 'Work out the version').run).toBe('node scripts/next-version.js');
   });
 
-  it('versions releases below 1.0.0 as minor for a feature or a breaking change, and has no effect from 1.0.0', () => {
-    expect(root['bump-minor-pre-major']).toBe(true);
-    expect(root['bump-patch-for-minor-pre-major']).toBe(false);
-  });
+  describe('version job', () => {
+    const job = ci.jobs.version;
 
-  it('does not fix the next version in the config, which would hold every later release at it', () => {
-    expect(root['release-as']).toBeUndefined();
-  });
-
-  it('starts from the version in package.json', () => {
-    expect(manifest['.']).toBe(pkg.version);
-  });
-
-  describe('release-please job', () => {
-    const job = ci.jobs['release-please'];
-    const run = job.steps.find((s) => s.uses && s.uses.startsWith('googleapis/release-please-action@'));
-
-    it('waits for the tests and only runs for pushes to main', () => {
+    it('waits for the tests, and only runs for pushes to main that are not a release commit', () => {
       expect(job.needs).toBe('test');
       expect(job.if).toContain("github.event_name == 'push'");
       expect(job.if).toContain("github.ref == 'refs/heads/main'");
+      expect(job.if).toContain("!contains(github.event.head_commit.message, 'chore(release):')");
     });
 
-    it('uses the config and manifest in the repository', () => {
-      expect(run.with['config-file']).toBe('release-please-config.json');
-      expect(run.with['manifest-file']).toBe('.release-please-manifest.json');
-      expect(fs.existsSync(path.join(ROOT, run.with['config-file']))).toBe(true);
-      expect(fs.existsSync(path.join(ROOT, run.with['manifest-file']))).toBe(true);
+    it('reads the whole history and the tags, because the version comes from the commits since the last tag', () => {
+      const checkout = job.steps.find((s) => s.uses && s.uses.startsWith('actions/checkout'));
+      expect(checkout.with['fetch-depth']).toBe(0);
     });
 
-    it('uses the RELEASE_PLEASE_TOKEN secret, so tests run on the release pull request, and falls back to the default token', () => {
-      expect(run.with.token).toContain('secrets.RELEASE_PLEASE_TOKEN');
-      expect(run.with.token).toContain('github.token');
+    it('passes on whether to release, and which version', () => {
+      expect(Object.keys(job.outputs)).toEqual(expect.arrayContaining(['release', 'version']));
     });
 
-    it('can write releases, issues and pull requests, and cannot publish to npm', () => {
-      expect(job.permissions).toEqual({ contents: 'write', issues: 'write', 'pull-requests': 'write' });
-    });
-
-    it('passes on whether a release or a pull request was created, and where', () => {
-      for (const output of ['release_created', 'tag_name', 'prs_created', 'pr_branch']) {
-        expect(Object.keys(job.outputs), output).toContain(output);
-      }
+    it('cannot write to the repository or publish', () => {
+      expect(job.permissions).toBeUndefined();
+      expect(JSON.stringify(job)).not.toMatch(/npm publish|git push/);
     });
   });
 
-  describe('update-dist job', () => {
-    const job = ci.jobs['update-dist'];
+  describe('release job', () => {
+    const job = ci.jobs.release;
+    const names = job.steps.map((s) => s.name);
 
-    it('only runs when release-please created or updated a pull request', () => {
-      expect(job.needs).toBe('release-please');
-      expect(job.if).toContain('prs_created');
+    it('only runs when the version job decided there is something to release', () => {
+      expect(job.needs).toBe('version');
+      expect(job.if).toContain('release');
+      expect(job.if).toContain("'true'");
     });
 
-    it('works on the release pull request branch, so a tagged install gets current styles', () => {
-      const checkout = job.steps.find((s) => s.uses && s.uses.startsWith('actions/checkout'));
-      expect(checkout.with.ref).toContain('pr_branch');
+    it('sets the version it was given, without making a tag of its own yet', () => {
+      expect(stepNamed(job, 'Set version').run).toContain('npm version');
+      expect(stepNamed(job, 'Set version').run).toContain('--no-git-tag-version');
     });
 
-    it('builds, then commits the compiled files in dist', () => {
-      const names = job.steps.map((s) => s.name);
+    it('builds the compiled files and copies them into dist before committing them', () => {
       const copy = stepNamed(job, 'Copy built CSS into dist');
       expect(copy.run).toContain('prepare-npm-package.js');
       expect(names.indexOf('Copy built CSS into dist')).toBeGreaterThan(names.indexOf('Build CSS and JS'));
-      expect(names.indexOf('Copy built CSS into dist')).toBeLessThan(names.indexOf('Commit rebuilt dist files'));
-      const commit = stepNamed(job, 'Commit rebuilt dist files').run;
-      for (const file of DIST_FILES) expect(commit, file).toContain(file);
+      expect(names.indexOf('Copy built CSS into dist')).toBeLessThan(names.indexOf('Commit version bump'));
     });
 
-    it('cannot publish', () => {
-      expect(job.permissions).toEqual({ contents: 'write' });
-      expect(JSON.stringify(job)).not.toMatch(/npm publish/);
-    });
-  });
-
-  describe('publish job', () => {
-    const job = ci.jobs.publish;
-    const names = job.steps.map((s) => s.name);
-
-    it('only runs when release-please created a release, and builds the tagged commit', () => {
-      expect(job.needs).toBe('release-please');
-      expect(job.if).toContain('release_created');
-      const checkout = job.steps.find((s) => s.uses && s.uses.startsWith('actions/checkout'));
-      expect(checkout.with.ref).toContain('tag_name');
+    it('commits the version and the compiled files, tags it and pushes, so a tagged install gets current styles', () => {
+      const run = stepNamed(job, 'Commit version bump').run;
+      for (const file of DIST_FILES) expect(run, file).toContain(file);
+      expect(run).toContain('chore(release): v$VERSION [skip ci]');
+      expect(run).toContain('git tag');
+      expect(run).toContain('git push origin HEAD:main');
     });
 
-    it('is the only job that publishes to npm', () => {
+    it('creates the GitHub release with the built files, before publishing', () => {
+      const release = stepNamed(job, 'Create GitHub release');
+      expect(release.uses).toMatch(/^softprops\/action-gh-release@/);
+      expect(release.with.files).toContain('dist/nhsw-nunjucks-components.zip');
+      expect(release.with.files).toContain('preview/dist/nhsw.min.css');
+      expect(names.indexOf('Create GitHub release')).toBeLessThan(names.indexOf('Publish to npm'));
+    });
+
+    it('is the only job that writes to the repository or publishes to npm', () => {
       for (const [name, other] of Object.entries(ci.jobs)) {
-        if (name === 'publish') continue;
-        expect(JSON.stringify(other), name).not.toMatch(/npm publish/);
+        if (name === 'release') continue;
+        expect(JSON.stringify(other), name).not.toMatch(/npm publish|git push/);
       }
-      expect(stepNamed(job, 'Publish to npm').run).toContain('npm publish');
     });
 
     it('publishes last, publicly, by trusted publishing: no stored token, and an npm new enough to use the id token', () => {
@@ -165,6 +139,7 @@ describe('semantic versioning with release-please', () => {
       expect(stepNamed(job, 'Update npm for trusted publishing').run).toContain('npm install -g npm@^11.5.1');
       const publish = stepNamed(job, 'Publish to npm');
       expect(publish.run).toContain('--access public');
+      expect(publish.run).toContain('npm publish');
       expect(publish.env).toBeUndefined();
       expect(read('.github/workflows/ci.yml')).not.toMatch(/NPM_TOKEN|NODE_AUTH_TOKEN/);
     });
@@ -172,25 +147,10 @@ describe('semantic versioning with release-please', () => {
     it('adds provenance only for a public repository', () => {
       expect(stepNamed(job, 'Publish to npm').run).toMatch(/github\.event\.repository\.private[^\n]*false[^\n]*--provenance/);
     });
-
-    it('prepares the npm package files, including the logos, before publishing', () => {
-      expect(names.indexOf('Copy built CSS into dist')).toBeLessThan(names.indexOf('Publish to npm'));
-    });
-
-    it('attaches the built files to the GitHub release', () => {
-      const upload = stepNamed(job, 'Upload release files');
-      expect(upload.run).toContain('gh release upload');
-      expect(upload.run).toContain('dist/nhsw-nunjucks-components.zip');
-      expect(upload.run).toContain('preview/dist/nhsw.min.css');
-    });
   });
 
-  it('only cancels superseded runs for pull requests, so a push to main cannot stop a release part way', () => {
-    expect(ci.concurrency['cancel-in-progress']).toContain("github.event_name == 'pull_request'");
-  });
-
-  it('serialises the release jobs, so two runs never change the same release at once', () => {
-    for (const name of ['release-please', 'update-dist', 'publish']) {
+  it('serialises the version and release jobs, so two runs never release at the same time', () => {
+    for (const name of ['version', 'release']) {
       expect(ci.jobs[name].concurrency, name).toEqual({ group: 'release', 'cancel-in-progress': false });
     }
   });

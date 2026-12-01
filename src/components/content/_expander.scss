@@ -1,10 +1,11 @@
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 $nhsw-colour-expander-hover: c.$nhswales-link-hover-colour;
 $nhsw-colour-expander-hover-border: #4c6272;
 
 .nhsw-expander {
-  margin-bottom: 24px;
+  margin-bottom: s.$nhsw-space-24;
   background-color: c.$nhswales-page-background-white;
   border: 1px solid c.$nhswales-grey-border-colour;
   border-bottom-width: 4px;
@@ -65,7 +66,7 @@ $nhsw-colour-expander-hover-border: #4c6272;
   display: flex;
   align-items: center;
   width: 100%;
-  padding: 24px;
+  padding: s.$nhsw-space-24;
   background: none;
   border: 0;
   cursor: pointer;
@@ -106,7 +107,7 @@ $nhsw-colour-expander-hover-border: #4c6272;
   justify-content: center;
   width: 28px;
   height: 28px;
-  margin-right: 12px;
+  margin-right: s.$nhsw-space-12;
   border-radius: 50%;
   background-color: c.$nhswales-link-colour;
   color: c.$nhswales-page-background-white;
@@ -132,7 +133,7 @@ $nhsw-colour-expander-hover-border: #4c6272;
 }
 
 .nhsw-expander__content {
-  padding: 0 24px 24px;
+  padding: 0 s.$nhsw-space-24 s.$nhsw-space-24;
 }
 
 .nhsw-expander--full {

@@ -2,6 +2,7 @@
 @use "../../tokens/colours" as c;
 @use "../../tokens/options" as o;
 
+@use "../../tokens/spacing" as s;
 .nhsw-template {
   font-size: 1rem;
 }
@@ -95,7 +96,7 @@
 
 .nhsw-caption-xl + .nhsw-h2,
 .nhsw-caption-xl + .nhsw-body {
-  margin-top: 40px;
+  margin-top: s.$nhsw-space-40;
 }
 
 // Inline references to code, such as class names, attributes and elements, in the documentation.

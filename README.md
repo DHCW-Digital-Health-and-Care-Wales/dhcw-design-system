@@ -22,8 +22,8 @@ behaviour without re-implementing it each time — in the spirit of
 
 ## Installation
 
-Releases follow [semantic versioning](https://semver.org/) and are published when the
-release pull request is merged (see [`CONTRIBUTING.md`](CONTRIBUTING.md)). Check the
+Releases follow [semantic versioning](https://semver.org/) and are published
+automatically when a change reaches `main` (see [`CONTRIBUTING.md`](CONTRIBUTING.md)). Check the
 [latest release](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/releases/latest)
 for the current version number and use it in place of `vX.Y.Z` below.
 

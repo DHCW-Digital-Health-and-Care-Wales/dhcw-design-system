@@ -16,12 +16,12 @@ test.describe('space between a label or legend and its hint', () => {
     });
   }
 
-  test('hint to input is 8px', async ({ page }) => {
+  test('hint to input is 16px', async ({ page }) => {
     await page.goto('/examples/input-hint.html');
     const gap = await page.evaluate(() => {
       const hint = document.querySelector('.nhsw-label + .nhsw-hint');
       return hint.nextElementSibling.getBoundingClientRect().top - hint.getBoundingClientRect().bottom;
     });
-    expect(gap).toBe(8);
+    expect(gap).toBe(16);
   });
 });

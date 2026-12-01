@@ -1,10 +1,11 @@
+@use "../../tokens/spacing" as s;
 .nhsw-button-group {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: s.$nhsw-space-16;
+  margin-bottom: s.$nhsw-space-24;
 
   .nhsw-button {
     width: auto;

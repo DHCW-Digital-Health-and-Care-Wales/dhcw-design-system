@@ -4,8 +4,9 @@
 @use "../../utilities/hidden-control" as h;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-radios {
-  margin-bottom: 8px;
+  margin-bottom: s.$nhsw-space-8;
 
   // As in the NHS.UK radios: each option is a 44px touch target with the 40px ring
   // inside it, the label has padding around the option text, and options are spaced
@@ -16,7 +17,7 @@
     align-items: flex-start;
     min-height: 44px;
     margin-top: 6px;
-    padding-left: 40px;
+    padding-left: s.$nhsw-space-40;
     position: relative;
 
     &:first-child {
@@ -58,7 +59,7 @@
     box-sizing: border-box;
     min-width: 0;
     overflow-wrap: break-word;
-    padding: 6px 12px;
+    padding: 6px s.$nhsw-space-12;
     cursor: pointer;
     -ms-user-select: none;
     user-select: none;
@@ -97,7 +98,7 @@
     width: 100%;
     min-width: 0;
     overflow-wrap: break-word;
-    padding: 0 12px 4px;
+    padding: 0 s.$nhsw-space-12 s.$nhsw-space-4;
     margin: -4px 0 0;
     color: c.$nhswales-secondary-text-colour;
     font-size: 1.1875rem;
@@ -147,18 +148,18 @@
   &--inline {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 16px;
+    gap: 6px s.$nhsw-space-16;
 
     .nhsw-radios__item {
       margin-top: 0;
-      margin-right: 16px;
+      margin-right: s.$nhsw-space-16;
     }
   }
 
   &--small {
     .nhsw-radios__item {
       min-height: 44px;
-      padding-left: 24px;
+      padding-left: s.$nhsw-space-24;
       margin-top: 0;
     }
 

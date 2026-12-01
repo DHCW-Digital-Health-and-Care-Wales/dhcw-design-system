@@ -1,6 +1,7 @@
 @use "sass:list";
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 $nhsw-colour-swatch-text-on-gold: #0b0c0c;
 
 $nhsw-colour-swatches: (
@@ -33,18 +34,18 @@ $nhsw-colour-swatches: (
 .nhsw-colour-swatches {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: s.$nhsw-space-32;
   max-width: 490px;
-  margin: 0 0 32px;
+  margin: 0 0 s.$nhsw-space-32;
 }
 
 .nhsw-colour-swatch {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: s.$nhsw-space-16;
   min-height: 57px;
-  padding: 8px 10px;
+  padding: s.$nhsw-space-8 10px;
   box-sizing: border-box;
   font-size: 14px;
   line-height: 20px;

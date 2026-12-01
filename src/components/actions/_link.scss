@@ -1,5 +1,6 @@
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 .nhsw-link {
   position: relative;
   display: inline-block;
@@ -63,6 +64,6 @@
 }
 
 .nhsw-link__icon {
-  margin-right: 8px;
+  margin-right: s.$nhsw-space-8;
   vertical-align: -2px;
 }

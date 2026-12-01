@@ -1,12 +1,13 @@
 @use "../../tokens/colours" as c;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-table {
   width: 100%;
   border-spacing: 0;
   border-collapse: collapse;
   overflow-x: auto;
-  margin-bottom: 40px;
+  margin-bottom: s.$nhsw-space-40;
   font-size: 1rem;
   line-height: 1.5;
   vertical-align: top;
@@ -14,7 +15,7 @@
   @include b.nhsw-from-tablet {
     font-size: 1.1875rem;
     line-height: 1.47368;
-    margin-bottom: 48px;
+    margin-bottom: s.$nhsw-space-48;
   }
 
   &__caption {
@@ -22,7 +23,7 @@
     text-align: left;
     color: c.$nhswales-primary-text-colour;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: s.$nhsw-space-8;
 
     &--s {
       font-size: 1rem;
@@ -67,15 +68,15 @@
   }
 
   &__header {
-    padding: 8px 16px 8px 0;
+    padding: s.$nhsw-space-8 s.$nhsw-space-16 s.$nhsw-space-8 0;
     text-align: left;
     font-weight: 700;
     vertical-align: top;
 
     @include b.nhsw-from-tablet {
-      padding-top: 12px;
-      padding-bottom: 12px;
-      padding-right: 24px;
+      padding-top: s.$nhsw-space-12;
+      padding-bottom: s.$nhsw-space-12;
+      padding-right: s.$nhsw-space-24;
     }
 
     &:last-child {
@@ -95,7 +96,7 @@
   }
 
   &__cell {
-    padding: 8px 16px 8px 0;
+    padding: s.$nhsw-space-8 s.$nhsw-space-16 s.$nhsw-space-8 0;
     text-align: left;
     vertical-align: top;
     word-break: break-word;
@@ -103,9 +104,9 @@
     border-bottom: 1px solid c.$nhswales-grey-border-colour;
 
     @include b.nhsw-from-tablet {
-      padding-top: 12px;
-      padding-bottom: 12px;
-      padding-right: 24px;
+      padding-top: s.$nhsw-space-12;
+      padding-bottom: s.$nhsw-space-12;
+      padding-right: s.$nhsw-space-24;
     }
 
     &:last-child {
@@ -122,14 +123,14 @@
   width: 100%;
   border-spacing: 0;
   border-collapse: collapse;
-  margin-bottom: 40px;
+  margin-bottom: s.$nhsw-space-40;
   font-size: 1rem;
   line-height: 1.5;
 
   @include b.nhsw-from-tablet {
     font-size: 1.1875rem;
     line-height: 1.47368;
-    margin-bottom: 48px;
+    margin-bottom: s.$nhsw-space-48;
   }
 
   .nhsw-table__head {
@@ -152,15 +153,15 @@
   }
 
   .nhsw-table__header {
-    padding: 8px 16px 8px 0;
+    padding: s.$nhsw-space-8 s.$nhsw-space-16 s.$nhsw-space-8 0;
     text-align: left;
     font-weight: 700;
     vertical-align: top;
 
     @include b.nhsw-from-tablet {
-      padding-top: 12px;
-      padding-bottom: 12px;
-      padding-right: 24px;
+      padding-top: s.$nhsw-space-12;
+      padding-bottom: s.$nhsw-space-12;
+      padding-right: s.$nhsw-space-24;
     }
   }
 
@@ -173,7 +174,7 @@
     .nhsw-table__row {
       @media (max-width: 48rem) {
         display: block;
-        margin-bottom: 24px;
+        margin-bottom: s.$nhsw-space-24;
       }
     }
 
@@ -197,7 +198,7 @@
 
   &__heading {
     font-weight: 700;
-    padding-right: 16px;
+    padding-right: s.$nhsw-space-16;
     text-align: left;
 
     @media (min-width: 48.0625rem) {
@@ -206,14 +207,14 @@
   }
 
   .nhsw-table__cell {
-    padding: 8px 16px 8px 0;
+    padding: s.$nhsw-space-8 s.$nhsw-space-16 s.$nhsw-space-8 0;
     text-align: left;
     vertical-align: top;
 
     @include b.nhsw-from-tablet {
-      padding-top: 12px;
-      padding-bottom: 12px;
-      padding-right: 24px;
+      padding-top: s.$nhsw-space-12;
+      padding-bottom: s.$nhsw-space-12;
+      padding-right: s.$nhsw-space-24;
     }
 
     &:last-child {
@@ -223,18 +224,18 @@
 }
 
 .nhsw-table__panel-with-heading-tab {
-  margin-bottom: 40px;
-  margin-top: 40px;
-  padding: 24px;
+  margin-bottom: s.$nhsw-space-40;
+  margin-top: s.$nhsw-space-40;
+  padding: s.$nhsw-space-24;
   background-color: c.$nhswales-page-background-white;
   border: 1px solid c.$nhswales-grey-border-colour;
   padding-top: 0 !important; // stylelint-disable-line
 
   @include b.nhsw-from-tablet {
-    padding: 32px;
+    padding: s.$nhsw-space-32;
     padding-top: 0 !important; // stylelint-disable-line
-    margin-bottom: 48px;
-    margin-top: 48px;
+    margin-bottom: s.$nhsw-space-48;
+    margin-top: s.$nhsw-space-48;
   }
 
   .nhsw-table {
@@ -249,7 +250,7 @@
   color: c.$nhswales-exceptional-text-colour;
   display: inline-block;
   margin: 0 0 8px -25px;
-  padding: 8px 24px;
+  padding: s.$nhsw-space-8 s.$nhsw-space-24;
   position: relative;
   top: -8px;
 
@@ -257,7 +258,7 @@
     font-size: 1.5rem;
     line-height: 1.33333;
     margin-left: -33px;
-    padding: 8px 32px;
+    padding: s.$nhsw-space-8 s.$nhsw-space-32;
     top: -16px;
   }
 }

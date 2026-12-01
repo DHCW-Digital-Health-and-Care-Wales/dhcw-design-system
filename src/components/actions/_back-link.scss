@@ -3,6 +3,7 @@
 @use "../../utilities/breakpoints" as b;
 @use "../../utilities/focus-ring" as u;
 
+@use "../../tokens/spacing" as s;
 $nhsw-colour-back-link-hover: c.$nhswales-link-hover-colour;
 
 .nhsw-back-link {
@@ -66,5 +67,5 @@ $nhsw-colour-back-link-hover: c.$nhswales-link-hover-colour;
 }
 
 .nhsw-back-link + .nhsw-h1 {
-  margin-top: 40px;
+  margin-top: s.$nhsw-space-40;
 }

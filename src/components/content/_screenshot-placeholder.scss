@@ -1,13 +1,14 @@
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 .nhsw-screenshot-placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: s.$nhsw-space-8;
   min-height: 220px;
-  padding: 24px;
+  padding: s.$nhsw-space-24;
   background-color: c.$nhswales-page-background-white;
   border: 1px dashed c.$nhswales-grey-border-colour;
   color: c.$nhswales-secondary-text-colour;

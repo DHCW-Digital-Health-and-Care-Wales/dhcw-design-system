@@ -84,6 +84,12 @@ Usage:
 
 ## Layout
 
+### Spacing tokens
+
+Spacing values are defined in `src/tokens/spacing.tokens.json`, and `src/tokens/_spacing.scss` is generated from it by `npm run build:tokens`. Do not edit the Sass file by hand.
+
+For `margin`, `padding` and `gap`, use the scale tokens instead of typing the number: `$nhsw-space-4`, `$nhsw-space-8`, `$nhsw-space-12`, `$nhsw-space-16`, `$nhsw-space-20`, `$nhsw-space-24`, `$nhsw-space-32`, `$nhsw-space-40` and `$nhsw-space-48`. A test fails if one of these values is typed as a raw number. Other values, such as 10px or 6px, are not on the scale, so check with design before adding more.
+
 ### Breakpoints
 
 Use the breakpoint mixins in `src/utilities/_breakpoints.scss` rather than writing media queries.
@@ -115,7 +121,7 @@ From `src/tokens/_spacing.scss`:
 ### Form spacing
 
 - Form group margin-bottom: 16px on mobile, 24px from tablet.
-- Label margin-bottom: 4px, with or without a hint after it. Hint margin-bottom: 8px.
+- Label margin-bottom: 4px, with or without a hint after it.
 - Hint margin-bottom: 16px.
 - Error message margin-bottom: 8px.
 - Form group in error: 4px left border and 16px left padding.

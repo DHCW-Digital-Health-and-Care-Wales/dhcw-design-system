@@ -101,7 +101,7 @@
   font-size: t.$nhsw-font-size-h3-mobile;
   line-height: t.$nhsw-line-height-h3-mobile;
   font-weight: t.$nhsw-font-weight-regular;
-  margin: 0 0 8px;
+  margin: 0 0 s.$nhsw-space-8;
   display: block;
 
   @include b.nhsw-from-tablet {
@@ -116,7 +116,7 @@
   font-size: t.$nhsw-font-size-h4-mobile;
   line-height: t.$nhsw-line-height-h4-mobile;
   font-weight: t.$nhsw-font-weight-regular;
-  margin: 0 0 8px;
+  margin: 0 0 s.$nhsw-space-8;
   display: block;
 }
 
@@ -126,7 +126,7 @@
   font-size: t.$nhsw-font-size-h5-mobile;
   line-height: t.$nhsw-line-height-h5-mobile;
   font-weight: t.$nhsw-font-weight-regular;
-  margin: 0 0 8px;
+  margin: 0 0 s.$nhsw-space-8;
   display: block;
 }
 
@@ -136,7 +136,7 @@
   font-size: t.$nhsw-font-size-body-extra-small;
   line-height: t.$nhsw-line-height-body-extra-small;
   font-weight: t.$nhsw-font-weight-regular;
-  margin: 0 0 8px;
+  margin: 0 0 s.$nhsw-space-8;
   display: block;
 }
 
@@ -173,13 +173,13 @@
   font-size: t.$nhsw-font-size-h3-mobile;
   line-height: t.$nhsw-line-height-h3-mobile;
   font-weight: t.$nhsw-font-weight-regular;
-  margin: 0 0 40px;
+  margin: 0 0 s.$nhsw-space-40;
   display: block;
 
   @include b.nhsw-from-tablet {
     font-size: t.$nhsw-font-size-h3;
     line-height: t.$nhsw-line-height-h3;
-    margin-bottom: 48px;
+    margin-bottom: s.$nhsw-space-48;
   }
 }
 
@@ -188,12 +188,12 @@
   font-size: t.$nhsw-font-size-body-mobile;
   line-height: t.$nhsw-line-height-body-mobile;
   font-weight: t.$nhsw-font-weight-regular;
-  margin: 0 0 24px;
+  margin: 0 0 s.$nhsw-space-24;
   display: block;
 
   @include b.nhsw-from-tablet {
     font-size: t.$nhsw-font-size-body;
     line-height: t.$nhsw-line-height-body;
-    margin-bottom: 32px;
+    margin-bottom: s.$nhsw-space-32;
   }
 }

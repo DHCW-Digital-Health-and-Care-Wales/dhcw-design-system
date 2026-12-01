@@ -1,13 +1,14 @@
 @use "../utilities/focus-ring" as u;
 @use "../tokens/colours" as c;
 
+@use "../tokens/spacing" as s;
 @mixin nhsw-button-base {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: s.$nhsw-space-12;
     min-height: 44px;
-    padding: 12px 16px;
+    padding: s.$nhsw-space-12 s.$nhsw-space-16;
     border: 1px solid transparent;
     border-radius: 4px;
     box-sizing: border-box;

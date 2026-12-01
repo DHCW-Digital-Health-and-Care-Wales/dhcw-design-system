@@ -1,7 +1,8 @@
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 .nhsw-example-screenshot {
-  margin: 0 0 24px;
+  margin: 0 0 s.$nhsw-space-24;
   text-align: left;
 
   &__image {
@@ -10,12 +11,12 @@
   }
 
   &__caption {
-    margin-top: 8px;
+    margin-top: s.$nhsw-space-8;
     color: c.$nhswales-secondary-text-colour;
     font-size: 0.9375rem;
   }
 }
 
 .nhsw-example-screenshot + .nhsw-example-screenshot {
-  margin-top: 16px;
+  margin-top: s.$nhsw-space-16;
 }

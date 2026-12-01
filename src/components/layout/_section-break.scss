@@ -1,0 +1,42 @@
+@use "../../tokens/colours" as c;
+@use "../../tokens/spacing" as s;
+@use "../../utilities/breakpoints" as b;
+
+.nhsw-section-break {
+  margin: 0;
+  border: 0;
+}
+
+.nhsw-section-break--m {
+  margin-top: s.$nhsw-section-break-margin-m-mobile;
+  margin-bottom: s.$nhsw-section-break-margin-m-mobile;
+
+  @include b.nhsw-from-tablet {
+    margin-top: s.$nhsw-section-break-margin-m-tablet;
+    margin-bottom: s.$nhsw-section-break-margin-m-tablet;
+  }
+}
+
+.nhsw-section-break--l {
+  margin-top: s.$nhsw-section-break-margin-l-mobile;
+  margin-bottom: s.$nhsw-section-break-margin-l-mobile;
+
+  @include b.nhsw-from-tablet {
+    margin-top: s.$nhsw-section-break-margin-l-tablet;
+    margin-bottom: s.$nhsw-section-break-margin-l-tablet;
+  }
+}
+
+.nhsw-section-break--xl {
+  margin-top: s.$nhsw-section-break-margin-xl-mobile;
+  margin-bottom: s.$nhsw-section-break-margin-xl-mobile;
+
+  @include b.nhsw-from-tablet {
+    margin-top: s.$nhsw-section-break-margin-xl-tablet;
+    margin-bottom: s.$nhsw-section-break-margin-xl-tablet;
+  }
+}
+
+.nhsw-section-break--visible {
+  border-bottom: 1px solid c.$nhswales-grey-border-colour;
+}

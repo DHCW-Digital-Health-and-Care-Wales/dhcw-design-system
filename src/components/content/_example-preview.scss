@@ -2,16 +2,17 @@
 @use "../../tokens/typography" as t;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 $nhsw-example-component-width: max(66.6667%, 640px);
 
 .nhsw-example-preview {
   min-width: 0;
-  margin: 24px 0 32px;
+  margin: s.$nhsw-space-24 0 s.$nhsw-space-32;
   border: 1px solid c.$nhswales-grey-border-colour;
 
   &__toolbar,
   &__footer {
-    padding: 12px 16px;
+    padding: s.$nhsw-space-12 s.$nhsw-space-16;
     background-color: c.$nhswales-page-background-grey;
   }
 
@@ -27,11 +28,11 @@ $nhsw-example-component-width: max(66.6667%, 640px);
 
   &__body {
     position: relative;
-    padding: 16px;
+    padding: s.$nhsw-space-16;
     background-color: c.$nhswales-page-background-grey;
 
     @include b.nhsw-from-tablet {
-      padding: 32px 24px;
+      padding: s.$nhsw-space-32 s.$nhsw-space-24;
     }
 
     &--dark {
@@ -136,7 +137,7 @@ $nhsw-example-component-width: max(66.6667%, 640px);
     background: none;
     border: 0;
     margin: 0;
-    padding: 16px 12px;
+    padding: s.$nhsw-space-16 s.$nhsw-space-12;
     color: c.$nhswales-link-colour;
     font-family: inherit;
     font-size: t.$nhsw-font-size-body;
@@ -144,8 +145,8 @@ $nhsw-example-component-width: max(66.6667%, 640px);
     cursor: pointer;
 
     @include b.nhsw-from-tablet {
-      padding-right: 24px;
-      padding-left: 24px;
+      padding-right: s.$nhsw-space-24;
+      padding-left: s.$nhsw-space-24;
     }
 
     span {

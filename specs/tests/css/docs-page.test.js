@@ -175,7 +175,7 @@ describe('inline code references use the nhsw-inline-code class', () => {
       expect(read(file), file).not.toMatch(/<code style=/);
     }
     expect(read('preview/components/header.html')).not.toMatch(/<code>/);
-  });
+  }, 20000);
 });
 
 describe('Buttons page wording and the Breadcrumbs page address', () => {

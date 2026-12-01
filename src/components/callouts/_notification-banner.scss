@@ -1,15 +1,16 @@
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 $nhsw-colour-notification-blue: #004281;
 $nhsw-colour-notification-success: #00703c;
 
 .nhsw-notification-banner {
-  margin-bottom: 32px;
+  margin-bottom: s.$nhsw-space-32;
   border: 6px solid $nhsw-colour-notification-blue;
   background-color: c.$nhswales-page-background-white;
 
   &__header {
-    padding: 2px 16px 4px;
+    padding: 2px s.$nhsw-space-16 s.$nhsw-space-4;
     background-color: $nhsw-colour-notification-blue;
   }
 
@@ -23,7 +24,7 @@ $nhsw-colour-notification-success: #00703c;
   }
 
   &__content {
-    padding: 16px;
+    padding: s.$nhsw-space-16;
     overflow-wrap: break-word;
     color: c.$nhswales-primary-text-colour;
     font-size: 1.1875rem;
@@ -34,7 +35,7 @@ $nhsw-colour-notification-success: #00703c;
   }
 
   &__heading {
-    margin: 0 0 8px;
+    margin: 0 0 s.$nhsw-space-8;
     font-size: 1.625rem;
     font-weight: 700;
     line-height: 1.5;

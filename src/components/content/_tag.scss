@@ -1,10 +1,11 @@
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 .nhsw-tag {
   display: inline-block;
   max-width: 100%;
-  margin: 0 4px 4px 0;
-  padding: 4px 8px;
+  margin: 0 s.$nhsw-space-4 s.$nhsw-space-4 0;
+  padding: s.$nhsw-space-4 s.$nhsw-space-8;
   border: 1px solid c.$nhsw-colour-tag-default-background;
   background-color: c.$nhsw-colour-tag-default-background;
   color: c.$nhswales-exceptional-text-colour;

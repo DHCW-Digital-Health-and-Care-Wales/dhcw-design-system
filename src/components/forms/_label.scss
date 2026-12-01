@@ -2,9 +2,10 @@
 @use "../../tokens/typography" as t;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-label {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: s.$nhsw-space-4;
   color: c.$nhswales-primary-text-colour;
   font-size: t.$nhsw-font-size-body-small;
   font-weight: t.$nhsw-font-weight-bold;
@@ -45,7 +46,7 @@
   }
 
   &--xl {
-    margin-bottom: 16px;
+    margin-bottom: s.$nhsw-space-16;
     font-size: t.$nhsw-font-size-h2-mobile;
     line-height: t.$nhsw-line-height-h2-mobile;
 

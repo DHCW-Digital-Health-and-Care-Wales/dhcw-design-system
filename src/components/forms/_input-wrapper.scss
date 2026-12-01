@@ -1,5 +1,6 @@
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 .nhsw-input-wrapper {
   display: inline-flex;
   flex-wrap: wrap;
@@ -23,7 +24,7 @@
     box-sizing: border-box;
     flex: 0 1 auto;
     min-width: 0;
-    padding: 8px 12px;
+    padding: s.$nhsw-space-8 s.$nhsw-space-12;
     border: 2px solid c.$nhsw-colour-input-border;
     background-color: c.$nhswales-grey-border-colour;
     color: c.$nhswales-primary-text-colour;

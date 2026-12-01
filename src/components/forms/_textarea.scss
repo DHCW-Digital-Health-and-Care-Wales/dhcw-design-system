@@ -2,12 +2,13 @@
 @use "../../tokens/colours" as c;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-textarea {
   @include base.nhsw-input-base;
 
   min-height: 120px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  padding-top: s.$nhsw-space-8;
+  padding-bottom: s.$nhsw-space-8;
 
   resize: vertical;
   overflow: auto;
@@ -38,7 +39,7 @@
   }
 
   &__count {
-    margin-top: 4px;
+    margin-top: s.$nhsw-space-4;
 
     &--error {
       color: c.$nhsw-colour-input-invalid;

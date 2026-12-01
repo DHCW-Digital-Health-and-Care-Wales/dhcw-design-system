@@ -103,7 +103,7 @@
 
 .nhsw-hint {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
   color: #4c6272;
   font-size: 1rem;
   font-weight: 400;
@@ -4351,6 +4351,48 @@ body {
     width: 75%;
   }
 }
+.nhsw-section-break {
+  margin: 0;
+  border: 0;
+}
+
+.nhsw-section-break--m {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+@media (min-width: 40.0625em) {
+  .nhsw-section-break--m {
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+}
+
+.nhsw-section-break--l {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+@media (min-width: 40.0625em) {
+  .nhsw-section-break--l {
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+}
+
+.nhsw-section-break--xl {
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+@media (min-width: 40.0625em) {
+  .nhsw-section-break--xl {
+    margin-top: 56px;
+    margin-bottom: 56px;
+  }
+}
+
+.nhsw-section-break--visible {
+  border-bottom: 1px solid #d8dde0;
+}
+
 .nhsw-warning-callout {
   position: relative;
   max-width: 42rem;

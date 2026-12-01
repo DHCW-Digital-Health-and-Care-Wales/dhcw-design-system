@@ -55,7 +55,8 @@ breadcrumb_parent_url: /styles.html
 {% endcapture %}
 {% include example-preview.html id="pt-default" open_url="/examples/page-template-default.html" body=example_body %}
 
-{% capture html_sample %}{% raw %}&lt;header class="nhsw-site-header"&gt;
+{% capture html_sample %}{% raw %}&lt;a class="nhsw-skip-link" href="#maincontent"&gt;Skip to main content&lt;/a&gt;
+&lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
     &lt;div class="nhsw-site-header__top"&gt;&lt;a class="nhsw-site-header__brand" href="/"&gt;&lt;span class="nhsw-site-header__logo"&gt;&lt;img src="/assets/nhsw-logo.svg" alt="Digital Health and Care Wales"&gt;&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -72,7 +73,11 @@ breadcrumb_parent_url: /styles.html
     &lt;p class="nhsw-body-s nhsw-site-footer__copyright"&gt;© Digital Health and Care Wales&lt;/p&gt;
   &lt;/div&gt;
 &lt;/footer&gt;{% endraw %}{% endcapture %}
-{% capture njk_sample %}{% raw %}&lt;header class="nhsw-site-header"&gt;
+{% capture njk_sample %}{% raw %}{% from "skip-link/macro.njk" import nhswSkipLink %}
+
+{{ nhswSkipLink({}) }}
+
+&lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
     &lt;div class="nhsw-site-header__top"&gt;
       &lt;a class="nhsw-site-header__brand" href="/"&gt;
@@ -103,7 +108,8 @@ breadcrumb_parent_url: /styles.html
 {% endcapture %}
 {% include example-preview.html id="pt-full-width" open_url="/examples/page-template-full-width.html" body=example_body %}
 
-{% capture html_sample %}{% raw %}&lt;header class="nhsw-site-header"&gt;
+{% capture html_sample %}{% raw %}&lt;a class="nhsw-skip-link" href="#maincontent"&gt;Skip to main content&lt;/a&gt;
+&lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
     &lt;div class="nhsw-site-header__top"&gt;&lt;a class="nhsw-site-header__brand" href="/"&gt;&lt;span class="nhsw-site-header__logo"&gt;&lt;img src="/assets/nhsw-logo.svg" alt="Digital Health and Care Wales"&gt;&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -123,6 +129,9 @@ breadcrumb_parent_url: /styles.html
   &lt;/div&gt;
 &lt;/footer&gt;{% endraw %}{% endcapture %}
 {% capture njk_sample %}{% raw %}{% from "back-link/macro.njk" import nhswBackLink %}
+{% from "skip-link/macro.njk" import nhswSkipLink %}
+
+{{ nhswSkipLink({}) }}
 
 &lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
@@ -157,7 +166,8 @@ breadcrumb_parent_url: /styles.html
 {% endcapture %}
 {% include example-preview.html id="pt-one-half" open_url="/examples/page-template-one-half.html" body=example_body %}
 
-{% capture html_sample %}{% raw %}&lt;header class="nhsw-site-header"&gt;
+{% capture html_sample %}{% raw %}&lt;a class="nhsw-skip-link" href="#maincontent"&gt;Skip to main content&lt;/a&gt;
+&lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
     &lt;div class="nhsw-site-header__top"&gt;&lt;a class="nhsw-site-header__brand" href="/"&gt;&lt;span class="nhsw-site-header__logo"&gt;&lt;img src="/assets/nhsw-logo.svg" alt="Digital Health and Care Wales"&gt;&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -181,6 +191,9 @@ breadcrumb_parent_url: /styles.html
   &lt;/div&gt;
 &lt;/footer&gt;{% endraw %}{% endcapture %}
 {% capture njk_sample %}{% raw %}{% from "back-link/macro.njk" import nhswBackLink %}
+{% from "skip-link/macro.njk" import nhswSkipLink %}
+
+{{ nhswSkipLink({}) }}
 
 &lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
@@ -219,7 +232,8 @@ breadcrumb_parent_url: /styles.html
 {% endcapture %}
 {% include example-preview.html id="pt-two-thirds" open_url="/examples/page-template-two-thirds.html" body=example_body %}
 
-{% capture html_sample %}{% raw %}&lt;header class="nhsw-site-header"&gt;
+{% capture html_sample %}{% raw %}&lt;a class="nhsw-skip-link" href="#maincontent"&gt;Skip to main content&lt;/a&gt;
+&lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
     &lt;div class="nhsw-site-header__top"&gt;&lt;a class="nhsw-site-header__brand" href="/"&gt;&lt;span class="nhsw-site-header__logo"&gt;&lt;img src="/assets/nhsw-logo.svg" alt="Digital Health and Care Wales"&gt;&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -243,6 +257,9 @@ breadcrumb_parent_url: /styles.html
   &lt;/div&gt;
 &lt;/footer&gt;{% endraw %}{% endcapture %}
 {% capture njk_sample %}{% raw %}{% from "back-link/macro.njk" import nhswBackLink %}
+{% from "skip-link/macro.njk" import nhswSkipLink %}
+
+{{ nhswSkipLink({}) }}
 
 &lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
@@ -281,7 +298,8 @@ breadcrumb_parent_url: /styles.html
 {% endcapture %}
 {% include example-preview.html id="pt-one-third" open_url="/examples/page-template-one-third.html" body=example_body %}
 
-{% capture html_sample %}{% raw %}&lt;header class="nhsw-site-header"&gt;
+{% capture html_sample %}{% raw %}&lt;a class="nhsw-skip-link" href="#maincontent"&gt;Skip to main content&lt;/a&gt;
+&lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
     &lt;div class="nhsw-site-header__top"&gt;&lt;a class="nhsw-site-header__brand" href="/"&gt;&lt;span class="nhsw-site-header__logo"&gt;&lt;img src="/assets/nhsw-logo.svg" alt="Digital Health and Care Wales"&gt;&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -305,6 +323,9 @@ breadcrumb_parent_url: /styles.html
   &lt;/div&gt;
 &lt;/footer&gt;{% endraw %}{% endcapture %}
 {% capture njk_sample %}{% raw %}{% from "back-link/macro.njk" import nhswBackLink %}
+{% from "skip-link/macro.njk" import nhswSkipLink %}
+
+{{ nhswSkipLink({}) }}
 
 &lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
@@ -353,7 +374,8 @@ breadcrumb_parent_url: /styles.html
 {% endcapture %}
 {% include example-preview.html id="pt-customised" open_url="/examples/page-template-customised-content.html" body=example_body %}
 
-{% capture html_sample %}{% raw %}&lt;header class="nhsw-site-header"&gt;
+{% capture html_sample %}{% raw %}&lt;a class="nhsw-skip-link" href="#maincontent"&gt;Skip to main content&lt;/a&gt;
+&lt;header class="nhsw-site-header"&gt;
   &lt;div class="nhsw-site-header__container nhsw-site-header__container--fluid"&gt;
     &lt;div class="nhsw-site-header__top"&gt;
       &lt;a class="nhsw-site-header__brand" href="/"&gt;&lt;span class="nhsw-site-header__logo"&gt;&lt;img src="/assets/nhsw-logo.svg" alt="Digital Health and Care Wales"&gt;&lt;/span&gt;&lt;span class="nhsw-site-header__title"&gt;Service name&lt;/span&gt;&lt;/a&gt;
@@ -408,10 +430,14 @@ breadcrumb_parent_url: /styles.html
 {% capture njk_sample %}{% raw %}{% from "header/macro.njk" import nhswHeader %}
 {% from "phase-banner/macro.njk" import nhswPhaseBanner %}
 {% from "breadcrumb/macro.njk" import nhswBreadcrumb %}
+{% from "skip-link/macro.njk" import nhswSkipLink %}
+
+{{ nhswSkipLink({}) }}
 
 {{ nhswHeader({
   serviceName: "Service name",
   search: false,
+  containerClasses: "nhsw-site-header__container--fluid",
   user: { name: "Jane Doe", logoutHref: "#" },
   nav: {
     items: [
@@ -462,7 +488,8 @@ breadcrumb_parent_url: /styles.html
 {% endcapture %}
 {% include example-preview.html id="pt-dashboard-default" open_url="/examples/page-template-dashboard-default.html" body=example_body %}
 
-{% capture html_sample %}{% raw %}&lt;div class="nhsw-dashboard"&gt;
+{% capture html_sample %}{% raw %}&lt;a class="nhsw-skip-link" href="#maincontent"&gt;Skip to main content&lt;/a&gt;
+&lt;div class="nhsw-dashboard"&gt;
   &lt;div class="nhsw-dashboard__sidebar"&gt;
     &lt;a class="nhsw-dashboard__brand" href="/"&gt;&lt;img src="/assets/dhcw-icon.svg" alt=""&gt;&lt;span&gt;Service name&lt;/span&gt;&lt;/a&gt;
     &lt;nav aria-label="Service navigation"&gt;
@@ -478,7 +505,7 @@ breadcrumb_parent_url: /styles.html
       &lt;ul class="nhsw-dashboard__nav-group"&gt;
         &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 10h14v10H5V10z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Bookings&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7l-7 4.5L5 7z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Correspondence&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;User Defaults&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M12 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 11c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;User Defaults&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
     &lt;/nav&gt;
   &lt;/div&gt;
@@ -495,6 +522,9 @@ breadcrumb_parent_url: /styles.html
   &lt;/div&gt;
 &lt;/div&gt;{% endraw %}{% endcapture %}
 {% capture njk_sample %}{% raw %}{% from "dashboard/macro.njk" import nhswDashboard %}
+{% from "skip-link/macro.njk" import nhswSkipLink %}
+
+{{ nhswSkipLink({}) }}
 
 {% call nhswDashboard({
   serviceName: "Service name",
@@ -542,7 +572,8 @@ breadcrumb_parent_url: /styles.html
 {% endcapture %}
 {% include example-preview.html id="pt-dashboard-transactional" open_url="/examples/page-template-dashboard-transactional.html" body=example_body %}
 
-{% capture html_sample %}{% raw %}&lt;div class="nhsw-dashboard"&gt;
+{% capture html_sample %}{% raw %}&lt;a class="nhsw-skip-link" href="#maincontent"&gt;Skip to main content&lt;/a&gt;
+&lt;div class="nhsw-dashboard"&gt;
   &lt;div class="nhsw-dashboard__sidebar"&gt;
     &lt;a class="nhsw-dashboard__brand" href="/"&gt;&lt;img src="/assets/dhcw-icon.svg" alt=""&gt;&lt;span&gt;Service name&lt;/span&gt;&lt;/a&gt;
     &lt;nav aria-label="Service navigation"&gt;
@@ -558,7 +589,7 @@ breadcrumb_parent_url: /styles.html
       &lt;ul class="nhsw-dashboard__nav-group"&gt;
         &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 10h14v10H5V10z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Bookings&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7l-7 4.5L5 7z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Correspondence&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;User Defaults&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M12 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 11c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;User Defaults&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
     &lt;/nav&gt;
   &lt;/div&gt;
@@ -578,6 +609,9 @@ breadcrumb_parent_url: /styles.html
 &lt;/div&gt;{% endraw %}{% endcapture %}
 {% capture njk_sample %}{% raw %}{% from "dashboard/macro.njk" import nhswDashboard %}
 {% from "back-link/macro.njk" import nhswBackLink %}
+{% from "skip-link/macro.njk" import nhswSkipLink %}
+
+{{ nhswSkipLink({}) }}
 
 {% call nhswDashboard({
   serviceName: "Service name",
@@ -621,7 +655,8 @@ breadcrumb_parent_url: /styles.html
 {% endcapture %}
 {% include example-preview.html id="pt-dashboard-content" open_url="/examples/page-template-dashboard-content.html" body=example_body %}
 
-{% capture html_sample %}{% raw %}&lt;div class="nhsw-dashboard"&gt;
+{% capture html_sample %}{% raw %}&lt;a class="nhsw-skip-link" href="#maincontent"&gt;Skip to main content&lt;/a&gt;
+&lt;div class="nhsw-dashboard"&gt;
   &lt;div class="nhsw-dashboard__sidebar"&gt;
     &lt;a class="nhsw-dashboard__brand" href="/"&gt;&lt;img src="/assets/dhcw-icon.svg" alt=""&gt;&lt;span&gt;Service name&lt;/span&gt;&lt;/a&gt;
     &lt;nav aria-label="Service navigation"&gt;
@@ -637,7 +672,7 @@ breadcrumb_parent_url: /styles.html
       &lt;ul class="nhsw-dashboard__nav-group"&gt;
         &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 10h14v10H5V10z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Bookings&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7l-7 4.5L5 7z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Correspondence&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;User Defaults&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class="nhsw-dashboard__nav-link" href="#"&gt;&lt;svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;path d="M12 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 11c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;User Defaults&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
     &lt;/nav&gt;
   &lt;/div&gt;
@@ -665,6 +700,9 @@ breadcrumb_parent_url: /styles.html
 &lt;/div&gt;{% endraw %}{% endcapture %}
 {% capture njk_sample %}{% raw %}{% from "dashboard/macro.njk" import nhswDashboard %}
 {% from "breadcrumb/macro.njk" import nhswBreadcrumb %}
+{% from "skip-link/macro.njk" import nhswSkipLink %}
+
+{{ nhswSkipLink({}) }}
 
 {% call nhswDashboard({
   serviceName: "Service name",

@@ -1,0 +1,135 @@
+{
+  "$type": "dimension",
+  "nhsw-space-4": {
+    "$value": "4px"
+  },
+  "nhsw-space-8": {
+    "$value": "8px"
+  },
+  "nhsw-space-12": {
+    "$value": "12px"
+  },
+  "nhsw-space-16": {
+    "$value": "16px"
+  },
+  "nhsw-space-20": {
+    "$value": "20px"
+  },
+  "nhsw-space-24": {
+    "$value": "24px"
+  },
+  "nhsw-space-32": {
+    "$value": "32px"
+  },
+  "nhsw-space-40": {
+    "$value": "40px"
+  },
+  "nhsw-space-48": {
+    "$value": "48px"
+  },
+  "nhsw-page-width": {
+    "$value": "960px"
+  },
+  "nhsw-page-width-wide": {
+    "$value": "1200px"
+  },
+  "nhsw-page-width-wide-container": {
+    "$value": "1100px"
+  },
+  "nhsw-gutter": {
+    "$value": "16px"
+  },
+  "nhsw-gutter-desktop": {
+    "$value": "20px"
+  },
+  "nhsw-container-margin-mobile": {
+    "$value": "16px"
+  },
+  "nhsw-container-margin-desktop": {
+    "$value": "40px"
+  },
+  "nhsw-main-wrapper-padding-top-mobile": {
+    "$value": "24px"
+  },
+  "nhsw-main-wrapper-padding-mobile": {
+    "$value": "32px"
+  },
+  "nhsw-main-wrapper-padding-tablet": {
+    "$value": "32px"
+  },
+  "nhsw-main-wrapper-padding-top-tablet": {
+    "$value": "30px"
+  },
+  "nhsw-main-wrapper-padding-small-mobile": {
+    "$value": "24px"
+  },
+  "nhsw-main-wrapper-padding-small-tablet": {
+    "$value": "32px"
+  },
+  "nhsw-main-wrapper-padding-large-mobile": {
+    "$value": "48px"
+  },
+  "nhsw-main-wrapper-padding-large-tablet": {
+    "$value": "56px"
+  },
+  "nhsw-heading-xl-margin-mobile": {
+    "$value": "40px"
+  },
+  "nhsw-heading-xl-margin-tablet": {
+    "$value": "48px"
+  },
+  "nhsw-heading-margin-mobile": {
+    "$value": "16px"
+  },
+  "nhsw-heading-margin-tablet": {
+    "$value": "24px"
+  },
+  "nhsw-body-margin-mobile": {
+    "$value": "16px"
+  },
+  "nhsw-body-margin-tablet": {
+    "$value": "24px"
+  },
+  "nhsw-form-group-margin-mobile": {
+    "$value": "16px"
+  },
+  "nhsw-form-group-margin-tablet": {
+    "$value": "24px"
+  },
+  "nhsw-hint-margin-bottom": {
+    "$value": "16px"
+  },
+  "nhsw-error-margin-bottom": {
+    "$value": "8px"
+  },
+  "nhsw-form-group-error-border": {
+    "$value": "4px"
+  },
+  "nhsw-form-group-error-padding": {
+    "$value": "16px"
+  },
+  "nhsw-section-gap": {
+    "$value": "40px"
+  },
+  "nhsw-section-gap-tablet": {
+    "$value": "48px"
+  },
+  "nhsw-section-break-margin-m-mobile": {
+    "$value": "16px"
+  },
+  "nhsw-section-break-margin-m-tablet": {
+    "$value": "24px"
+  },
+  "nhsw-section-break-margin-l-mobile": {
+    "$value": "32px"
+  },
+  "nhsw-section-break-margin-l-tablet": {
+    "$value": "40px"
+  },
+  "nhsw-section-break-margin-xl-mobile": {
+    "$value": "48px"
+  },
+  "nhsw-section-break-margin-xl-tablet": {
+    "$value": "56px"
+  }
+}

@@ -79,6 +79,10 @@ params:
     type: string
     required: false
     description: "Accessible name of the search button. Defaults to Search."
+  - name: containerClasses
+    type: string
+    required: false
+    description: Extra classes on the header's inner containers (the top bar and the hero), for example nhsw-site-header__container--fluid for a full width header, or nhsw-site-header__container--wide.
 examples:
   - name: default
     data:

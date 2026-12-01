@@ -1,12 +1,13 @@
 @use "../../tokens/colours" as c;
 @use "../../tokens/typography" as t;
 
+@use "../../tokens/spacing" as s;
 .nhsw-warning-text {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: s.$nhsw-space-12;
+  margin-bottom: s.$nhsw-space-24;
   padding-left: 44px;
 }
 

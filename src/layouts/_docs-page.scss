@@ -1,6 +1,7 @@
 @use "../tokens/colours" as c;
 @use "../utilities/breakpoints" as b;
 
+@use "../tokens/spacing" as s;
 // The content beside the side navigation starts level with its first link, so the breadcrumb
 // lines up with it.
 .nhsw-layout__content.nhsw-layout__content--docs {
@@ -10,26 +11,26 @@
 // Documentation pages leave more room around headings than the components do.
 .nhsw-layout__content--docs {
   .nhsw-h1 {
-    margin-bottom: 16px;
+    margin-bottom: s.$nhsw-space-16;
   }
 
   .nhsw-h2 {
-    margin-top: 32px;
-    margin-bottom: 32px;
+    margin-top: s.$nhsw-space-32;
+    margin-bottom: s.$nhsw-space-32;
   }
 
   .nhsw-h3 {
-    margin-top: 32px;
-    margin-bottom: 32px;
+    margin-top: s.$nhsw-space-32;
+    margin-bottom: s.$nhsw-space-32;
   }
 
   .nhsw-h4 {
-    margin-top: 24px;
+    margin-top: s.$nhsw-space-24;
     margin-bottom: 28px;
   }
 
   .nhsw-body--secondary + .nhsw-lede-text {
-    margin-top: 40px;
+    margin-top: s.$nhsw-space-40;
   }
 
   .nhsw-lede-text {
@@ -38,12 +39,12 @@
 
   &.nhsw-layout__content--roomy {
     .nhsw-h2 {
-      margin-top: 40px;
-      margin-bottom: 40px;
+      margin-top: s.$nhsw-space-40;
+      margin-bottom: s.$nhsw-space-40;
     }
 
     .nhsw-h3 {
-      margin-top: 40px;
+      margin-top: s.$nhsw-space-40;
     }
 
     .nhsw-lede-text {
@@ -59,26 +60,26 @@
   padding-top: 0;
 
   .nhsw-h1:has(+ .nhsw-body--secondary) {
-    margin-bottom: 8px;
+    margin-bottom: s.$nhsw-space-8;
   }
 
   .nhsw-h1 + .nhsw-body--secondary {
-    margin-bottom: 40px;
+    margin-bottom: s.$nhsw-space-40;
 
     @include b.nhsw-from-tablet {
-      margin-bottom: 48px;
+      margin-bottom: s.$nhsw-space-48;
     }
   }
 
   .nhsw-tabs__panel > p.nhsw-body,
   .nhsw-tabs__panel > ul.nhsw-body,
   .nhsw-tabs__panel > ol.nhsw-body {
-    margin-bottom: 32px;
+    margin-bottom: s.$nhsw-space-32;
   }
 
   #panel-examples > .nhsw-h3:not(:first-of-type) {
-    margin-top: 40px;
-    padding-top: 40px;
+    margin-top: s.$nhsw-space-40;
+    padding-top: s.$nhsw-space-40;
     border-top: 1px solid c.$nhswales-grey-border-colour;
   }
 
@@ -97,7 +98,7 @@
   bottom: 16px;
   z-index: 100;
   margin: 0;
-  padding: 8px 16px;
+  padding: s.$nhsw-space-8 s.$nhsw-space-16;
   background-color: c.$nhswales-page-background-white;
   border-radius: 4px;
   opacity: 0;

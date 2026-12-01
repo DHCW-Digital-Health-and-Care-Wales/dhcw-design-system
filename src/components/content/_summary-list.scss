@@ -1,8 +1,9 @@
 @use "../../tokens/colours" as c;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-summary-list {
-  margin: 0 0 20px;
+  margin: 0 0 s.$nhsw-space-20;
   padding: 0;
   font-size: 1.1875rem;
   line-height: 1.5;
@@ -11,17 +12,17 @@
     display: flex;
     flex-wrap: wrap;
     border-bottom: 1px solid c.$nhswales-grey-border-colour;
-    padding: 8px 0;
+    padding: s.$nhsw-space-8 0;
 
     @include b.nhsw-from-desktop {
       flex-wrap: nowrap;
-      padding: 12px 0;
+      padding: s.$nhsw-space-12 0;
     }
   }
 
   &__key {
     margin: 0;
-    padding: 0 16px 4px 0;
+    padding: 0 s.$nhsw-space-16 s.$nhsw-space-4 0;
     font-weight: 700;
     width: 100%;
 
@@ -33,7 +34,7 @@
 
   &__value {
     margin: 0;
-    padding: 0 16px 4px 0;
+    padding: 0 s.$nhsw-space-16 s.$nhsw-space-4 0;
     width: 100%;
     word-break: break-word;
     overflow-wrap: break-word;
@@ -44,7 +45,7 @@
     }
 
     p {
-      margin: 0 0 8px;
+      margin: 0 0 s.$nhsw-space-8;
 
       &:last-child {
         margin-bottom: 0;

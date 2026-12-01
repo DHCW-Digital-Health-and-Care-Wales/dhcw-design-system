@@ -2,6 +2,7 @@
 @use "../../tokens/typography" as t;
 @use "../../foundations/button-base" as base;
 
+@use "../../tokens/spacing" as s;
 .nhsw-button {
     @include base.nhsw-button-base;
     width: 100%;
@@ -117,7 +118,7 @@
 
     &--small {
         min-height: 36px;
-        padding: 8px 12px;
+        padding: s.$nhsw-space-8 s.$nhsw-space-12;
         font-size: 1rem;
     }
 

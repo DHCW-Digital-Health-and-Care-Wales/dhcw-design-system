@@ -3,11 +3,12 @@
 @use "../../utilities/focus-ring" as u;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-side-nav {
   box-sizing: border-box;
   flex: 0 0 240px;
   align-self: flex-start;
-  padding-right: 32px;
+  padding-right: s.$nhsw-space-32;
   border-right: 1px solid c.$nhswales-grey-border-colour;
 
   @media (max-width: 40rem) {
@@ -16,7 +17,7 @@
 }
 
 .nhsw-side-nav__heading {
-  margin: 0 0 12px;
+  margin: 0 0 s.$nhsw-space-12;
   color: c.$nhswales-secondary-text-colour;
   font-size: t.$nhsw-font-size-body;
   font-weight: t.$nhsw-font-weight-bold;
@@ -26,7 +27,7 @@
 .nhsw-side-nav__list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: s.$nhsw-space-12;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -36,7 +37,7 @@
   display: block;
   position: relative;
   margin-left: -12px;
-  padding: 0 0 0 12px;
+  padding: 0 0 0 s.$nhsw-space-12;
   color: c.$nhswales-link-colour;
   font-size: t.$nhsw-font-size-body-small;
   font-weight: t.$nhsw-font-weight-regular;
@@ -96,9 +97,9 @@
 .nhsw-side-nav__sublist {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: s.$nhsw-space-12;
   list-style: none;
-  margin: 12px 0 0;
+  margin: s.$nhsw-space-12 0 0;
   padding: 0;
 }
 
@@ -120,6 +121,6 @@
   }
 
   @include b.nhsw-from-desktop {
-    padding-left: 48px;
+    padding-left: s.$nhsw-space-48;
   }
 }

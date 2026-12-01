@@ -1,9 +1,10 @@
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 .nhsw-file-upload {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: s.$nhsw-space-20;
   padding: 28px;
   border: 1px dashed c.$nhswales-secondary-border-colour;
 
@@ -38,7 +39,7 @@
 .nhsw-file-upload__actions {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: s.$nhsw-space-20;
 }
 
 .nhsw-file-upload__button {

@@ -56,80 +56,38 @@ jobs:
       - name: Check npm package
         run: node scripts/prepare-npm-package.js && npm pack --dry-run
 
-  release-please:
+  version:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      !contains(github.event.head_commit.message, 'chore(release):')
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
     concurrency:
       group: release
       cancel-in-progress: false
     outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
-      prs_created: ${{ steps.release.outputs.prs_created }}
-      pr_branch: ${{ fromJSON(steps.release.outputs.pr || '{}').headBranchName }}
+      release: ${{ steps.version.outputs.release }}
+      version: ${{ steps.version.outputs.version }}
 
     steps:
-      - name: Run release-please
-        id: release
-        uses: googleapis/release-please-action@v5
-        with:
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
-
-  update-dist:
-    needs: release-please
-    if: needs.release-please.outputs.prs_created == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    concurrency:
-      group: release
-      cancel-in-progress: false
-
-    steps:
-      - name: Checkout release pull request
+      - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.release-please.outputs.pr_branch }}
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Work out the version
+        id: version
+        run: node scripts/next-version.js
 
-      - name: Build CSS and JS
-        run: npm run build:css && npm run build:js
-
-      - name: Package Nunjucks components
-        run: npm run package:njk
-
-      - name: Copy built CSS into dist
-        run: node scripts/prepare-npm-package.js
-
-      - name: Commit rebuilt dist files
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/nhsw.css dist/nhsw.min.css dist/nhsw-behaviours.js dist/nhsw-behaviours.min.js dist/nhsw-date-picker.js dist/nhsw-date-picker.min.js dist/nhsw-nunjucks-components.zip
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git commit -m "chore(release): rebuild dist files"
-          git push
-
-  publish:
-    needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+  release:
+    needs: version
+    if: needs.version.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -138,13 +96,13 @@ jobs:
       group: release
       cancel-in-progress: false
     env:
-      TAG: ${{ needs.release-please.outputs.tag_name }}
+      VERSION: ${{ needs.version.outputs.version }}
 
     steps:
-      - name: Checkout release
+      - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.release-please.outputs.tag_name }}
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -156,6 +114,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Set version
+        run: npm version "$VERSION" --no-git-tag-version
+
       - name: Build CSS and JS
         run: npm run build:css && npm run build:js
 
@@ -165,20 +126,31 @@ jobs:
       - name: Copy built CSS into dist
         run: node scripts/prepare-npm-package.js
 
-      - name: Upload release files
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: >-
-          gh release upload "$TAG"
-          preview/dist/nhsw.css
-          preview/dist/nhsw.css.map
-          preview/dist/nhsw.min.css
-          preview/dist/nhsw-date-picker.js
-          preview/dist/nhsw-date-picker.min.js
-          preview/dist/nhsw-behaviours.js
-          preview/dist/nhsw-behaviours.min.js
-          dist/nhsw-nunjucks-components.zip
-          --clobber
+      - name: Commit version bump
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json dist/nhsw.css dist/nhsw.min.css dist/nhsw-behaviours.js dist/nhsw-behaviours.min.js dist/nhsw-date-picker.js dist/nhsw-date-picker.min.js dist/nhsw-nunjucks-components.zip
+          git commit -m "chore(release): v$VERSION [skip ci]"
+          git tag "v$VERSION"
+          git push origin HEAD:main
+          git push origin "v$VERSION"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: v${{ env.VERSION }}
+          generate_release_notes: true
+          files: |
+            preview/dist/nhsw.css
+            preview/dist/nhsw.css.map
+            preview/dist/nhsw.min.css
+            preview/dist/nhsw-date-picker.js
+            preview/dist/nhsw-date-picker.min.js
+            preview/dist/nhsw-behaviours.js
+            preview/dist/nhsw-behaviours.min.js
+            dist/nhsw-nunjucks-components.zip
 
       - name: Update npm for trusted publishing
         run: npm install -g npm@^11.5.1

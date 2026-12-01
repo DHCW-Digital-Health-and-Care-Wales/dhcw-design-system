@@ -2,11 +2,12 @@
 @use "../../tokens/typography" as t;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 // Patient header, from the Figma banner: a white bar with the patient's name and
 // identifiers on the first line and further details, such as adverse reactions, below.
 .nhsw-patient-header {
-  margin: 0 0 32px;
-  padding: 20px 0;
+  margin: 0 0 s.$nhsw-space-32;
+  padding: s.$nhsw-space-20 0;
   background-color: c.$nhswales-page-background-white;
   color: c.$nhswales-primary-text-colour;
   font-family: t.$nhsw-font-family-base;
@@ -18,11 +19,11 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding: 8px 16px 16px;
+  gap: s.$nhsw-space-8;
+  padding: s.$nhsw-space-8 s.$nhsw-space-16 s.$nhsw-space-16;
 
   @include b.nhsw-from-desktop {
-    padding: 8px 40px 16px;
+    padding: s.$nhsw-space-8 s.$nhsw-space-40 s.$nhsw-space-16;
   }
 }
 
@@ -30,7 +31,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: s.$nhsw-space-8 s.$nhsw-space-16;
   align-self: stretch;
 }
 
@@ -51,41 +52,41 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 24px;
+  gap: s.$nhsw-space-8 s.$nhsw-space-24;
   min-width: 0;
   margin: 0;
   padding: 0;
 
   @include b.nhsw-from-tablet {
-    gap: 8px 8px;
+    gap: s.$nhsw-space-8 s.$nhsw-space-8;
   }
 
   @include b.nhsw-from-desktop {
-    gap: 8px 12px;
+    gap: s.$nhsw-space-8 s.$nhsw-space-12;
   }
 
   @include b.nhsw-from-large-desktop {
-    gap: 8px 16px;
+    gap: s.$nhsw-space-8 s.$nhsw-space-16;
   }
 }
 
 .nhsw-patient-header__item {
   display: flex;
-  gap: 8px;
+  gap: s.$nhsw-space-8;
   margin: 0;
-  padding-right: 16px;
+  padding-right: s.$nhsw-space-16;
   border-right: 1px solid c.$nhswales-grey-border-colour;
 
   @include b.nhsw-from-tablet {
-    padding-right: 8px;
+    padding-right: s.$nhsw-space-8;
   }
 
   @include b.nhsw-from-desktop {
-    padding-right: 12px;
+    padding-right: s.$nhsw-space-12;
   }
 
   @include b.nhsw-from-large-desktop {
-    padding-right: 16px;
+    padding-right: s.$nhsw-space-16;
   }
 
   &:last-child {
@@ -103,18 +104,18 @@
 }
 
 .nhsw-patient-header__row--identity .nhsw-patient-header__details {
-  padding-left: 16px;
+  padding-left: s.$nhsw-space-16;
 
   @include b.nhsw-from-tablet {
-    padding-left: 8px;
+    padding-left: s.$nhsw-space-8;
   }
 
   @include b.nhsw-from-desktop {
-    padding-left: 12px;
+    padding-left: s.$nhsw-space-12;
   }
 
   @include b.nhsw-from-large-desktop {
-    padding-left: 16px;
+    padding-left: s.$nhsw-space-16;
   }
 }
 
@@ -122,7 +123,7 @@ $nhsw-patient-header-side-by-side: 51.875em;
 
 .nhsw-patient-header__row--identity {
   @include b.nhsw-from-tablet {
-    column-gap: 8px;
+    column-gap: s.$nhsw-space-8;
   }
 
   @media (min-width: $nhsw-patient-header-side-by-side) {
@@ -131,15 +132,15 @@ $nhsw-patient-header-side-by-side: 51.875em;
   }
 
   @include b.nhsw-from-desktop {
-    column-gap: 12px;
+    column-gap: s.$nhsw-space-12;
   }
 
   @include b.nhsw-from-large-desktop {
-    column-gap: 16px;
+    column-gap: s.$nhsw-space-16;
   }
 }
 
 // A back link directly above the banner needs some space, or the two look squashed together.
 .nhsw-back-link + .nhsw-patient-header {
-  margin-top: 16px;
+  margin-top: s.$nhsw-space-16;
 }

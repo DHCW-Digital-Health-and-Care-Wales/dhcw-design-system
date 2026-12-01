@@ -16,9 +16,9 @@ npm ci
 |---|---|
 | `npm test` | Runs the unit tests: styles, markup, templates, scripts and tokens |
 | `npm run test:e2e` | Builds the documentation site and runs the browser tests in Chromium |
-| `npm run build:css` | Builds the colour tokens, then compiles the Sass |
+| `npm run build:css` | Builds the design tokens, then compiles the Sass |
 | `npm run build:js` | Builds the minified scripts |
-| `npm run build:tokens` | Regenerates `src/tokens/_colours.scss` from `src/tokens/colours.tokens.json` |
+| `npm run build:tokens` | Regenerates `src/tokens/_colours.scss` and `src/tokens/_spacing.scss` from the `.tokens.json` files in the same folder |
 | `npm run render:njk` | Renders every Nunjucks example, to check the macros |
 | `npm run report:tests` | Runs all the tests and writes a report to `test-reports/` |
 
@@ -37,6 +37,7 @@ npm ci
 
 - Add/update automated tests with every new requirement/functionality.
 - Use tokens for any new colour variants to be used. To add/change a colour, edit `src/tokens/colours.tokens.json` and run `npm run build:tokens`. It's really important to not edit `src/tokens/_colours.scss` by hand.
+- Use the spacing scale tokens (`$nhsw-space-8`, `$nhsw-space-16` and so on, defined in `src/tokens/spacing.tokens.json`) for margin, padding and gap, instead of typing the number. A test fails if you type one of the scale values (4, 8, 12, 16, 20, 24, 32, 40 or 48px).
 - Avoid hardcoding English in a component or script, so that out components are accessible to services offered in Welsh and English. See "Welsh and other languages" in the README.
 - Meet WCAG 2.2 AA. The accessibility rules are in `.agent/design-system-rules.md`.
 - Check that the unit and browser tests pass before you push.
@@ -88,8 +89,8 @@ The fundamental principles for contributing to the code base are:
 - All changes should be made through short-lived branches
 - All changes are reviewed and validated before merging
 - Development and testing can take place in parallel on individual branches
-- Merging into `main` will not automatically make the changes available via NPM. This will be a manual process.
-- Publishing a new version is controlled through the automated release pull request.
+- Merging into `main` publishes a new version to NPM automatically when the change is a `feat`, a `fix` or a breaking change. Other changes do not cause a release.
+- The new version number is worked out from the commit messages (see Commit messages above).
 - Consuming applications should have ultimate control for when they'd like to adopt a new version.
 
 ### Branch naming conventions
@@ -106,7 +107,7 @@ Every branch created should have a clear purpose, and where applicable, be trace
 | Refactor      | `refactor/<id>-<description>` | Internal code improvements                                   |
 | Test          | `test/<id>-<description>`     | Automated test improvements                                  |
 | Maintenance   | `chore/<id>-<description>`    | Repository and dependency maintenance                        |
-| Release       | Managed by `release-please`   | Automated versioning and publishing                          |
+| Release       | Created automatically         | Versioning and publishing on every push to `main`            |
 
 ### Development and contribution workflow
 
@@ -120,19 +121,17 @@ Releases and versioning depends on the commits applied via Commitizen commit sta
 
 ## Releases
 
-Versions follow [semantic versioning](https://semver.org/). Nobody edits the version by hand. [release-please](https://github.com/googleapis/release-please) reads the commit messages on `main` and does the rest:
+Versions follow [semantic versioning](https://semver.org/). Nobody edits the version by hand. When a change reaches `main` and the tests pass, the pipeline in `.github/workflows/ci.yml` looks at the commit messages since the last release (`scripts/next-version.js`) and:
 
-1. When a `feat`, a `fix` or a breaking change reaches `main`, it opens or updates a release pull request. The pull request has the next version number and the changelog (`CHANGELOG.md`).
-2. The workflow rebuilds the compiled files in `dist/` on that branch, so a tagged release has current styles.
-3. A maintainer reviews and merges the release pull request. That creates the tag and the GitHub release, attaches the built files and publishes the package to npm.
+1. Works out the next version: a breaking change is a major version (a minor version while the version is below 1.0.0), a `feat` is a minor version and a `fix` is a patch version. If there is no `feat`, `fix` or breaking change, nothing is released.
+2. Rebuilds the compiled files in `dist/`, commits them with the new version number and tags the commit, so a tagged install gets current styles.
+3. Creates the GitHub release, with the built files and generated release notes, and publishes the package to npm.
 
 Notes for maintainers:
 
-- The release pull request is opened with the token in the `RELEASE_PLEASE_TOKEN` secret, so the tests run on it. Check they have passed before you merge it.
-- Merging more commits to `main` before you merge the release pull request updates it. Releases can be batched.
-- To force a version, add a commit with a `Release-As: x.y.z` line in the body.
-- `RELEASE_PLEASE_TOKEN` is a fine-grained personal access token with read and write access to contents, pull requests and issues on this repository only. It expires. Renew it before then and update the secret, or releases will stop. Without the secret the workflow falls back to the default token, which only works if the repository setting "Allow GitHub Actions to create and approve pull requests" is on.
-- Pull requests opened with a personal token belong to its owner, who cannot approve their own. Ask another maintainer to review the release pull request if reviews are required.
+- There is no release pull request and no token to look after. The release commit (`chore(release): vX.Y.Z`) is made by the pipeline directly on `main`.
+- To force a version, for example to start at 1.0.0, add a commit with a `Release-As: x.y.z` line in the body. If there is more than one, the most recent wins.
+- If the tests fail on `main`, nothing is released until a later commit passes.
 
 ## Dependencies
 

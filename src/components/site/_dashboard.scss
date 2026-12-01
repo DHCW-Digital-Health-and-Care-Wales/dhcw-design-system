@@ -2,6 +2,7 @@
 @use "../../tokens/typography" as t;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 // Values follow the WIS side menu (SideMenu.razor.css) so the two look and feel the same.
 $nhsw-dashboard-sidebar-width: 322px;
 $nhsw-dashboard-nav-divider: rgba(255, 255, 255, 0.2);
@@ -124,10 +125,10 @@ $nhsw-dashboard-header-height: 67px;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 8px;
+    gap: s.$nhsw-space-8;
     box-sizing: border-box;
     min-height: $nhsw-dashboard-header-height;
-    padding: 12px 20px;
+    padding: s.$nhsw-space-12 s.$nhsw-space-20;
     border-bottom: 1px solid c.$nhswales-link-colour;
     background-color: c.$nhswales-page-background-white;
   }
@@ -137,10 +138,10 @@ $nhsw-dashboard-header-height: 67px;
   &__chip {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: s.$nhsw-space-8;
     box-sizing: border-box;
     min-height: 40px;
-    padding: 4px 12px 4px 4px;
+    padding: s.$nhsw-space-4 s.$nhsw-space-12 s.$nhsw-space-4 s.$nhsw-space-4;
     border: 1px solid c.$nhswales-grey-border-colour;
     border-radius: 4px;
     color: c.$nhswales-primary-text-colour;
@@ -154,7 +155,7 @@ $nhsw-dashboard-header-height: 67px;
     box-sizing: border-box;
     width: 32px;
     height: 32px;
-    padding: 4px;
+    padding: s.$nhsw-space-4;
     border-radius: 4px;
     background-color: c.$nhswales-link-colour;
     color: c.$nhswales-page-background-white;
@@ -167,7 +168,7 @@ $nhsw-dashboard-header-height: 67px;
   }
 
   &__exit {
-    margin-left: 24px;
+    margin-left: s.$nhsw-space-24;
     color: c.$nhswales-link-colour;
     font-size: t.$nhsw-font-size-body-small;
     line-height: t.$nhsw-line-height-body-small;
@@ -175,10 +176,10 @@ $nhsw-dashboard-header-height: 67px;
 
   &__content {
     flex: 1;
-    padding: 24px 20px;
+    padding: s.$nhsw-space-24 s.$nhsw-space-20;
 
     @include b.nhsw-from-tablet {
-      padding: 24px 32px;
+      padding: s.$nhsw-space-24 s.$nhsw-space-32;
     }
   }
 }

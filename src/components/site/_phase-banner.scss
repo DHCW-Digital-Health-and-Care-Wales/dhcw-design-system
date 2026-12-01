@@ -2,6 +2,7 @@
 @use "../../utilities/breakpoints" as b;
 @use "../../foundations/layout" as layout;
 
+@use "../../tokens/spacing" as s;
 $nhsw-colour-phase-banner-tag-border: #004281;
 $nhsw-colour-phase-banner-tag-background: #cce0f1;
 
@@ -9,7 +10,7 @@ $nhsw-colour-phase-banner-tag-background: #cce0f1;
   color: c.$nhswales-primary-text-colour;
 
   &__container {
-    padding: 10px 16px;
+    padding: 10px s.$nhsw-space-16;
     border-bottom: 1px solid c.$nhswales-grey-border-colour;
 
     @include b.nhsw-from-tablet {
@@ -25,7 +26,7 @@ $nhsw-colour-phase-banner-tag-background: #cce0f1;
     @include layout.nhsw-container;
 
     @include b.nhsw-from-tablet {
-      padding-left: 4px;
+      padding-left: s.$nhsw-space-4;
     }
   }
 
@@ -36,7 +37,7 @@ $nhsw-colour-phase-banner-tag-background: #cce0f1;
     @include layout.nhsw-wide-container;
 
     @include b.nhsw-from-tablet {
-      padding-left: 4px;
+      padding-left: s.$nhsw-space-4;
     }
   }
 
@@ -44,7 +45,7 @@ $nhsw-colour-phase-banner-tag-background: #cce0f1;
     display: flex;
     flex-wrap: nowrap;
     align-items: baseline;
-    gap: 4px 20px;
+    gap: s.$nhsw-space-4 s.$nhsw-space-20;
 
     @include b.nhsw-from-tablet {
       flex-wrap: wrap;
@@ -56,7 +57,7 @@ $nhsw-colour-phase-banner-tag-background: #cce0f1;
 
   &__tag {
     display: inline-block;
-    padding: 0 8px;
+    padding: 0 s.$nhsw-space-8;
     border: 1px solid $nhsw-colour-phase-banner-tag-border;
     background-color: $nhsw-colour-phase-banner-tag-background;
     color: $nhsw-colour-phase-banner-tag-border;
@@ -74,7 +75,7 @@ $nhsw-colour-phase-banner-tag-background: #cce0f1;
 
     .nhsw-phase-banner__container {
       margin-right: 0;
-      padding: 8px 0 0;
+      padding: s.$nhsw-space-8 0 0;
       border-bottom: 0;
     }
 
@@ -84,7 +85,7 @@ $nhsw-colour-phase-banner-tag-background: #cce0f1;
     }
 
     .nhsw-phase-banner__tag {
-      padding: 0 8px;
+      padding: 0 s.$nhsw-space-8;
       border-color: $nhsw-colour-phase-banner-tag-border;
       background-color: $nhsw-colour-phase-banner-tag-border;
       color: c.$nhswales-exceptional-text-colour;

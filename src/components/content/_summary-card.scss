@@ -1,8 +1,9 @@
 @use "../../tokens/colours" as c;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-summary-card {
-  margin: 0 0 24px;
+  margin: 0 0 s.$nhsw-space-24;
   border: 1px solid c.$nhswales-grey-border-colour;
 
   &:has(> .nhsw-summary-card__header) {
@@ -15,8 +16,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
-  padding: 16px 24px;
+  gap: s.$nhsw-space-8 s.$nhsw-space-16;
+  padding: s.$nhsw-space-16 s.$nhsw-space-24;
   background-color: c.$nhswales-page-background-white;
 }
 
@@ -26,7 +27,7 @@
 
 .nhsw-summary-card__actions {
   display: flex;
-  gap: 16px;
+  gap: s.$nhsw-space-16;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -41,7 +42,7 @@
 }
 
 .nhsw-summary-card__body {
-  padding: 24px;
+  padding: s.$nhsw-space-24;
 
   .nhsw-summary-list {
     margin-bottom: 0;
@@ -54,7 +55,7 @@
 
 .nhsw-summary-card__subheader {
   margin: 0;
-  padding: 12px 24px;
+  padding: s.$nhsw-space-12 s.$nhsw-space-24;
   background-color: c.$nhswales-page-background-white;
 }
 

@@ -2,6 +2,7 @@
 @use "../../tokens/typography" as t;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-card {
   position: relative;
   background-color: c.$nhswales-page-background-white;
@@ -39,8 +40,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-  padding: 32px;
+  gap: s.$nhsw-space-16;
+  padding: s.$nhsw-space-32;
 
   // The image runs edge to edge across the top; the 32px padding applies to the content
   // below it (the 16px flex gap plus 16px here).
@@ -72,8 +73,8 @@
 
 // Card with a stat: 24px padding and 4px between the number and the link.
 .nhsw-card:not(.nhsw-card--preview):not(.nhsw-card--flat):has(> .nhsw-card__stat) {
-  gap: 4px;
-  padding: 24px;
+  gap: s.$nhsw-space-4;
+  padding: s.$nhsw-space-24;
 
   .nhsw-card__stat {
     margin: 0;
@@ -233,7 +234,7 @@
   }
 
   .nhsw-card__content {
-    padding: 16px;
+    padding: s.$nhsw-space-16;
   }
 
   .nhsw-card__title {
@@ -362,6 +363,6 @@
 
   > .nhsw-card {
     height: calc(100% - 20px);
-    margin-bottom: 20px;
+    margin-bottom: s.$nhsw-space-20;
   }
 }

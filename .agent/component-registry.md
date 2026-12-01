@@ -538,6 +538,15 @@ Supports:
 ## nhsw-kbd
 A keyboard key in a dark outline, such as Enter (macro: `nhswKbd`, `src/components/kbd/`).
 
+## nhsw-section-break
+Space between two sections of content, with an optional thin line. It is an `hr` element, with no macro (documented on the Styles Layout page). Add a size class to set the space above and below.
+
+Supports:
+- nhsw-section-break--m (16px on mobile, 24px from tablet)
+- nhsw-section-break--l (32px on mobile, 40px from tablet)
+- nhsw-section-break--xl (48px on mobile, 56px from tablet)
+- nhsw-section-break--visible (a 1px line below, in `$nhswales-grey-border-colour`)
+
 ## Prototype kit pages
 The prototype kit website in `preview/prototype-kit/` uses the same components, spacing and layouts as the rest of the site. It has no page styles of its own: do not add any. It uses the same footer include as the rest of the site. Every hero has 48px above and below, 24px under its title and 32px under its text. The landing page hero uses `nhsw-site-header__hero--large` (a wider lead paragraph in larger text), which is also available through `nhswHeader` as `hero.large`.
 

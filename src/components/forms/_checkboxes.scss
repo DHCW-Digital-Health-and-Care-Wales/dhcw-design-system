@@ -4,8 +4,9 @@
 @use "../../utilities/hidden-control" as h;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-checkboxes {
-  margin-bottom: 8px;
+  margin-bottom: s.$nhsw-space-8;
 
   &__item {
     display: flex;
@@ -46,7 +47,7 @@
     display: inline-block;
     min-width: 0;
     overflow-wrap: break-word;
-    padding: 8px 16px 0 0;
+    padding: s.$nhsw-space-8 s.$nhsw-space-16 0 0;
     cursor: pointer;
     -ms-user-select: none;
     user-select: none;
@@ -85,7 +86,7 @@
     width: 100%;
     min-width: 0;
     overflow-wrap: break-word;
-    padding: 0 16px 4px 0;
+    padding: 0 s.$nhsw-space-16 s.$nhsw-space-4 0;
     margin: 0;
     color: c.$nhswales-secondary-text-colour;
     font-size: 1.1875rem;
@@ -140,20 +141,20 @@
   &--inline {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 16px;
+    gap: 0 s.$nhsw-space-16;
 
     .nhsw-checkboxes__item {
-      margin-right: 16px;
+      margin-right: s.$nhsw-space-16;
     }
   }
 
   &--small {
-    margin-top: 8px;
+    margin-top: s.$nhsw-space-8;
 
     .nhsw-checkboxes__item {
       min-height: 24px;
-      padding-left: 32px;
-      margin-bottom: 16px;
+      padding-left: s.$nhsw-space-32;
+      margin-bottom: s.$nhsw-space-16;
     }
 
     .nhsw-checkboxes__input {

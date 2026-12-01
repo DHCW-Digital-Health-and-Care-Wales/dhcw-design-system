@@ -1,15 +1,16 @@
 @use "../../tokens/colours" as c;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-pagination {
   border-top: 1px solid c.$nhswales-grey-border-colour;
-  margin-top: 40px;
-  margin-bottom: 40px;
-  padding-top: 8px;
+  margin-top: s.$nhsw-space-40;
+  margin-bottom: s.$nhsw-space-40;
+  padding-top: s.$nhsw-space-8;
 
   @include b.nhsw-from-tablet {
-    margin-top: 48px;
-    margin-bottom: 48px;
+    margin-top: s.$nhsw-space-48;
+    margin-bottom: s.$nhsw-space-48;
   }
 
   &__list {
@@ -151,7 +152,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 45px;
-    padding: 10px 12px;
+    padding: 10px s.$nhsw-space-12;
     box-sizing: border-box;
     color: c.$nhswales-link-colour;
     font-weight: 400;
@@ -201,11 +202,11 @@
   }
 
   .nhsw-pagination__previous .nhsw-pagination__icon {
-    margin-right: 8px;
+    margin-right: s.$nhsw-space-8;
   }
 
   .nhsw-pagination__next .nhsw-pagination__icon {
-    margin-left: 8px;
+    margin-left: s.$nhsw-space-8;
   }
 
   .nhsw-pagination__list {
@@ -215,7 +216,7 @@
     justify-content: flex-start;
     gap: 0;
     list-style: none;
-    margin: 8px 0 0;
+    margin: s.$nhsw-space-8 0 0;
     padding: 0;
     order: 3;
     flex-basis: 100%;
@@ -241,7 +242,7 @@
     justify-content: center;
     min-width: 45px;
     min-height: 45px;
-    padding: 10px 4px;
+    padding: 10px s.$nhsw-space-4;
     box-sizing: border-box;
     color: c.$nhswales-secondary-text-colour;
   }
@@ -250,7 +251,7 @@
     display: block;
     min-width: 45px;
     min-height: 45px;
-    padding: 10px 8px;
+    padding: 10px s.$nhsw-space-8;
     box-sizing: border-box;
     color: c.$nhswales-link-colour;
     font-weight: 400;
@@ -296,7 +297,7 @@ $nhsw-pagination-plain-item: ":not(.nhsw-pagination__item--current):not(.nhsw-pa
   justify-content: center;
   min-width: 45px;
   min-height: 45px;
-  padding: 10px 4px;
+  padding: 10px s.$nhsw-space-4;
   box-sizing: border-box;
   color: c.$nhswales-secondary-text-colour;
   content: "\2026";

@@ -67,3 +67,32 @@ describe('page templates docs wording', () => {
     expect(docs).not.toContain('account information');
   });
 });
+
+function htmlSample(id) {
+  const start = docs.indexOf(`id="${id}" open_url`);
+  const open = '{% capture html_sample %}{% raw %}';
+  const a = docs.indexOf(open, start) + open.length;
+  const b = docs.indexOf('{% endraw %}{% endcapture %}', a);
+  return unescape(docs.slice(a, b));
+}
+
+const allTemplates = [...simple, 'pt-default', 'pt-customised', ...dashboards];
+
+describe('every page template starts with a skip link to the main content', () => {
+  it.each(allTemplates)('%s, in both the HTML and Nunjucks code', (id) => {
+    for (const html of [htmlSample(id), env.renderString(njkSample(id))]) {
+      const first = html.trim().split('\n')[0];
+      expect(first).toContain('class="nhsw-skip-link"');
+      expect(first).toContain('href="#maincontent"');
+      expect(html).toContain('id="maincontent"');
+    }
+  });
+});
+
+describe('the dashboard templates use the same user icon as the dashboard macro', () => {
+  it.each(dashboards)('%s', (id) => {
+    const icon = env.renderString(njkSample(id)).match(/<path d="(M12 3a4\.5[^"]+)"/);
+    expect(icon).not.toBeNull();
+    expect(htmlSample(id)).toContain(icon[1]);
+  });
+});

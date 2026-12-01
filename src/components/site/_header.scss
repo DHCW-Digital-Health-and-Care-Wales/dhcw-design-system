@@ -4,6 +4,7 @@
 @use "../../foundations/layout" as layout;
 @use "../../utilities/focus-ring" as u;
 
+@use "../../tokens/spacing" as s;
 .nhsw-site-header {
   background-color: c.$nhswales-page-background-blue;
   color: c.$nhswales-exceptional-text-colour;
@@ -35,10 +36,10 @@
 
   // Lines the logo up with the left edge of .nhsw-fluid-container content.
   &--fluid {
-    padding: 0 16px;
+    padding: 0 s.$nhsw-space-16;
 
     @include b.nhsw-from-desktop {
-      padding: 0 40px;
+      padding: 0 s.$nhsw-space-40;
     }
   }
 }
@@ -111,7 +112,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 32px;
+  gap: s.$nhsw-space-8 s.$nhsw-space-32;
   margin-left: auto;
 }
 
@@ -119,16 +120,16 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: s.$nhsw-space-8;
 }
 
 .nhsw-site-header__user {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: s.$nhsw-space-8;
   box-sizing: border-box;
   min-height: 40px;
-  padding: 4px 12px 4px 4px;
+  padding: s.$nhsw-space-4 s.$nhsw-space-12 s.$nhsw-space-4 s.$nhsw-space-4;
   border: 1px solid c.$nhswales-grey-border-colour;
   border-radius: 4px;
   color: c.$nhswales-exceptional-text-colour;
@@ -142,7 +143,7 @@
   box-sizing: border-box;
   width: 32px;
   height: 32px;
-  padding: 4px;
+  padding: s.$nhsw-space-4;
   border-radius: 4px;
   background-color: c.$nhswales-page-background-white;
   color: c.$nhswales-page-background-blue;

@@ -2,21 +2,22 @@
 @use "../../tokens/typography" as t;
 @use "../../utilities/breakpoints" as b;
 
+@use "../../tokens/spacing" as s;
 .nhsw-step-list {
   counter-reset: nhsw-step;
-  margin: 40px 0;
+  margin: s.$nhsw-space-40 0;
   padding: 0;
   list-style: none;
 
   &--tight {
-    margin-bottom: 12px;
+    margin-bottom: s.$nhsw-space-12;
   }
 
   &__item {
     position: relative;
     min-height: 32px;
-    margin-bottom: 12px;
-    padding: 4px 0 4px 44px;
+    margin-bottom: s.$nhsw-space-12;
+    padding: s.$nhsw-space-4 0 s.$nhsw-space-4 44px;
     box-sizing: border-box;
     counter-increment: nhsw-step;
     overflow-wrap: break-word;

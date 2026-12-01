@@ -1,12 +1,13 @@
 @use "../../tokens/colours" as c;
 
+@use "../../tokens/spacing" as s;
 .nhsw-code-example {
-  margin-bottom: 24px;
+  margin-bottom: s.$nhsw-space-24;
 
   pre {
     background-color: c.$nhswales-page-background-grey;
     border-left: 4px solid c.$nhswales-grey-border-colour;
-    padding: 16px;
+    padding: s.$nhsw-space-16;
     overflow-x: auto;
     margin: 0;
     white-space: pre;
