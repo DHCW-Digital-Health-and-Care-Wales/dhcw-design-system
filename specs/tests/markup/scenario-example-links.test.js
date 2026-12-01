@@ -47,7 +47,7 @@ describe('every scenario that could not be checked now links to an example page'
     const file = path.join(previewDir, 'examples', example);
     expect(fs.existsSync(file), `${example} is missing`).toBe(true);
     const text = fs.readFileSync(file, 'utf8');
-    expect(text).toMatch(/^---\r?\nlayout: example\r?\ntitle: .+\r?\n---/);
+    expect(text).toMatch(/^---\r?\nlayout: example\r?\ntitle: .+\r?\n(?:[a-z_]+: .+\r?\n)*---/);
   });
 
   it.each(NO_EXAMPLE_YET)('%s (%s): "%s" says there is no example yet, rather than linking to the overflow menu variant', (_id, page, label) => {

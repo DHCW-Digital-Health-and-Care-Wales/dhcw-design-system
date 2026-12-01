@@ -17,6 +17,12 @@ describe('phase banner', () => {
     expect(css).toMatch(/padding:\s*10px 2rem 10px calc\(2rem \+ 4px\)/);
   });
 
+  it('drops the 4px tag inset when the header just before it has no navigation', () => {
+    const header = '\\.nhsw-site-header:not\\(:has\\(\\.nhsw-site-header__nav\\)\\) \\+ \\.nhsw-phase-banner';
+    expect(css).toMatch(new RegExp(`${header} \\.nhsw-phase-banner__container\\s*\\{\\s*padding-left:\\s*2rem`));
+    expect(css).toMatch(new RegExp(`${header} \\.nhsw-phase-banner__container--width,\\s*${header} \\.nhsw-phase-banner__container--wide\\s*\\{\\s*padding-left:\\s*0`));
+  });
+
   it('the tag is 24px tall: 22px line height plus its border', () => {
     const tag = block(css, '\\.nhsw-phase-banner__tag');
     expect(tag).toMatch(/line-height:\s*22px/);

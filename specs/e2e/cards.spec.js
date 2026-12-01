@@ -62,7 +62,7 @@ test.describe('Card code pasted between other content, as on a prototype page', 
       await page.setViewportSize({ width: 900, height: 800 });
       await page.goto(`/examples/${name}`);
       await page.evaluate((html) => {
-        document.querySelector('main .nhsw-fluid-container').innerHTML = `<div class="nhsw-grid-row"><div class="nhsw-grid-column-two-thirds" id="column"><p class="nhsw-body">Before</p>${html}<h2 class="nhsw-h2" id="after">Next steps</h2></div></div>`;
+        document.querySelector('main .nhsw-fluid-container, main .nhsw-width-container').innerHTML = `<div class="nhsw-grid-row"><div class="nhsw-grid-column-two-thirds" id="column"><p class="nhsw-body">Before</p>${html}<h2 class="nhsw-h2" id="after">Next steps</h2></div></div>`;
       }, snippet(name));
       const result = await page.evaluate(() => {
         const bottom = (el) => el.getBoundingClientRect().bottom;
@@ -88,7 +88,7 @@ test.describe('Cards side by side', () => {
     await page.goto('/examples/card-basic.html');
     await page.evaluate(() => {
       const card = (text) => `<div class="nhsw-grid-column-one-half"><div class="nhsw-card"><h3 class="nhsw-card__title">Title</h3><p class="nhsw-card__description">${text}</p></div></div>`;
-      document.querySelector('main .nhsw-fluid-container').innerHTML = `<div class="nhsw-grid-row">${card('Short')}${card('Much longer description. '.repeat(30))}</div>`;
+      document.querySelector('main .nhsw-fluid-container, main .nhsw-width-container').innerHTML = `<div class="nhsw-grid-row">${card('Short')}${card('Much longer description. '.repeat(30))}</div>`;
     });
     const heights = await page.locator('.nhsw-card').evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().height));
     expect(Math.abs(heights[0] - heights[1])).toBeLessThanOrEqual(1);
@@ -115,7 +115,7 @@ test.describe('Short cards', () => {
       await page.setViewportSize({ width: 900, height: 800 });
       await page.goto('/examples/card-basic.html');
       await page.evaluate((html) => {
-        document.querySelector('main .nhsw-fluid-container').innerHTML = `<div class="nhsw-card">${html}</div>`;
+        document.querySelector('main .nhsw-fluid-container, main .nhsw-width-container').innerHTML = `<div class="nhsw-card">${html}</div>`;
       }, content);
       const gaps = await page.locator('.nhsw-card').evaluate((card) => {
         const box = card.getBoundingClientRect();
@@ -138,7 +138,7 @@ test.describe('Short cards', () => {
   test('a flat card is only as tall as its content', async ({ page }) => {
     await page.goto('/examples/card-basic.html');
     await page.evaluate(() => {
-      document.querySelector('main .nhsw-fluid-container').innerHTML = '<div class="nhsw-card nhsw-card--flat"><h3 class="nhsw-card__title">Title</h3></div>';
+      document.querySelector('main .nhsw-fluid-container, main .nhsw-width-container').innerHTML = '<div class="nhsw-card nhsw-card--flat"><h3 class="nhsw-card__title">Title</h3></div>';
     });
     expect((await page.locator('.nhsw-card').boundingBox()).height).toBeLessThan(80);
   });

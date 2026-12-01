@@ -93,20 +93,8 @@ describe('prototype kit pages', () => {
     expect(pages.filter((page) => page.body.includes(text)).map((page) => page.url)).toEqual([]);
   });
 
-  it('links the Service Desk wherever the text tells someone about it', () => {
-    const unlinked = pages.filter((page) => {
-      const text = [...page.body.matchAll(/<(p|li)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((match) => match[2]);
-      return text.some((html) => html.replace(/<a [^>]*>Service Desk<\/a>/g, '').includes('Service Desk'));
-    });
-
-    expect(unlinked.map((page) => page.url)).toEqual([]);
-  });
-
-  it('sends every Service Desk link to the Service Desk email address', () => {
-    const links = pages.flatMap((page) => [...page.body.matchAll(/<a [^>]*href="([^"]*)"[^>]*>Service Desk<\/a>/g)].map((match) => [page.url, match[1]]));
-
-    expect(links.length).toBeGreaterThan(0);
-    expect(links.filter(([, href]) => href !== 'mailto:it.servicedesk@wales.nhs.uk')).toEqual([]);
+  it('publishes no email address or email link for the Service Desk', () => {
+    expect(pages.filter((page) => /servicedesk@/i.test(page.body)).map((page) => page.url)).toEqual([]);
   });
 
   it('only has text in place of a screenshot where one still needs a signed-in account', () => {

@@ -9,7 +9,7 @@
 </head>
 <body>
   <main class="nhsw-main-wrapper" id="maincontent">
-    <div class="nhsw-fluid-container">
+    <div class="{% if page.container == 'width' %}nhsw-width-container{% else %}nhsw-fluid-container{% endif %}">
       {{ content }}
     </div>
   </main>

@@ -99,3 +99,16 @@ $nhsw-colour-phase-banner-tag-background: #cce0f1;
     }
   }
 }
+
+.nhsw-site-header:not(:has(.nhsw-site-header__nav)) + .nhsw-phase-banner {
+  @include b.nhsw-from-tablet {
+    .nhsw-phase-banner__container {
+      padding-left: 2rem;
+    }
+
+    .nhsw-phase-banner__container--width,
+    .nhsw-phase-banner__container--wide {
+      padding-left: 0;
+    }
+  }
+}

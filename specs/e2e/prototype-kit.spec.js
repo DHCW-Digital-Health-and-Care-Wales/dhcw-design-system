@@ -27,11 +27,11 @@ test.describe('Prototype kit navigation', () => {
     await expect(page.locator('.nhsw-side-nav__link--current')).toHaveAttribute('aria-current', 'page');
   });
 
-  test('the Service Desk section links to the Service Desk email address', async ({ page }) => {
+  test('the Service Desk section names the Service Desk without publishing an email address', async ({ page }) => {
     await page.goto(`${KIT}/support.html`);
-    const section = page.locator('#contact-the-service-desk + p a');
-    await expect(section).toHaveText('Service Desk');
-    await expect(section).toHaveAttribute('href', 'mailto:it.servicedesk@wales.nhs.uk');
+    await expect(page.locator('#contact-the-service-desk + p')).toContainText('Contact the Service Desk');
+    await expect(page.locator('#contact-the-service-desk + p a')).toHaveCount(0);
+    await expect(page.locator('a[href*="servicedesk"]')).toHaveCount(0);
   });
 
   for (const journey of [

@@ -25,7 +25,7 @@ function parse(raw) {
   return new JSDOM(`<!doctype html><body>${withoutLiquid}</body>`).window.document;
 }
 
-const holdsCards = (row) => row.querySelector(':scope > * > .nhsw-card') !== null;
+const holdsCards = (row) => [...row.children].filter((column) => column.querySelector(':scope > .nhsw-card')).length > 1;
 
 describe('groups of cards are exposed to assistive technology as a list (matches the NHS.UK card group pattern)', () => {
   it('finds pages that contain cards', () => {
