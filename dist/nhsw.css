@@ -5479,6 +5479,16 @@ body {
   color: #ffffff;
 }
 
+@media (min-width: 40.0625em) {
+  .nhsw-site-header:not(:has(.nhsw-site-header__nav)) + .nhsw-phase-banner .nhsw-phase-banner__container {
+    padding-left: 2rem;
+  }
+  .nhsw-site-header:not(:has(.nhsw-site-header__nav)) + .nhsw-phase-banner .nhsw-phase-banner__container--width,
+  .nhsw-site-header:not(:has(.nhsw-site-header__nav)) + .nhsw-phase-banner .nhsw-phase-banner__container--wide {
+    padding-left: 0;
+  }
+}
+
 .nhsw-dashboard {
   display: flex;
   flex-direction: column;
