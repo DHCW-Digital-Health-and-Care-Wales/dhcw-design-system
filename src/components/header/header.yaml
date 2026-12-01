@@ -32,7 +32,8 @@ params:
     type: object
     required: false
     description: >
-      { items, ariaLabel, classes, attributes } - if set, renders
+      { items, ariaLabel, classes, attributes, toggleMenuText,
+      toggleMenuVisuallyHiddenText } - if set, renders
       nhswSiteNavigation immediately after the header (before hero, if set),
       equivalent to calling nhswSiteNavigation yourself directly afterwards.
   - name: hero
@@ -66,6 +67,18 @@ params:
     type: object
     required: false
     description: Extra HTML attributes.
+  - name: searchLabelText
+    type: string
+    required: false
+    description: "Visually hidden label of the search field. Defaults to Search."
+  - name: searchPlaceholder
+    type: string
+    required: false
+    description: "Placeholder of the search field. Defaults to Search."
+  - name: searchButtonText
+    type: string
+    required: false
+    description: "Accessible name of the search button. Defaults to Search."
 examples:
   - name: default
     data:

@@ -33,6 +33,14 @@ params:
     type: object
     required: false
     description: Extra HTML attributes.
+  - name: descriptionStartText
+    type: string
+    required: false
+    description: "Wording before the countdown. Defaults to 'For your security, you will be logged out in.'"
+  - name: descriptionEndText
+    type: string
+    required: false
+    description: "Wording after the countdown. Defaults to a full stop."
 examples:
   - name: default
     data:

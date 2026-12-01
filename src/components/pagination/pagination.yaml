@@ -13,22 +13,22 @@ params:
     type: object
     required: false
     description: >
-      Numbered variant: { href }. Content variant: { href, title, label }
+      Numbered variant: { href, title }. Content variant: { href, title, label }
       (title defaults to "Previous", label is the page name). Omitted
       entirely if not given, e.g. on the first page.
   - name: next
     type: object
     required: false
     description: >
-      Numbered variant: { href }. Content variant: { href, title, label }
+      Numbered variant: { href, title }. Content variant: { href, title, label }
       (title defaults to "Next", label is the page name). Omitted entirely
       if not given, e.g. on the last page.
   - name: items
     type: array
     required: false
     description: >
-      Numbered variant only. List of either { number, href, current } or
-      { ellipsis: true }.
+      Numbered variant only. List of either { number, href, current, ariaLabel }
+      or { ellipsis: true }. ariaLabel defaults to "Page" and the number.
   - name: ariaLabel
     type: string
     required: false

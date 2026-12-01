@@ -113,6 +113,93 @@ ships separately as `nhsw-date-picker.js` / `.min.js` for the same reason
 (not every app that uses this library needs a date picker). From an npm
 install, both are in `node_modules/dhcw-design-system/dist/`.
 
+#### Single-page apps
+
+Both scripts enhance the page once when they load. If your framework adds or
+removes markup after that, as React does, start and stop them yourself. Pass the
+element you render into:
+
+```js
+useEffect(() => {
+  const root = ref.current;
+  window.NhswBehaviours.initAll(root);
+  window.NhswDatePicker.initAll(root);
+  return () => {
+    window.NhswBehaviours.destroy(root);
+    window.NhswDatePicker.destroy(root);
+  };
+}, []);
+```
+
+- `initAll(element)` enhances that element and everything inside it. Calling it
+  again does not bind anything twice. With no argument it uses the whole page.
+- `destroy(element)` removes the event listeners, timers and observers, and
+  puts back the markup the script changed. With no argument it stops everything.
+- Passing `null` does nothing.
+- Double-click prevention is set up once for the whole page and needs no calls.
+
+Some components add or move elements (the character count, the navigation
+"More" menu and the date picker). Do not let your framework re-render the
+elements inside a component while a script is enhancing it.
+
+#### Welsh and other languages
+
+The scripts write English by default. Replace the text with `data-nhsw-*`
+attributes on the component or on any element around it, such as `<body>`. Set
+`lang="cy"` so plural forms follow Welsh rules. The design system does not supply
+Welsh wording, so have your text translated.
+
+Counted text takes one attribute for each plural form, ending `-zero`, `-one`,
+`-two`, `-few`, `-many` and `-other`. Welsh uses all six. Always supply
+`-other`, which is used when a form is missing. `{count}` is replaced with the
+number.
+
+| Attribute | English default |
+|---|---|
+| `data-nhsw-count-remaining-*` | You have {count} characters remaining |
+| `data-nhsw-count-over-*` | You have {count} characters too many |
+| `data-nhsw-timeout-minutes-*` | {count} minutes |
+| `data-nhsw-timeout-seconds-*` | {count} seconds |
+| `data-nhsw-timeout-minutes-and-seconds` | {minutes} and {seconds} |
+| `data-nhsw-timeout-remaining` | {time} remaining |
+| `data-nhsw-menu-text` | More |
+| `data-nhsw-menu-hidden-text` | Browse |
+
+The menu attributes apply when the script creates the menu. The Nunjucks macros
+write it into the page, so set `toggleMenuText` and
+`toggleMenuVisuallyHiddenText` there instead.
+
+Date picker attributes all start `data-nhsw-date-`:
+
+| Ending | English default |
+|---|---|
+| `open-calendar` | Open calendar for {label} |
+| `choose` | Choose {label} |
+| `label` | date (used when the input has no label) |
+| `placeholder` | DD-MMM-YYYY |
+| `previous-year`, `previous-month`, `next-month`, `next-year` | Previous year, and so on |
+| `today`, `plus-one-week`, `plus-two-weeks`, `plus-four-weeks`, `plus-one-month` | Today, +1 week, and so on |
+| `cancel`, `ok` | Cancel, OK |
+| `month-names` | 12 names separated by commas |
+| `short-month-names` | 12 short names separated by commas |
+| `weekday-names` | 7 names from Monday, separated by commas |
+| `short-weekday-names` | 7 short names from Monday, separated by commas |
+
+`short-month-names` changes the value the input holds and submits, for example
+the month part of `27-Jun-2025`. Make sure your server accepts the new names.
+English short names are still read.
+
+With the Nunjucks macros, pass these through `attributes`:
+
+```njk
+{{ nhswTextarea({
+  id: "details",
+  maxlength: 200,
+  characterCountMessage: welsh.countStart,
+  attributes: { "data-nhsw-count-remaining-other": welsh.remainingOther }
+}) }}
+```
+
 ### 3. Use the Nunjucks macros
 
 Every component has a matching macro under `src/components/<name>/macro.njk`,
@@ -178,6 +265,11 @@ automatically ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
 That workflow needs the repo's **Settings → Pages → Build and deployment →
 Source** set to "GitHub Actions" (a one-time, manual setting — not something
 a workflow file can change).
+
+## Architecture decisions
+
+Significant decisions, and the reasons for them, are recorded in
+[`decisions/`](decisions/README.md).
 
 ## Development
 

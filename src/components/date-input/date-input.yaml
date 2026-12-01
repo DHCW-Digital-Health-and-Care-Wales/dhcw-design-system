@@ -44,6 +44,10 @@ params:
     type: object
     required: false
     description: Extra HTML attributes on the .nhsw-date-input container.
+  - name: labels
+    type: object
+    required: false
+    description: "{ day, month, year } field labels. Default to Day, Month and Year."
 examples:
   - name: default
     data:

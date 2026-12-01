@@ -20,8 +20,8 @@
 <dialog class="nhsw-timeout-modal{% if params.classes %} {{ params.classes }}{% endif %}" open role="dialog" aria-labelledby="{{ id }}-title" aria-describedby="{{ id }}-description"{% for name, value in (params.attributes or {}) %} {{ name }}="{{ value }}"{% endfor %}>
   <h2 class="nhsw-h3 nhsw-timeout-modal__title" id="{{ id }}-title">{{ params.titleText }}</h2>
   <p class="nhsw-body nhsw-timeout-modal__text" id="{{ id }}-description">
-    For your security, you will be logged out in
-    <span aria-hidden="true" data-nhsw-timeout-countdown data-seconds="{{ params.countdownSeconds }}">{{ params.countdownText }}</span>.
+    {{ params.descriptionStartText or "For your security, you will be logged out in" }}
+    <span aria-hidden="true" data-nhsw-timeout-countdown data-seconds="{{ params.countdownSeconds }}">{{ params.countdownText }}</span>{{ "." if params.descriptionEndText == undefined else params.descriptionEndText }}
     <span class="nhsw-visually-hidden" role="status" aria-live="polite" data-nhsw-timeout-live></span>
   </p>
   <button class="nhsw-button nhsw-button--inline" type="button" data-nhsw-timeout-dismiss>{{ params.dismissButtonText or "Stay logged in" }}</button>

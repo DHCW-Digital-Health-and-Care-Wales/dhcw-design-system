@@ -29,7 +29,8 @@
 {%- set describedBy = describedByParts | join(" ") -%}
 {%- set errorFields = params.errorFields or ["day", "month", "year"] -%}
 {%- set values = params.values or {} -%}
-{%- set labels = { day: "Day", month: "Month", year: "Year" } -%}
+{%- set defaultLabels = { day: "Day", month: "Month", year: "Year" } -%}
+{%- set labels = params.labels or {} -%}
 {%- set maxlengths = { day: 2, month: 2, year: 4 } -%}
 {%- set autocompletes = { day: "bday-day", month: "bday-month", year: "bday-year" } -%}
 <div class="nhsw-form-group{% if params.errorMessage %} nhsw-form-group--error{% endif %}">
@@ -45,7 +46,7 @@
 {%- set partId = params.id + "-" + part %}
 {%- set partInvalid = params.errorMessage and (part in errorFields) %}
     <div class="nhsw-date-input__item">
-      <label class="nhsw-label nhsw-date-input__label" for="{{ partId }}">{{ labels[part] }}</label>
+      <label class="nhsw-label nhsw-date-input__label" for="{{ partId }}">{{ labels[part] or defaultLabels[part] }}</label>
       <input id="{{ partId }}" name="{{ namePrefix }}-{{ part }}" class="nhsw-input nhsw-date-input__input nhsw-date-input__input--{{ part }}{% if partInvalid %} nhsw-is-invalid{% endif %}" type="text" inputmode="numeric" maxlength="{{ maxlengths[part] }}" autocomplete="{{ autocompletes[part] }}"{% if values[part] %} value="{{ values[part] }}"{% endif %}{% if partInvalid %} aria-invalid="true"{% endif %}>
     </div>
 {%- endfor %}

@@ -8,8 +8,6 @@ $nhsw-colour-phase-banner-tag-background: #cce0f1;
 .nhsw-phase-banner {
   color: c.$nhswales-primary-text-colour;
 
-  // The line stops short of the right edge and the tag lines up with the
-  // first primary navigation link (2rem container padding plus its 4px inset).
   &__container {
     padding: 10px 16px;
     border-bottom: 1px solid c.$nhswales-grey-border-colour;

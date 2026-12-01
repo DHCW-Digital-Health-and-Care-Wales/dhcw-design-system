@@ -220,6 +220,7 @@ Services must work equally well in Welsh and English. The components don't yet p
 
 - Pass translated text through each macro's `text` / `html` params, including built-in strings such as "Back", "There is a problem" and the visually hidden "Error: " prefix.
 - Set `lang="cy"` on the `<html>` element of Welsh pages, or on Welsh passages within an English page.
+- Pass translated wording to macro params, and to the scripts with the `data-nhsw-*` attributes listed under "Welsh and other languages" in `README.md`. Do not write new hardcoded English into a component or script.
 - Allow for Welsh text often being longer than English. Don't fix widths around English wording.
 - Don't machine-translate clinical or legal content. Use professional translation.
 

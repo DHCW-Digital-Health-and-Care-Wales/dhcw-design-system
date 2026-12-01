@@ -38,10 +38,11 @@ params:
     type: object
     required: false
     description: >
-      { text, href, badgeSrc } renders an open-licence line (e.g. Open
+      { text, href, badgeSrc, startText, endText } renders an open-licence line (e.g. Open
       Government Licence v3.0) below the links, above the copyright, each as
       its own full-width row. the OGL logo is drawn inline as SVG, or badgeSrc points at an image instead.
-      Mutually exclusive with organisation/versionText/navigation.
+      Mutually exclusive with organisation/versionText/navigation. startText
+      and endText replace the wording before and after the licence link.
   - name: containerClasses
     type: string
     required: false

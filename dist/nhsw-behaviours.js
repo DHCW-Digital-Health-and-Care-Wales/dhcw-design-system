@@ -4,10 +4,95 @@
   var COUNT_POLL_MS = 1000;
   var COUNT_IDLE_MS = 500;
 
-  document.querySelectorAll('[data-max-length]').forEach(function (field) {
+  function findAll(scope, selector) {
+    var matches = Array.prototype.slice.call(scope.querySelectorAll(selector));
+    if (scope.nodeType === 1 && scope.matches(selector)) matches.unshift(scope);
+    return matches;
+  }
+
+  function createCleanup() {
+    var tasks = [];
+    return {
+      add: function (task) {
+        tasks.push(task);
+      },
+      listen: function (target, type, handler) {
+        target.addEventListener(type, handler);
+        tasks.push(function () {
+          target.removeEventListener(type, handler);
+        });
+      },
+      attribute: function (element, name) {
+        var original = element.getAttribute(name);
+        tasks.push(function () {
+          if (original === null) {
+            element.removeAttribute(name);
+          } else {
+            element.setAttribute(name, original);
+          }
+        });
+      },
+      className: function (element, name) {
+        var present = element.classList.contains(name);
+        tasks.push(function () {
+          element.classList.toggle(name, present);
+        });
+      },
+      content: function (element) {
+        var nodes = Array.prototype.slice.call(element.childNodes);
+        var values = nodes.map(function (node) {
+          return node.nodeValue;
+        });
+        tasks.push(function () {
+          element.textContent = '';
+          nodes.forEach(function (node, index) {
+            if (values[index] !== null) node.nodeValue = values[index];
+            element.appendChild(node);
+          });
+        });
+      },
+      run: function () {
+        while (tasks.length) tasks.pop()();
+      }
+    };
+  }
+
+  function readText(element, name, fallback) {
+    var holder = element.closest('[' + name + ']');
+    return holder ? holder.getAttribute(name) : fallback;
+  }
+
+  function fill(template, values) {
+    return template.replace(/\{(\w+)\}/g, function (placeholder, key) {
+      return Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : placeholder;
+    });
+  }
+
+  function pluralCategory(element, count) {
+    var holder = element.closest('[lang]');
+    try {
+      return new Intl.PluralRules((holder && holder.getAttribute('lang')) || 'en').select(count);
+    } catch (error) {
+      return 'other';
+    }
+  }
+
+  function pluralText(element, prefix, count, defaults) {
+    var template = readText(element, prefix + '-' + pluralCategory(element, count), null);
+    if (template === null) template = readText(element, prefix + '-other', null);
+    if (template === null) template = count === 1 ? defaults.one : defaults.other;
+    return fill(template, { count: count });
+  }
+
+  function initCharacterCount(field) {
+    var cleanup = createCleanup();
     var maxLength = parseInt(field.getAttribute('data-max-length'), 10);
     var description = document.getElementById(field.getAttribute('data-max-length-target'));
-    if (!description) return;
+    if (!description) return null;
+
+    cleanup.attribute(field, 'maxlength');
+    cleanup.className(description, 'nhsw-visually-hidden');
+    cleanup.content(description);
 
     var screenReaderStatus = document.createElement('div');
     screenReaderStatus.setAttribute('aria-live', 'polite');
@@ -21,6 +106,10 @@
     description.insertAdjacentElement('afterend', visibleStatus);
     description.classList.add('nhsw-visually-hidden');
     field.removeAttribute('maxlength');
+    cleanup.add(function () {
+      screenReaderStatus.remove();
+      visibleStatus.remove();
+    });
 
     var lastInputTimestamp = null;
     var lastInputValue = '';
@@ -29,8 +118,16 @@
     function getCountMessage() {
       var remaining = maxLength - field.value.length;
       var count = Math.abs(remaining);
-      var noun = 'character' + (count === 1 ? '' : 's');
-      return 'You have ' + count + ' ' + noun + (remaining < 0 ? ' too many' : ' remaining');
+      if (remaining < 0) {
+        return pluralText(field, 'data-nhsw-count-over', count, {
+          one: 'You have {count} character too many',
+          other: 'You have {count} characters too many'
+        });
+      }
+      return pluralText(field, 'data-nhsw-count-remaining', count, {
+        one: 'You have {count} character remaining',
+        other: 'You have {count} characters remaining'
+      });
     }
 
     function updateVisibleStatus() {
@@ -52,12 +149,12 @@
       }
     }
 
-    field.addEventListener('input', function () {
+    cleanup.listen(field, 'input', function () {
       updateVisibleStatus();
       lastInputTimestamp = Date.now();
     });
 
-    field.addEventListener('focus', function () {
+    cleanup.listen(field, 'focus', function () {
       clearInterval(valueChecker);
       valueChecker = setInterval(function () {
         if (!lastInputTimestamp || Date.now() - COUNT_IDLE_MS >= lastInputTimestamp) {
@@ -66,11 +163,15 @@
       }, COUNT_POLL_MS);
     });
 
-    field.addEventListener('blur', function () {
+    cleanup.listen(field, 'blur', function () {
       clearInterval(valueChecker);
     });
 
-    window.addEventListener('pageshow', function () {
+    cleanup.add(function () {
+      clearInterval(valueChecker);
+    });
+
+    cleanup.listen(window, 'pageshow', function () {
       if (field.value !== field.textContent) {
         updateVisibleStatus();
         updateScreenReaderStatus();
@@ -79,14 +180,17 @@
 
     updateVisibleStatus();
     updateScreenReaderStatus();
-  });
+    return cleanup;
+  }
 
-  document.querySelectorAll('[data-aria-controls]').forEach(function (input) {
+  function initConditional(input) {
     var target = document.getElementById(input.getAttribute('data-aria-controls'));
-    if (!target) return;
+    if (!target) return null;
+    var cleanup = createCleanup();
     // aria-expanded is deliberately not set here: it isn't a valid ARIA
     // attribute on the checkbox/radio role, and axe-core flags it as a
     // critical violation. aria-controls (a global attribute) is enough.
+    cleanup.attribute(input, 'aria-controls');
     input.setAttribute('aria-controls', input.getAttribute('data-aria-controls'));
 
     var conditionalClass = Array.prototype.find.call(target.classList, function (cls) {
@@ -97,47 +201,71 @@
     function sync() {
       target.classList.toggle(hiddenClass, !input.checked);
     }
+    cleanup.className(target, hiddenClass);
     sync();
 
     if (input.type === 'radio') {
       document.querySelectorAll('input[type="radio"][name="' + input.name + '"]').forEach(function (radio) {
-        radio.addEventListener('change', sync);
+        cleanup.listen(radio, 'change', sync);
       });
     } else {
-      input.addEventListener('change', sync);
+      cleanup.listen(input, 'change', sync);
     }
-  });
+    return cleanup;
+  }
 
-  document.querySelectorAll('[data-checkbox-exclusive]').forEach(function (exclusive) {
+  function uncheck(input) {
+    if (!input.checked) return;
+    input.click();
+    if (input.checked) input.checked = false;
+  }
+
+  function initExclusiveCheckbox(exclusive) {
+    var cleanup = createCleanup();
     var group = document.querySelectorAll('input[name="' + exclusive.name + '"]');
-    exclusive.addEventListener('change', function () {
+    cleanup.listen(exclusive, 'change', function () {
       if (exclusive.checked) {
         group.forEach(function (input) {
-          if (input !== exclusive) input.checked = false;
+          if (input !== exclusive) uncheck(input);
         });
       }
     });
     group.forEach(function (input) {
       if (input === exclusive) return;
-      input.addEventListener('change', function () {
-        if (input.checked) exclusive.checked = false;
+      cleanup.listen(input, 'change', function () {
+        if (input.checked) uncheck(exclusive);
       });
     });
-  });
-
-  function formatRemaining(totalSeconds) {
-    var minutes = Math.floor(totalSeconds / 60);
-    var seconds = totalSeconds % 60;
-    var minutePart = minutes > 0 ? minutes + ' minute' + (minutes === 1 ? '' : 's') : '';
-    var secondPart = seconds + ' second' + (seconds === 1 ? '' : 's');
-    return minutePart ? minutePart + ' and ' + secondPart : secondPart;
+    return cleanup;
   }
 
-  document.querySelectorAll('[data-nhsw-timeout-countdown]').forEach(function (countdown) {
+  function formatRemaining(element, totalSeconds) {
+    var minutes = Math.floor(totalSeconds / 60);
+    var seconds = totalSeconds % 60;
+    var secondPart = pluralText(element, 'data-nhsw-timeout-seconds', seconds, {
+      one: '{count} second',
+      other: '{count} seconds'
+    });
+    if (minutes <= 0) return secondPart;
+    var minutePart = pluralText(element, 'data-nhsw-timeout-minutes', minutes, {
+      one: '{count} minute',
+      other: '{count} minutes'
+    });
+    return fill(readText(element, 'data-nhsw-timeout-minutes-and-seconds', '{minutes} and {seconds}'), {
+      minutes: minutePart,
+      seconds: secondPart
+    });
+  }
+
+  function initTimeoutCountdown(countdown) {
+    var cleanup = createCleanup();
     var modal = countdown.closest('.nhsw-timeout-modal');
     var liveRegion = modal ? modal.querySelector('[data-nhsw-timeout-live]') : null;
     var remaining = parseInt(countdown.getAttribute('data-seconds'), 10);
     var tick = 0;
+
+    cleanup.content(countdown);
+    if (liveRegion) cleanup.content(liveRegion);
 
     var interval = setInterval(function () {
       remaining -= 1;
@@ -146,15 +274,20 @@
         clearInterval(interval);
         return;
       }
-      countdown.textContent = formatRemaining(remaining);
+      countdown.textContent = formatRemaining(countdown, remaining);
       if (liveRegion && tick % 15 === 0) {
-        liveRegion.textContent = formatRemaining(remaining) + ' remaining';
+        liveRegion.textContent = fill(readText(countdown, 'data-nhsw-timeout-remaining', '{time} remaining'), {
+          time: formatRemaining(countdown, remaining)
+        });
       }
     }, 1000);
+    cleanup.add(function () {
+      clearInterval(interval);
+    });
 
     var dismissButton = modal ? modal.querySelector('[data-nhsw-timeout-dismiss]') : null;
     if (dismissButton) {
-      dismissButton.addEventListener('click', function () {
+      cleanup.listen(dismissButton, 'click', function () {
         clearInterval(interval);
         if (typeof modal.close === 'function') {
           modal.close();
@@ -163,31 +296,39 @@
         }
       });
     }
-  });
+    return cleanup;
+  }
 
-  document.querySelectorAll('.nhsw-expander__button').forEach(function (button) {
-    button.addEventListener('click', function () {
+  function initExpander(button) {
+    var cleanup = createCleanup();
+    cleanup.listen(button, 'click', function () {
       var target = document.getElementById(button.getAttribute('aria-controls'));
       if (!target) return;
       var expanded = button.getAttribute('aria-expanded') === 'true';
       button.setAttribute('aria-expanded', String(!expanded));
       target.hidden = expanded;
     });
-  });
+    return cleanup;
+  }
 
-  document.querySelectorAll('.nhsw-file-upload__input').forEach(function (input) {
+  function initFileUpload(input) {
     var container = input.closest('.nhsw-file-upload');
     var status = container && container.querySelector('.nhsw-file-upload__status');
-    if (!container || !status) return;
+    if (!container || !status) return null;
+    var cleanup = createCleanup();
     var emptyText = status.textContent;
+    cleanup.content(status);
+    cleanup.className(status, 'nhsw-file-upload__status--filled');
+    cleanup.className(container, 'nhsw-file-upload--has-file');
 
-    input.addEventListener('change', function () {
+    cleanup.listen(input, 'change', function () {
       var hasFile = input.files && input.files.length > 0;
       status.textContent = hasFile ? input.files[0].name : emptyText;
       status.classList.toggle('nhsw-file-upload__status--filled', hasFile);
       container.classList.toggle('nhsw-file-upload--has-file', hasFile);
     });
-  });
+    return cleanup;
+  }
 
   // Tabs behave as in the NHS.UK frontend: from the tablet breakpoint up they are
   // a tablist (Left/Right arrows switch tab, only the selected tab is a tab
@@ -195,7 +336,8 @@
   // become a list of controls that jump to their section.
   var TABS_MEDIA_QUERY = '(min-width: 40.0625em)';
 
-  document.querySelectorAll('.nhsw-tabs').forEach(function (tabGroup) {
+  function initTabs(tabGroup) {
+    var cleanup = createCleanup();
     // Scoped to direct children so a demo `.nhsw-tabs` nested inside a panel
     // (e.g. on the Tabs component doc page) doesn't get wired up twice.
     var list = tabGroup.querySelector(':scope > .nhsw-tabs__list');
@@ -210,7 +352,10 @@
     var tabListeners = [];
 
     function panelAt(index) {
-      return panelIds[index] ? tabGroup.querySelector('#' + panelIds[index]) : null;
+      if (!panelIds[index]) return null;
+      return Array.prototype.find.call(tabGroup.querySelectorAll('[id]'), function (element) {
+        return element.id === panelIds[index];
+      }) || null;
     }
 
     function selectedIndex() {
@@ -335,43 +480,84 @@
       }
     }
 
+    if (list) {
+      cleanup.attribute(list, 'role');
+      Array.prototype.forEach.call(list.children, function (item) {
+        cleanup.attribute(item, 'role');
+      });
+    }
+    Array.prototype.forEach.call(tabs, function (tab, index) {
+      ['role', 'aria-selected', 'aria-controls', 'tabindex'].forEach(function (name) {
+        cleanup.attribute(tab, name);
+      });
+      cleanup.className(tab, 'nhsw-tabs__tab--selected');
+      var panel = panelAt(index);
+      if (!panel) return;
+      ['role', 'aria-labelledby', 'tabindex'].forEach(function (name) {
+        cleanup.attribute(panel, name);
+      });
+      cleanup.className(panel, 'nhsw-tabs__panel--hidden');
+    });
+    cleanup.add(removeTabListeners);
+
     if (mediaQuery) {
       if (mediaQuery.addEventListener) {
-        mediaQuery.addEventListener('change', checkMode);
+        cleanup.listen(mediaQuery, 'change', checkMode);
       } else if (mediaQuery.addListener) {
         mediaQuery.addListener(checkMode);
+        cleanup.add(function () {
+          mediaQuery.removeListener(checkMode);
+        });
       }
     }
 
     checkMode();
-  });
+    return cleanup;
+  }
 
   // Site navigation: items that do not fit the available width move into a "More"
   // menu, as in the NHS.UK header, so the navigation never disappears on a small
   // screen or at high zoom. The menu button stays hidden while everything fits.
-  document.querySelectorAll('.nhsw-site-header__nav').forEach(function (nav) {
+  function createMenu(nav) {
+    var menu = document.createElement('li');
+    menu.className = 'nhsw-site-header__menu';
+    menu.setAttribute('hidden', '');
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'nhsw-site-header__menu-toggle nhsw-site-header__nav-link';
+    button.setAttribute('aria-expanded', 'false');
+    var label = document.createElement('span');
+    var hidden = document.createElement('span');
+    hidden.className = 'nhsw-visually-hidden';
+    hidden.textContent = readText(nav, 'data-nhsw-menu-hidden-text', 'Browse') + ' ';
+    label.appendChild(hidden);
+    label.appendChild(document.createTextNode(readText(nav, 'data-nhsw-menu-text', 'More')));
+    button.appendChild(label);
+    menu.appendChild(button);
+    return menu;
+  }
+
+  function initSiteNavigation(nav) {
     var list = nav.querySelector('.nhsw-site-header__nav-list');
-    if (!list || nav.classList.contains('nhsw-site-header__nav--no-menu')) return;
+    if (!list || nav.classList.contains('nhsw-site-header__nav--no-menu')) return null;
 
     // A navigation written without the menu item (static HTML) gets one, so every
     // navigation has the "More" menu by default
-    var menu = nav.querySelector('.nhsw-site-header__menu');
-    if (!menu) {
-      menu = document.createElement('li');
-      menu.className = 'nhsw-site-header__menu';
-      menu.setAttribute('hidden', '');
-      menu.innerHTML =
-        '<button type="button" class="nhsw-site-header__menu-toggle nhsw-site-header__nav-link" aria-expanded="false">' +
-        '<span><span class="nhsw-visually-hidden">Browse </span>More</span></button>';
-      list.appendChild(menu);
-    }
-    var toggle = menu.querySelector('.nhsw-site-header__menu-toggle');
-    if (!list || !menu || !toggle) return;
-
+    var existingMenu = nav.querySelector('.nhsw-site-header__menu');
     var items = Array.prototype.filter.call(list.children, function (item) {
-      return item !== menu;
+      return item !== existingMenu;
     });
-    if (!items.length) return;
+    if (!items.length) return null;
+
+    var menu = existingMenu || createMenu(nav);
+    var toggle = menu.querySelector('.nhsw-site-header__menu-toggle');
+    if (!toggle) return null;
+    if (!existingMenu) list.appendChild(menu);
+
+    var cleanup = createCleanup();
+    cleanup.attribute(menu, 'hidden');
+    cleanup.attribute(toggle, 'aria-expanded');
+    cleanup.className(nav, 'nhsw-site-header__nav--enhanced');
 
     var menuList = document.createElement('ul');
     menuList.className = 'nhsw-site-header__menu-list';
@@ -382,6 +568,7 @@
     var menuEnabled = false;
     var menuOpen = false;
     var updateTimer = null;
+    var destroyed = false;
 
     nav.classList.add('nhsw-site-header__nav--enhanced');
 
@@ -461,6 +648,7 @@
     }
 
     function updateNavigation() {
+      if (destroyed) return;
       resetNavigation();
 
       var overflowing = items.filter(function (item, index) {
@@ -494,21 +682,36 @@
       }
     }
 
-    window.addEventListener('resize', updateSoon);
+    cleanup.listen(window, 'resize', updateSoon);
     // Text-only zoom and web fonts change the width of the items, not the list
+    var observer = null;
     if (typeof ResizeObserver === 'function') {
-      new ResizeObserver(updateSoon).observe(list);
+      observer = new ResizeObserver(updateSoon);
+      observer.observe(list);
     }
-    window.addEventListener('load', updateNavigation);
+    cleanup.listen(window, 'load', updateNavigation);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(updateNavigation);
     }
-    window.addEventListener('pageshow', function (event) {
+    cleanup.listen(window, 'pageshow', function (event) {
       if (menuOpen && event.persisted) closeMenu();
     });
 
+    cleanup.add(function () {
+      destroyed = true;
+      if (observer) observer.disconnect();
+      if (updateTimer && window.cancelAnimationFrame) window.cancelAnimationFrame(updateTimer);
+      disableMenu();
+      items.forEach(function (item) {
+        if (item.parentNode === menuList) list.insertBefore(item, menu);
+      });
+      menuList.remove();
+      if (!existingMenu) menu.remove();
+    });
+
     updateNavigation();
-  });
+    return cleanup;
+  }
 
   // Error summary, as in the NHS.UK frontend. A summary marked data-module="nhsw-error-summary"
   // takes focus when the page loads with errors, so keyboard and screen reader users are told
@@ -531,16 +734,18 @@
     return (id && document.querySelector('label[for="' + id + '"]')) || input.closest('label');
   }
 
-  document.querySelectorAll('.nhsw-error-summary').forEach(function (summary) {
+  function initErrorSummary(summary) {
+    var cleanup = createCleanup();
     if (
       summary.getAttribute('data-module') === 'nhsw-error-summary' &&
       summary.getAttribute('data-disable-auto-focus') !== 'true'
     ) {
+      cleanup.attribute(summary, 'tabindex');
       if (!summary.hasAttribute('tabindex')) summary.setAttribute('tabindex', '-1');
       summary.focus();
     }
 
-    summary.addEventListener('click', function (event) {
+    cleanup.listen(summary, 'click', function (event) {
       var link = event.target instanceof Element ? event.target.closest('a') : null;
       if (!link || !summary.contains(link) || !link.hash) return;
       var input = document.getElementById(link.hash.replace('#', ''));
@@ -550,7 +755,8 @@
       input.focus({ preventScroll: true });
       event.preventDefault();
     });
-  });
+    return cleanup;
+  }
 
   // Prevent double clicks, as in the NHS.UK frontend. A button or button-styled link marked
   // data-prevent-double-click="true" ignores any further click for a second after one gets through,
@@ -558,7 +764,7 @@
   var DOUBLE_CLICK_MS = 1000;
   var recentlyClicked = new WeakSet();
 
-  document.addEventListener('click', function (event) {
+  function preventDoubleClick(event) {
     var button = event.target instanceof Element ? event.target.closest('[data-prevent-double-click="true"]') : null;
     if (!button) return;
     if (recentlyClicked.has(button)) {
@@ -569,5 +775,53 @@
     setTimeout(function () {
       recentlyClicked.delete(button);
     }, DOUBLE_CLICK_MS);
-  });
+  }
+
+  var BEHAVIOURS = [
+    { selector: '[data-max-length]', init: initCharacterCount },
+    { selector: '[data-aria-controls]', init: initConditional },
+    { selector: '[data-checkbox-exclusive]', init: initExclusiveCheckbox },
+    { selector: '[data-nhsw-timeout-countdown]', init: initTimeoutCountdown },
+    { selector: '.nhsw-expander__button', init: initExpander },
+    { selector: '.nhsw-file-upload__input', init: initFileUpload },
+    { selector: '.nhsw-tabs', init: initTabs },
+    { selector: '.nhsw-site-header__nav', init: initSiteNavigation },
+    { selector: '.nhsw-error-summary', init: initErrorSummary }
+  ];
+
+  var active = new Map();
+
+  function initAll(scope) {
+    if (scope === null) return;
+    var root = scope || document;
+    BEHAVIOURS.forEach(function (behaviour) {
+      findAll(root, behaviour.selector).forEach(function (element) {
+        var started = active.get(element) || new Map();
+        if (started.has(behaviour)) return;
+        var cleanup = behaviour.init(element);
+        if (!cleanup) return;
+        started.set(behaviour, cleanup);
+        active.set(element, started);
+      });
+    });
+  }
+
+  function destroy(scope) {
+    if (scope === null) return;
+    active.forEach(function (started, element) {
+      if (scope && scope !== document && !scope.contains(element)) return;
+      started.forEach(function (cleanup) {
+        cleanup.run();
+      });
+      active.delete(element);
+    });
+  }
+
+  var api = { initAll: initAll, destroy: destroy };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (typeof document === 'undefined') return;
+
+  window.NhswBehaviours = api;
+  initAll();
+  document.addEventListener('click', preventDoubleClick);
 }());

@@ -25,6 +25,10 @@ params:
     type: object
     required: false
     description: Extra HTML attributes.
+  - name: ariaLabel
+    type: string
+    required: false
+    description: "Accessible name of the breadcrumb navigation. Defaults to breadcrumb."
 examples:
   - name: default
     data:

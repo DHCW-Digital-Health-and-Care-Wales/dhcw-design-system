@@ -54,16 +54,16 @@
 {%- endif %}
 {%- if search %}
       <form class="nhsw-site-header__search" role="search" onsubmit="return false;">
-        <label class="nhsw-visually-hidden" for="{{ searchInputId }}">Search</label>
-        <input id="{{ searchInputId }}" class="nhsw-site-header__search-input" type="search" placeholder="Search">
-        <button class="nhsw-site-header__search-button" type="submit" aria-label="Search"></button>
+        <label class="nhsw-visually-hidden" for="{{ searchInputId }}">{{ params.searchLabelText or "Search" }}</label>
+        <input id="{{ searchInputId }}" class="nhsw-site-header__search-input" type="search" placeholder="{{ params.searchPlaceholder or 'Search' }}">
+        <button class="nhsw-site-header__search-button" type="submit" aria-label="{{ params.searchButtonText or 'Search' }}"></button>
       </form>
 {%- endif %}
     </div>
   </div>
 </header>
 {%- if params.nav %}
-{{ nhswSiteNavigation({ items: params.nav.items, ariaLabel: params.nav.ariaLabel, classes: params.nav.classes, attributes: params.nav.attributes }) }}
+{{ nhswSiteNavigation({ items: params.nav.items, ariaLabel: params.nav.ariaLabel, classes: params.nav.classes, attributes: params.nav.attributes, toggleMenuText: params.nav.toggleMenuText, toggleMenuVisuallyHiddenText: params.nav.toggleMenuVisuallyHiddenText }) }}
 {%- endif %}
 {%- if params.hero %}
 <div class="nhsw-site-header__hero-band">
