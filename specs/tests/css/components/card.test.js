@@ -146,3 +146,16 @@ describe('last paragraph in a card', () => {
     expect(block(css, '\\.nhsw-card > \\.nhsw-body:last-child')).toMatch(/margin-bottom:\s*0/);
   });
 });
+
+describe('secondary card', () => {
+  const css = compileProbe(`@use "components/cards/card";`);
+  const selector = '\\.nhsw-card\\.nhsw-card--secondary:not\\(\\.nhsw-card--preview\\):not\\(\\.nhsw-card--flat\\)';
+  const secondary = block(css, selector);
+
+  it('is transparent with only a bottom border and shadow as a divider, and only 16px of padding, at the bottom', () => {
+    expect(secondary).toMatch(/background-color:\s*transparent/);
+    expect(secondary).toMatch(/border-width:\s*0 0 1px/);
+    expect(secondary).toMatch(/box-shadow:\s*0 4px 0 #d8dde0/);
+    expect(secondary).toMatch(/padding:\s*0 0 16px/);
+  });
+});

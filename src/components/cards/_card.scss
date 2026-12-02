@@ -300,6 +300,13 @@
   }
 }
 
+.nhsw-card.nhsw-card--secondary:not(.nhsw-card--preview):not(.nhsw-card--flat) {
+  background-color: transparent;
+  border-width: 0 0 1px;
+  padding: 0 0 s.$nhsw-space-16;
+  box-shadow: 0 4px 0 c.$nhswales-grey-border-colour;
+}
+
 .nhsw-card--flat {
   background-color: transparent;
   border: none;

@@ -85,6 +85,10 @@ $nhsw-example-component-width: max(66.6667%, 640px);
     min-height: 220px;
   }
 
+  &__body > .nhsw-card.nhsw-card--secondary:not(.nhsw-card--top-task):has(> .nhsw-card__title .nhsw-card__title-link) {
+    min-height: 0;
+  }
+
   &__body > .nhsw-card:has(> .nhsw-card__stat) {
     width: fit-content;
     min-width: 170px;

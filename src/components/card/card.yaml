@@ -80,7 +80,8 @@ params:
     required: false
     description: >
       Extra classes, e.g. nhsw-card--chevron (only meaningful on clickable
-      cards, i.e. when titleHref is set).
+      cards, i.e. when titleHref is set), or nhsw-card--secondary for a
+      grey card with less visual impact.
   - name: attributes
     type: object
     required: false
@@ -91,6 +92,12 @@ examples:
       stat: "10"
       title: "Jobs"
       titleHref: "/destination"
+  - name: secondary
+    data:
+      title: "Manage appointments"
+      titleHref: "/appointments"
+      description: "View, change or cancel your upcoming appointments."
+      classes: "nhsw-card--secondary"
   - name: basic-clickable
     data:
       title: "Manage appointments"

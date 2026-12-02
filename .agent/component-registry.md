@@ -421,6 +421,7 @@ Supports:
 - nhsw-card__stat
 - nhsw-card--flat (no border/shadow/padding)
 - nhsw-card--preview (full-width preview image at the top, then a link title and description; the title link covers the whole card). Uses nhsw-card__preview, nhsw-card__preview-image and nhsw-card__content.
+- nhsw-card--secondary (grey background, no border or shadow; for less important content or actions)
 - nhsw-card--chevron (adds a trailing chevron; clickable cards only)
 
 Requires:

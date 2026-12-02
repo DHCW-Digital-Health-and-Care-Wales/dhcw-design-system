@@ -274,6 +274,28 @@ tabs:
   </section>
 
   <section class="preview-section">
+    <h4 class="nhsw-h4">Secondary card</h4>
+
+    {% capture example_body %}
+      <div class="nhsw-card nhsw-card--secondary">
+        <h3 class="nhsw-card__title"><a class="nhsw-card__title-link" href="#">Manage appointments</a></h3>
+        <p class="nhsw-card__description">View, change or cancel your upcoming appointments.</p>
+      </div>
+    {% endcapture %}
+    {% include example-preview.html id="card-secondary" open_url="/examples/card-secondary.html" body=example_body %}
+
+    {% capture html_sample %}{% raw %}&lt;div class="nhsw-card nhsw-card--secondary"&gt;
+  &lt;h3 class="nhsw-card__title"&gt;&lt;a class="nhsw-card__title-link" href="/appointments"&gt;Manage appointments&lt;/a&gt;&lt;/h3&gt;
+  &lt;p class="nhsw-card__description"&gt;View, change or cancel your upcoming appointments.&lt;/p&gt;
+&lt;/div&gt;{% endraw %}{% endcapture %}
+    {% capture njk_sample %}{% raw %}{{ nhswCard({ title: "Manage appointments", titleHref: "/appointments", description: "View, change or cancel your upcoming appointments.", classes: "nhsw-card--secondary" }) }}{% endraw %}{% endcapture %}
+    {% include code-viewer.html id="card-secondary" html=html_sample njk=njk_sample toggleable=true %}
+
+    <p class="nhsw-body">The secondary card has less visual impact than the primary cards.</p>
+    <p class="nhsw-body">When used with other cards, use the secondary card to group less important content or actions.</p>
+  </section>
+
+  <section class="preview-section">
     <h4 class="nhsw-h4">Card with an image</h4>
 
     {% capture example_body %}
