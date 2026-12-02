@@ -25,17 +25,17 @@ create:
   items:
     - title: 1. Create the prototype
       url: /prototype-kit/create-a-new-prototype/create-the-prototype.html
-    - title: 2. Get it onto your computer
+    - title: 2. Get the prototype onto your computer
       url: /prototype-kit/create-a-new-prototype/get-it-onto-your-computer.html
-    - title: 3. Open and run it
+    - title: 3. Open and run the prototype
       url: /prototype-kit/create-a-new-prototype/open-and-run-the-prototype.html
     - title: 4. Make your first change
       url: /prototype-kit/create-a-new-prototype/make-your-first-change.html
     - title: 5. Build the prototype
       url: /prototype-kit/create-a-new-prototype/build-the-prototype.html
-    - title: 6. Save your work
+    - title: 6. Save the prototype to GitHub
       url: /prototype-kit/create-a-new-prototype/save-the-prototype-to-github.html
-    - title: 7. Publish and share
+    - title: 7. Publish and share the prototype
       url: /prototype-kit/create-a-new-prototype/publish-and-share.html
 existing:
   heading: Work on an existing prototype
@@ -50,7 +50,7 @@ existing:
       url: /prototype-kit/work-on-an-existing-prototype/make-your-first-change.html
     - title: 5. Work on the prototype
       url: /prototype-kit/work-on-an-existing-prototype/work-on-the-prototype.html
-    - title: 6. Save your changes to GitHub
+    - title: 6. Save the prototype to GitHub
       url: /prototype-kit/work-on-an-existing-prototype/save-your-changes-to-github.html
 support:
   heading: Get help

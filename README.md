@@ -165,6 +165,9 @@ number.
 | `data-nhsw-timeout-remaining` | {time} remaining |
 | `data-nhsw-menu-text` | More |
 | `data-nhsw-menu-hidden-text` | Browse |
+| `data-nhsw-copy-done` | Copied! (the Copy code button, after copying) |
+| `data-nhsw-copy-done-status` | Code copied (said to screen readers) |
+| `data-nhsw-copy-failed` | Could not copy. The code is selected, so you can copy it yourself. |
 
 The menu attributes apply when the script creates the menu. The Nunjucks macros
 write it into the page, so set `toggleMenuText` and

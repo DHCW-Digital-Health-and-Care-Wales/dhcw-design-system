@@ -13,7 +13,7 @@ test.describe('Prototype kit navigation', () => {
   test('a step highlights its section and its place in the side navigation', async ({ page }) => {
     await page.goto(`${KIT}/create-a-new-prototype/open-and-run-the-prototype.html`);
     await expect(page.locator('.nhsw-site-header__nav-link--current')).toHaveText('Guides');
-    await expect(page.locator('.nhsw-side-nav__link--current')).toHaveText('3. Open and run it');
+    await expect(page.locator('.nhsw-side-nav__link--current')).toHaveText('3. Open and run the prototype');
     await expect(page.locator('.nhsw-side-nav__link--current')).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.nhsw-step-list__item')).toHaveCount(6);
   });

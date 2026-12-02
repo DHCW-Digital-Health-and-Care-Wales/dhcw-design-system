@@ -47,39 +47,36 @@ next_step:
 
 <p class="nhsw-body">To link to another page, add a link to your page. The address is the file name without <code class="nhsw-code nhsw-code--highlight">.html</code>. For example, this links to <code class="nhsw-code nhsw-code--highlight">start.html</code>:</p>
 
-<div class="nhsw-code-example">
-<pre tabindex="0"><code>&lt;a class="nhsw-link" href="/start"&gt;Continue&lt;/a&gt;</code></pre>
-</div>
+{% capture snippet %}{% raw %}<span class="nhsw-code-token--tag">&lt;a</span> <span class="nhsw-code-token--attr">class</span>=<span class="nhsw-code-token--value">"nhsw-link"</span> <span class="nhsw-code-token--attr">href</span>=<span class="nhsw-code-token--value">"/start"</span><span class="nhsw-code-token--tag">&gt;</span>Continue<span class="nhsw-code-token--tag">&lt;/a</span><span class="nhsw-code-token--tag">&gt;</span>{% endraw %}{% endcapture %}
+{% include code-example.html code=snippet variant="boxed" %}
 
 <p class="nhsw-body">To send people to different pages depending on their answer, you need a form and a small amount of JavaScript. This example asks how to contact someone.</p>
 
 <p class="nhsw-body">Add the form to a page:</p>
 
-<div class="nhsw-code-example">
-<pre tabindex="0"><code>{% raw %}&lt;form method="post" action="/contact"&gt;
-  {{ nhswRadios({
-    name: "contact",
-    fieldset: { legend: { text: "How should we contact you?" } },
-    items: [
-      { value: "email", text: "Email" },
-      { value: "phone", text: "Phone" }
+{% capture snippet %}{% raw %}<span class="nhsw-code-token--tag">&lt;form</span> <span class="nhsw-code-token--attr">method</span>=<span class="nhsw-code-token--value">"post"</span> <span class="nhsw-code-token--attr">action</span>=<span class="nhsw-code-token--value">"/contact"</span><span class="nhsw-code-token--tag">&gt;</span>
+  <span class="nhsw-code-token--tag">{{</span> <span class="nhsw-code-token--function">nhswRadios</span>({
+    <span class="nhsw-code-token--attr">name</span>: <span class="nhsw-code-token--value">"contact"</span>,
+    <span class="nhsw-code-token--attr">fieldset</span>: { <span class="nhsw-code-token--attr">legend</span>: { <span class="nhsw-code-token--attr">text</span>: <span class="nhsw-code-token--value">"How should we contact you?"</span> } },
+    <span class="nhsw-code-token--attr">items</span>: [
+      { <span class="nhsw-code-token--attr">value</span>: <span class="nhsw-code-token--value">"email"</span>, <span class="nhsw-code-token--attr">text</span>: <span class="nhsw-code-token--value">"Email"</span> },
+      { <span class="nhsw-code-token--attr">value</span>: <span class="nhsw-code-token--value">"phone"</span>, <span class="nhsw-code-token--attr">text</span>: <span class="nhsw-code-token--value">"Phone"</span> }
     ]
-  }) }}
-  {{ nhswButton({ text: "Continue", type: "submit", classes: "nhsw-button--primary" }) }}
-&lt;/form&gt;{% endraw %}</code></pre>
-</div>
+  }) <span class="nhsw-code-token--tag">}}</span>
+  <span class="nhsw-code-token--tag">{{</span> <span class="nhsw-code-token--function">nhswButton</span>({ <span class="nhsw-code-token--attr">text</span>: <span class="nhsw-code-token--value">"Continue"</span>, <span class="nhsw-code-token--attr">type</span>: <span class="nhsw-code-token--value">"submit"</span>, <span class="nhsw-code-token--attr">classes</span>: <span class="nhsw-code-token--value">"nhsw-button--primary"</span> }) <span class="nhsw-code-token--tag">}}</span>
+<span class="nhsw-code-token--tag">&lt;/form</span><span class="nhsw-code-token--tag">&gt;</span>{% endraw %}{% endcapture %}
+{% include code-example.html code=snippet variant="boxed" %}
 
 <p class="nhsw-body">Then open <code class="nhsw-code nhsw-code--highlight">routes.js</code> in the <b>app</b> folder. Add this above the line <code class="nhsw-code nhsw-code--highlight">export default router</code>:</p>
 
-<div class="nhsw-code-example">
-<pre tabindex="0"><code>router.post('/contact', (request, response) =&gt; {
-  if (request.session.data.contact === 'email') {
-    response.redirect('/email')
-    return
+{% capture snippet %}{% raw %}router.post(<span class="nhsw-code-token--value">'/contact'</span>, (request, response) =&gt; {
+  <span class="nhsw-code-token--keyword">if</span> (request.session.data.contact === <span class="nhsw-code-token--value">'email'</span>) {
+    response.redirect(<span class="nhsw-code-token--value">'/email'</span>)
+    <span class="nhsw-code-token--keyword">return</span>
   }
 
-  response.redirect('/phone')
-})</code></pre>
-</div>
+  response.redirect(<span class="nhsw-code-token--value">'/phone'</span>)
+}){% endraw %}{% endcapture %}
+{% include code-example.html code=snippet variant="boxed" %}
 
 <p class="nhsw-body">Create <code class="nhsw-code nhsw-code--highlight">email.html</code> and <code class="nhsw-code nhsw-code--highlight">phone.html</code> in the <b>views</b> folder. If someone selects <b>Email</b>, they go to the email page. Otherwise they go to the phone page.</p>

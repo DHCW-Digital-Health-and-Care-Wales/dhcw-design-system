@@ -777,6 +777,103 @@
     }, DOUBLE_CLICK_MS);
   }
 
+  var COPIED_MS = 2000;
+
+  function selectText(node) {
+    var selection = window.getSelection && window.getSelection();
+    if (!selection || !document.createRange) return;
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  function copyBySelection(text, returnFocusTo) {
+    var field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.top = '0';
+    field.style.left = '-9999px';
+    document.body.appendChild(field);
+    field.select();
+    var copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch (error) {
+      copied = false;
+    }
+    document.body.removeChild(field);
+    if (returnFocusTo) returnFocusTo.focus();
+    return copied;
+  }
+
+  function copyText(text, returnFocusTo) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(
+        function () {
+          return true;
+        },
+        function () {
+          return copyBySelection(text, returnFocusTo);
+        }
+      );
+    }
+    return Promise.resolve(copyBySelection(text, returnFocusTo));
+  }
+
+  function initCopyCode(button) {
+    var container = button.closest('.nhsw-code-example');
+    var code = container && container.querySelector('code');
+    if (!code) return null;
+
+    var status = container.querySelector('[data-nhsw-copy-status]');
+    var cleanup = createCleanup();
+    var timer = null;
+    var destroyed = false;
+
+    cleanup.attribute(button, 'hidden');
+    cleanup.content(button);
+    if (status) cleanup.content(status);
+    button.removeAttribute('hidden');
+    var label = button.textContent;
+
+    function announce(message) {
+      if (status) status.textContent = message;
+    }
+
+    function show(buttonText, message) {
+      clearTimeout(timer);
+      button.textContent = buttonText;
+      announce(message);
+      timer = setTimeout(function () {
+        button.textContent = label;
+        announce('');
+      }, COPIED_MS);
+    }
+
+    cleanup.listen(button, 'click', function () {
+      copyText(code.textContent, button).then(function (copied) {
+        if (destroyed) return;
+        if (copied) {
+          show(
+            readText(button, 'data-nhsw-copy-done', 'Copied!'),
+            readText(button, 'data-nhsw-copy-done-status', 'Code copied')
+          );
+        } else {
+          selectText(code);
+          show(label, readText(button, 'data-nhsw-copy-failed', 'Could not copy. The code is selected, so you can copy it yourself.'));
+        }
+      });
+    });
+
+    cleanup.add(function () {
+      destroyed = true;
+      clearTimeout(timer);
+    });
+    return cleanup;
+  }
+
   var BEHAVIOURS = [
     { selector: '[data-max-length]', init: initCharacterCount },
     { selector: '[data-aria-controls]', init: initConditional },
@@ -786,7 +883,8 @@
     { selector: '.nhsw-file-upload__input', init: initFileUpload },
     { selector: '.nhsw-tabs', init: initTabs },
     { selector: '.nhsw-site-header__nav', init: initSiteNavigation },
-    { selector: '.nhsw-error-summary', init: initErrorSummary }
+    { selector: '.nhsw-error-summary', init: initErrorSummary },
+    { selector: '[data-nhsw-copy-code]', init: initCopyCode }
   ];
 
   var active = new Map();

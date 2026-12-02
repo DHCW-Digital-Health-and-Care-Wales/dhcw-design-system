@@ -23,8 +23,9 @@ it('compiles src/index.scss without errors and produces non-empty CSS', () => {
  * honest as new components/modifiers are added or renamed.
  */
 // Not CSS classes — referenced in prose as asset and script filenames
-// (assets/nhsw-logo.svg, assets/nhsw-logo-dark.svg, dist/nhsw-behaviours.js).
-const NOT_CLASSES = new Set(['nhsw-logo', 'nhsw-logo-dark', 'nhsw-behaviours']);
+// (assets/nhsw-logo.svg, assets/nhsw-logo-dark.svg, dist/nhsw-behaviours.js), and as the
+// data attributes that the Copy code button and its live region use.
+const NOT_CLASSES = new Set(['nhsw-logo', 'nhsw-logo-dark', 'nhsw-behaviours', 'nhsw-copy-code', 'nhsw-copy-status']);
 
 const SCSS_VARIABLE = /\$nhsw(?:ales)?-[a-z0-9-]+/g;
 

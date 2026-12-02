@@ -106,6 +106,56 @@ breadcrumb_parent_url: /styles.html
   <li>Line height: 24px</li>
 </ul>
 
+<h3 class="nhsw-h3" id="headings-with-captions">Headings with captions</h3>
+<p class="nhsw-body">Use a caption above a heading to give users more context, such as the part of a service or the step of a form that the heading belongs to.</p>
+
+<h4 class="nhsw-h4">When to use a caption</h4>
+<p class="nhsw-body">Use a caption to:</p>
+<ul class="nhsw-body">
+  <li>show which section, step or service a page or heading belongs to</li>
+  <li>add short context that helps users know where they are</li>
+</ul>
+<p class="nhsw-body">Do not use a caption instead of a heading, or to hold information that users need to understand the page. A caption is read as separate text before the heading.</p>
+
+<h4 class="nhsw-h4">How to use a caption</h4>
+<p class="nhsw-body">Put a <code class="nhsw-code">span</code> with a caption class directly before the heading it belongs to. Match the size of the caption to the heading:</p>
+<ul class="nhsw-body">
+  <li><code class="nhsw-code">nhsw-caption-xl</code> above an <code class="nhsw-code">nhsw-h1</code> heading</li>
+  <li><code class="nhsw-code">nhsw-caption-l</code> above an <code class="nhsw-code">nhsw-h2</code> heading</li>
+  <li><code class="nhsw-code">nhsw-caption-m</code> above an <code class="nhsw-code">nhsw-h3</code> heading</li>
+</ul>
+<p class="nhsw-body">Captions use the secondary text colour and regular weight, with 8px of space below. Keep them short.</p>
+<p class="nhsw-body">Learn more about <a class="nhsw-link" href="https://service-manual.nhs.uk/design-system/styles/typography">headings with captions in the NHS Digital Service Manual</a>.</p>
+
+{% capture example_body %}
+<iframe class="nhsw-example-preview__frame" src="{{ '/examples/typography-captions.html' | relative_url }}" title="Headings with captions example" loading="lazy"></iframe>
+{% endcapture %}
+{% include example-preview.html id="typography-captions" open_url="/examples/typography-captions.html" body=example_body %}
+
+{% capture html_sample %}{% raw %}&lt;span class="nhsw-caption-xl"&gt;Appointment booking&lt;/span&gt;
+&lt;h1 class="nhsw-h1"&gt;Choose a date&lt;/h1&gt;
+&lt;p class="nhsw-body"&gt;Select a date for your appointment.&lt;/p&gt;
+
+&lt;span class="nhsw-caption-l"&gt;Prescriptions&lt;/span&gt;
+&lt;h2 class="nhsw-h2"&gt;Repeat medicines&lt;/h2&gt;
+&lt;p class="nhsw-body"&gt;Order the medicines you take regularly.&lt;/p&gt;
+
+&lt;span class="nhsw-caption-m"&gt;Section 3 of 5&lt;/span&gt;
+&lt;h3 class="nhsw-h3"&gt;Contact details&lt;/h3&gt;
+&lt;p class="nhsw-body"&gt;Tell us how you would like to be contacted.&lt;/p&gt;{% endraw %}{% endcapture %}
+{% capture njk_sample %}{% raw %}&lt;span class="nhsw-caption-xl"&gt;Appointment booking&lt;/span&gt;
+&lt;h1 class="nhsw-h1"&gt;Choose a date&lt;/h1&gt;
+&lt;p class="nhsw-body"&gt;Select a date for your appointment.&lt;/p&gt;
+
+&lt;span class="nhsw-caption-l"&gt;Prescriptions&lt;/span&gt;
+&lt;h2 class="nhsw-h2"&gt;Repeat medicines&lt;/h2&gt;
+&lt;p class="nhsw-body"&gt;Order the medicines you take regularly.&lt;/p&gt;
+
+&lt;span class="nhsw-caption-m"&gt;Section 3 of 5&lt;/span&gt;
+&lt;h3 class="nhsw-h3"&gt;Contact details&lt;/h3&gt;
+&lt;p class="nhsw-body"&gt;Tell us how you would like to be contacted.&lt;/p&gt;{% endraw %}{% endcapture %}
+{% include code-viewer.html id="typography-captions" html=html_sample njk=njk_sample toggleable=true %}
+
 <h2 class="nhsw-h2">Body text</h2>
 <h3 class="nhsw-h3">Desktop and tablet</h3>
 <h4 class="nhsw-h4">Body</h4>

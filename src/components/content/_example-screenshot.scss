@@ -1,6 +1,7 @@
 @use "../../tokens/colours" as c;
 
 @use "../../tokens/spacing" as s;
+@use "../../utilities/breakpoints" as b;
 .nhsw-example-screenshot {
   margin: 0 0 s.$nhsw-space-24;
   text-align: left;
@@ -19,4 +20,19 @@
 
 .nhsw-example-screenshot + .nhsw-example-screenshot {
   margin-top: s.$nhsw-space-16;
+}
+
+.nhsw-example-screenshot--boxed {
+  padding: s.$nhsw-space-16;
+  background-color: c.$nhswales-page-background-white;
+
+  @include b.nhsw-from-tablet {
+    padding: s.$nhsw-space-24;
+  }
+
+  .nhsw-example-screenshot__image {
+    display: block;
+    border: 0;
+    outline: 0;
+  }
 }

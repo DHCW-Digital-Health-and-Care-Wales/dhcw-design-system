@@ -1,0 +1,11 @@
+<div class="nhsw-code-example{% if include.variant %} nhsw-code-example--{{ include.variant }}{% endif %}">
+  {%- if include.variant == "boxed" %}
+  <div class="nhsw-code-example__box">
+    <button type="button" class="nhsw-button nhsw-button--secondary nhsw-button--small nhsw-button--inline nhsw-code-example__copy" data-nhsw-copy-code hidden>Copy code</button>
+    <pre tabindex="0"><code>{{ include.code }}</code></pre>
+    <span class="nhsw-visually-hidden" role="status" aria-live="polite" data-nhsw-copy-status></span>
+  </div>
+  {%- else %}
+  <pre tabindex="0"><code>{{ include.code }}</code></pre>
+  {%- endif %}
+</div>

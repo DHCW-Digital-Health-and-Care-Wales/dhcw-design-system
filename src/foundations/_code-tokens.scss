@@ -1,0 +1,33 @@
+@use "../tokens/colours" as c;
+@use "../tokens/typography" as t;
+
+@mixin nhsw-code-tokens {
+  .nhsw-code-token {
+    &--tag {
+      color: c.$nhswales-page-background-blue;
+    }
+
+    &--attr {
+      color: c.$nhsw-colour-code-attribute;
+    }
+
+    &--value {
+      color: c.$nhswales-delete-button;
+    }
+
+    &--keyword {
+      color: c.$nhswales-primary-text-colour;
+      font-weight: t.$nhsw-font-weight-bold;
+    }
+
+    &--function {
+      color: c.$nhsw-colour-code-function;
+      font-weight: t.$nhsw-font-weight-bold;
+    }
+
+    &--comment {
+      color: c.$nhswales-secondary-text-colour;
+      font-style: italic;
+    }
+  }
+}

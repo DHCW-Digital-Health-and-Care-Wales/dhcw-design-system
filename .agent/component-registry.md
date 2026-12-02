@@ -213,11 +213,22 @@ Supports:
 - `open` attribute (via the `open` param)
 
 ## nhsw-example-screenshot
-Bordered frame for a real product screenshot used on component "Examples" tabs, with a caption below (replaces `nhsw-screenshot-placeholder` once a real image is available). Rendered via the `example-screenshot.html` include (`src`, `text` params) rather than a macro.
+Bordered frame for a real product screenshot used on component "Examples" tabs, with a caption below (replaces `nhsw-screenshot-placeholder` once a real image is available). Rendered via the `example-screenshot.html` include (`src`, `alt`, `text`, `width`, `height` and `variant` params) rather than a macro.
 
 Supports:
 - nhsw-example-screenshot__image
 - nhsw-example-screenshot__caption
+- nhsw-example-screenshot--boxed (set with `variant="boxed"`: the figure becomes a white box, with 16px of padding and 24px from the tablet breakpoint, around an image with no border and the caption underneath. Used for every screenshot in the prototype kit; give each one its `alt`, `width` and `height`)
+
+## nhsw-code-example
+A block of code on a documentation page, rendered with the `code-example.html` include (`code` and `variant` params). The default is a grey block with a left bar.
+
+Supports:
+- nhsw-code-example--boxed (set with `variant="boxed"`: the code sits in a white box with a grey outline, like the basic card, inside a grey area, with a Copy code button at the top right of the box. Used for every code snippet in the prototype kit)
+- nhsw-code-example__box
+- nhsw-code-example__copy
+
+The Copy code button has `data-nhsw-copy-code` and starts hidden, because it needs JavaScript. `NhswBehaviours.initAll` shows it and `destroy` puts it back, so it works in single-page apps. A `data-nhsw-copy-status` live region next to it announces the result. Colour the code with the `nhsw-code-token--tag`, `--attr`, `--value`, `--keyword`, `--function` and `--comment` spans, as the code viewer does.
 
 ## nhsw-expander
 Collapsible content block toggled by a button. Renders correct static/initial markup only — the click-to-toggle behaviour (aria-expanded/hidden) is provided by existing JS keyed off `.nhsw-expander__button`'s `aria-controls`.
@@ -564,6 +575,7 @@ Hides content visually but keeps it available to screen readers, for example the
 
 ## nhsw-caption-s / -m / -l / -xl
 Caption text shown above a heading, such as the section a question page belongs to.
+Pair nhsw-caption-xl with nhsw-h1, nhsw-caption-l with nhsw-h2 and nhsw-caption-m with nhsw-h3, as a `span` directly before the heading. Documented as "Headings with captions" on the Styles Typography page.
 
 ## nhsw-u-secondary-text-colour
 Sets text to the secondary text colour.

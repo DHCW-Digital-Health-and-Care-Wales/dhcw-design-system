@@ -62,10 +62,8 @@ describe('prototype kit pages', () => {
   });
 
   it('labels every previous and next link with the title of the page it opens', () => {
-    const exceptions = ['Step 6: Save your changes to GitHub'];
     for (const page of guides) {
       for (const link of [page.data.prev_step, page.data.next_step].filter(Boolean)) {
-        if (exceptions.includes(link.label)) continue;
         const target = byUrl[link.url].data.title;
         if (page.url.endsWith('/your-computer-is-ready.html')) continue;
         expect(link.label.toLowerCase(), `${page.url} to ${link.url}`).toBe(target.toLowerCase());
@@ -118,6 +116,51 @@ describe('prototype kit pages', () => {
       for (const [img] of page.body.matchAll(/<img [^>]*>/g)) {
         expect(img, page.url).toMatch(/ alt="[^"]{20,}"/);
       }
+      for (const [include] of page.body.matchAll(/\{% include example-screenshot\.html [^%]*%\}/g)) {
+        expect(include, page.url).toMatch(/ alt="[^"]{20,}"/);
+      }
     }
+  });
+
+  describe('screenshots', () => {
+    const screenshots = pages.flatMap((page) =>
+      [...page.body.matchAll(/\{% include example-screenshot\.html [^%]*%\}/g)].map((match) => ({ url: page.url, include: match[0] })),
+    );
+
+    it('are all shown with the example screenshot include, not hand-written figures', () => {
+      expect(screenshots.length).toBeGreaterThan(10);
+      for (const page of pages) expect(page.body, page.url).not.toContain('<figure');
+    });
+
+    it.each(screenshots.map((shot, index) => [`${shot.url} (${index + 1})`, shot]))('%s is boxed, and has its size so the page does not jump while it loads', (name, shot) => {
+      expect(shot.include).toContain('variant="boxed"');
+      expect(shot.include).toMatch(/ width="\d+"/);
+      expect(shot.include).toMatch(/ height="\d+"/);
+    });
+
+    it('has a Before and an After caption, in that order, on each Make your first change page', () => {
+      for (const url of ['/prototype-kit/create-a-new-prototype/make-your-first-change.html', '/prototype-kit/work-on-an-existing-prototype/make-your-first-change.html']) {
+        const captions = [...byUrl[url].body.matchAll(/example-screenshot\.html [^%]*text="([^"]+)"/g)].map((match) => match[1]);
+        expect(captions, url).toEqual(['Before', 'After']);
+      }
+    });
+  });
+
+  describe('code snippets', () => {
+    const snippets = pages.flatMap((page) =>
+      [...page.body.matchAll(/\{% include code-example\.html [^%]*%\}/g)].map((match) => ({ url: page.url, include: match[0] })),
+    );
+
+    it('are all shown with the code example include, not hand-written blocks', () => {
+      expect(snippets.length).toBeGreaterThan(0);
+      for (const page of pages) {
+        expect(page.body, page.url).not.toContain('<pre');
+        expect(page.body, page.url).not.toContain('nhsw-code-example"');
+      }
+    });
+
+    it.each(snippets.map((snippet, index) => [`${snippet.url} (${index + 1})`, snippet]))('%s is boxed, with a Copy code button', (name, snippet) => {
+      expect(snippet.include).toContain('variant="boxed"');
+    });
   });
 });

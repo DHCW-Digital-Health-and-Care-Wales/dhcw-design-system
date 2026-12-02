@@ -38,15 +38,9 @@ next_step:
 
 <p class="nhsw-body">Your change should appear in the browser and disappear again after you undo it.</p>
 
-<figure class="nhsw-example-screenshot">
-  <img class="nhsw-example-screenshot__image" src="{{ '/assets/prototype-kit/starter-page.png' | relative_url }}" alt="The starter page before the change, with the heading Your prototype" width="720" height="406">
-  <figcaption class="nhsw-example-screenshot__caption nhsw-caption-s">Before</figcaption>
-</figure>
+{% include example-screenshot.html src="/assets/prototype-kit/starter-page.png" alt="The starter page before the change, with the heading Your prototype" width="720" height="406" text="Before" variant="boxed" %}
 
-<figure class="nhsw-example-screenshot">
-  <img class="nhsw-example-screenshot__image" src="{{ '/assets/prototype-kit/starter-page-changed.png' | relative_url }}" alt="The starter page after the change, with the new heading Book a vaccination" width="720" height="406">
-  <figcaption class="nhsw-example-screenshot__caption nhsw-caption-s">After</figcaption>
-</figure>
+{% include example-screenshot.html src="/assets/prototype-kit/starter-page-changed.png" alt="The starter page after the change, with the new heading Book a vaccination" width="720" height="406" text="After" variant="boxed" %}
 
 <div class="nhsw-inset-text">
   <span class="nhsw-visually-hidden">Information: </span>
