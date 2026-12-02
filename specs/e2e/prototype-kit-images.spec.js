@@ -40,19 +40,30 @@ test.describe('Prototype kit screenshots', () => {
       for (const figure of shown) {
         expect(figure.classes).toContain('nhsw-example-screenshot--boxed');
         expect(figure.background).toBe('rgb(255, 255, 255)');
-        expect(figure.padding).toBe('24px 24px');
+        expect(figure.padding).toBe('8px 8px');
         expect(figure.imageBorder).toBe('0px 0px');
         expect(figure.imageOutline).toBe('none');
-        expect(figure.imageLeft - figure.figureLeft).toBe(24);
+        expect(figure.imageLeft - figure.figureLeft).toBe(8);
       }
     });
   }
 
-  test('the box has 16px of padding on a small screen', async ({ page }) => {
+  test('the box keeps 8px of padding on a small screen', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto(pages[0]);
     const [figure] = await figures(page);
-    expect(figure.padding).toBe('16px 16px');
+    expect(figure.padding).toBe('8px 8px');
+  });
+
+  test('the box hugs its image, with 8px on the right as well as the left', async ({ page }) => {
+    await page.setViewportSize({ width: 1200, height: 800 });
+    for (const url of pages) {
+      await page.goto(url);
+      const gaps = await page.locator('figure.nhsw-example-screenshot--boxed').evaluateAll((els) =>
+        els.map((figure) => figure.getBoundingClientRect().right - figure.querySelector('img').getBoundingClientRect().right),
+      );
+      for (const gap of gaps) expect(gap, url).toBe(8);
+    }
   });
 
   test('a caption sits underneath its image, and Before comes before After', async ({ page }) => {

@@ -3873,6 +3873,8 @@ body {
 }
 
 .nhsw-example-screenshot--boxed {
+  width: fit-content;
+  max-width: 100%;
   padding: var(--nhsw-space-8);
   background-color: var(--nhswales-page-background-white);
 }

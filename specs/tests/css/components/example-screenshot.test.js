@@ -14,6 +14,12 @@ describe('example screenshot boxed variant', () => {
     expect(boxed).toMatch(/padding:\s*8px/);
   });
 
+  it('shrinks the box to fit its image, so the padding is 8px on every side', () => {
+    const boxed = block(css, '\\.nhsw-example-screenshot--boxed');
+    expect(boxed).toMatch(/width:\s*fit-content/);
+    expect(boxed).toMatch(/max-width:\s*100%/);
+  });
+
   it('keeps 8px of padding at every breakpoint', () => {
     expect(css).not.toMatch(/@media[^{]*\{\s*\.nhsw-example-screenshot--boxed\s*\{/);
   });
