@@ -218,7 +218,7 @@ Bordered frame for a real product screenshot used on component "Examples" tabs, 
 Supports:
 - nhsw-example-screenshot__image
 - nhsw-example-screenshot__caption
-- nhsw-example-screenshot--boxed (set with `variant="boxed"`: the figure becomes a white box, with 16px of padding and 24px from the tablet breakpoint, around an image with no border and the caption underneath. Used for every screenshot in the prototype kit; give each one its `alt`, `width` and `height`)
+- nhsw-example-screenshot--boxed (set with `variant="boxed"`: the figure becomes a white box, with 8px of padding at every breakpoint, around an image with no border and the caption underneath. Used for every screenshot in the prototype kit; give each one its `alt`, `width` and `height`)
 
 ## nhsw-code-example
 A block of code on a documentation page, rendered with the `code-example.html` include (`code` and `variant` params). The default is a grey block with a left bar.

@@ -8,14 +8,14 @@ describe('example screenshot boxed variant', () => {
     css = compileProbe('@use "components/content/example-screenshot";');
   });
 
-  it('makes the figure a white box with 16px of padding', () => {
+  it('makes the figure a white box with 8px of padding', () => {
     const boxed = block(css, '\\.nhsw-example-screenshot--boxed');
     expect(boxed).toMatch(/background-color:\s*#ffffff/);
-    expect(boxed).toMatch(/padding:\s*16px/);
+    expect(boxed).toMatch(/padding:\s*8px/);
   });
 
-  it('has 24px of padding from the tablet breakpoint', () => {
-    expect(css).toMatch(/@media \(min-width: 40\.0625em\)\s*\{\s*\.nhsw-example-screenshot--boxed\s*\{[^}]*padding:\s*24px/);
+  it('keeps 8px of padding at every breakpoint', () => {
+    expect(css).not.toMatch(/@media[^{]*\{\s*\.nhsw-example-screenshot--boxed\s*\{/);
   });
 
   it('shows the image as a block with no border or outline, so the caption sits underneath without a gap', () => {

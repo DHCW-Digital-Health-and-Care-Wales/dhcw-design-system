@@ -23,12 +23,8 @@
 }
 
 .nhsw-example-screenshot--boxed {
-  padding: s.$nhsw-space-16;
+  padding: s.$nhsw-space-8;
   background-color: c.$nhswales-page-background-white;
-
-  @include b.nhsw-from-tablet {
-    padding: s.$nhsw-space-24;
-  }
 
   .nhsw-example-screenshot__image {
     display: block;
