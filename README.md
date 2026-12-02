@@ -182,8 +182,8 @@ Date picker attributes all start `data-nhsw-date-`:
 | `label` | date (used when the input has no label) |
 | `placeholder` | DD-MMM-YYYY |
 | `previous-year`, `previous-month`, `next-month`, `next-year` | Previous year, and so on |
-| `today`, `plus-one-week`, `plus-two-weeks`, `plus-four-weeks`, `plus-one-month` | Today, +1 week, and so on |
-| `cancel`, `ok` | Cancel, OK |
+| `ok`, `cancel` | Select, Close |
+| `day`, `month`, `year` | Day, Month, Year (the labels of the separated variant) |
 | `month-names` | 12 names separated by commas |
 | `short-month-names` | 12 short names separated by commas |
 | `weekday-names` | 7 names from Monday, separated by commas |
