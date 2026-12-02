@@ -7,7 +7,7 @@
   --nhswales-code-colour: #d4351c;
   --nhswales-link-colour: #005aa8;
   --nhswales-primary-button: #1b365d;
-  --nhsw-colour-search-button-hover: #edf4fa;
+  --nhsw-colour-search-button-hover: #ccdff0;
   --nhsw-colour-button-primary-hover: #32598a;
   --nhsw-colour-button-primary-hover-box-shadow: #32598a;
   --nhsw-colour-button-primary-active: #21355C;
@@ -84,7 +84,9 @@
   --nhsw-colour-tag-dhcw-blue-background: #004281;
   --nhsw-colour-tag-no-colour-border: #aeb7bd;
   --nhsw-colour-panel-background: #007f3b;
-  --nhsw-colour-search-submit-hover: #003087;
+  --nhsw-colour-search-submit-hover: #ccdff0;
+  --nhsw-colour-date-picker-hover-background: #dbe0e3;
+  --nhsw-colour-date-picker-hover-text: #0e1b2f;
   --nhsw-font-family-base: Roboto, Arial, sans-serif;
   --nhsw-font-family-monospace: "Fira Code", Menlo, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", "Courier New", monospace;
   --nhsw-font-weight-regular: 400;
@@ -711,9 +713,32 @@
 }
 
 .nhsw-date-picker__input {
-  width: auto;
-  flex: 1 1 0%;
-  min-width: 10rem;
+  width: 10rem;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+@media (min-width: 40.0625em) {
+  .nhsw-date-picker__input {
+    width: 11rem;
+  }
+}
+
+.nhsw-date-picker__input-group--separated {
+  align-items: flex-end;
+}
+.nhsw-date-picker__input-group--separated .nhsw-date-input {
+  margin-top: 0;
+}
+.nhsw-date-picker__input-group--separated .nhsw-date-input__input {
+  min-width: 0;
+}
+.nhsw-date-picker__input-group--separated .nhsw-date-picker__toggle {
+  min-height: 40px;
+  margin-left: 1rem;
+  border: 0;
+}
+.nhsw-date-picker__input-group--separated .nhsw-date-picker__toggle:disabled, .nhsw-date-picker__input-group--separated .nhsw-date-picker__toggle[disabled] {
+  border: 0;
 }
 
 .nhsw-date-picker__toggle {
@@ -726,22 +751,25 @@
   padding: 0;
   border: 2px solid var(--nhsw-colour-input-border);
   border-left: none;
-  background-color: var(--nhswales-primary-button);
+  background-color: var(--nhswales-link-colour);
   color: var(--nhswales-exceptional-text-colour);
   cursor: pointer;
   font-family: inherit;
 }
 .nhsw-date-picker__toggle:hover {
-  background-color: var(--nhsw-colour-button-primary-hover);
-  border-color: var(--nhsw-colour-input-border-hover);
+  background-color: var(--nhsw-colour-date-picker-hover-background);
+  color: var(--nhsw-colour-date-picker-hover-text);
 }
 .nhsw-date-picker__toggle:focus {
-  outline: 3px solid var(--nhsw-colour-input-focus);
+  outline: 3px solid transparent;
   outline-offset: 0;
-  outline-offset: 0;
+  background-color: var(--nhswales-focus-colour);
+  color: var(--nhswales-primary-text-colour);
+  box-shadow: inset 0 -3px 0 var(--nhswales-primary-text-colour);
 }
 .nhsw-date-picker__toggle[aria-expanded=true] {
-  background-color: var(--nhsw-colour-button-primary-active);
+  background-color: var(--nhswales-link-colour);
+  color: var(--nhswales-exceptional-text-colour);
 }
 .nhsw-date-picker__toggle:disabled, .nhsw-date-picker__toggle[disabled] {
   background-color: var(--nhsw-colour-input-disabled-background);
@@ -758,7 +786,9 @@
   top: calc(100% + 2px);
   left: 0;
   z-index: 100;
-  min-width: 316px;
+  box-sizing: border-box;
+  min-width: min(316px, 100vw - 2rem);
+  max-width: calc(100vw - 2rem);
   padding: 1rem;
   border: 2px solid var(--nhswales-primary-border-colour);
   background-color: var(--nhswales-page-background-white);
@@ -778,7 +808,7 @@
 
 .nhsw-date-picker__month-year {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 400;
   text-align: center;
   color: var(--nhswales-primary-text-colour);
   white-space: nowrap;
@@ -791,20 +821,22 @@
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 2px solid transparent;
+  border: 0;
   background-color: transparent;
-  color: var(--nhswales-primary-text-colour);
+  color: var(--nhswales-link-colour);
   cursor: pointer;
   font-family: inherit;
 }
 .nhsw-date-picker__nav-button:hover {
-  border-color: var(--nhsw-colour-input-border);
-  background-color: var(--nhswales-page-background-grey);
+  background-color: var(--nhsw-colour-date-picker-hover-background);
+  color: var(--nhsw-colour-date-picker-hover-text);
 }
 .nhsw-date-picker__nav-button:focus {
-  outline: 3px solid var(--nhsw-colour-input-focus);
+  outline: 3px solid transparent;
   outline-offset: 0;
-  outline-offset: 0;
+  background-color: var(--nhswales-focus-colour);
+  color: var(--nhswales-primary-text-colour);
+  box-shadow: inset 0 -3px 0 var(--nhswales-primary-text-colour);
 }
 .nhsw-date-picker__nav-button svg {
   pointer-events: none;
@@ -818,13 +850,16 @@
 .nhsw-date-picker__calendar th {
   padding: 0.25rem 0;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 400;
   text-align: center;
-  color: var(--nhswales-secondary-text-colour);
+  color: var(--nhswales-primary-text-colour);
 }
 .nhsw-date-picker__calendar td {
   padding: 1px;
   text-align: center;
+}
+.nhsw-date-picker__calendar:focus-within {
+  outline: 1px solid var(--nhswales-focus-colour);
 }
 
 .nhsw-date-picker__day {
@@ -842,29 +877,32 @@
   text-align: center;
 }
 .nhsw-date-picker__day:hover:not([disabled]) {
-  border-color: var(--nhswales-primary-button);
-  background-color: var(--nhswales-page-background-grey);
+  background-color: var(--nhsw-colour-date-picker-hover-background);
 }
 .nhsw-date-picker__day:focus {
-  outline: 3px solid var(--nhsw-colour-input-focus);
+  outline: 3px solid transparent;
   outline-offset: 0;
-  outline-offset: 0;
+  background-color: var(--nhswales-focus-colour);
+  color: var(--nhswales-primary-text-colour);
+  box-shadow: inset 0 -3px 0 var(--nhswales-primary-text-colour);
 }
 .nhsw-date-picker__day--today {
   border-color: var(--nhswales-primary-text-colour);
-  font-weight: 700;
+  border-width: 1px;
 }
 .nhsw-date-picker__day--pending {
-  background-color: var(--nhswales-focus-colour);
-  border-color: transparent;
-  border-bottom-color: var(--nhswales-primary-text-colour);
-  color: var(--nhswales-primary-text-colour);
-  font-weight: 700;
+  background-color: var(--nhswales-link-colour);
+  color: var(--nhswales-exceptional-text-colour);
 }
 .nhsw-date-picker__day--pending:hover:not([disabled]) {
+  background-color: var(--nhswales-link-colour);
+}
+.nhsw-date-picker__day--pending:focus {
+  outline: 3px solid transparent;
+  outline-offset: 0;
   background-color: var(--nhswales-focus-colour);
-  border-color: transparent;
-  border-bottom-color: var(--nhsw-colour-button-primary-hover);
+  color: var(--nhswales-primary-text-colour);
+  box-shadow: inset 0 -3px 0 var(--nhswales-primary-text-colour);
 }
 .nhsw-date-picker__day--other-month {
   color: var(--nhswales-secondary-text-colour);
@@ -874,42 +912,28 @@
   cursor: not-allowed;
 }
 
-.nhsw-date-picker__shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--nhswales-grey-border-colour);
-}
-
-.nhsw-date-picker__shortcut {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid var(--nhswales-secondary-border-colour);
-  background-color: transparent;
-  color: var(--nhswales-primary-text-colour);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.875rem;
-  white-space: nowrap;
-}
-.nhsw-date-picker__shortcut:hover {
-  background-color: var(--nhswales-page-background-grey);
-  border-color: var(--nhswales-primary-border-colour);
-}
-.nhsw-date-picker__shortcut:focus {
-  outline: 3px solid var(--nhsw-colour-input-focus);
-  outline-offset: 0;
-  outline-offset: 0;
-}
-
 .nhsw-date-picker__dialog-footer {
   display: flex;
   gap: 0.5rem;
   margin-top: 0.5rem;
 }
 .nhsw-date-picker__dialog-footer .nhsw-button {
-  flex: 1;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 64px;
+  min-height: 40px;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.nhsw-date-picker__dialog-footer .nhsw-button--primary {
+  background-color: var(--nhswales-blue-text-colour);
+  color: var(--nhswales-exceptional-text-colour);
+}
+.nhsw-date-picker__dialog-footer .nhsw-button--secondary {
+  background-color: var(--nhswales-page-background-white);
+  border: 2px solid var(--nhswales-secondary-text-colour);
+  color: var(--nhswales-primary-text-colour);
 }
 
 .nhsw-radios {
@@ -3974,9 +3998,9 @@ body {
   background-color: var(--nhsw-colour-search-submit-hover);
 }
 .nhsw-search__button:focus {
-  outline: 3px solid var(--nhsw-colour-input-focus);
-  outline-offset: 0;
-  outline-offset: 0;
+  outline: 3px solid transparent;
+  background-color: var(--nhswales-focus-colour);
+  color: var(--nhswales-primary-text-colour);
 }
 .nhsw-search__button svg {
   display: block;
@@ -5333,9 +5357,9 @@ body {
   color: var(--nhswales-blue-text-colour);
 }
 .nhsw-site-header__search-button:focus {
-  outline: 3px solid var(--nhsw-colour-input-focus);
-  outline-offset: 0;
-  outline-offset: 0;
+  outline: 3px solid transparent;
+  background-color: var(--nhswales-focus-colour);
+  color: var(--nhswales-primary-text-colour);
 }
 
 .nhsw-site-header__search-button::before {
