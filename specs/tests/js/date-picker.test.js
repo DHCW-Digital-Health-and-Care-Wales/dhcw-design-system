@@ -178,7 +178,7 @@ describe.each(BUILDS)('nhsw-date-picker.js (%s)', (label, SCRIPT) => {
       expect(handler).toHaveBeenCalledTimes(1);
     });
 
-    it('clicking a day in the grid selects it, then OK confirms that day', () => {
+    it('clicking a day in the grid selects it, then Select confirms that day', () => {
       const { toggle, dialog, input } = buildMinimalPicker({ value: '15-Sep-2025' });
       toggle.dispatchEvent(new Event('click'));
 
@@ -190,7 +190,7 @@ describe.each(BUILDS)('nhsw-date-picker.js (%s)', (label, SCRIPT) => {
       expect(input.value).toBe('20-Sep-2025');
     });
 
-    it('Cancel closes without writing to the input', () => {
+    it('Close closes without writing to the input', () => {
       const { toggle, dialog, input } = buildMinimalPicker({ value: '15-Sep-2025' });
       toggle.dispatchEvent(new Event('click'));
       const target = dialog.querySelector('[data-date="2025-09-20"]');
@@ -290,26 +290,67 @@ describe.each(BUILDS)('nhsw-date-picker.js (%s)', (label, SCRIPT) => {
     });
   });
 
-  describe('NhswDatePicker — quick-shortcut buttons', () => {
-    it('the "Today" shortcut sets the pending date to today and re-renders the visible month', () => {
-      const { toggle, dialog } = buildMinimalPicker({ value: '15-Jan-2020' });
-      toggle.dispatchEvent(new Event('click'));
-      dialog.querySelector('[data-offset-days="0"]').dispatchEvent(new Event('click'));
-
-      const today = new Date();
-      const expected = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-      expect(dialog.querySelector('.nhsw-date-picker__day--pending').getAttribute('data-date')).toBe(expected);
-    });
-
-    it('the "+1 week" shortcut moves 7 days ahead of today', () => {
+  describe('NhswDatePicker — footer and shortcuts', () => {
+    it('shows Select then Close in the footer, and no shortcut row', () => {
       const { toggle, dialog } = buildMinimalPicker();
       toggle.dispatchEvent(new Event('click'));
-      dialog.querySelector('[data-offset-days="7"]').dispatchEvent(new Event('click'));
+      const buttons = [...dialog.querySelectorAll('.nhsw-date-picker__dialog-footer button')].map((b) => b.textContent);
+      expect(buttons).toEqual(['Select', 'Close']);
+      expect(dialog.querySelector('.nhsw-date-picker__shortcuts')).toBeNull();
+      expect(dialog.querySelector('.nhsw-date-picker__shortcut')).toBeNull();
+    });
+  });
 
-      const target = new Date();
-      target.setDate(target.getDate() + 7);
-      const expected = target.getFullYear() + '-' + String(target.getMonth() + 1).padStart(2, '0') + '-' + String(target.getDate()).padStart(2, '0');
-      expect(dialog.querySelector('.nhsw-date-picker__day--pending').getAttribute('data-date')).toBe(expected);
+  describe('NhswDatePicker — separated variant', () => {
+    function buildSeparated(value = '') {
+      document.body.innerHTML = `
+        <fieldset class="nhsw-fieldset">
+          <legend class="nhsw-fieldset__legend">Booking date</legend>
+          <div class="nhsw-date-picker" data-module="nhsw-date-picker" data-input-id="when" data-input-name="when" data-variant="separated" ${value ? `data-value="${value}"` : ''}></div>
+        </fieldset>
+      `;
+      runScript(SCRIPT);
+      return {
+        day: document.getElementById('when-day'),
+        month: document.getElementById('when-month'),
+        year: document.getElementById('when-year'),
+        toggle: document.querySelector('.nhsw-date-picker__toggle'),
+        dialog: document.querySelector('.nhsw-date-picker__dialog'),
+      };
+    }
+
+    it('builds labelled Day, Month and Year boxes and a calendar button named after the legend', () => {
+      const { day, month, year, toggle } = buildSeparated();
+      expect([day.name, month.name, year.name]).toEqual(['when-day', 'when-month', 'when-year']);
+      expect([...document.querySelectorAll('.nhsw-date-input__label')].map((l) => l.textContent)).toEqual(['Day', 'Month', 'Year']);
+      expect(document.getElementById('when')).toBeNull();
+      expect(toggle.getAttribute('aria-label')).toBe('Open calendar for Booking date');
+    });
+
+    it('fills the three boxes from the initial value', () => {
+      const { day, month, year } = buildSeparated('05-Dec-2025');
+      expect([day.value, month.value, year.value]).toEqual(['5', '12', '2025']);
+    });
+
+    it('opens on the date in the boxes, and Select writes the chosen date back to them', () => {
+      const { day, month, year, toggle, dialog } = buildSeparated('15-Sep-2025');
+      toggle.dispatchEvent(new Event('click'));
+      expect(dialog.querySelector('.nhsw-date-picker__month-year').textContent).toBe('September 2025');
+      dialog.querySelector('[data-date="2025-09-20"]').dispatchEvent(new Event('click'));
+      dialog.querySelector('.nhsw-date-picker__ok-button').dispatchEvent(new Event('click'));
+      expect([day.value, month.value, year.value]).toEqual(['20', '9', '2025']);
+    });
+
+    it('opens on the current month when the boxes do not hold a valid date', () => {
+      const { day, month, year, toggle, dialog } = buildSeparated();
+      day.value = '31';
+      month.value = '2';
+      year.value = '2025';
+      toggle.dispatchEvent(new Event('click'));
+      const today = new Date();
+      expect(dialog.querySelector('.nhsw-date-picker__day--pending').getAttribute('data-date')).toBe(
+        today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0'),
+      );
     });
   });
 

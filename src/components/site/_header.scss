@@ -2,7 +2,6 @@
 @use "../../tokens/typography" as t;
 @use "../../utilities/breakpoints" as b;
 @use "../../foundations/layout" as layout;
-@use "../../utilities/focus-ring" as u;
 
 @use "../../tokens/spacing" as s;
 .nhsw-site-header {
@@ -226,8 +225,9 @@
   }
 
   &:focus {
-    @include u.nhsw-focus-ring;
-    outline-offset: 0;
+    outline: 3px solid transparent;
+    background-color: c.$nhswales-focus-colour;
+    color: c.$nhswales-primary-text-colour;
   }
 }
 

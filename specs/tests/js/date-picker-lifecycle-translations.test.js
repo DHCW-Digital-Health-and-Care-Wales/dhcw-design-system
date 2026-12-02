@@ -63,7 +63,7 @@ describe.each(BUILDS)('nhsw-date-picker.js lifecycle, translations and escaping 
     });
 
     it('treats every translation as text', () => {
-      const names = ['open-calendar', 'choose', 'placeholder', 'cancel', 'ok', 'today', 'previous-month'];
+      const names = ['open-calendar', 'choose', 'placeholder', 'cancel', 'ok', 'previous-month'];
       hook({
         ...Object.fromEntries(names.map((name) => [`data-nhsw-date-${name}`, HOSTILE])),
         'data-nhsw-date-month-names': Array(12).fill(HOSTILE).join(','),
@@ -86,11 +86,6 @@ describe.each(BUILDS)('nhsw-date-picker.js lifecycle, translations and escaping 
       'data-nhsw-date-open-calendar': 'open {label}',
       'data-nhsw-date-choose': 'choose {label}',
       'data-nhsw-date-placeholder': 'pattern',
-      'data-nhsw-date-today': 'today-text',
-      'data-nhsw-date-plus-one-week': 'week-1',
-      'data-nhsw-date-plus-two-weeks': 'week-2',
-      'data-nhsw-date-plus-four-weeks': 'week-4',
-      'data-nhsw-date-plus-one-month': 'month-1',
       'data-nhsw-date-cancel': 'cancel-text',
       'data-nhsw-date-ok': 'ok-text',
       'data-nhsw-date-previous-year': 'prev-year',
@@ -103,12 +98,10 @@ describe.each(BUILDS)('nhsw-date-picker.js lifecycle, translations and escaping 
       const el = hook(translated);
       open();
       const labels = [...el.querySelectorAll('.nhsw-date-picker__nav-button')].map((b) => b.getAttribute('aria-label'));
-      const shortcuts = [...el.querySelectorAll('.nhsw-date-picker__shortcut')].map((b) => b.textContent);
       expect(query('.nhsw-date-picker__toggle').getAttribute('aria-label')).toBe('open Booking date');
       expect(query('.nhsw-date-picker__dialog').getAttribute('aria-label')).toBe('choose Booking date');
       expect(query('.nhsw-date-picker__input').getAttribute('placeholder')).toBe('pattern');
       expect(labels).toEqual(['prev-year', 'prev-month', 'next-month', 'next-year']);
-      expect(shortcuts).toEqual(['today-text', 'week-1', 'week-2', 'week-4', 'month-1']);
       expect(query('thead th').textContent).toBe('W1');
       expect(query('thead th').getAttribute('abbr')).toBe('Weekday1');
       expect(query('.nhsw-date-picker__month-year').textContent).toBe('Month9 2025');

@@ -8,7 +8,7 @@ $nhswales-blue-text-colour: #1b365d;
 $nhswales-code-colour: #d4351c;
 $nhswales-link-colour: #005aa8;
 $nhswales-primary-button: #1b365d;
-$nhsw-colour-search-button-hover: #edf4fa;
+$nhsw-colour-search-button-hover: #ccdff0;
 $nhsw-colour-button-primary-hover: #32598a;
 $nhsw-colour-button-primary-hover-box-shadow: #32598a;
 $nhsw-colour-button-primary-active: #21355C;
@@ -85,7 +85,9 @@ $nhsw-colour-tag-yellow-text: #4d4712;
 $nhsw-colour-tag-dhcw-blue-background: #004281;
 $nhsw-colour-tag-no-colour-border: #aeb7bd;
 $nhsw-colour-panel-background: #007f3b;
-$nhsw-colour-search-submit-hover: #003087;
+$nhsw-colour-search-submit-hover: #ccdff0;
+$nhsw-colour-date-picker-hover-background: #dbe0e3;
+$nhsw-colour-date-picker-hover-text: #0e1b2f;
 
 @if o.$nhsw-css-variables {
   $nhswales-primary-text-colour: var(--nhswales-primary-text-colour);
@@ -173,4 +175,6 @@ $nhsw-colour-search-submit-hover: #003087;
   $nhsw-colour-tag-no-colour-border: var(--nhsw-colour-tag-no-colour-border);
   $nhsw-colour-panel-background: var(--nhsw-colour-panel-background);
   $nhsw-colour-search-submit-hover: var(--nhsw-colour-search-submit-hover);
+  $nhsw-colour-date-picker-hover-background: var(--nhsw-colour-date-picker-hover-background);
+  $nhsw-colour-date-picker-hover-text: var(--nhsw-colour-date-picker-hover-text);
 }

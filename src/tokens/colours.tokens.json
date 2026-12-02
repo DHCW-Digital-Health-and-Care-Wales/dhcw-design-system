@@ -22,7 +22,7 @@
     "$value": "#1b365d"
   },
   "nhsw-colour-search-button-hover": {
-    "$value": "#edf4fa"
+    "$value": "#ccdff0"
   },
   "nhsw-colour-button-primary-hover": {
     "$value": "#32598a"
@@ -253,6 +253,12 @@
     "$value": "#007f3b"
   },
   "nhsw-colour-search-submit-hover": {
-    "$value": "#003087"
+    "$value": "#ccdff0"
+  },
+  "nhsw-colour-date-picker-hover-background": {
+    "$value": "#dbe0e3"
+  },
+  "nhsw-colour-date-picker-hover-text": {
+    "$value": "#0e1b2f"
   }
 }

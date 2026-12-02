@@ -33,6 +33,10 @@ params:
     type: boolean
     required: false
     description: Adds a bare data-disabled attribute when true.
+  - name: variant
+    type: string
+    required: false
+    description: "separated shows Day, Month and Year boxes with the calendar button beside them, and the label becomes the legend of a fieldset. Defaults to one box with the button attached."
   - name: classes
     type: string
     required: false
@@ -72,3 +76,11 @@ examples:
       label:
         text: "Booking date"
       disabled: true
+  - name: separated
+    data:
+      id: "booking-date-5"
+      variant: "separated"
+      label:
+        text: "Booking date"
+      hint:
+        text: "For example, 27 6 2025"

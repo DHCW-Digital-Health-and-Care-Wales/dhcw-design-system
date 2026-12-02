@@ -75,11 +75,10 @@ Requires:
 Renders only the hook markup for the `nhsw-date-picker` progressive-enhancement JS module (`dist/nhsw-date-picker.js`) — not a full generated calendar. The JS renders the calendar dialog itself, using these classes:
 
 Supports:
-- nhsw-date-picker__input-group, __input, __toggle
+- nhsw-date-picker__input-group (+ --separated, set with `data-variant="separated"` or the macro's `variant: "separated"`: Day, Month and Year boxes with the calendar button beside them, inside a fieldset), __input, __part (--day, --month, --year), __toggle
 - nhsw-date-picker__dialog, __dialog-header, __dialog-footer
 - nhsw-date-picker__calendar, __month-year, __nav-button
 - nhsw-date-picker__day (+ --today, --other-month, --pending)
-- nhsw-date-picker__shortcuts, __shortcut
 - Generated text is translated with `data-nhsw-date-*` attributes; call `NhswDatePicker.initAll(element)` and `NhswDatePicker.destroy(element)` when markup is added or removed after page load
 
 Requires:

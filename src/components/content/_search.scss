@@ -101,8 +101,9 @@
   }
 
   &:focus {
-    @include u.nhsw-focus-ring;
-    outline-offset: 0;
+    outline: 3px solid transparent;
+    background-color: c.$nhswales-focus-colour;
+    color: c.$nhswales-primary-text-colour;
   }
 
   svg {

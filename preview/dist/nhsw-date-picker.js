@@ -7,14 +7,6 @@
   var WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   var SHORT_WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
-  var SHORTCUTS = [
-    { name: 'today', text: 'Today', offset: 'data-offset-days="0"' },
-    { name: 'plus-one-week', text: '+1 week', offset: 'data-offset-days="7"' },
-    { name: 'plus-two-weeks', text: '+2 weeks', offset: 'data-offset-days="14"' },
-    { name: 'plus-four-weeks', text: '+4 weeks', offset: 'data-offset-days="28"' },
-    { name: 'plus-one-month', text: '+1 month', offset: 'data-offset-months="1"' }
-  ];
-
   var instances = new Map();
 
   function readText(element, name, fallback) {
@@ -48,10 +40,10 @@
 
   // SVG icons — defined once and reused by _buildHTML
   var SVG_CALENDAR = '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 1a1 1 0 0 1 1 1v1h6V2a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h1V2a1 1 0 0 1 1-1zm7 3H7v1a1 1 0 0 1-2 0V4H4a1 1 0 0 0-1 1v2h14V5a1 1 0 0 0-1-1h-1v1a1 1 0 1 1-2 0V4zm2 5H5v6h10V9z"/></svg>';
-  var SVG_PREV_YEAR  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>';
-  var SVG_PREV_MONTH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"></polyline></svg>';
-  var SVG_NEXT_MONTH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><polyline points="9 18 15 12 9 6"></polyline></svg>';
-  var SVG_NEXT_YEAR  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>';
+  var SVG_PREV_YEAR  = '<svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M13.41 1.41L12 0L6 6L12 12L13.41 10.59L8.83 6L13.41 1.41ZM7.41 1.41L6 0L0 6L6 12L7.41 10.59L2.83 6L7.41 1.41Z" fill="currentColor"/></svg>';
+  var SVG_PREV_MONTH = '<svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M7.41 10.58L2.83 6L7.41 1.41L6 0L0 6L6 12L7.41 10.58Z" fill="currentColor"/></svg>';
+  var SVG_NEXT_MONTH = '<svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M3.43323e-05 10.58L4.58003 6L3.43323e-05 1.41L1.41003 0L7.41003 6L1.41003 12L3.43323e-05 10.58Z" fill="currentColor"/></svg>';
+  var SVG_NEXT_YEAR  = '<svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M3.43323e-05 1.41L1.41003 0L7.41003 6L1.41003 12L3.43323e-05 10.59L4.58003 6L3.43323e-05 1.41ZM6.00003 1.41L7.41003 0L13.41 6L7.41003 12L6.00003 10.59L10.58 6L6.00003 1.41Z" fill="currentColor"/></svg>';
 
   function NhswDatePicker(el) {
     if (instances.has(el)) instances.get(el).destroy();
@@ -60,6 +52,7 @@
     this.months = readList(el, 'month-names', MONTHS);
     this.shortMonths = readList(el, 'short-month-names', SHORT_MONTHS);
     this._cleanups = [];
+    this.separated = el.getAttribute('data-variant') === 'separated';
 
     // If the developer used the minimal hook pattern (no toggle button present),
     // build and inject all the chrome before querying element references.
@@ -76,6 +69,11 @@
     }
 
     this.input = el.querySelector('.nhsw-date-picker__input');
+    this.parts = {
+      day: el.querySelector('.nhsw-date-picker__part--day'),
+      month: el.querySelector('.nhsw-date-picker__part--month'),
+      year: el.querySelector('.nhsw-date-picker__part--year')
+    };
     this.toggle = el.querySelector('.nhsw-date-picker__toggle');
     this.dialog = el.querySelector('.nhsw-date-picker__dialog');
     this.prevYearBtn = el.querySelector('.nhsw-date-picker__prev-year-button');
@@ -152,6 +150,7 @@
   // Only called when the developer uses the minimal hook pattern.
   NhswDatePicker.prototype._buildHTML = function () {
     var el = this.el;
+    var self = this;
 
     var inputId    = el.getAttribute('data-input-id') || ('nhsw-dp-' + Math.random().toString(36).slice(2, 7));
     var inputName  = el.getAttribute('data-input-name') || inputId;
@@ -163,7 +162,8 @@
     var labelEl = Array.prototype.find.call(document.querySelectorAll('label[for]'), function (label) {
       return label.getAttribute('for') === inputId;
     });
-    var labelText = labelEl ? labelEl.textContent.trim() : readText(el, 'label', 'date');
+    var legendEl = el.closest('fieldset') && el.closest('fieldset').querySelector('legend');
+    var labelText = labelEl ? labelEl.textContent.trim() : legendEl ? legendEl.textContent.trim() : readText(el, 'label', 'date');
 
     function phrase(name, fallback) {
       return escapeHtml(fill(readText(el, name, fallback), { label: labelText }));
@@ -174,11 +174,6 @@
     var weekdayCells = weekdays.map(function (weekday, index) {
       return '<th scope="col" abbr="' + escapeHtml(weekday) + '">' + escapeHtml(shortWeekdays[index]) + '</th>';
     }).join('');
-    var shortcutButtons = SHORTCUTS.map(function (shortcut) {
-      return '<button type="button" class="nhsw-date-picker__shortcut" ' + shortcut.offset + '>' +
-        phrase(shortcut.name, shortcut.text) + '</button>';
-    }).join('');
-
     function navButton(modifier, name, fallback, icon) {
       return '<button class="nhsw-date-picker__nav-button nhsw-date-picker__' + modifier + '" type="button" aria-label="' +
         phrase(name, fallback) + '">' + icon + '</button>';
@@ -188,15 +183,35 @@
     var valueAttr       = value       ? ' value="' + escapeHtml(value) + '"'             : '';
     var describedByAttr = describedBy ? ' aria-describedby="' + escapeHtml(describedBy) + '"' : '';
 
-    el.innerHTML =
-      '<div class="nhsw-date-picker__input-group">' +
-        '<input class="nhsw-input nhsw-date-picker__input"' +
+    function partInput(part, fallback, maxLength) {
+      var partValue = '';
+      var parsed = value ? self._parseInputValue(value) : null;
+      if (parsed) partValue = part === 'day' ? parsed.getDate() : part === 'month' ? parsed.getMonth() + 1 : parsed.getFullYear();
+      return '<div class="nhsw-date-input__item">' +
+        '<label class="nhsw-label nhsw-date-input__label" for="' + escapeHtml(inputId) + '-' + part + '">' + phrase(part, fallback) + '</label>' +
+        '<input class="nhsw-input nhsw-date-input__input nhsw-date-input__input--' + part + ' nhsw-date-picker__part nhsw-date-picker__part--' + part + '"' +
+          ' id="' + escapeHtml(inputId) + '-' + part + '"' +
+          ' name="' + escapeHtml(inputName) + '-' + part + '"' +
+          ' type="text" inputmode="numeric" maxlength="' + maxLength + '" autocomplete="off"' +
+          (partValue !== '' ? ' value="' + partValue + '"' : '') + disabledAttr + '>' +
+        '</div>';
+    }
+
+    var fields = this.separated ?
+      '<div class="nhsw-date-input">' +
+        partInput('day', 'Day', 2) + partInput('month', 'Month', 2) + partInput('year', 'Year', 4) +
+      '</div>' :
+      '<input class="nhsw-input nhsw-date-picker__input"' +
           ' id="' + escapeHtml(inputId) + '"' +
           ' name="' + escapeHtml(inputName) + '"' +
           ' type="text"' +
           ' autocomplete="off"' +
           ' placeholder="' + phrase('placeholder', 'DD-MMM-YYYY') + '"' +
-          describedByAttr + valueAttr + disabledAttr + '>' +
+          describedByAttr + valueAttr + disabledAttr + '>';
+
+    el.innerHTML =
+      '<div class="nhsw-date-picker__input-group' + (this.separated ? ' nhsw-date-picker__input-group--separated' : '') + '">' +
+        fields +
         '<button class="nhsw-date-picker__toggle" type="button"' +
           ' aria-label="' + phrase('open-calendar', 'Open calendar for {label}') + '"' +
           ' aria-expanded="false"' +
@@ -217,10 +232,9 @@
           '<thead><tr>' + weekdayCells + '</tr></thead>' +
           '<tbody></tbody>' +
         '</table>' +
-        '<div class="nhsw-date-picker__shortcuts">' + shortcutButtons + '</div>' +
         '<div class="nhsw-date-picker__dialog-footer">' +
-          '<button class="nhsw-button nhsw-button--secondary nhsw-date-picker__cancel-button" type="button">' + phrase('cancel', 'Cancel') + '</button>' +
-          '<button class="nhsw-button nhsw-button--primary nhsw-date-picker__ok-button" type="button">' + phrase('ok', 'OK') + '</button>' +
+          '<button class="nhsw-button nhsw-button--primary nhsw-date-picker__ok-button" type="button">' + phrase('ok', 'Select') + '</button>' +
+          '<button class="nhsw-button nhsw-button--secondary nhsw-date-picker__cancel-button" type="button">' + phrase('cancel', 'Close') + '</button>' +
         '</div>' +
       '</div>';
   };
@@ -244,22 +258,6 @@
 
     this._listen(this.cancelBtn, 'click', function () { self._close(); });
 
-    var shortcuts = this.el.querySelectorAll('.nhsw-date-picker__shortcut');
-    shortcuts.forEach(function (btn) {
-      self._listen(btn, 'click', function () {
-        var target = new Date();
-        var days = btn.getAttribute('data-offset-days');
-        var months = btn.getAttribute('data-offset-months');
-        if (days !== null) { target.setDate(target.getDate() + parseInt(days, 10)); }
-        else if (months !== null) { target.setMonth(target.getMonth() + parseInt(months, 10)); }
-        self.pendingDate = target;
-        self.viewYear = target.getFullYear();
-        self.viewMonth = target.getMonth();
-        self._renderCalendar();
-        self._focusDate(target);
-      });
-    });
-
     this._listen(document, 'click', function (e) {
       if (self.isOpen && !self.el.contains(e.target)) { self._close(); }
     });
@@ -268,7 +266,7 @@
   };
 
   NhswDatePicker.prototype._open = function () {
-    var parsed = this._parseInputValue(this.input.value);
+    var parsed = this._readDate();
     if (parsed) {
       this.selectedDate = parsed;
       this.pendingDate = new Date(parsed);
@@ -296,9 +294,33 @@
 
   NhswDatePicker.prototype._confirmDate = function (date) {
     this.selectedDate = new Date(date);
-    this.input.value = this._formatDate(date);
-    this.input.dispatchEvent(new Event('change', { bubbles: true }));
+    this._writeDate(date);
     this._close();
+  };
+
+  NhswDatePicker.prototype._readDate = function () {
+    if (!this.separated) return this._parseInputValue(this.input.value);
+    var day = parseInt(this.parts.day.value, 10);
+    var month = parseInt(this.parts.month.value, 10);
+    var year = parseInt(this.parts.year.value, 10);
+    if (isNaN(day) || isNaN(month) || isNaN(year)) return null;
+    var date = new Date(year, month - 1, day);
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+    return date;
+  };
+
+  NhswDatePicker.prototype._writeDate = function (date) {
+    if (!this.separated) {
+      this.input.value = this._formatDate(date);
+      this.input.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
+    this.parts.day.value = date.getDate();
+    this.parts.month.value = date.getMonth() + 1;
+    this.parts.year.value = date.getFullYear();
+    [this.parts.day, this.parts.month, this.parts.year].forEach(function (part) {
+      part.dispatchEvent(new Event('change', { bubbles: true }));
+    });
   };
 
   NhswDatePicker.prototype._formatDate = function (date) {

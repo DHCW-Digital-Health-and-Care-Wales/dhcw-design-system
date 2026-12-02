@@ -119,12 +119,19 @@ describe('site header top bar', () => {
     expect(title).toMatch(/font-family:\s*Roboto,\s*Arial,\s*sans-serif/);
   });
 
-  it('search button is link-blue, turning pale blue with a navy magnifying glass on hover', () => {
+  it('search button is link-blue, turning pale blue (#ccdff0) with a navy magnifying glass on hover', () => {
     const button = block(css, '\\.nhsw-site-header__search-button\\b');
     expect(button).toMatch(/background-color:\s*#005aa8/);
     const hover = block(css, '\\.nhsw-site-header__search-button:hover');
-    expect(hover).toMatch(/background-color:\s*#edf4fa/);
+    expect(hover).toMatch(/background-color:\s*#ccdff0/);
     expect(hover).toMatch(/(^|;|\s)color:\s*#1b365d/);
+  });
+
+  it('search button focus fills the button yellow with a near-black magnifying glass, with no ring', () => {
+    const focus = block(css, '\.nhsw-site-header__search-button:focus');
+    expect(focus).toMatch(/background-color:\s*#ffeb3b/);
+    expect(focus).toMatch(/(^|;|\s)color:\s*#212b32/);
+    expect(focus).toMatch(/outline:\s*3px solid transparent/);
   });
 
   it('search input focus adds a black inset border alongside the yellow outline, raised above the adjacent button so it is not painted over', () => {

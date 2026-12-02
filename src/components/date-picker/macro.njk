@@ -15,6 +15,7 @@
     errorMessage   object   - { text, html, visuallyHiddenText, classes, attributes }
     value          string   - initial value, format DD-MMM-YYYY -> data-value
     disabled       boolean  - adds a bare data-disabled attribute when true
+    variant        string   - "separated" shows Day, Month and Year boxes with the calendar button beside them. The label is then the legend of a fieldset. Defaults to one box with the button attached
     classes        string   - extra classes on the .nhsw-date-picker hook div
     attributes     object   - extra HTML attributes on the .nhsw-date-picker hook div
 #}
@@ -26,8 +27,14 @@
 {%- if params.hint %}{% set describedByParts = describedByParts.concat([hintId]) %}{% endif -%}
 {%- if params.errorMessage %}{% set describedByParts = describedByParts.concat([errorId]) %}{% endif -%}
 {%- set describedBy = describedByParts | join(" ") -%}
+{%- set separated = params.variant == "separated" -%}
 <div class="nhsw-form-group{% if params.errorMessage %} nhsw-form-group--error{% endif %}">
+{%- if separated %}
+<fieldset class="nhsw-fieldset" role="group"{% if describedBy %} aria-describedby="{{ describedBy }}"{% endif %}>
 {%- if params.label %}
+  <legend class="nhsw-fieldset__legend{% if params.label.classes %} {{ params.label.classes }}{% endif %}">{{ params.label.html | safe if params.label.html else params.label.text }}</legend>
+{%- endif %}
+{%- elif params.label %}
   {{ nhswLabel({ text: params.label.text, html: params.label.html, for: params.id, classes: params.label.classes, attributes: params.label.attributes }) }}
 {%- endif %}
 {%- if params.hint %}
@@ -36,6 +43,9 @@
 {%- if params.errorMessage %}
   {{ nhswErrorMessage({ text: params.errorMessage.text, html: params.errorMessage.html, id: errorId, visuallyHiddenText: params.errorMessage.visuallyHiddenText, classes: params.errorMessage.classes, attributes: params.errorMessage.attributes }) }}
 {%- endif %}
-  <div class="nhsw-date-picker{% if params.classes %} {{ params.classes }}{% endif %}" data-module="nhsw-date-picker" data-input-id="{{ params.id }}" data-input-name="{{ name }}"{% if describedBy %} data-describedby="{{ describedBy }}"{% endif %}{% if params.value %} data-value="{{ params.value }}"{% endif %}{% if params.disabled %} data-disabled{% endif %}{% if params.errorMessage %} data-invalid{% endif %}{% for attrName, attrValue in (params.attributes or {}) %} {{ attrName }}="{{ attrValue }}"{% endfor %}></div>
+  <div class="nhsw-date-picker{% if params.classes %} {{ params.classes }}{% endif %}" data-module="nhsw-date-picker" data-input-id="{{ params.id }}" data-input-name="{{ name }}"{% if separated %} data-variant="separated"{% endif %}{% if describedBy and not separated %} data-describedby="{{ describedBy }}"{% endif %}{% if params.value %} data-value="{{ params.value }}"{% endif %}{% if params.disabled %} data-disabled{% endif %}{% if params.errorMessage %} data-invalid{% endif %}{% for attrName, attrValue in (params.attributes or {}) %} {{ attrName }}="{{ attrValue }}"{% endfor %}></div>
+{%- if separated %}
+</fieldset>
+{%- endif %}
 </div>
 {%- endmacro -%}
