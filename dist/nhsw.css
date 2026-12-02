@@ -3157,6 +3157,69 @@ body {
   color: #212b32;
 }
 
+.nhsw-code-example--boxed {
+  padding: 16px;
+  background-color: #f0f4f5;
+}
+@media (min-width: 40.0625em) {
+  .nhsw-code-example--boxed {
+    padding: 24px;
+  }
+}
+.nhsw-code-example--boxed .nhsw-code-example__box {
+  box-sizing: border-box;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #d8dde0;
+}
+@media (min-width: 40.0625em) {
+  .nhsw-code-example--boxed .nhsw-code-example__box {
+    padding: 24px;
+  }
+}
+.nhsw-code-example--boxed .nhsw-code-example__copy {
+  display: block;
+  margin: 0 0 16px auto;
+  white-space: nowrap;
+}
+.nhsw-code-example--boxed .nhsw-code-example__copy[hidden] {
+  display: none;
+}
+.nhsw-code-example--boxed pre {
+  padding: 0;
+  background: none;
+  border-left: 0;
+  overflow-x: auto;
+}
+.nhsw-code-example--boxed code {
+  font-family: "Fira Code", Menlo, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", "Courier New", monospace;
+  font-variant-ligatures: none;
+  font-weight: 400;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+.nhsw-code-example--boxed .nhsw-code-token--tag {
+  color: #1b365d;
+}
+.nhsw-code-example--boxed .nhsw-code-token--attr {
+  color: #007f3b;
+}
+.nhsw-code-example--boxed .nhsw-code-token--value {
+  color: #d5281b;
+}
+.nhsw-code-example--boxed .nhsw-code-token--keyword {
+  color: #212b32;
+  font-weight: 700;
+}
+.nhsw-code-example--boxed .nhsw-code-token--function {
+  color: #990000;
+  font-weight: 700;
+}
+.nhsw-code-example--boxed .nhsw-code-token--comment {
+  color: #4c6272;
+  font-style: italic;
+}
+
 .nhsw-colour-swatches {
   display: flex;
   flex-direction: column;
@@ -3642,6 +3705,21 @@ body {
 
 .nhsw-example-screenshot + .nhsw-example-screenshot {
   margin-top: 16px;
+}
+
+.nhsw-example-screenshot--boxed {
+  padding: 16px;
+  background-color: #ffffff;
+}
+@media (min-width: 40.0625em) {
+  .nhsw-example-screenshot--boxed {
+    padding: 24px;
+  }
+}
+.nhsw-example-screenshot--boxed .nhsw-example-screenshot__image {
+  display: block;
+  border: 0;
+  outline: 0;
 }
 
 .nhsw-search {
