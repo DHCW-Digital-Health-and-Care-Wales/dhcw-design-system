@@ -3,7 +3,8 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { buildTokens, TOKEN_SETS } from '../../../scripts/build-tokens.mjs';
+import * as sass from 'sass';
+import { buildTokens, TOKEN_SETS, CUSTOM_PROPERTIES_FILE } from '../../../scripts/build-tokens.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../../..');
 const normalise = (text) => text.replace(/^﻿/, '').replace(/\r\n/g, '\n');
@@ -14,6 +15,13 @@ const pkg = readJson('package.json');
 
 const SETS = {
   colours: { type: 'color', value: /^#[0-9a-fA-F]{6}$/ },
+  typography: {
+    types: {
+      fontFamily: (value) => typeof value === 'string' && value.length > 0,
+      fontWeight: (value) => [400, 700, 800].includes(value),
+      dimension: (value) => /^\d+(\.\d+)?(px|em|rem)$/.test(value),
+    },
+  },
   spacing: { type: 'dimension', value: /^\d+(\.\d+)?(px|em|rem)$/ },
 };
 
@@ -26,19 +34,26 @@ describe.each(Object.entries(SETS))('%s tokens are defined once, in DTCG JSON, a
   const tokens = entries(source);
   const committed = readText(`src/tokens/_${set}.scss`);
 
-  it(`declares the ${rules.type} type for every token`, () => {
-    expect(source.$type).toBe(rules.type);
+  it('declares a type for every token', () => {
+    if (rules.type) {
+      expect(source.$type).toBe(rules.type);
+    } else {
+      for (const [name, token] of tokens) expect(Object.keys(rules.types), name).toContain(token.$type);
+    }
   });
 
   it('gives every token a valid value or a reference to another token', () => {
     expect(tokens.length).toBeGreaterThan(0);
     for (const [name, token] of tokens) {
-      expect(Object.keys(token), name).toEqual(['$value']);
-      const reference = token.$value.match(/^\{([^}]+)\}$/);
+      const keys = Object.keys(token).filter((key) => key !== '$extensions');
+      expect(keys, name).toEqual(rules.type ? ['$value'] : ['$type', '$value']);
+      const reference = typeof token.$value === 'string' ? token.$value.match(/^\{([^}]+)\}$/) : null;
       if (reference) {
         expect(Object.keys(source), `${name} points at a token that exists`).toContain(reference[1]);
-      } else {
+      } else if (rules.type) {
         expect(token.$value, name).toMatch(rules.value);
+      } else {
+        expect(rules.types[token.$type](token.$value), name).toBe(true);
       }
     }
   });
@@ -54,7 +69,7 @@ describe.each(Object.entries(SETS))('%s tokens are defined once, in DTCG JSON, a
   it('puts a token after the one it points at, so Sass can read it', () => {
     const order = tokens.map(([name]) => name);
     for (const [name, token] of tokens) {
-      const reference = token.$value.match(/^\{([^}]+)\}$/);
+      const reference = typeof token.$value === 'string' ? token.$value.match(/^\{([^}]+)\}$/) : null;
       if (reference) expect(order.indexOf(reference[1]), name).toBeLessThan(order.indexOf(name));
     }
   });
@@ -71,8 +86,8 @@ describe('the generated Sass', () => {
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'nhsw-tokens-'));
     try {
       await buildTokens({ buildPath: directory + path.sep });
-      for (const set of TOKEN_SETS) {
-        expect(normalise(fs.readFileSync(path.join(directory, `_${set}.scss`), 'utf8')), set).toBe(readText(`src/tokens/_${set}.scss`));
+      for (const file of [...TOKEN_SETS.map((set) => `_${set}.scss`), CUSTOM_PROPERTIES_FILE]) {
+        expect(normalise(fs.readFileSync(path.join(directory, file), 'utf8')), file).toBe(readText(`src/tokens/${file}`));
       }
     } finally {
       fs.rmSync(directory, { recursive: true, force: true });
@@ -86,6 +101,100 @@ describe('the generated Sass', () => {
 
   it('ships the JSON in the npm package, next to the Sass', () => {
     expect(pkg.files).toContain('src');
+  });
+});
+
+describe('the Sass variables that components use', () => {
+  const compile = (config) => sass.compileString(`@use "index"${config};`, { loadPaths: [path.join(ROOT, 'src')] }).css;
+  const withVariables = compile('');
+  const withoutVariables = compile(' with ($nhsw-css-variables: false)');
+
+  it('point at the custom properties by default, so a theme can change them', () => {
+    expect(withVariables).toMatch(/^:root \{/m);
+    expect(withVariables).toMatch(/\.nhsw-label \{[^}]*color: var\(--nhswales-primary-text-colour\)/);
+    expect(withVariables).toMatch(/\.nhsw-h1 \{[^}]*font-family: var\(--nhsw-font-family-base\)/);
+  });
+
+  it('hold the real values when $nhsw-css-variables is false, with no :root block', () => {
+    expect(withoutVariables).not.toContain(':root');
+    expect(withoutVariables).not.toContain('var(--');
+    expect(withoutVariables).toMatch(/\.nhsw-label \{[^}]*color: #212b32/);
+  });
+
+  it('never use a custom property inside a media query, where it does not work', () => {
+    expect(withVariables).not.toMatch(/@media[^{]*var\(/);
+  });
+
+  it('never put a minus sign in front of var(), which is not valid CSS', () => {
+    expect(withVariables).not.toMatch(/-var\(/);
+  });
+
+  it('keep the tokens marked sass-only as real values, because Sass uses them to work out breakpoints', () => {
+    const spacing = readJson('src/tokens/spacing.tokens.json');
+    const sassOnly = entries(spacing).filter(([, token]) => token.$extensions?.['com.dhcw.nhsw']?.sassOnly);
+    expect(sassOnly.map(([name]) => name)).toEqual(['nhsw-page-width-wide-container', 'nhsw-container-margin-desktop']);
+    const generated = readText('src/tokens/_spacing.scss');
+    for (const [name] of sassOnly) {
+      expect(generated).toContain(`$${name}: `);
+      expect(generated).not.toContain(`$${name}: var(`);
+      expect(readText('src/tokens/_custom-properties.scss')).toContain(`--${name}: `);
+    }
+  });
+});
+
+describe('the CSS custom properties', () => {
+  const committed = readText(`src/tokens/${CUSTOM_PROPERTIES_FILE}`);
+  const declared = new Map([...committed.matchAll(/^\s+--([a-z0-9-]+): (.+);$/gm)].map((match) => [match[1], match[2]]));
+
+  it('declare every token from every set once, with the same name', () => {
+    const names = TOKEN_SETS.flatMap((set) => entries(readJson(`src/tokens/${set}.tokens.json`)).map(([name]) => name));
+    expect([...declared.keys()]).toEqual(names);
+  });
+
+  it('keep the value of tokens that hold a value, and point aliases at the other property', () => {
+    for (const set of TOKEN_SETS) {
+      for (const [name, token] of entries(readJson(`src/tokens/${set}.tokens.json`))) {
+        const reference = typeof token.$value === 'string' ? token.$value.match(/^\{([^}]+)\}$/) : null;
+        expect(declared.get(name), name).toBe(reference ? `var(--${reference[1]})` : String(token.$value));
+      }
+    }
+  });
+
+  it('are wrapped in :root and switched by $nhsw-css-variables, which defaults to on', () => {
+    expect(committed).toContain('@if o.$nhsw-css-variables {');
+    expect(committed).toMatch(/^\s+:root \{$/m);
+    expect(readText('src/tokens/_options.scss')).toMatch(/^\$nhsw-css-variables: true !default;$/m);
+  });
+
+  it('are forwarded with the other tokens', () => {
+    expect(readText('src/tokens/_index.scss')).toContain('@forward "custom-properties";');
+  });
+
+  it('are documented in the README, with the option name', () => {
+    const readme = readText('README.md');
+    expect(readme).toContain('$nhsw-css-variables');
+    expect(readme).toContain('Internet Explorer 11');
+  });
+});
+
+describe('the typography tokens', () => {
+  const source = readJson('src/tokens/typography.tokens.json');
+
+  it.each([
+    ['nhsw-font-family-base', 'fontFamily', 'Roboto, Arial, sans-serif'],
+    ['nhsw-font-weight-bold', 'fontWeight', 700],
+    ['nhsw-font-size-h1', 'dimension', '3rem'],
+    ['nhsw-line-height-h1-mobile', 'dimension', '2.375rem'],
+    ['nhsw-font-size-body-extra-small', 'dimension', '0.875rem'],
+  ])('has %s as a %s of %s', (name, type, value) => {
+    expect(source[name]).toEqual({ $type: type, $value: value });
+  });
+
+  it('gives every font size a line height at each breakpoint it is defined for', () => {
+    const names = Object.keys(source);
+    for (const name of names.filter((n) => n.startsWith('nhsw-font-size-'))) {
+      expect(names, name).toContain(name.replace('font-size', 'line-height'));
+    }
   });
 });
 

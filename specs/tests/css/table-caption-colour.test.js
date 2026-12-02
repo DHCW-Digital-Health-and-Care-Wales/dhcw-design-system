@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import path from 'node:path';
-import * as sass from 'sass';
+import { compileSource } from '../support/compile-scss.js';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 let css = '';
 
 beforeAll(() => {
-  css = sass.compile(path.join(root, 'src/index.scss')).css;
+  css = compileSource('src/index.scss');
 });
 
 describe('table captions use the default text colour', () => {

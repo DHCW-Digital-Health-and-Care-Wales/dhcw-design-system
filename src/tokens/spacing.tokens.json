@@ -34,7 +34,12 @@
     "$value": "1200px"
   },
   "nhsw-page-width-wide-container": {
-    "$value": "1100px"
+    "$value": "1100px",
+    "$extensions": {
+      "com.dhcw.nhsw": {
+        "sassOnly": true
+      }
+    }
   },
   "nhsw-gutter": {
     "$value": "16px"
@@ -46,7 +51,12 @@
     "$value": "16px"
   },
   "nhsw-container-margin-desktop": {
-    "$value": "40px"
+    "$value": "40px",
+    "$extensions": {
+      "com.dhcw.nhsw": {
+        "sassOnly": true
+      }
+    }
   },
   "nhsw-main-wrapper-padding-top-mobile": {
     "$value": "24px"

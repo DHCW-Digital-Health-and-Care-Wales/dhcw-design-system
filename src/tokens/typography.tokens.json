@@ -1,0 +1,134 @@
+{
+  "nhsw-font-family-base": {
+    "$type": "fontFamily",
+    "$value": "Roboto, Arial, sans-serif"
+  },
+  "nhsw-font-family-monospace": {
+    "$type": "fontFamily",
+    "$value": "\"Fira Code\", Menlo, \"Cascadia Mono\", \"Segoe UI Mono\", Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+  },
+  "nhsw-font-weight-regular": {
+    "$type": "fontWeight",
+    "$value": 400
+  },
+  "nhsw-font-weight-bold": {
+    "$type": "fontWeight",
+    "$value": 700
+  },
+  "nhsw-font-weight-extrabold": {
+    "$type": "fontWeight",
+    "$value": 800
+  },
+  "nhsw-font-size-h1-mobile": {
+    "$type": "dimension",
+    "$value": "2rem"
+  },
+  "nhsw-line-height-h1-mobile": {
+    "$type": "dimension",
+    "$value": "2.375rem"
+  },
+  "nhsw-font-size-h2-mobile": {
+    "$type": "dimension",
+    "$value": "1.6875rem"
+  },
+  "nhsw-line-height-h2-mobile": {
+    "$type": "dimension",
+    "$value": "2.0625rem"
+  },
+  "nhsw-font-size-h3-mobile": {
+    "$type": "dimension",
+    "$value": "1.375rem"
+  },
+  "nhsw-line-height-h3-mobile": {
+    "$type": "dimension",
+    "$value": "1.8125rem"
+  },
+  "nhsw-font-size-h4-mobile": {
+    "$type": "dimension",
+    "$value": "1.1875rem"
+  },
+  "nhsw-line-height-h4-mobile": {
+    "$type": "dimension",
+    "$value": "1.6875rem"
+  },
+  "nhsw-font-size-h5-mobile": {
+    "$type": "dimension",
+    "$value": "1rem"
+  },
+  "nhsw-line-height-h5-mobile": {
+    "$type": "dimension",
+    "$value": "1.5rem"
+  },
+  "nhsw-font-size-body-mobile": {
+    "$type": "dimension",
+    "$value": "1rem"
+  },
+  "nhsw-line-height-body-mobile": {
+    "$type": "dimension",
+    "$value": "1.5rem"
+  },
+  "nhsw-font-size-h1": {
+    "$type": "dimension",
+    "$value": "3rem"
+  },
+  "nhsw-line-height-h1": {
+    "$type": "dimension",
+    "$value": "3.375rem"
+  },
+  "nhsw-font-size-h2": {
+    "$type": "dimension",
+    "$value": "2.25rem"
+  },
+  "nhsw-line-height-h2": {
+    "$type": "dimension",
+    "$value": "2.625rem"
+  },
+  "nhsw-font-size-h3": {
+    "$type": "dimension",
+    "$value": "1.625rem"
+  },
+  "nhsw-line-height-h3": {
+    "$type": "dimension",
+    "$value": "2rem"
+  },
+  "nhsw-font-size-h4": {
+    "$type": "dimension",
+    "$value": "1.375rem"
+  },
+  "nhsw-line-height-h4": {
+    "$type": "dimension",
+    "$value": "2.0625rem"
+  },
+  "nhsw-font-size-h5": {
+    "$type": "dimension",
+    "$value": "1.1875rem"
+  },
+  "nhsw-line-height-h5": {
+    "$type": "dimension",
+    "$value": "1.75rem"
+  },
+  "nhsw-font-size-body": {
+    "$type": "dimension",
+    "$value": "1.1875rem"
+  },
+  "nhsw-line-height-body": {
+    "$type": "dimension",
+    "$value": "1.75rem"
+  },
+  "nhsw-font-size-body-small": {
+    "$type": "dimension",
+    "$value": "1rem"
+  },
+  "nhsw-line-height-body-small": {
+    "$type": "dimension",
+    "$value": "1.5rem"
+  },
+  "nhsw-font-size-body-extra-small": {
+    "$type": "dimension",
+    "$value": "0.875rem"
+  },
+  "nhsw-line-height-body-extra-small": {
+    "$type": "dimension",
+    "$value": "1.25rem"
+  }
+}

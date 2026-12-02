@@ -10,8 +10,8 @@ describe('grid row/column/container gutters and breakpoint widths', () => {
 
   it('grid row cancels the gutter with negative margins', () => {
     const row = block(css, '\\.nhsw-grid-row');
-    expect(row).toMatch(/margin-left:\s*-16px/);
-    expect(row).toMatch(/margin-right:\s*-16px/);
+    expect(row).toMatch(/margin-left:\s*calc\(-1 \* 16px\)/);
+    expect(row).toMatch(/margin-right:\s*calc\(-1 \* 16px\)/);
   });
 
   it('grid columns pad by the gutter and are full-width below desktop', () => {
@@ -46,8 +46,8 @@ describe('grid gutters and page spacing follow the Layout page', () => {
   });
 
   it('columns are 40px apart from the desktop breakpoint (20px gutter each side), 16px gutters below it', () => {
-    expect(block(layoutCss, '\.nhsw-grid-row')).toMatch(/margin-left:\s*-16px/);
-    expect(layoutCss).toMatch(/@media \(min-width: 48\.0625em\)\s*\{\s*\.nhsw-grid-row\s*\{[^}]*margin-left:\s*-20px/);
+    expect(block(layoutCss, '\.nhsw-grid-row')).toMatch(/margin-left:\s*calc\(-1 \* 16px\)/);
+    expect(layoutCss).toMatch(/@media \(min-width: 48\.0625em\)\s*\{\s*\.nhsw-grid-row\s*\{[^}]*margin-left:\s*calc\(-1 \* 20px\)/);
     expect(layoutCss).toMatch(/\.nhsw-grid-column-three-quarters\s*\{[^}]*padding-left:\s*16px/);
     expect(layoutCss).toMatch(/@media \(min-width: 48\.0625em\)\s*\{[^@]*?\.nhsw-grid-column-three-quarters\s*\{[^}]*padding-left:\s*20px/);
   });

@@ -27,14 +27,14 @@
 @mixin nhsw-grid-row {
   display: flex;
   flex-wrap: wrap;
-  margin-left: -(s.$nhsw-gutter);
-  margin-right: -(s.$nhsw-gutter);
+  margin-left: calc(-1 * #{s.$nhsw-gutter});
+  margin-right: calc(-1 * #{s.$nhsw-gutter});
 
   // Columns sit side by side from the desktop breakpoint, where the gap between
   // them is 40px (a 20px gutter either side).
   @include b.nhsw-from-desktop {
-    margin-left: -(s.$nhsw-gutter-desktop);
-    margin-right: -(s.$nhsw-gutter-desktop);
+    margin-left: calc(-1 * #{s.$nhsw-gutter-desktop});
+    margin-right: calc(-1 * #{s.$nhsw-gutter-desktop});
   }
 }
 

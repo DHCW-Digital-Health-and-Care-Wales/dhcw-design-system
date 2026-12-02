@@ -255,6 +255,26 @@ the bare rules out when you compile from Sass:
 
 The compiled `nhsw.css` always includes the bare rules.
 
+### CSS custom properties
+
+`nhsw.css` starts with a `:root` block that exposes every colour, typography
+and spacing token as a CSS custom property with the same name, for example
+`--nhswales-link-colour`. The components use these properties, so a theme can
+change a token by overriding the property, with no recompile.
+
+Browsers without custom property support, such as Internet Explorer 11 and the
+.NET Framework `WebBrowser` control, show unstyled values for these. If you
+need them, compile from Sass with the properties turned off, which puts the real
+values back into every rule and leaves out the `:root` block:
+
+```scss
+@use "dhcw-design-system/src" as nhsw with ($nhsw-css-variables: false);
+```
+
+If you `@use` single token files such as `tokens/colours` instead of the whole
+library, the variables there hold `var(--name)` too, so include the whole
+library, or set the option to `false`, to get values you can use in Sass maths.
+
 ### Using AI coding agents
 
 [`.agent/design-system-rules.md`](.agent/design-system-rules.md) and
