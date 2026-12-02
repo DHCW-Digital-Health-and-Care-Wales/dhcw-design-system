@@ -3873,13 +3873,10 @@ body {
 }
 
 .nhsw-example-screenshot--boxed {
-  padding: var(--nhsw-space-16);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--nhsw-space-8);
   background-color: var(--nhswales-page-background-white);
-}
-@media (min-width: 40.0625em) {
-  .nhsw-example-screenshot--boxed {
-    padding: var(--nhsw-space-24);
-  }
 }
 .nhsw-example-screenshot--boxed .nhsw-example-screenshot__image {
   display: block;
