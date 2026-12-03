@@ -5073,6 +5073,10 @@ body {
   padding: 0 0 var(--nhsw-space-16);
   box-shadow: 0 4px 0 var(--nhswales-grey-border-colour);
 }
+.nhsw-card.nhsw-card--secondary:not(.nhsw-card--preview):not(.nhsw-card--flat):has(.nhsw-card__title-link:hover) {
+  border-color: #aeb7bd;
+  box-shadow: 0 4px 0 #aeb7bd;
+}
 
 .nhsw-card--flat {
   background-color: transparent;
@@ -6371,7 +6375,7 @@ body {
 }
 
 .nhsw-breadcrumb {
-  margin-bottom: var(--nhsw-space-16);
+  margin-top: var(--nhsw-space-24);
 }
 .nhsw-breadcrumb__mobile-back {
   display: block;
