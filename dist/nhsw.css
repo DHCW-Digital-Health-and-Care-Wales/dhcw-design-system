@@ -3786,6 +3786,9 @@ body {
   max-width: 440px;
   min-height: 220px;
 }
+.nhsw-example-preview__body > .nhsw-card.nhsw-card--secondary:not(.nhsw-card--top-task):has(> .nhsw-card__title .nhsw-card__title-link) {
+  min-height: 0;
+}
 .nhsw-example-preview__body > .nhsw-card:has(> .nhsw-card__stat) {
   width: fit-content;
   min-width: 170px;
@@ -5062,6 +5065,13 @@ body {
 }
 .nhsw-card.nhsw-card--top-task:not(.nhsw-card--preview):not(.nhsw-card--flat) .nhsw-card__title {
   max-width: 168px;
+}
+
+.nhsw-card.nhsw-card--secondary:not(.nhsw-card--preview):not(.nhsw-card--flat) {
+  background-color: transparent;
+  border-width: 0 0 1px;
+  padding: 0 0 var(--nhsw-space-16);
+  box-shadow: 0 4px 0 var(--nhswales-grey-border-colour);
 }
 
 .nhsw-card--flat {
