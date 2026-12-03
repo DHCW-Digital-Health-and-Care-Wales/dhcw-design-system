@@ -3,6 +3,9 @@
 @use "../../utilities/breakpoints" as b;
 
 @use "../../tokens/spacing" as s;
+
+$nhsw-colour-card-secondary-hover-line: #aeb7bd;
+
 .nhsw-card {
   position: relative;
   background-color: c.$nhswales-page-background-white;
@@ -305,6 +308,11 @@
   border-width: 0 0 1px;
   padding: 0 0 s.$nhsw-space-16;
   box-shadow: 0 4px 0 c.$nhswales-grey-border-colour;
+
+  &:has(.nhsw-card__title-link:hover) {
+    border-color: $nhsw-colour-card-secondary-hover-line;
+    box-shadow: 0 4px 0 $nhsw-colour-card-secondary-hover-line;
+  }
 }
 
 .nhsw-card--flat {

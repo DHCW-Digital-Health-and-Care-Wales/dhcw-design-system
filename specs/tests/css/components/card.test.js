@@ -158,4 +158,10 @@ describe('secondary card', () => {
     expect(secondary).toMatch(/box-shadow:\s*0 4px 0 #d8dde0/);
     expect(secondary).toMatch(/padding:\s*0 0 16px/);
   });
+
+  it('on title-link hover, the border and shadow both turn #aeb7bd so the bottom line is one colour', () => {
+    const hover = block(css, selector + ':has\\(\\.nhsw-card__title-link:hover\\)');
+    expect(hover).toMatch(/border-color:\s*#aeb7bd/);
+    expect(hover).toMatch(/box-shadow:\s*0 4px 0 #aeb7bd/);
+  });
 });

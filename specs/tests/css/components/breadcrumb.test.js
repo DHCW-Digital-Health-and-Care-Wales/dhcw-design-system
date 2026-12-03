@@ -8,6 +8,12 @@ describe('breadcrumb link hover/focus states', () => {
     css = compileProbe(`@use "components/navigation/breadcrumb";`);
   });
 
+  it('has a 24px top margin and no bottom margin', () => {
+    const root = block(css, '\\.nhsw-breadcrumb');
+    expect(root).toMatch(/margin-top:\s*24px/);
+    expect(root).not.toMatch(/margin-bottom/);
+  });
+
   it('link hover recolours to #7c2855 and removes the underline', () => {
     const hover = block(css, '\\.nhsw-breadcrumb__link:hover');
     expect(hover).toMatch(/color:\s*#7c2855/);
