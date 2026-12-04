@@ -1,6 +1,6 @@
 {
   "name": "dhcw-design-system",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Digital Health and Care Wales design system: Sass styles, JavaScript behaviours and Nunjucks components.",
   "keywords": [
     "design-system",
