@@ -1,0 +1,83 @@
+{%- from "label/macro.njk" import nhswLabel -%}
+{%- from "hint/macro.njk" import nhswHint -%}
+{%- from "error-message/macro.njk" import nhswErrorMessage -%}
+
+{#
+  nhswAutocomplete(params)
+
+  A text input that shows matching options as the person types, for choosing
+  one item from a long list. nhsw-behaviours.js makes it an ARIA 1.2 combobox.
+  Without JavaScript it is a plain text input, and the service checks the
+  typed text on the server.
+
+  The typed text is submitted as `name`. The chosen option's value is
+  submitted as `{name}-value` (empty if nothing was chosen). The value field
+  is disabled until the script runs, so it is never sent without JavaScript.
+
+  params:
+    id               string  (required) - id of the text input, and default name
+    name             string  - defaults to id
+    value            string  - text to show in the field
+    selectedValue    string  - the chosen option's value, passed back after an error
+    label            object  - { text, html, classes, isPageHeading, attributes }
+    hint             object  - { text, html, classes, attributes }
+    errorMessage     object  - { text, html, visuallyHiddenText, classes, attributes }
+    options          array   - fixed list: [{ value, text, secondaryText }]. secondaryText is optional
+    sourceUrl        string  - server search: GET {sourceUrl}?q={typed text}, returning
+                               JSON [{ value, text, secondaryText }] in the order to show
+    source           string  - server search: name of a global function (query, done) that
+                               calls done(results) or done(null, error)
+    minLength        number  - characters before matches show. Default 1
+    searchDelay      number  - milliseconds to wait after the last key before searching. Default 0
+    instructionsText string  - screen reader instructions
+    noResultsText    string  - default "No results found"
+    loadingText      string  - default "Searching"
+    failedText       string  - default "The search is not working at the moment."
+    retryText        string  - default "Try again"
+    resultsOneText   string  - default "1 result is available."
+    resultsOtherText string  - default "{count} results are available."
+    selectedText     string  - default "{name} selected."
+    classes          string  - extra classes on the text input
+    attributes       object  - extra HTML attributes on the text input
+    formGroup        object  - { classes } - extra classes on the wrapping nhsw-form-group
+#}
+{%- macro nhswAutocomplete(params) -%}
+{%- set name = params.name or params.id -%}
+{%- set hintId = params.id + "-hint" -%}
+{%- set errorId = params.id + "-error" -%}
+{%- set describedByParts = [] -%}
+{%- if params.hint %}{% set describedByParts = describedByParts.concat([hintId]) %}{% endif -%}
+{%- if params.errorMessage %}{% set describedByParts = describedByParts.concat([errorId]) %}{% endif -%}
+{%- set describedBy = describedByParts | join(" ") -%}
+{%- set strings = [
+  ["no-results", params.noResultsText],
+  ["loading", params.loadingText],
+  ["failed", params.failedText],
+  ["retry", params.retryText],
+  ["results-one", params.resultsOneText],
+  ["results-other", params.resultsOtherText],
+  ["selected", params.selectedText]
+] -%}
+<div class="nhsw-form-group nhsw-autocomplete{% if params.errorMessage %} nhsw-form-group--error{% endif %}{% if params.formGroup and params.formGroup.classes %} {{ params.formGroup.classes }}{% endif %}" data-module="nhsw-autocomplete"{% if params.minLength %} data-min-length="{{ params.minLength }}"{% endif %}{% if params.searchDelay %} data-search-delay="{{ params.searchDelay }}"{% endif %}{% if params.sourceUrl %} data-source-url="{{ params.sourceUrl }}"{% endif %}{% if params.source %} data-source="{{ params.source }}"{% endif %}{% for item in strings %}{% if item[1] %} data-nhsw-autocomplete-{{ item[0] }}="{{ item[1] }}"{% endif %}{% endfor %}>
+{%- if params.label %}
+  {{ nhswLabel({ text: params.label.text, html: params.label.html, for: params.id, classes: params.label.classes, isPageHeading: params.label.isPageHeading, attributes: params.label.attributes }) }}
+{%- endif %}
+{%- if params.hint %}
+  {{ nhswHint({ text: params.hint.text, html: params.hint.html, id: hintId, classes: params.hint.classes, attributes: params.hint.attributes }) }}
+{%- endif %}
+{%- if params.errorMessage %}
+  {{ nhswErrorMessage({ text: params.errorMessage.text, html: params.errorMessage.html, id: errorId, visuallyHiddenText: params.errorMessage.visuallyHiddenText, classes: params.errorMessage.classes, attributes: params.errorMessage.attributes }) }}
+{%- endif %}
+  <div class="nhsw-autocomplete__wrapper">
+    <input class="nhsw-input nhsw-autocomplete__input{% if params.errorMessage %} nhsw-is-invalid{% endif %}{% if params.classes %} {{ params.classes }}{% endif %}" id="{{ params.id }}" name="{{ name }}" type="text" autocomplete="off" spellcheck="false"{% if params.value %} value="{{ params.value }}"{% endif %}{% if describedBy %} aria-describedby="{{ describedBy }}"{% endif %}{% if params.errorMessage %} aria-invalid="true"{% endif %}{% for attrName, attrValue in (params.attributes or {}) %} {{ attrName }}="{{ attrValue }}"{% endfor %}>
+    <ul class="nhsw-autocomplete__listbox" id="{{ params.id }}-listbox" role="listbox"{% if params.label and params.label.text %} aria-label="{{ params.label.text }}"{% endif %} hidden></ul>
+    <div class="nhsw-autocomplete__status" hidden></div>
+  </div>
+  <input class="nhsw-autocomplete__value" type="hidden" name="{{ name }}-value" value="{{ params.selectedValue or '' }}" disabled>
+  <span class="nhsw-autocomplete__instructions nhsw-visually-hidden" id="{{ params.id }}-instructions" hidden>{{ params.instructionsText or "When results are available, use the up and down arrows to review them and Enter to select. On a touch device, explore by touch or swipe." }}</span>
+  <div class="nhsw-autocomplete__live nhsw-visually-hidden" aria-live="polite" aria-atomic="true"></div>
+{%- if params.options %}
+  <script class="nhsw-autocomplete__options" type="application/json">{{ params.options | dump | replace("</", "<\\/") | safe }}</script>
+{%- endif %}
+</div>
+{%- endmacro -%}

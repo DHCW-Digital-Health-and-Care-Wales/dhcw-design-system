@@ -1,0 +1,140 @@
+name: Autocomplete
+macro: nhswAutocomplete
+description: >
+  A text input that shows matching options as the person types, for choosing
+  one item from a long list. Options come from a fixed list in the page or
+  from the service's own search. Without JavaScript it is a plain text input.
+params:
+  - name: id
+    type: string
+    required: true
+    description: id of the text input, and its default name.
+  - name: name
+    type: string
+    required: false
+    description: Defaults to id. The chosen option's value is submitted as {name}-value.
+  - name: value
+    type: string
+    required: false
+    description: Text to show in the field, for example after an error.
+  - name: selectedValue
+    type: string
+    required: false
+    description: The chosen option's value, passed back after an error or a language switch.
+  - name: label
+    type: object
+    required: false
+    description: "{ text, html, classes, isPageHeading, attributes }"
+  - name: hint
+    type: object
+    required: false
+    description: "{ text, html, classes, attributes }"
+  - name: errorMessage
+    type: object
+    required: false
+    description: "{ text, html, visuallyHiddenText, classes, attributes }"
+  - name: options
+    type: array
+    required: false
+    description: "Fixed list: [{ value, text, secondaryText }]. secondaryText is optional."
+  - name: sourceUrl
+    type: string
+    required: false
+    description: "Server search: GET {sourceUrl}?q={typed text}, returning JSON [{ value, text, secondaryText }] in the order to show. Return an empty list, not an error, when nothing matches."
+  - name: source
+    type: string
+    required: false
+    description: "Server search: the name of a global function (query, done) that calls done(results) or done(null, error)."
+  - name: minLength
+    type: number
+    required: false
+    description: Characters to type before matches show. Default 1.
+  - name: searchDelay
+    type: number
+    required: false
+    description: Milliseconds to wait after the last key before searching. Default 0, so the list updates on every key.
+  - name: instructionsText
+    type: string
+    required: false
+    description: Screen reader instructions.
+  - name: noResultsText
+    type: string
+    required: false
+    description: Default "No results found".
+  - name: loadingText
+    type: string
+    required: false
+    description: Default "Searching".
+  - name: failedText
+    type: string
+    required: false
+    description: Default "The search is not working at the moment."
+  - name: retryText
+    type: string
+    required: false
+    description: Default "Try again".
+  - name: resultsOneText
+    type: string
+    required: false
+    description: Default "1 result is available."
+  - name: resultsOtherText
+    type: string
+    required: false
+    description: Default "{count} results are available."
+  - name: selectedText
+    type: string
+    required: false
+    description: Default "{name} selected."
+  - name: classes
+    type: string
+    required: false
+  - name: attributes
+    type: object
+    required: false
+  - name: formGroup
+    type: object
+    required: false
+examples:
+  - name: default
+    data:
+      id: "country"
+      label:
+        text: "Country"
+      hint:
+        text: "Start typing the name of the country, then select it from the list."
+      options:
+        - value: "austria"
+          text: "Austria"
+        - value: "belgium"
+          text: "Belgium"
+        - value: "bulgaria"
+          text: "Bulgaria"
+  - name: second-line
+    data:
+      id: "school"
+      label:
+        text: "Search for a school"
+      options:
+        - value: "st-marys-abergele"
+          text: "St Mary's Primary School"
+          secondaryText: "Church Lane, Abergele, LL22 7QZ"
+        - value: "st-marys-rhymney"
+          text: "St Mary's Primary School"
+          secondaryText: "Mill Road, Rhymney, NP22 5QX"
+  - name: server-search
+    data:
+      id: "school"
+      label:
+        text: "Search for a school"
+      sourceUrl: "/api/schools"
+  - name: error
+    data:
+      id: "country"
+      label:
+        text: "Country"
+      errorMessage:
+        text: "Select a country from the list"
+      value: "Aus"
+      options:
+        - value: "austria"
+          text: "Austria"

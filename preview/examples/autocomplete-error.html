@@ -1,0 +1,12 @@
+---
+layout: example
+title: Autocomplete with error example
+---
+<div class="nhsw-form-group nhsw-autocomplete nhsw-form-group--error" data-module="nhsw-autocomplete">  <label class="nhsw-label" for="country">Country</label>  <div class="nhsw-hint" id="country-hint">Start typing the name of the country, then select it from the list.</div>  <p class="nhsw-error-message" id="country-error"><span class="nhsw-visually-hidden">Error: </span>Select a country from the list</p>  <div class="nhsw-autocomplete__wrapper">
+    <input class="nhsw-input nhsw-autocomplete__input nhsw-is-invalid" id="country" name="country" type="text" autocomplete="off" spellcheck="false" value="Aus" aria-describedby="country-hint country-error" aria-invalid="true">
+    <ul class="nhsw-autocomplete__listbox" id="country-listbox" role="listbox" aria-label="Country" hidden></ul>
+    <div class="nhsw-autocomplete__status" hidden></div>
+  </div>
+  <input class="nhsw-autocomplete__value" type="hidden" name="country-value" value="" disabled>
+  <span class="nhsw-autocomplete__instructions nhsw-visually-hidden" id="country-instructions" hidden>When results are available, use the up and down arrows to review them and Enter to select. On a touch device, explore by touch or swipe.</span>
+  <div class="nhsw-autocomplete__live nhsw-visually-hidden" aria-live="polite" aria-atomic="true"></div>  <script class="nhsw-autocomplete__options" type="application/json">[{"value":"austria","text":"Austria"},{"value":"belgium","text":"Belgium"},{"value":"bulgaria","text":"Bulgaria"},{"value":"croatia","text":"Croatia"},{"value":"cyprus","text":"Cyprus"},{"value":"czechia","text":"Czechia"},{"value":"denmark","text":"Denmark"},{"value":"estonia","text":"Estonia"},{"value":"finland","text":"Finland"},{"value":"france","text":"France"},{"value":"germany","text":"Germany"},{"value":"greece","text":"Greece"},{"value":"hungary","text":"Hungary"},{"value":"ireland","text":"Ireland"},{"value":"italy","text":"Italy"},{"value":"latvia","text":"Latvia"},{"value":"lithuania","text":"Lithuania"},{"value":"luxembourg","text":"Luxembourg"},{"value":"malta","text":"Malta"},{"value":"netherlands","text":"Netherlands"},{"value":"poland","text":"Poland"},{"value":"portugal","text":"Portugal"},{"value":"romania","text":"Romania"},{"value":"slovakia","text":"Slovakia"},{"value":"slovenia","text":"Slovenia"},{"value":"spain","text":"Spain"},{"value":"sweden","text":"Sweden"}]</script></div>

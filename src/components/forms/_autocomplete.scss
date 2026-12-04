@@ -1,0 +1,159 @@
+@use "../../tokens/colours" as c;
+@use "../../tokens/spacing" as s;
+
+// Autocomplete (type-ahead): a text input that shows matching options as the
+// person types. nhsw-behaviours.js turns the input into an ARIA 1.2 combobox.
+// Without JavaScript it stays a plain text input: the list and status are
+// rendered with `hidden` and only shown by the script.
+
+$nhsw-autocomplete-list-border-width: 2px;
+$nhsw-autocomplete-list-max-height: 320px;   // fallback before the script measures 5 options
+$nhsw-autocomplete-option-line-height: 24px;
+$nhsw-autocomplete-row-line: 0.5px;
+$nhsw-autocomplete-spinner-size: 20px;
+
+.nhsw-autocomplete {
+  position: relative;
+}
+
+.nhsw-autocomplete__wrapper {
+  position: relative;
+}
+
+.nhsw-autocomplete__input {
+  width: 100%;
+}
+
+.nhsw-autocomplete__listbox,
+.nhsw-autocomplete__status {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: $nhsw-autocomplete-list-border-width solid c.$nhsw-colour-input-border;
+  border-top: 0;
+  background-color: c.$nhswales-page-background-white;
+  list-style: none;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.nhsw-autocomplete__listbox {
+  max-height: $nhsw-autocomplete-list-max-height;
+  overflow-y: auto;
+}
+
+// Options alternate white and grey, starting with white. The shading only
+// helps scanning. Options have no focus styling: the one option Enter will
+// choose (reached with the arrow keys or the pointer) is the active option.
+.nhsw-autocomplete__option {
+  box-sizing: border-box;
+  margin: 0;
+  padding: s.$nhsw-space-8;
+  background-color: c.$nhswales-page-background-white;
+  cursor: pointer;
+
+  &:nth-child(even) {
+    background-color: c.$nhswales-page-background-grey;
+    box-shadow:
+      inset 0 $nhsw-autocomplete-row-line 0 c.$nhswales-grey-border-colour,
+      inset 0 (-$nhsw-autocomplete-row-line) 0 c.$nhswales-grey-border-colour;
+  }
+
+  &[aria-selected="true"] {
+    background-color: c.$nhswales-link-colour;
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: c.$nhswales-link-colour;
+      box-shadow: none;
+    }
+  }
+
+  // Forced colours drop the background, so the active option keeps a system-colour outline.
+  @media (forced-colors: active) {
+    &[aria-selected="true"] {
+      outline: $nhsw-autocomplete-list-border-width solid Highlight;
+      outline-offset: -$nhsw-autocomplete-list-border-width;
+    }
+  }
+}
+
+.nhsw-autocomplete__option-text,
+.nhsw-autocomplete__option-secondary {
+  display: block;
+  font-size: 1.1875rem;
+  line-height: $nhsw-autocomplete-option-line-height;
+}
+
+.nhsw-autocomplete__option-text {
+  color: c.$nhswales-primary-text-colour;
+}
+
+.nhsw-autocomplete__option-secondary {
+  color: c.$nhswales-secondary-text-colour;
+}
+
+.nhsw-autocomplete__option[aria-selected="true"] .nhsw-autocomplete__option-text,
+.nhsw-autocomplete__option[aria-selected="true"] .nhsw-autocomplete__option-secondary {
+  color: c.$nhswales-exceptional-text-colour;
+}
+
+@media (hover: hover) {
+  .nhsw-autocomplete__option:hover .nhsw-autocomplete__option-text,
+  .nhsw-autocomplete__option:hover .nhsw-autocomplete__option-secondary {
+    color: c.$nhswales-exceptional-text-colour;
+  }
+}
+
+// "No results found" and "Searching": the same size and padding as an option.
+.nhsw-autocomplete__status {
+  padding: s.$nhsw-space-8;
+}
+
+.nhsw-autocomplete__message {
+  display: flex;
+  align-items: center;
+  gap: s.$nhsw-space-8;
+  margin: 0;
+  color: c.$nhswales-secondary-text-colour;
+  font-size: 1.1875rem;
+  line-height: $nhsw-autocomplete-option-line-height;
+}
+
+.nhsw-autocomplete__status .nhsw-warning-text {
+  margin-bottom: s.$nhsw-space-8;
+}
+
+.nhsw-autocomplete__retry {
+  margin: 0;
+}
+
+.nhsw-autocomplete__spinner {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: $nhsw-autocomplete-spinner-size;
+  height: $nhsw-autocomplete-spinner-size;
+  border: 2px solid c.$nhswales-grey-border-colour;
+  border-top-color: c.$nhswales-secondary-text-colour;
+  border-radius: 50%;
+  animation: nhsw-autocomplete-spin 0.8s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes nhsw-autocomplete-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

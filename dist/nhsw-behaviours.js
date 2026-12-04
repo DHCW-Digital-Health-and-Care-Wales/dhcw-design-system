@@ -874,6 +874,399 @@
     return cleanup;
   }
 
+  var AUTOCOMPLETE_ANNOUNCE_MS = 500;
+  var AUTOCOMPLETE_SPINNER_MS = 500;
+  var AUTOCOMPLETE_TIMEOUT_MS = 10000;
+  var AUTOCOMPLETE_VISIBLE_OPTIONS = 5;
+
+  // Options whose text contains the query anywhere, ignoring case. Best matches
+  // first: text that starts with it, then a later word that starts with it, then
+  // the rest. Each group in alphabetical order. secondaryText is not searched.
+  function autocompleteMatches(options, query) {
+    var q = query.toLowerCase();
+    var groups = [[], [], []];
+    options.forEach(function (option) {
+      var text = String(option.text).toLowerCase();
+      var at = text.indexOf(q);
+      if (at < 0) return;
+      var rank = 2;
+      while (at >= 0) {
+        if (at === 0) {
+          rank = 0;
+          break;
+        }
+        if (/[\s-]/.test(text.charAt(at - 1))) rank = 1;
+        at = text.indexOf(q, at + 1);
+      }
+      groups[rank].push(option);
+    });
+    function byText(a, b) {
+      return String(a.text).localeCompare(String(b.text)) || String(a.secondaryText || '').localeCompare(String(b.secondaryText || ''));
+    }
+    return groups[0].sort(byText).concat(groups[1].sort(byText), groups[2].sort(byText));
+  }
+
+  function autocompleteOptions(list) {
+    if (!Array.isArray(list)) return null;
+    return list.filter(function (option) {
+      return option && option.text !== undefined && option.text !== null && option.value !== undefined && option.value !== null;
+    });
+  }
+
+  function initAutocomplete(group) {
+    var input = group.querySelector('.nhsw-autocomplete__input');
+    var listbox = group.querySelector('.nhsw-autocomplete__listbox');
+    var status = group.querySelector('.nhsw-autocomplete__status');
+    var valueField = group.querySelector('.nhsw-autocomplete__value');
+    var live = group.querySelector('.nhsw-autocomplete__live');
+    var instructions = group.querySelector('.nhsw-autocomplete__instructions');
+    var optionsScript = group.querySelector('.nhsw-autocomplete__options');
+    var sourceUrl = group.getAttribute('data-source-url');
+    var sourceName = group.getAttribute('data-source');
+    if (!input || !listbox || !status || !valueField || !live || !listbox.id) return null;
+    if (!optionsScript && !sourceUrl && !sourceName) return null;
+
+    var options = [];
+    if (optionsScript) {
+      try {
+        options = autocompleteOptions(JSON.parse(optionsScript.textContent));
+      } catch (error) {
+        options = null;
+      }
+      if (!options) return null;
+    }
+
+    var minLength = parseInt(group.getAttribute('data-min-length'), 10);
+    if (isNaN(minLength) || minLength < 1) minLength = 1;
+    var searchDelay = parseInt(group.getAttribute('data-search-delay'), 10);
+    if (isNaN(searchDelay) || searchDelay < 0) searchDelay = 0;
+
+    var cleanup = createCleanup();
+    var results = [];
+    var active = -1;
+    var sequence = 0;
+    var destroyed = false;
+    var searchTimer = null;
+    var announceTimer = null;
+    var liveTimer = null;
+    var spinnerTimer = null;
+
+    ['role', 'aria-autocomplete', 'aria-expanded', 'aria-controls', 'aria-activedescendant', 'aria-describedby'].forEach(function (name) {
+      cleanup.attribute(input, name);
+    });
+    cleanup.attribute(valueField, 'disabled');
+    cleanup.attribute(listbox, 'hidden');
+    cleanup.attribute(listbox, 'style');
+    cleanup.attribute(status, 'hidden');
+    cleanup.add(function () {
+      destroyed = true;
+      clearTimeout(searchTimer);
+      clearTimeout(announceTimer);
+      clearTimeout(liveTimer);
+      clearTimeout(spinnerTimer);
+      listbox.textContent = '';
+      status.textContent = '';
+      live.textContent = '';
+    });
+
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-controls', listbox.id);
+    if (instructions && instructions.id) {
+      var describedBy = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+      if (describedBy.indexOf(instructions.id) < 0) describedBy.push(instructions.id);
+      input.setAttribute('aria-describedby', describedBy.join(' '));
+    }
+    valueField.disabled = false;
+
+    function text(name, fallback) {
+      return readText(group, 'data-nhsw-autocomplete-' + name, fallback);
+    }
+
+    function announce(message) {
+      clearTimeout(announceTimer);
+      clearTimeout(liveTimer);
+      live.textContent = '';
+      liveTimer = setTimeout(function () {
+        live.textContent = message;
+      }, 50);
+    }
+
+    function announceLater(message) {
+      clearTimeout(announceTimer);
+      announceTimer = setTimeout(function () {
+        announce(message);
+      }, AUTOCOMPLETE_ANNOUNCE_MS);
+    }
+
+    function setActive(index) {
+      var items = listbox.children;
+      for (var i = 0; i < items.length; i++) items[i].setAttribute('aria-selected', i === index ? 'true' : 'false');
+      active = index;
+      if (index < 0 || !items[index]) {
+        active = -1;
+        input.removeAttribute('aria-activedescendant');
+        return;
+      }
+      var item = items[index];
+      input.setAttribute('aria-activedescendant', item.id);
+      if (item.offsetTop < listbox.scrollTop) {
+        listbox.scrollTop = item.offsetTop;
+      } else if (item.offsetTop + item.offsetHeight > listbox.scrollTop + listbox.clientHeight) {
+        listbox.scrollTop = item.offsetTop + item.offsetHeight - listbox.clientHeight;
+      }
+    }
+
+    function openList() {
+      status.hidden = true;
+      listbox.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      var items = listbox.children;
+      var height = 0;
+      for (var i = 0; i < Math.min(AUTOCOMPLETE_VISIBLE_OPTIONS, items.length); i++) height += items[i].offsetHeight;
+      var border = listbox.offsetHeight - listbox.clientHeight;
+      if (height) listbox.style.maxHeight = Math.min(height + border, Math.round(window.innerHeight / 2)) + 'px';
+    }
+
+    function closeList() {
+      listbox.hidden = true;
+      status.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      setActive(-1);
+    }
+
+    function message(content) {
+      var paragraph = document.createElement('p');
+      paragraph.className = 'nhsw-autocomplete__message';
+      if (content) paragraph.appendChild(content);
+      return paragraph;
+    }
+
+    function showStatus(kind) {
+      listbox.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      setActive(-1);
+      status.textContent = '';
+      if (kind === 'none') {
+        status.appendChild(message(document.createTextNode(text('no-results', 'No results found'))));
+      } else if (kind === 'loading') {
+        var paragraph = message();
+        var spinner = document.createElement('span');
+        spinner.className = 'nhsw-autocomplete__spinner';
+        spinner.setAttribute('aria-hidden', 'true');
+        paragraph.appendChild(spinner);
+        paragraph.appendChild(document.createTextNode(text('loading', 'Searching')));
+        status.appendChild(paragraph);
+      } else {
+        var warning = document.createElement('div');
+        warning.className = 'nhsw-warning-text';
+        var icon = document.createElement('span');
+        icon.className = 'nhsw-warning-text__icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = '!';
+        var strong = document.createElement('strong');
+        strong.className = 'nhsw-warning-text__text';
+        strong.textContent = text('failed', 'The search is not working at the moment.');
+        warning.appendChild(icon);
+        warning.appendChild(strong);
+        var retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'nhsw-button nhsw-button--link nhsw-autocomplete__retry';
+        retry.textContent = text('retry', 'Try again');
+        status.appendChild(warning);
+        status.appendChild(retry);
+      }
+      status.hidden = false;
+    }
+
+    function render(list) {
+      results = list;
+      clearTimeout(spinnerTimer);
+      listbox.textContent = '';
+      if (!list.length) {
+        showStatus('none');
+        announceLater(text('no-results', 'No results found'));
+        return;
+      }
+      list.forEach(function (option, index) {
+        var item = document.createElement('li');
+        item.className = 'nhsw-autocomplete__option';
+        item.id = listbox.id + '-' + index;
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', 'false');
+        item.setAttribute('aria-posinset', String(index + 1));
+        item.setAttribute('aria-setsize', String(list.length));
+        var main = document.createElement('span');
+        main.className = 'nhsw-autocomplete__option-text';
+        main.textContent = option.text;
+        item.appendChild(main);
+        if (option.secondaryText) {
+          var pause = document.createElement('span');
+          pause.className = 'nhsw-visually-hidden';
+          pause.textContent = ', ';
+          var secondary = document.createElement('span');
+          secondary.className = 'nhsw-autocomplete__option-secondary';
+          secondary.textContent = option.secondaryText;
+          item.appendChild(pause);
+          item.appendChild(secondary);
+        }
+        listbox.appendChild(item);
+      });
+      listbox.style.maxHeight = '';
+      listbox.scrollTop = 0;
+      setActive(-1);
+      openList();
+      announceLater(pluralText(group, 'data-nhsw-autocomplete-results', list.length, {
+        one: '1 result is available.',
+        other: '{count} results are available.'
+      }));
+    }
+
+    function choose(index) {
+      var option = results[index];
+      if (!option) return;
+      input.value = option.text;
+      valueField.value = option.value;
+      closeList();
+      announce(fill(text('selected', '{name} selected.'), { name: option.text }));
+    }
+
+    function search(query) {
+      var mine = ++sequence;
+      if (!sourceUrl && !sourceName) {
+        render(autocompleteMatches(options, query));
+        return;
+      }
+      var finished = false;
+      var timeout = setTimeout(function () {
+        done(null, new Error('timeout'));
+      }, AUTOCOMPLETE_TIMEOUT_MS);
+      clearTimeout(spinnerTimer);
+      spinnerTimer = setTimeout(function () {
+        if (mine !== sequence || destroyed) return;
+        showStatus('loading');
+        announce(text('loading', 'Searching'));
+      }, AUTOCOMPLETE_SPINNER_MS);
+
+      function done(list, error) {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timeout);
+        if (mine !== sequence || destroyed) return; // a late reply for older text is ignored
+        clearTimeout(spinnerTimer);
+        var valid = error ? null : autocompleteOptions(list);
+        if (!valid) {
+          showStatus('failed');
+          announce(text('failed', 'The search is not working at the moment.') + ' ' + text('retry', 'Try again'));
+          return;
+        }
+        render(valid);
+      }
+
+      try {
+        if (sourceName) {
+          var source = window[sourceName];
+          if (typeof source !== 'function') throw new Error('No autocomplete source called ' + sourceName);
+          source(query, done);
+        } else {
+          if (typeof fetch !== 'function') throw new Error('fetch is not available');
+          var url = sourceUrl + (sourceUrl.indexOf('?') < 0 ? '?' : '&') + 'q=' + encodeURIComponent(query);
+          fetch(url, { headers: { Accept: 'application/json' } })
+            .then(function (response) {
+              if (!response.ok) throw new Error('Search failed: ' + response.status);
+              return response.json();
+            })
+            .then(function (list) {
+              done(list);
+            }, function (error) {
+              done(null, error);
+            });
+        }
+      } catch (error) {
+        done(null, error);
+      }
+    }
+
+    function update() {
+      clearTimeout(searchTimer);
+      clearTimeout(announceTimer);
+      var query = input.value.replace(/^\s+/, '');
+      if (query.length < minLength) {
+        sequence++;
+        clearTimeout(spinnerTimer);
+        results = [];
+        closeList();
+        return;
+      }
+      if (searchDelay) {
+        searchTimer = setTimeout(function () {
+          search(query);
+        }, searchDelay);
+      } else {
+        search(query);
+      }
+    }
+
+    cleanup.listen(input, 'input', function () {
+      if (valueField.value) valueField.value = ''; // editing clears the old choice at once
+      update();
+    });
+
+    cleanup.listen(input, 'keydown', function (event) {
+      var open = !listbox.hidden;
+      if (event.key === 'ArrowDown') {
+        if (!results.length || input.value.replace(/^\s+/, '').length < minLength) return;
+        event.preventDefault();
+        if (!open) openList();
+        setActive(Math.min(active + 1, results.length - 1));
+      } else if (event.key === 'ArrowUp') {
+        if (!open) return;
+        event.preventDefault();
+        setActive(active > 0 ? active - 1 : -1);
+      } else if (event.key === 'Enter') {
+        if (open && active >= 0) {
+          event.preventDefault();
+          choose(active);
+        }
+      } else if (event.key === 'Escape') {
+        if (open || !status.hidden) {
+          event.preventDefault();
+          closeList();
+        }
+      }
+    });
+
+    cleanup.listen(group, 'focusout', function (event) {
+      if (!event.relatedTarget || !group.contains(event.relatedTarget)) closeList();
+    });
+
+    cleanup.listen(listbox, 'mousedown', function (event) {
+      event.preventDefault();
+      var item = event.target.closest('.nhsw-autocomplete__option');
+      if (item) choose(Array.prototype.indexOf.call(listbox.children, item));
+    });
+
+    cleanup.listen(listbox, 'mouseover', function (event) {
+      var item = event.target.closest('.nhsw-autocomplete__option');
+      if (!item) return;
+      var index = Array.prototype.indexOf.call(listbox.children, item);
+      if (index !== active) setActive(index);
+    });
+
+    cleanup.listen(status, 'mousedown', function (event) {
+      if (!event.target.closest('button')) event.preventDefault();
+    });
+
+    cleanup.listen(status, 'click', function (event) {
+      if (!event.target.closest('.nhsw-autocomplete__retry')) return;
+      input.focus();
+      update();
+    });
+
+    return cleanup;
+  }
+
   var BEHAVIOURS = [
     { selector: '[data-max-length]', init: initCharacterCount },
     { selector: '[data-aria-controls]', init: initConditional },
@@ -884,7 +1277,8 @@
     { selector: '.nhsw-tabs', init: initTabs },
     { selector: '.nhsw-site-header__nav', init: initSiteNavigation },
     { selector: '.nhsw-error-summary', init: initErrorSummary },
-    { selector: '[data-nhsw-copy-code]', init: initCopyCode }
+    { selector: '[data-nhsw-copy-code]', init: initCopyCode },
+    { selector: '[data-module="nhsw-autocomplete"]', init: initAutocomplete }
   ];
 
   var active = new Map();

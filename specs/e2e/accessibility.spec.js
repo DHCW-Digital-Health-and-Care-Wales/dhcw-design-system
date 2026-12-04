@@ -5,8 +5,8 @@ const path = require('path');
 
 // Systematic backstop for the hand-picked a11y checks elsewhere in this
 // suite (specific contrast pairs, specific focus states): runs the full
-// axe-core ruleset (WCAG 2.0/2.1 A+AA) against every rendered page, so
-// issues nobody thought to assert individually still get caught.
+// axe-core ruleset (WCAG 2.0/2.1/2.2 A+AA, including 2.5.8 target-size) against
+// every rendered page, so issues nobody thought to assert individually still get caught.
 const SITE_DIR = path.join(__dirname, '..', '..', 'preview', '_site_test');
 
 function listRenderedPages() {
@@ -29,11 +29,11 @@ function describeViolations(violations) {
     .join('\n\n');
 }
 
-test.describe('Automated accessibility scan (axe-core, WCAG 2.1 A+AA)', () => {
+test.describe('Automated accessibility scan (axe-core, WCAG 2.2 A+AA)', () => {
   for (const relPath of pages) {
     test(`${relPath} has no axe violations`, async ({ page }) => {
       await page.goto('/' + relPath);
-      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       expect(results.violations, describeViolations(results.violations)).toEqual([]);
     });
   }

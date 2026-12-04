@@ -153,6 +153,25 @@ Use the classes in [`component-registry.md`](component-registry.md). Common ones
 
 Prefer the Nunjucks macros (`{% from "<name>/macro.njk" import nhsw<Name> %}`) over hand-written markup. They wire up IDs, `aria-describedby`, error states and character counts for you.
 
+### Creating new CSS classes (strict BEM and selector rules)
+
+Only create a new CSS class when no existing component, modifier, grid class or utility in [`component-registry.md`](component-registry.md) can meet the need. Never create page-specific or one-off layout classes; compose existing components and spacing instead.
+
+When a genuinely new component or variant is required, follow these strict rules:
+
+- **Prefix and casing:** every class starts with `nhsw-` using lowercase ASCII letters, digits and single hyphens (`kebab-case`). Never use `nhsuk-*`, `govuk-*`, camelCase, or underscores outside the `__` BEM separator.
+- **Strict BEM shape:**
+  - Block: `nhsw-<block>` (for example `nhsw-button`, `nhsw-error-summary`)
+  - Element: `nhsw-<block>__<element>` (for example `nhsw-error-summary__title`)
+  - Modifier: `nhsw-<block>--<modifier>` or `nhsw-<block>__<element>--<modifier>` (for example `nhsw-button--secondary`)
+- **No grandchild elements:** never chain `__` more than once in a class name. Flatten nested parts with a single hyphen on the element name (such as `nhsw-site-header__menu-toggle` or `nhsw-autocomplete__option-secondary`).
+- **Modifiers never stand alone:** always apply a `--<modifier>` alongside its base block or element class in HTML (`class="nhsw-button nhsw-button--secondary"`, `class="nhsw-form-group nhsw-form-group--error"`). Never repeat base declarations inside a modifier.
+- **Name by purpose or state, never raw CSS values:** name modifiers after role, state or scale (`--primary`, `--secondary`, `--warning`, `--reverse`, `--compact`, `--inline`, `--s`, `--m`, `--l`, `--xl`), never property values (`--bold`, `--16px`, `--float-right`), except documented palette components such as `nhsw-tag--blue`.
+- **Utilities and state classes:** single-purpose utilities use `nhsw-u-<name>` (such as `nhsw-u-secondary-text-colour`). Shared field validation uses `nhsw-is-invalid` paired with `aria-invalid="true"`. Prefer native HTML and ARIA state selectors (`[aria-expanded="true"]`, `[aria-selected="true"]`, `:disabled`, `[hidden]`) over inventing extra JavaScript state classes.
+- **Class selectors only, flat specificity:** style elements via explicit `nhsw-<block>__<element>` classes — never bare tag selectors (`div`, `ul`, `p`, `span`, `table`) that leak into consuming apps, never `#id` selectors, and never `!important` (except inside `nhsw-visually-hidden` or high-contrast / reduced-motion overrides). Keep Sass nesting to at most 2 levels.
+- **Behaviour hooks:** bind JavaScript via `data-module="nhsw-<name>"` and `data-nhsw-*` attributes, never undocumented `.js-*` classes.
+- **Registry parity:** add every new `nhsw-<block>`, element and modifier to [`component-registry.md`](component-registry.md) so `specs/tests/css/component-registry.test.js` verifies it against compiled CSS.
+
 ## Component guidance
 
 Check the component's docs page before using it. The most common rules:
@@ -170,24 +189,41 @@ Check the component's docs page before using it. The most common rules:
 
 **Forms**
 - Public services: one question per page. Clinical services can group questions where users need to compare or enter information quickly.
-- Labels: visible, above the field, short, sentence case, no trailing colon. Use the label (`nhsw-label--xl`) or legend as the page heading only when the page asks one question.
-- Hints explain format, where to find information, or how it's used.
+- Labels: visible, above the field, short, sentence case, no trailing colon, no full stop. Use the label (`nhsw-label--xl`) or legend as the page heading only when the page asks one question. Mark rare optional fields with `(optional)` in the label; never mark required fields with asterisks.
+- Hints: use only where research shows users need format help, an explanation of jargon, or how data is used. Sentence case, no full stop on fragments, concrete examples (`"For example, 15 3 1984"` or `"For example, 999 123 4567"` — write `"For example"`, never `"e.g."`). Omit `"Select one"` on radios; include `"Select all that apply"` on checkboxes.
 - Text input for one line; textarea for more. Use fixed widths (`--width-*`) for known lengths like postcodes, fluid widths otherwise.
 - Use `inputmode="numeric"` for whole numbers and `inputmode="decimal"` for decimals. Set `autocomplete` where the field has a known purpose (WCAG 1.3.5). Never disable copy and paste.
 - Prefixes and suffixes only for well-known symbols or units, never as the only explanation; accept answers where users type them.
 - Radios when users choose exactly one option; checkboxes for one or more. Order options alphabetically unless research supports another order. Don't pre-select. Inline layout only for two short options.
 - Give radios a way out ("I do not know", "None of these") where appropriate. Give checkboxes a "none" option last, after an "or" divider, with `data-checkbox-exclusive`.
 - Conditional reveals only for a simple related question; anything bigger goes on the next page.
-- Select only for long lists, as a last resort.
+- Select only for long lists, as a last resort (prefer `nhsw-autocomplete` when users search a long known list).
 - Date input: three fields (day, month, year) in a fieldset with a legend, a hint such as "For example, 15 3 1984", `inputmode="numeric"`, no automatic focus movement. Use `bday-day`, `bday-month`, `bday-year` autocomplete for date of birth.
 
-**Errors**
-- Show an error summary at the top of `main`, below any back link or breadcrumbs and above the `<h1>`, whenever there is a validation error.
-- Its title is "There is a problem". Prefix the page `<title>` with "Error: ".
-- Each summary link goes to the field with the error: the first field for date inputs, the first option for radios and checkboxes.
-- Show the same message inline above the field, with a visually hidden "Error: " prefix.
-- Focus moves to the summary on load (the macro adds `data-module="nhsw-error-summary"` for the behaviours script, `dist/nhsw-behaviours.js`).
-- Never clear what the user entered.
+**Errors (GOV.UK Design System, NHS digital service manual and DHCW rules)**
+- **Placement and markup:**
+  - Always show `nhsw-error-summary` at the top of `main` (below any back link or breadcrumbs, above `<h1>`) whenever there is a validation error, even if there is only 1 error.
+  - Prefix the page `<title>` with `"Error: "` (Welsh: `"Gwall: "`).
+  - Summary heading (`nhsw-error-summary__title`) is `"There is a problem"` (Welsh: `"Mae problem wedi codi"`). Focus moves to the summary on load (`data-module="nhsw-error-summary"` in `dist/nhsw-behaviours.js`).
+  - Each summary link (`nhsw-error-summary__link`) points to the errored input: the field itself for single inputs, the first radio/checkbox in a group, or the **first** subfield containing an error in `nhsw-date-input` (using `errorFields` so only invalid subfields get `nhsw-is-invalid` and `aria-invalid="true"`).
+  - Wrap the errored question in `nhsw-form-group--error` and place `nhsw-error-message` directly above the input (below the label and any hint), with a `<span class="nhsw-visually-hidden">Error: </span>` prefix (Welsh: `"Gwall: "`), linked via `aria-describedby` (hint ID first, error ID second).
+  - Never clear what the user entered. Never use field validation styles for server or network outages — give technical failures a distinct service-problem message or page.
+- **How to write error messages:**
+  - Say plainly **what went wrong and how to fix it**, in 1 concise sentence, sentence case, active voice, **no trailing full stop**.
+  - **Use the exact words of the field label or legend** (`Full name` → `"Enter your full name"`), and use **word-for-word identical text** in the error summary link and the inline field message (in both English and Welsh) so each makes sense out of context.
+  - **Never use:** `"please"`, `"sorry"`, `"oops"`, `"invalid"`, `"illegal"`, `"forbidden"`, `"you forgot"`, `"you have not"`, `"this field is required"`, `"an error occurred"`, `"incorrect"`, `"select an option"`, or negative contractions (`"don't"`, `"can't"` — write `"do not"`, `"cannot"`).
+  - **Standard GOV.UK / NHS wording patterns:**
+    - Empty text, textarea or date: `"Enter [whatever it is]"` (for example `"Enter your full name"`, `"Enter your date of birth"`)
+    - Unselected radio or select: `"Select [whatever it is]"`, or `"Select yes if [condition]"` for Yes/No radios
+    - Unselected checkboxes: `"Select if [options]"` or `"Select [things], or select [exclusive none option]"`
+    - Missing part of a date: `"Date of birth must include a year"` or `"Date of birth must include a day and a month"`
+    - Impossible date: `"Date of birth must be a real date"`
+    - Date bounds: `"Date of birth must be in the past"` / `"End date must be the same as or after the start date"`
+    - Wrong format: `"Enter [whatever it is] in the correct format, like [safe fictional example]"` (for example `"Enter an NHS number in the correct format, like 999 123 4567"`)
+    - Character limits: `"[Thing] must be [N] characters or less"` / `"[Thing] must be [N] characters or more"` / `"[Thing] must be between [N] and [M] characters"`
+    - Number bounds: `"[Thing] must be a whole number"` / `"[Thing] must be [N] or more"` / `"[Thing] must be between [N] and [M]"`
+    - Disallowed characters: `"[Thing] must only include letters, spaces, hyphens and apostrophes"`
+  - **Welsh parity:** pass all error strings, `titleText` and `visuallyHiddenText` as macro parameters; write complete Welsh sentences with named placeholders (never concatenated fragments); never machine-translate clinical or legal error copy.
 
 **Status and callouts**
 - Tags show status only: never links, never clickable-looking. Use adjectives ("Urgent", "New"), keep colours consistent, and keep the number of statuses small. Red for urgent.
@@ -218,7 +254,8 @@ Components are reviewed against WCAG 2.2 AA, but every service still needs testi
 - Date inputs, radios and checkboxes must use fieldset and legend
 - Do not use placeholder text as a label
 - Main must use id="maincontent", and every page has a skip link to it
-- Focus styles must use the yellow (#ffeb3b) focus indicator
+- Focus styles must use the yellow (#ffeb3b) focus indicator, paired with a dark $nhswales-primary-text-colour border or underline when placed against white or light grey backgrounds so the indicator achieves at least 3:1 contrast (WCAG 1.4.11, 2.4.7), and remain visible in forced-colors mode
+- Interactive targets must be at least 24 by 24 CSS px, or have equivalent spacing (WCAG 2.5.8)
 - Decorative SVG icons must use aria-hidden="true" and focusable="false" (action links, navigation icons, chips)
 - Present content in a logical reading order (WCAG 1.3.2)
 
@@ -237,5 +274,6 @@ Services must work equally well in Welsh and English. The components don't yet p
 These apply only to changes to the design system itself, not to services that use it.
 
 - Generate static HTML preview and documentation pages under `preview/`.
-- Keep this file in step with `src/tokens/` and the docs site when either changes.
-- Run `npm run build:css` after changing Sass or preview pages, and `npm test` before opening a pull request.
+- Edit `src/tokens/colours.tokens.json` and `src/tokens/spacing.tokens.json` (`npm run build:tokens`) rather than hand-editing `_colours.scss` or `_spacing.scss`. Edit `dist/nhsw-behaviours.js` directly for behaviours, then run `npm run build:js`.
+- Keep `.agent/component-registry.md`, `src/components/all-components.njk`, and this file in step with `src/` and the docs site when anything changes.
+- Run `npm run build:css` after changing Sass or preview pages, `npm run render:njk` after changing macros or YAML examples, and `npm test` before opening a pull request.

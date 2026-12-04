@@ -1,0 +1,12 @@
+---
+layout: example
+title: Autocomplete with a second line example
+---
+<div class="nhsw-form-group nhsw-autocomplete" data-module="nhsw-autocomplete">  <label class="nhsw-label" for="school">Search for a school</label>  <div class="nhsw-hint" id="school-hint">Start typing the school&#39;s name, then select it from the list.</div>  <div class="nhsw-autocomplete__wrapper">
+    <input class="nhsw-input nhsw-autocomplete__input" id="school" name="school" type="text" autocomplete="off" spellcheck="false" aria-describedby="school-hint">
+    <ul class="nhsw-autocomplete__listbox" id="school-listbox" role="listbox" aria-label="Search for a school" hidden></ul>
+    <div class="nhsw-autocomplete__status" hidden></div>
+  </div>
+  <input class="nhsw-autocomplete__value" type="hidden" name="school-value" value="" disabled>
+  <span class="nhsw-autocomplete__instructions nhsw-visually-hidden" id="school-instructions" hidden>When results are available, use the up and down arrows to review them and Enter to select. On a touch device, explore by touch or swipe.</span>
+  <div class="nhsw-autocomplete__live nhsw-visually-hidden" aria-live="polite" aria-atomic="true"></div>  <script class="nhsw-autocomplete__options" type="application/json">[{"value":"ysgol-glan-rhyd","text":"Ysgol Glan Rhyd","secondaryText":"Heol y Bont, Pontardawe, SA8 4XY"},{"value":"st-marys-abergele","text":"St Mary's Primary School","secondaryText":"Church Lane, Abergele, LL22 7QZ"},{"value":"st-marys-rhymney","text":"St Mary's Primary School","secondaryText":"Mill Road, Rhymney, NP22 5QX"},{"value":"maryport-junior","text":"Maryport Junior School","secondaryText":"Station Road, Llanidloes, SY18 6QW"},{"value":"rosemary-lane-infant","text":"Rosemary Lane Infant School","secondaryText":"Rosemary Lane, Tredegar, NP22 4QY"},{"value":"ysgol-bro-dyfi","text":"Ysgol Bro Dyfi","secondaryText":"Heol Maengwyn, Machynlleth, SY20 9QB"},{"value":"ysgol-cae-du","text":"Ysgol Cae Du","secondaryText":"Lôn Isaf, Pwllheli, LL53 9QC"}]</script></div>

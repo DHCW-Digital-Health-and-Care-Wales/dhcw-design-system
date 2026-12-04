@@ -1,0 +1,245 @@
+---
+layout: component
+title: Autocomplete
+updated: December 2026
+intro: Use autocomplete to help users find and choose one item from a long list by typing part of its name.
+search_exclude: true
+sitemap: false
+tabs:
+  - id: how-to-use
+    label: "How to use"
+  - id: variants
+    label: "Variants"
+  - id: examples
+    label: "Examples"
+---
+
+<!-- How to use -->
+<div class="nhsw-tabs__panel" id="panel-how-to-use" role="tabpanel" aria-labelledby="tab-how-to-use">
+
+  <div class="nhsw-inset-text">
+    <span class="nhsw-visually-hidden">Information: </span>
+    <p class="nhsw-body">This component is new and still being tested. It is not in the navigation yet.</p>
+  </div>
+
+  {% capture example_body %}{% raw %}
+    <div class="nhsw-form-group nhsw-autocomplete" data-module="nhsw-autocomplete">  <label class="nhsw-label" for="ac-overview">Country</label>  <div class="nhsw-hint" id="ac-overview-hint">Start typing the name of the country, then select it from the list.</div>  <div class="nhsw-autocomplete__wrapper">
+        <input class="nhsw-input nhsw-autocomplete__input" id="ac-overview" name="ac-overview" type="text" autocomplete="off" spellcheck="false" aria-describedby="ac-overview-hint">
+        <ul class="nhsw-autocomplete__listbox" id="ac-overview-listbox" role="listbox" aria-label="Country" hidden></ul>
+        <div class="nhsw-autocomplete__status" hidden></div>
+      </div>
+      <input class="nhsw-autocomplete__value" type="hidden" name="ac-overview-value" value="" disabled>
+      <span class="nhsw-autocomplete__instructions nhsw-visually-hidden" id="ac-overview-instructions" hidden>When results are available, use the up and down arrows to review them and Enter to select. On a touch device, explore by touch or swipe.</span>
+      <div class="nhsw-autocomplete__live nhsw-visually-hidden" aria-live="polite" aria-atomic="true"></div>  <script class="nhsw-autocomplete__options" type="application/json">[{"value":"austria","text":"Austria"},{"value":"belgium","text":"Belgium"},{"value":"bulgaria","text":"Bulgaria"},{"value":"croatia","text":"Croatia"},{"value":"cyprus","text":"Cyprus"},{"value":"czechia","text":"Czechia"},{"value":"denmark","text":"Denmark"},{"value":"estonia","text":"Estonia"},{"value":"finland","text":"Finland"},{"value":"france","text":"France"},{"value":"germany","text":"Germany"},{"value":"greece","text":"Greece"},{"value":"hungary","text":"Hungary"},{"value":"ireland","text":"Ireland"},{"value":"italy","text":"Italy"},{"value":"latvia","text":"Latvia"},{"value":"lithuania","text":"Lithuania"},{"value":"luxembourg","text":"Luxembourg"},{"value":"malta","text":"Malta"},{"value":"netherlands","text":"Netherlands"},{"value":"poland","text":"Poland"},{"value":"portugal","text":"Portugal"},{"value":"romania","text":"Romania"},{"value":"slovakia","text":"Slovakia"},{"value":"slovenia","text":"Slovenia"},{"value":"spain","text":"Spain"},{"value":"sweden","text":"Sweden"}]</script></div>
+  {% endraw %}{% endcapture %}
+  {% include example-preview.html id="ac-overview" open_url="/examples/autocomplete-default.html" body=example_body %}
+
+  {% capture html_sample %}{% raw %}&lt;div class="nhsw-form-group nhsw-autocomplete" data-module="nhsw-autocomplete"&gt;  &lt;label class="nhsw-label" for="country"&gt;Country&lt;/label&gt;  &lt;div class="nhsw-hint" id="country-hint"&gt;Start typing the name of the country, then select it from the list.&lt;/div&gt;  &lt;div class="nhsw-autocomplete__wrapper"&gt;
+    &lt;input class="nhsw-input nhsw-autocomplete__input" id="country" name="country" type="text" autocomplete="off" spellcheck="false" aria-describedby="country-hint"&gt;
+    &lt;ul class="nhsw-autocomplete__listbox" id="country-listbox" role="listbox" aria-label="Country" hidden&gt;&lt;/ul&gt;
+    &lt;div class="nhsw-autocomplete__status" hidden&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;input class="nhsw-autocomplete__value" type="hidden" name="country-value" value="" disabled&gt;
+  &lt;span class="nhsw-autocomplete__instructions nhsw-visually-hidden" id="country-instructions" hidden&gt;When results are available, use the up and down arrows to review them and Enter to select. On a touch device, explore by touch or swipe.&lt;/span&gt;
+  &lt;div class="nhsw-autocomplete__live nhsw-visually-hidden" aria-live="polite" aria-atomic="true"&gt;&lt;/div&gt;  &lt;script class="nhsw-autocomplete__options" type="application/json"&gt;[{"value":"austria","text":"Austria"},{"value":"belgium","text":"Belgium"},{"value":"bulgaria","text":"Bulgaria"},{"value":"croatia","text":"Croatia"},{"value":"cyprus","text":"Cyprus"},{"value":"czechia","text":"Czechia"},{"value":"denmark","text":"Denmark"},{"value":"estonia","text":"Estonia"},{"value":"finland","text":"Finland"},{"value":"france","text":"France"},{"value":"germany","text":"Germany"},{"value":"greece","text":"Greece"},{"value":"hungary","text":"Hungary"},{"value":"ireland","text":"Ireland"},{"value":"italy","text":"Italy"},{"value":"latvia","text":"Latvia"},{"value":"lithuania","text":"Lithuania"},{"value":"luxembourg","text":"Luxembourg"},{"value":"malta","text":"Malta"},{"value":"netherlands","text":"Netherlands"},{"value":"poland","text":"Poland"},{"value":"portugal","text":"Portugal"},{"value":"romania","text":"Romania"},{"value":"slovakia","text":"Slovakia"},{"value":"slovenia","text":"Slovenia"},{"value":"spain","text":"Spain"},{"value":"sweden","text":"Sweden"}]&lt;/script&gt;&lt;/div&gt;{% endraw %}{% endcapture %}
+  {% capture njk_sample %}{% raw %}{% from "autocomplete/macro.njk" import nhswAutocomplete %}
+
+{{ nhswAutocomplete({
+  id: "country",
+  label: { text: "Country" },
+  hint: { text: "Start typing the name of the country, then select it from the list." },
+  options: [
+    { value: "austria", text: "Austria" },
+    { value: "belgium", text: "Belgium" },
+    { value: "bulgaria", text: "Bulgaria" },
+    { value: "croatia", text: "Croatia" },
+    { value: "cyprus", text: "Cyprus" },
+    { value: "czechia", text: "Czechia" },
+    { value: "denmark", text: "Denmark" },
+    { value: "estonia", text: "Estonia" },
+    { value: "finland", text: "Finland" },
+    { value: "france", text: "France" },
+    { value: "germany", text: "Germany" },
+    { value: "greece", text: "Greece" },
+    { value: "hungary", text: "Hungary" },
+    { value: "ireland", text: "Ireland" },
+    { value: "italy", text: "Italy" },
+    { value: "latvia", text: "Latvia" },
+    { value: "lithuania", text: "Lithuania" },
+    { value: "luxembourg", text: "Luxembourg" },
+    { value: "malta", text: "Malta" },
+    { value: "netherlands", text: "Netherlands" },
+    { value: "poland", text: "Poland" },
+    { value: "portugal", text: "Portugal" },
+    { value: "romania", text: "Romania" },
+    { value: "slovakia", text: "Slovakia" },
+    { value: "slovenia", text: "Slovenia" },
+    { value: "spain", text: "Spain" },
+    { value: "sweden", text: "Sweden" }
+  ]
+}) }}{% endraw %}{% endcapture %}
+  {% include code-viewer.html id="ac-overview" html=html_sample njk=njk_sample toggleable=true %}
+
+  <h2 class="nhsw-h2">When to use autocomplete</h2>
+  <p class="nhsw-body">Use autocomplete when users need to choose one item from a long list, such as a school, GP surgery or country, and already know the name of what they are looking for.</p>
+
+  <h2 class="nhsw-h2">When not to use autocomplete</h2>
+  <p class="nhsw-body">Do not use autocomplete for short lists. Use <a class="nhsw-link" href="{{ '/components/radios.html' | relative_url }}">radios</a> for fewer than 7 options.</p>
+  <p class="nhsw-body">Do not use it when users can give an answer that is not in the list. Use a <a class="nhsw-link" href="{{ '/components/text-input.html' | relative_url }}">text input</a> instead.</p>
+  <p class="nhsw-body">Do not use it to choose more than one item.</p>
+
+  <h2 class="nhsw-h2">How it works</h2>
+  <p class="nhsw-body">Matches appear as soon as the user types a character, with no wait. A match is any option that contains the typed text anywhere in its name, ignoring capital letters. Options that start with the typed text come first, then options where a later word starts with it, then the rest.</p>
+  <p class="nhsw-body">Up to 5 options are visible at once. The list scrolls to show the rest.</p>
+  <p class="nhsw-body">Users choose an option with a click or tap, or with the up and down arrow keys and Enter. Escape closes the list. Choosing an option does not submit the form.</p>
+  <p class="nhsw-body">Users must choose from the list. If they change the text after choosing, their choice is cleared straight away.</p>
+  <p class="nhsw-body">The typed text is submitted with the field's name. The chosen option's value is submitted as the field's name followed by <code class="nhsw-inline-code">-value</code>. Check both on the server.</p>
+
+  <h3 class="nhsw-h3">When nothing matches</h3>
+  <p class="nhsw-body">If the search works but nothing matches, the list shows "No results found" and nothing else.</p>
+  <p class="nhsw-body">If your service's search cannot run, for example because of a network error, the list says "The search is not working at the moment" with a "Try again" button. It never says "No results found", which would suggest the item does not exist.</p>
+
+  <h3 class="nhsw-h3">Searching your service's data</h3>
+  <p class="nhsw-body">Pass a fixed list of options with <code class="nhsw-inline-code">options</code>, or search your own data with <code class="nhsw-inline-code">sourceUrl</code> or <code class="nhsw-inline-code">source</code>.</p>
+  <p class="nhsw-body">With <code class="nhsw-inline-code">sourceUrl</code>, the component requests the address with the typed text in a <code class="nhsw-inline-code">q</code> parameter. Return a JSON list of options, each with a <code class="nhsw-inline-code">value</code>, <code class="nhsw-inline-code">text</code> and optional <code class="nhsw-inline-code">secondaryText</code>, in the order to show them. Return an empty list, not an error, when nothing matches.</p>
+  <p class="nhsw-body">If your search is slow or expensive, set <code class="nhsw-inline-code">searchDelay</code> to wait a number of milliseconds after the user stops typing, or <code class="nhsw-inline-code">minLength</code> to wait for more characters.</p>
+
+  <h3 class="nhsw-h3">Error messages</h3>
+  <p class="nhsw-body">Show an error message if the user has typed text but not chosen an option, or has not entered anything.</p>
+
+  {% capture example_body %}{% raw %}
+    <div class="nhsw-form-group nhsw-autocomplete nhsw-form-group--error" data-module="nhsw-autocomplete">  <label class="nhsw-label" for="ac-error">Country</label>  <div class="nhsw-hint" id="ac-error-hint">Start typing the name of the country, then select it from the list.</div>  <p class="nhsw-error-message" id="ac-error-error"><span class="nhsw-visually-hidden">Error: </span>Select a country from the list</p>  <div class="nhsw-autocomplete__wrapper">
+        <input class="nhsw-input nhsw-autocomplete__input nhsw-is-invalid" id="ac-error" name="ac-error" type="text" autocomplete="off" spellcheck="false" value="Aus" aria-describedby="ac-error-hint ac-error-error" aria-invalid="true">
+        <ul class="nhsw-autocomplete__listbox" id="ac-error-listbox" role="listbox" aria-label="Country" hidden></ul>
+        <div class="nhsw-autocomplete__status" hidden></div>
+      </div>
+      <input class="nhsw-autocomplete__value" type="hidden" name="ac-error-value" value="" disabled>
+      <span class="nhsw-autocomplete__instructions nhsw-visually-hidden" id="ac-error-instructions" hidden>When results are available, use the up and down arrows to review them and Enter to select. On a touch device, explore by touch or swipe.</span>
+      <div class="nhsw-autocomplete__live nhsw-visually-hidden" aria-live="polite" aria-atomic="true"></div>  <script class="nhsw-autocomplete__options" type="application/json">[{"value":"austria","text":"Austria"},{"value":"belgium","text":"Belgium"},{"value":"bulgaria","text":"Bulgaria"},{"value":"croatia","text":"Croatia"},{"value":"cyprus","text":"Cyprus"},{"value":"czechia","text":"Czechia"},{"value":"denmark","text":"Denmark"},{"value":"estonia","text":"Estonia"},{"value":"finland","text":"Finland"},{"value":"france","text":"France"},{"value":"germany","text":"Germany"},{"value":"greece","text":"Greece"},{"value":"hungary","text":"Hungary"},{"value":"ireland","text":"Ireland"},{"value":"italy","text":"Italy"},{"value":"latvia","text":"Latvia"},{"value":"lithuania","text":"Lithuania"},{"value":"luxembourg","text":"Luxembourg"},{"value":"malta","text":"Malta"},{"value":"netherlands","text":"Netherlands"},{"value":"poland","text":"Poland"},{"value":"portugal","text":"Portugal"},{"value":"romania","text":"Romania"},{"value":"slovakia","text":"Slovakia"},{"value":"slovenia","text":"Slovenia"},{"value":"spain","text":"Spain"},{"value":"sweden","text":"Sweden"}]</script></div>
+  {% endraw %}{% endcapture %}
+  {% include example-preview.html id="ac-error" open_url="/examples/autocomplete-error.html" body=example_body %}
+
+  {% capture html_sample %}{% raw %}&lt;div class="nhsw-form-group nhsw-autocomplete nhsw-form-group--error" data-module="nhsw-autocomplete"&gt;  &lt;label class="nhsw-label" for="country"&gt;Country&lt;/label&gt;  &lt;div class="nhsw-hint" id="country-hint"&gt;Start typing the name of the country, then select it from the list.&lt;/div&gt;  &lt;p class="nhsw-error-message" id="country-error"&gt;&lt;span class="nhsw-visually-hidden"&gt;Error: &lt;/span&gt;Select a country from the list&lt;/p&gt;  &lt;div class="nhsw-autocomplete__wrapper"&gt;
+    &lt;input class="nhsw-input nhsw-autocomplete__input nhsw-is-invalid" id="country" name="country" type="text" autocomplete="off" spellcheck="false" value="Aus" aria-describedby="country-hint country-error" aria-invalid="true"&gt;
+    &lt;ul class="nhsw-autocomplete__listbox" id="country-listbox" role="listbox" aria-label="Country" hidden&gt;&lt;/ul&gt;
+    &lt;div class="nhsw-autocomplete__status" hidden&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;input class="nhsw-autocomplete__value" type="hidden" name="country-value" value="" disabled&gt;
+  &lt;span class="nhsw-autocomplete__instructions nhsw-visually-hidden" id="country-instructions" hidden&gt;When results are available, use the up and down arrows to review them and Enter to select. On a touch device, explore by touch or swipe.&lt;/span&gt;
+  &lt;div class="nhsw-autocomplete__live nhsw-visually-hidden" aria-live="polite" aria-atomic="true"&gt;&lt;/div&gt;  &lt;script class="nhsw-autocomplete__options" type="application/json"&gt;[{"value":"austria","text":"Austria"},{"value":"belgium","text":"Belgium"},{"value":"bulgaria","text":"Bulgaria"},{"value":"croatia","text":"Croatia"},{"value":"cyprus","text":"Cyprus"},{"value":"czechia","text":"Czechia"},{"value":"denmark","text":"Denmark"},{"value":"estonia","text":"Estonia"},{"value":"finland","text":"Finland"},{"value":"france","text":"France"},{"value":"germany","text":"Germany"},{"value":"greece","text":"Greece"},{"value":"hungary","text":"Hungary"},{"value":"ireland","text":"Ireland"},{"value":"italy","text":"Italy"},{"value":"latvia","text":"Latvia"},{"value":"lithuania","text":"Lithuania"},{"value":"luxembourg","text":"Luxembourg"},{"value":"malta","text":"Malta"},{"value":"netherlands","text":"Netherlands"},{"value":"poland","text":"Poland"},{"value":"portugal","text":"Portugal"},{"value":"romania","text":"Romania"},{"value":"slovakia","text":"Slovakia"},{"value":"slovenia","text":"Slovenia"},{"value":"spain","text":"Spain"},{"value":"sweden","text":"Sweden"}]&lt;/script&gt;&lt;/div&gt;{% endraw %}{% endcapture %}
+  {% capture njk_sample %}{% raw %}{% from "autocomplete/macro.njk" import nhswAutocomplete %}
+
+{{ nhswAutocomplete({
+  id: "country",
+  label: { text: "Country" },
+  hint: { text: "Start typing the name of the country, then select it from the list." },
+  errorMessage: { text: "Select a country from the list" },
+  value: "Aus",
+  options: [
+    { value: "austria", text: "Austria" },
+    { value: "belgium", text: "Belgium" },
+    { value: "bulgaria", text: "Bulgaria" },
+    { value: "croatia", text: "Croatia" },
+    { value: "cyprus", text: "Cyprus" },
+    { value: "czechia", text: "Czechia" },
+    { value: "denmark", text: "Denmark" },
+    { value: "estonia", text: "Estonia" },
+    { value: "finland", text: "Finland" },
+    { value: "france", text: "France" },
+    { value: "germany", text: "Germany" },
+    { value: "greece", text: "Greece" },
+    { value: "hungary", text: "Hungary" },
+    { value: "ireland", text: "Ireland" },
+    { value: "italy", text: "Italy" },
+    { value: "latvia", text: "Latvia" },
+    { value: "lithuania", text: "Lithuania" },
+    { value: "luxembourg", text: "Luxembourg" },
+    { value: "malta", text: "Malta" },
+    { value: "netherlands", text: "Netherlands" },
+    { value: "poland", text: "Poland" },
+    { value: "portugal", text: "Portugal" },
+    { value: "romania", text: "Romania" },
+    { value: "slovakia", text: "Slovakia" },
+    { value: "slovenia", text: "Slovenia" },
+    { value: "spain", text: "Spain" },
+    { value: "sweden", text: "Sweden" }
+  ]
+}) }}{% endraw %}{% endcapture %}
+  {% include code-viewer.html id="ac-error" html=html_sample njk=njk_sample toggleable=true %}
+
+  <h3 class="nhsw-h3">Without JavaScript</h3>
+  <p class="nhsw-body">Without JavaScript the component is a plain text input. Check the typed text against your options on the server and show an error if it does not match one.</p>
+
+  <h2 class="nhsw-h2">Accessibility</h2>
+  <p class="nhsw-body">The component follows the ARIA combobox pattern. Screen reader users hear how many results there are once they stop typing, which option they are on, and what they chose.</p>
+  <p class="nhsw-body">Options do not show a focus style. The option that Enter will choose, reached with the arrow keys or the pointer, is shown in blue with white text.</p>
+  <p class="nhsw-body">There is no button to clear the field. Users delete the text to start again.</p>
+  <p class="nhsw-body">Pass translated text for every message with the component's text parameters, such as <code class="nhsw-inline-code">noResultsText</code> and <code class="nhsw-inline-code">instructionsText</code>.</p>
+
+  <h2 class="nhsw-h2">Source</h2>
+  <p class="nhsw-body">Learn more about the <a class="nhsw-link" href="https://github.com/alphagov/accessible-autocomplete">accessible autocomplete from GOV.UK</a>.</p>
+
+  <p class="nhsw-body nhsw-back-to-top"><a class="nhsw-link" href="#maincontent"><svg class="nhsw-link__icon" width="15" height="17" viewBox="0 0 15 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8.07136 0.292892C7.68084 -0.0976315 7.04767 -0.0976314 6.65715 0.292892L0.29319 6.65685C-0.0973348 7.04738 -0.0973348 7.68054 0.29319 8.07107C0.683714 8.46159 1.31688 8.46159 1.7074 8.07107L7.36426 2.41421L13.0211 8.07107C13.4116 8.46159 14.0448 8.46159 14.4353 8.07107C14.8258 7.68054 14.8258 7.04738 14.4353 6.65685L8.07136 0.292892ZM7.36426 17L8.36426 17L8.36426 1L7.36426 1L6.36426 1L6.36426 17L7.36426 17Z" fill="#0E1B2F"/></svg> Back to top</a></p>
+
+</div>
+
+<!-- Variants -->
+<div class="nhsw-tabs__panel nhsw-tabs__panel--hidden" id="panel-variants" role="tabpanel" aria-labelledby="tab-variants">
+  <h2 class="nhsw-h2">Autocomplete variants</h2>
+
+  <section class="preview-section preview-section--no-divider">
+    <h3 class="nhsw-h3">Autocomplete with a second line</h3>
+    {% capture example_body %}{% raw %}
+      <div class="nhsw-form-group nhsw-autocomplete" data-module="nhsw-autocomplete">  <label class="nhsw-label" for="ac-second-line">Search for a school</label>  <div class="nhsw-hint" id="ac-second-line-hint">Start typing the school&#39;s name, then select it from the list.</div>  <div class="nhsw-autocomplete__wrapper">
+          <input class="nhsw-input nhsw-autocomplete__input" id="ac-second-line" name="ac-second-line" type="text" autocomplete="off" spellcheck="false" aria-describedby="ac-second-line-hint">
+          <ul class="nhsw-autocomplete__listbox" id="ac-second-line-listbox" role="listbox" aria-label="Search for a school" hidden></ul>
+          <div class="nhsw-autocomplete__status" hidden></div>
+        </div>
+        <input class="nhsw-autocomplete__value" type="hidden" name="ac-second-line-value" value="" disabled>
+        <span class="nhsw-autocomplete__instructions nhsw-visually-hidden" id="ac-second-line-instructions" hidden>When results are available, use the up and down arrows to review them and Enter to select. On a touch device, explore by touch or swipe.</span>
+        <div class="nhsw-autocomplete__live nhsw-visually-hidden" aria-live="polite" aria-atomic="true"></div>  <script class="nhsw-autocomplete__options" type="application/json">[{"value":"ysgol-glan-rhyd","text":"Ysgol Glan Rhyd","secondaryText":"Heol y Bont, Pontardawe, SA8 4XY"},{"value":"st-marys-abergele","text":"St Mary's Primary School","secondaryText":"Church Lane, Abergele, LL22 7QZ"},{"value":"st-marys-rhymney","text":"St Mary's Primary School","secondaryText":"Mill Road, Rhymney, NP22 5QX"},{"value":"maryport-junior","text":"Maryport Junior School","secondaryText":"Station Road, Llanidloes, SY18 6QW"},{"value":"rosemary-lane-infant","text":"Rosemary Lane Infant School","secondaryText":"Rosemary Lane, Tredegar, NP22 4QY"},{"value":"ysgol-bro-dyfi","text":"Ysgol Bro Dyfi","secondaryText":"Heol Maengwyn, Machynlleth, SY20 9QB"},{"value":"ysgol-cae-du","text":"Ysgol Cae Du","secondaryText":"Lôn Isaf, Pwllheli, LL53 9QC"}]</script></div>
+    {% endraw %}{% endcapture %}
+    {% include example-preview.html id="ac-second-line" open_url="/examples/autocomplete-second-line.html" body=example_body %}
+
+    {% capture html_sample %}{% raw %}&lt;div class="nhsw-form-group nhsw-autocomplete" data-module="nhsw-autocomplete"&gt;  &lt;label class="nhsw-label" for="school"&gt;Search for a school&lt;/label&gt;  &lt;div class="nhsw-hint" id="school-hint"&gt;Start typing the school&amp;#39;s name, then select it from the list.&lt;/div&gt;  &lt;div class="nhsw-autocomplete__wrapper"&gt;
+    &lt;input class="nhsw-input nhsw-autocomplete__input" id="school" name="school" type="text" autocomplete="off" spellcheck="false" aria-describedby="school-hint"&gt;
+    &lt;ul class="nhsw-autocomplete__listbox" id="school-listbox" role="listbox" aria-label="Search for a school" hidden&gt;&lt;/ul&gt;
+    &lt;div class="nhsw-autocomplete__status" hidden&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;input class="nhsw-autocomplete__value" type="hidden" name="school-value" value="" disabled&gt;
+  &lt;span class="nhsw-autocomplete__instructions nhsw-visually-hidden" id="school-instructions" hidden&gt;When results are available, use the up and down arrows to review them and Enter to select. On a touch device, explore by touch or swipe.&lt;/span&gt;
+  &lt;div class="nhsw-autocomplete__live nhsw-visually-hidden" aria-live="polite" aria-atomic="true"&gt;&lt;/div&gt;  &lt;script class="nhsw-autocomplete__options" type="application/json"&gt;[{"value":"ysgol-glan-rhyd","text":"Ysgol Glan Rhyd","secondaryText":"Heol y Bont, Pontardawe, SA8 4XY"},{"value":"st-marys-abergele","text":"St Mary's Primary School","secondaryText":"Church Lane, Abergele, LL22 7QZ"},{"value":"st-marys-rhymney","text":"St Mary's Primary School","secondaryText":"Mill Road, Rhymney, NP22 5QX"},{"value":"maryport-junior","text":"Maryport Junior School","secondaryText":"Station Road, Llanidloes, SY18 6QW"},{"value":"rosemary-lane-infant","text":"Rosemary Lane Infant School","secondaryText":"Rosemary Lane, Tredegar, NP22 4QY"},{"value":"ysgol-bro-dyfi","text":"Ysgol Bro Dyfi","secondaryText":"Heol Maengwyn, Machynlleth, SY20 9QB"},{"value":"ysgol-cae-du","text":"Ysgol Cae Du","secondaryText":"Lôn Isaf, Pwllheli, LL53 9QC"}]&lt;/script&gt;&lt;/div&gt;{% endraw %}{% endcapture %}
+    {% capture njk_sample %}{% raw %}{% from "autocomplete/macro.njk" import nhswAutocomplete %}
+
+{{ nhswAutocomplete({
+  id: "school",
+  label: { text: "Search for a school" },
+  hint: { text: "Start typing the school's name, then select it from the list." },
+  options: [
+    { value: "ysgol-glan-rhyd", text: "Ysgol Glan Rhyd", secondaryText: "Heol y Bont, Pontardawe, SA8 4XY" },
+    { value: "st-marys-abergele", text: "St Mary's Primary School", secondaryText: "Church Lane, Abergele, LL22 7QZ" },
+    { value: "st-marys-rhymney", text: "St Mary's Primary School", secondaryText: "Mill Road, Rhymney, NP22 5QX" },
+    { value: "maryport-junior", text: "Maryport Junior School", secondaryText: "Station Road, Llanidloes, SY18 6QW" },
+    { value: "rosemary-lane-infant", text: "Rosemary Lane Infant School", secondaryText: "Rosemary Lane, Tredegar, NP22 4QY" },
+    { value: "ysgol-bro-dyfi", text: "Ysgol Bro Dyfi", secondaryText: "Heol Maengwyn, Machynlleth, SY20 9QB" },
+    { value: "ysgol-cae-du", text: "Ysgol Cae Du", secondaryText: "Lôn Isaf, Pwllheli, LL53 9QC" }
+  ]
+}) }}{% endraw %}{% endcapture %}
+    {% include code-viewer.html id="ac-second-line" html=html_sample njk=njk_sample toggleable=true %}
+    <p class="nhsw-body">Add a second line, such as an address, with <code class="nhsw-inline-code">secondaryText</code> when options can have the same or similar names. The second line is not searched.</p>
+  </section>
+
+  <p class="nhsw-body nhsw-back-to-top"><a class="nhsw-link" href="#maincontent"><svg class="nhsw-link__icon" width="15" height="17" viewBox="0 0 15 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8.07136 0.292892C7.68084 -0.0976315 7.04767 -0.0976314 6.65715 0.292892L0.29319 6.65685C-0.0973348 7.04738 -0.0973348 7.68054 0.29319 8.07107C0.683714 8.46159 1.31688 8.46159 1.7074 8.07107L7.36426 2.41421L13.0211 8.07107C13.4116 8.46159 14.0448 8.46159 14.4353 8.07107C14.8258 7.68054 14.8258 7.04738 14.4353 6.65685L8.07136 0.292892ZM7.36426 17L8.36426 17L8.36426 1L7.36426 1L6.36426 1L6.36426 17L7.36426 17Z" fill="#0E1B2F"/></svg> Back to top</a></p>
+
+</div>
+
+<!-- Examples -->
+<div class="nhsw-tabs__panel nhsw-tabs__panel--hidden" id="panel-examples" role="tabpanel" aria-labelledby="tab-examples">
+  <h2 class="nhsw-h2">Examples</h2>
+
+  <p class="nhsw-body">This component is new, so we do not have any published examples yet.</p>
+  <p class="nhsw-body"><a class="nhsw-link" href="mailto:design.system@wales.nhs.uk">Email the DHCW Design System team</a> if you use the component so that we can help others learn from your design decisions.</p>
+
+  <p class="nhsw-body nhsw-back-to-top"><a class="nhsw-link" href="#maincontent"><svg class="nhsw-link__icon" width="15" height="17" viewBox="0 0 15 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8.07136 0.292892C7.68084 -0.0976315 7.04767 -0.0976314 6.65715 0.292892L0.29319 6.65685C-0.0973348 7.04738 -0.0973348 7.68054 0.29319 8.07107C0.683714 8.46159 1.31688 8.46159 1.7074 8.07107L7.36426 2.41421L13.0211 8.07107C13.4116 8.46159 14.0448 8.46159 14.4353 8.07107C14.8258 7.68054 14.8258 7.04738 14.4353 6.65685L8.07136 0.292892ZM7.36426 17L8.36426 17L8.36426 1L7.36426 1L6.36426 1L6.36426 17L7.36426 17Z" fill="#0E1B2F"/></svg> Back to top</a></p>
+
+</div>

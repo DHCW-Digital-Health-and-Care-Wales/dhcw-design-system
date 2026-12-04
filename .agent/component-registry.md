@@ -125,6 +125,26 @@ Supporting hint text under a label, referenced by a field's `aria-describedby`.
 
 No modifier classes — `classes` is used by callers for context-specific hints, e.g. `nhsw-checkboxes__hint` for a per-item hint.
 
+## nhsw-autocomplete
+Text input that shows matching options as the person types, for choosing one item from a long list (`nhswAutocomplete`). Options come from a fixed list in the page (`options`) or the service's search (`sourceUrl` or `source`). `nhsw-behaviours.js` makes the input an ARIA 1.2 combobox; without JavaScript it is a plain text input. The typed text is submitted as `name` and the chosen option's value as `{name}-value`.
+
+Supports:
+- nhsw-autocomplete__wrapper (positions the list under the field)
+- nhsw-autocomplete__input (on the nhsw-input)
+- nhsw-autocomplete__listbox, holding nhsw-autocomplete__option rows (alternating white and grey; the active option, `aria-selected="true"`, is link blue with white text; no focus styling)
+- nhsw-autocomplete__option-text and nhsw-autocomplete__option-secondary (optional grey second line, same size)
+- nhsw-autocomplete__status, holding an nhsw-autocomplete__message ("No results found", or "Searching" with an nhsw-autocomplete__spinner), or nhsw-warning-text and an nhsw-autocomplete__retry button when the search can't run
+- `minLength` (default 1) and `searchDelay` (milliseconds, default 0)
+- Strings: `data-nhsw-autocomplete-*` attributes, set by the macro's `*Text` params
+- nhsw-is-invalid
+
+Requires:
+- nhsw-input
+- nhsw-label
+- nhsw-form-group
+- nhsw-warning-text
+- nhsw-button--link
+
 ## nhsw-input
 Single-line text input, with optional prefix/suffix and character-count support.
 
