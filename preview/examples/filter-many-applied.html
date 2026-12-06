@@ -1,0 +1,89 @@
+---
+layout: example
+title: Filter with many applied filters example
+---
+<div class="nhsw-filter" id="lab-filter" data-module="nhsw-filter" data-open="false">
+  <div class="nhsw-filter__bar">
+    <button type="button" class="nhsw-filter__toggle nhsw-button nhsw-button--link" id="lab-filter-toggle" aria-expanded="false" aria-controls="lab-filter-panel" hidden><svg class="nhsw-filter__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 3h18v2.5H1zM4.5 8.75h11v2.5h-11zM8 14.5h4V17H8z"/></svg><span class="nhsw-filter__label" aria-hidden="true"><span class="nhsw-filter__toggle-text">Filters</span> (8)</span><span class="nhsw-visually-hidden">Filters, 8 filters applied</span></button>
+    <p class="nhsw-filter__title"><svg class="nhsw-filter__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 3h18v2.5H1zM4.5 8.75h11v2.5h-11zM8 14.5h4V17H8z"/></svg><span class="nhsw-filter__label" aria-hidden="true"><span class="nhsw-filter__toggle-text">Filters</span> (8)</span><span class="nhsw-visually-hidden">Filters, 8 filters applied</span></p>    <p id="lab-filter-applied-label" hidden>Applied filters</p>
+    <ul class="nhsw-filter__chips" aria-labelledby="lab-filter-applied-label">      <li class="nhsw-filter__chips-item">
+        <a class="nhsw-filter__chip" href="?test-set=ecg&amp;test-set=haematology&amp;test-set=microbiology&amp;test-set=radiology&amp;status=final&amp;date=12m&amp;search=full+blood+count#lab-filter">
+          <span class="nhsw-visually-hidden">Remove filter: Biochemistry</span>
+          <span class="nhsw-filter__chip-text" aria-hidden="true">Biochemistry</span>
+          <svg class="nhsw-filter__chip-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </li>      <li class="nhsw-filter__chips-item">
+        <a class="nhsw-filter__chip" href="?test-set=biochemistry&amp;test-set=haematology&amp;test-set=microbiology&amp;test-set=radiology&amp;status=final&amp;date=12m&amp;search=full+blood+count#lab-filter">
+          <span class="nhsw-visually-hidden">Remove filter: ECG</span>
+          <span class="nhsw-filter__chip-text" aria-hidden="true">ECG</span>
+          <svg class="nhsw-filter__chip-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </li>      <li class="nhsw-filter__chips-item">
+        <a class="nhsw-filter__chip" href="?test-set=biochemistry&amp;test-set=ecg&amp;test-set=microbiology&amp;test-set=radiology&amp;status=final&amp;date=12m&amp;search=full+blood+count#lab-filter">
+          <span class="nhsw-visually-hidden">Remove filter: Haematology</span>
+          <span class="nhsw-filter__chip-text" aria-hidden="true">Haematology</span>
+          <svg class="nhsw-filter__chip-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </li>      <li class="nhsw-filter__chips-item">
+        <a class="nhsw-filter__chip" href="?test-set=biochemistry&amp;test-set=ecg&amp;test-set=haematology&amp;test-set=radiology&amp;status=final&amp;date=12m&amp;search=full+blood+count#lab-filter">
+          <span class="nhsw-visually-hidden">Remove filter: Microbiology</span>
+          <span class="nhsw-filter__chip-text" aria-hidden="true">Microbiology</span>
+          <svg class="nhsw-filter__chip-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </li>      <li class="nhsw-filter__chips-item">
+        <a class="nhsw-filter__chip" href="?test-set=biochemistry&amp;test-set=ecg&amp;test-set=haematology&amp;test-set=microbiology&amp;status=final&amp;date=12m&amp;search=full+blood+count#lab-filter">
+          <span class="nhsw-visually-hidden">Remove filter: Radiology</span>
+          <span class="nhsw-filter__chip-text" aria-hidden="true">Radiology</span>
+          <svg class="nhsw-filter__chip-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </li>      <li class="nhsw-filter__chips-item">
+        <a class="nhsw-filter__chip" href="?test-set=biochemistry&amp;test-set=ecg&amp;test-set=haematology&amp;test-set=microbiology&amp;test-set=radiology&amp;date=12m&amp;search=full+blood+count#lab-filter">
+          <span class="nhsw-visually-hidden">Remove filter: Status: Final</span>
+          <span class="nhsw-filter__chip-text" aria-hidden="true">Status: Final</span>
+          <svg class="nhsw-filter__chip-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </li>      <li class="nhsw-filter__chips-item">
+        <a class="nhsw-filter__chip" href="?test-set=biochemistry&amp;test-set=ecg&amp;test-set=haematology&amp;test-set=microbiology&amp;test-set=radiology&amp;status=final&amp;search=full+blood+count#lab-filter">
+          <span class="nhsw-visually-hidden">Remove filter: Last 12 months</span>
+          <span class="nhsw-filter__chip-text" aria-hidden="true">Last 12 months</span>
+          <svg class="nhsw-filter__chip-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </li>      <li class="nhsw-filter__chips-item">
+        <a class="nhsw-filter__chip" href="?test-set=biochemistry&amp;test-set=ecg&amp;test-set=haematology&amp;test-set=microbiology&amp;test-set=radiology&amp;status=final&amp;date=12m#lab-filter">
+          <span class="nhsw-visually-hidden">Remove search: full blood count</span>
+          <span class="nhsw-filter__chip-text" aria-hidden="true">Search: full blood count</span>
+          <svg class="nhsw-filter__chip-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </li>    </ul>
+    <a class="nhsw-link nhsw-filter__clear" href="?#lab-filter">Clear filters</a>  </div>
+  <div class="nhsw-filter__panel" id="lab-filter-panel">
+    <form class="nhsw-filter__form" method="get" action="#lab-filter" novalidate>      <div class="nhsw-filter__columns">        <div class="nhsw-filter__column"><div class="nhsw-form-group">  <label class="nhsw-label" for="search">Search test results</label>  <input class="nhsw-input nhsw-input--full" id="search" name="search" type="text" value="full blood count" autocomplete="off" spellcheck="true"></div><div class="nhsw-form-group"><fieldset class="nhsw-fieldset" aria-describedby="test-set-hint">  <legend class="nhsw-fieldset__legend nhsw-label">Test set</legend>    <div class="nhsw-hint" id="test-set-hint">Select all that apply</div>  <div class="nhsw-checkboxes nhsw-checkboxes--small">    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="test-set-1" name="test-set" type="checkbox" value="biochemistry" checked>
+      <label class="nhsw-label nhsw-checkboxes__label" for="test-set-1">Biochemistry</label>    </div>    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="test-set-2" name="test-set" type="checkbox" value="ecg" checked>
+      <label class="nhsw-label nhsw-checkboxes__label" for="test-set-2">ECG</label>    </div>    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="test-set-3" name="test-set" type="checkbox" value="haematology" checked>
+      <label class="nhsw-label nhsw-checkboxes__label" for="test-set-3">Haematology</label>    </div>    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="test-set-4" name="test-set" type="checkbox" value="microbiology" checked>
+      <label class="nhsw-label nhsw-checkboxes__label" for="test-set-4">Microbiology</label>    </div>    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="test-set-5" name="test-set" type="checkbox" value="radiology" checked>
+      <label class="nhsw-label nhsw-checkboxes__label" for="test-set-5">Radiology</label>    </div>  </div>
+</fieldset></div>        </div>        <div class="nhsw-filter__column"><div class="nhsw-form-group">  <label class="nhsw-label" for="status">Status</label>  <select class="nhsw-select" id="status" name="status">    <option value="">Any status</option>    <option value="final" selected>Final</option>    <option value="preliminary">Preliminary</option>  </select>
+</div>        </div>        <div class="nhsw-filter__column"><div class="nhsw-form-group"><fieldset class="nhsw-fieldset">  <legend class="nhsw-fieldset__legend nhsw-label">Date range</legend>    <div class="nhsw-radios nhsw-radios--small">    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="date-1" name="date" type="radio" value="all">
+      <label class="nhsw-label nhsw-radios__label" for="date-1">All</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="date-2" name="date" type="radio" value="3m">
+      <label class="nhsw-label nhsw-radios__label" for="date-2">Last 3 months</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="date-3" name="date" type="radio" value="6m">
+      <label class="nhsw-label nhsw-radios__label" for="date-3">Last 6 months</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="date-4" name="date" type="radio" value="9m">
+      <label class="nhsw-label nhsw-radios__label" for="date-4">Last 9 months</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="date-5" name="date" type="radio" value="12m" checked>
+      <label class="nhsw-label nhsw-radios__label" for="date-5">Last 12 months</label>    </div>  </div>
+</fieldset></div>        </div>      </div>
+      <div class="nhsw-filter__actions">
+        <button type="submit" class="nhsw-button nhsw-button--secondary" data-prevent-double-click="true">Apply filters</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -126,3 +126,153 @@ test.describe('Date picker', () => {
     await expect(page.locator('.nhsw-date-picker__input')).toHaveValue('20-Sep-2025');
   });
 });
+
+test.describe('Filter (ST-017): single-page apps start and stop it with initAll and destroy', () => {
+  const { useFilterService, renderFilter } = require('./support/filter-service');
+  const GROUPS = [{
+    type: 'checkboxes',
+    params: {
+      idPrefix: 'test-set',
+      name: 'test-set',
+      fieldset: { legend: { text: 'Test set' } },
+      items: [{ text: 'ECG', value: 'ecg' }, { text: 'Haematology', value: 'haematology' }],
+    },
+  }];
+  const markup = (extra = {}) => renderFilter({ id: 'test-filter', action: '/service/test-results', clearHref: '/service/test-results', groups: GROUPS, ...extra });
+  const applied = (names) => names.map((text) => ({ text, removeHref: `/service/test-results?removed=${text}` }));
+  const toggle = (page, id = 'test-filter') => page.locator(`#${id}-toggle`);
+  const panel = (page, id = 'test-filter') => page.locator(`#${id}-panel`);
+
+  async function addFilters(page, html) {
+    await page.goto('/examples/textarea-default.html');
+    await page.evaluate((h) => {
+      document.querySelector('#maincontent').innerHTML = `<div id="app">${h}</div><h2 id="results" tabindex="-1">Results</h2>`;
+    }, html);
+  }
+
+  test('Filters added after the page has loaded work once started', async ({ page }) => {
+    await addFilters(page, markup());
+    await expect(toggle(page)).toBeHidden();
+    await page.evaluate(() => window.NhswBehaviours.initAll(document.querySelector('#app')));
+    await expect(toggle(page)).toBeVisible();
+    await expect(panel(page)).toBeHidden();
+    await toggle(page).click();
+    await expect(panel(page)).toBeVisible();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
+    await toggle(page).click();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.nhsw-filter__clear')).toHaveAttribute('aria-disabled', 'true');
+    await expect(page.locator('.nhsw-filter__clear')).not.toHaveAttribute('href', /.*/);
+  });
+
+  test('Starting the filters twice does not double their behaviour', async ({ page }) => {
+    await addFilters(page, markup());
+    await page.evaluate(() => {
+      window.NhswBehaviours.initAll(document.querySelector('#app'));
+      window.NhswBehaviours.initAll(document.querySelector('#app'));
+      window.NhswBehaviours.initAll();
+    });
+    await toggle(page).click();
+    await expect(panel(page)).toBeVisible();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  test('Stopping the filters removes their behaviour and puts back the markup', async ({ page }) => {
+    await addFilters(page, markup({ applied: applied(['ECG']) }));
+    const rendered = await page.locator('#test-filter').evaluate((el) => el.outerHTML);
+    await page.evaluate(() => window.NhswBehaviours.initAll(document.querySelector('#app')));
+    await toggle(page).click();
+    await page.evaluate(() => window.NhswBehaviours.destroy(document.querySelector('#app')));
+
+    expect(await page.locator('#test-filter').evaluate((el) => el.outerHTML)).toBe(rendered);
+    await expect(toggle(page)).toBeHidden();
+    await expect(page.locator('.nhsw-filter__title')).toBeVisible();
+    await expect(panel(page)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Apply filters' })).toBeVisible();
+    await expect(page.getByLabel('Haematology')).toBeVisible();
+  });
+
+  test('Filters work again after being stopped and started again', async ({ page }) => {
+    const requests = await useFilterService(page);
+    await page.goto('/service/test-results?test-set=ecg');
+    await page.evaluate(() => {
+      window.NhswBehaviours.destroy();
+      window.NhswBehaviours.initAll();
+    });
+    await toggle(page).click();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
+    await page.getByLabel('Haematology').check();
+    await Promise.all([page.waitForURL(/#test-filter$/), page.getByRole('button', { name: 'Apply filters' }).click()]);
+    expect(requests[requests.length - 1].query.getAll('test-set')).toEqual(['ecg', 'haematology']);
+    expect(requests).toHaveLength(2);
+    await expect(page.locator('.nhsw-filter__chip-text')).toHaveText(['ECG', 'Haematology']);
+    await expect(toggle(page)).toHaveAccessibleName(/^Filters, 2 filters applied$/);
+  });
+
+  test('Stopping one set of filters leaves others on the page working', async ({ page }) => {
+    await addFilters(page, markup() + renderFilter({ id: 'other-filter', action: '/x', groups: [{ type: 'search', params: { id: 'other-search', name: 'q', label: { text: 'Search' } } }] }));
+    await page.evaluate(() => {
+      window.NhswBehaviours.initAll();
+      window.NhswBehaviours.destroy(document.querySelector('#test-filter'));
+    });
+    await expect(toggle(page)).toBeHidden();
+    await toggle(page, 'other-filter').click();
+    await expect(panel(page, 'other-filter')).toBeVisible();
+    await toggle(page, 'other-filter').click();
+    await expect(panel(page, 'other-filter')).toBeHidden();
+  });
+
+  test('After the page replaces the filters without reloading I still know where I am (no focusToggle)', async ({ page }) => {
+    await addFilters(page, markup({ applied: applied(['ECG', 'Haematology']) }));
+    await page.evaluate(() => window.NhswBehaviours.initAll(document.querySelector('#app')));
+    await page.getByRole('link', { name: 'Remove filter: Haematology' }).focus();
+
+    const next = markup({ applied: applied(['ECG']) });
+    await page.evaluate((h) => {
+      const app = document.querySelector('#app');
+      window.NhswBehaviours.destroy(app);
+      app.innerHTML = h;
+      window.NhswBehaviours.initAll(app);
+    }, next);
+
+    await expect(toggle(page)).toBeFocused();
+    await expect(toggle(page)).toHaveAccessibleName(/^Filters, 1 filter applied$/);
+  });
+
+  test('focusToggle focuses the toggle once after a re-render', async ({ page }) => {
+    await addFilters(page, markup({ applied: applied(['ECG']), focusToggle: true }));
+    await page.evaluate(() => window.NhswBehaviours.initAll(document.querySelector('#app')));
+    await expect(toggle(page)).toBeFocused();
+    await page.locator('#results').focus();
+    await page.evaluate(() => {
+      window.NhswBehaviours.destroy(document.querySelector('#app'));
+      window.NhswBehaviours.initAll(document.querySelector('#app'));
+    });
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))));
+    await expect(page.locator('#results')).toBeFocused();
+  });
+
+  test('Restoring focus never takes it from somewhere else', async ({ page }) => {
+    await addFilters(page, markup({ applied: applied(['ECG']) }));
+    await page.evaluate(() => window.NhswBehaviours.initAll(document.querySelector('#app')));
+    await toggle(page).focus();
+    await page.evaluate((h) => {
+      const app = document.querySelector('#app');
+      window.NhswBehaviours.destroy(app);
+      app.innerHTML = h;
+      document.querySelector('#results').focus();
+      window.NhswBehaviours.initAll(app);
+    }, markup());
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))));
+    await expect(page.locator('#results')).toBeFocused();
+  });
+
+  test('Filters started without a reload open or closed as the service chose', async ({ page }) => {
+    await addFilters(page, markup({ open: true }));
+    await page.evaluate(() => window.NhswBehaviours.initAll(document.querySelector('#app')));
+    await expect(panel(page)).toBeVisible();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
+    await toggle(page).click();
+    await expect(panel(page)).toBeHidden();
+  });
+});

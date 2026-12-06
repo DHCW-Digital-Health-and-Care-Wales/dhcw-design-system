@@ -1,0 +1,33 @@
+---
+layout: example
+title: Filter with one group example
+---
+<div class="nhsw-filter" id="appointment-filter" data-module="nhsw-filter" data-open="false">
+  <div class="nhsw-filter__bar">
+    <button type="button" class="nhsw-filter__toggle nhsw-button nhsw-button--link" id="appointment-filter-toggle" aria-expanded="false" aria-controls="appointment-filter-panel" hidden><svg class="nhsw-filter__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 3h18v2.5H1zM4.5 8.75h11v2.5h-11zM8 14.5h4V17H8z"/></svg><span class="nhsw-filter__label" aria-hidden="true"><span class="nhsw-filter__toggle-text">Filters</span> (1)</span><span class="nhsw-visually-hidden">Filters, 1 filter applied</span></button>
+    <p class="nhsw-filter__title"><svg class="nhsw-filter__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 3h18v2.5H1zM4.5 8.75h11v2.5h-11zM8 14.5h4V17H8z"/></svg><span class="nhsw-filter__label" aria-hidden="true"><span class="nhsw-filter__toggle-text">Filters</span> (1)</span><span class="nhsw-visually-hidden">Filters, 1 filter applied</span></p>    <p id="appointment-filter-applied-label" hidden>Applied filters</p>
+    <ul class="nhsw-filter__chips" aria-labelledby="appointment-filter-applied-label">      <li class="nhsw-filter__chips-item">
+        <a class="nhsw-filter__chip" href="?#appointment-filter">
+          <span class="nhsw-visually-hidden">Remove filter: Last 3 months</span>
+          <span class="nhsw-filter__chip-text" aria-hidden="true">Last 3 months</span>
+          <svg class="nhsw-filter__chip-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </li>    </ul>
+    <a class="nhsw-link nhsw-filter__clear" href="?#appointment-filter">Clear filters</a>  </div>
+  <div class="nhsw-filter__panel" id="appointment-filter-panel">
+    <form class="nhsw-filter__form" method="get" action="#appointment-filter" novalidate>      <div class="nhsw-filter__columns">        <div class="nhsw-filter__column"><div class="nhsw-form-group"><fieldset class="nhsw-fieldset">  <legend class="nhsw-fieldset__legend nhsw-label">Date range</legend>    <div class="nhsw-radios">    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="appointment-date-1" name="date" type="radio" value="all">
+      <label class="nhsw-label nhsw-radios__label" for="appointment-date-1">All</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="appointment-date-2" name="date" type="radio" value="3m" checked>
+      <label class="nhsw-label nhsw-radios__label" for="appointment-date-2">Last 3 months</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="appointment-date-3" name="date" type="radio" value="6m">
+      <label class="nhsw-label nhsw-radios__label" for="appointment-date-3">Last 6 months</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="appointment-date-4" name="date" type="radio" value="12m">
+      <label class="nhsw-label nhsw-radios__label" for="appointment-date-4">Last 12 months</label>    </div>  </div>
+</fieldset></div>        </div>      </div>
+      <div class="nhsw-filter__actions">
+        <button type="submit" class="nhsw-button nhsw-button--secondary" data-prevent-double-click="true">Apply filters</button>
+      </div>
+    </form>
+  </div>
+</div>

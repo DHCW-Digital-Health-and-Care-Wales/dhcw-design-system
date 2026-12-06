@@ -157,10 +157,10 @@
     "$value": "{nhswales-delete-button}"
   },
   "nhsw-colour-input-disabled-background": {
-    "$value": "{nhswales-page-background-grey}"
+    "$value": "#dbe0e3"
   },
   "nhsw-colour-input-disabled-text": {
-    "$value": "{nhswales-secondary-text-colour}"
+    "$value": "{nhswales-primary-text-colour}"
   },
   "nhswales-link-visited-colour": {
     "$value": "#330072"

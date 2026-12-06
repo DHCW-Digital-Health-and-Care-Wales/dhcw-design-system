@@ -90,6 +90,45 @@ tabs:
   <p class="nhsw-body">Use the <code class="nhsw-inline-code">autocomplete</code> attribute on the date input component when you're asking for a date of birth. This lets browsers autofill the information on a user's behalf if they've entered it previously.</p>
   <p class="nhsw-body">To do this, set the autocomplete attribute on the 3 fields to <code class="nhsw-inline-code">bday-day</code>, <code class="nhsw-inline-code">bday-month</code> and <code class="nhsw-inline-code">bday-year</code>.</p>
 
+  <h3 class="nhsw-h3">Dates that are not a date of birth</h3>
+  <p class="nhsw-body">For any other date, such as an appointment date or a date in a filter, turn autocomplete off, so browsers do not offer the user's date of birth. Pass <code class="nhsw-inline-code">autocomplete: "off"</code> to the macro. To set each field separately, pass <code class="nhsw-inline-code">{ day, month, year }</code>.</p>
+
+  {% capture example_body %}{% raw %}
+    <div class="nhsw-form-group"><fieldset class="nhsw-fieldset" role="group" aria-describedby="di-not-dob-hint">  <legend class="nhsw-fieldset__legend nhsw-h2">Appointment date</legend>    <div class="nhsw-hint" id="di-not-dob-hint">For example, 27 3 2027</div>  <div class="nhsw-date-input">    <div class="nhsw-date-input__item">
+          <label class="nhsw-label nhsw-date-input__label" for="di-not-dob-day">Day</label>
+          <input id="di-not-dob-day" name="di-not-dob-day" class="nhsw-input nhsw-date-input__input nhsw-date-input__input--day" type="text" inputmode="numeric" maxlength="2" autocomplete="off">
+        </div>    <div class="nhsw-date-input__item">
+          <label class="nhsw-label nhsw-date-input__label" for="di-not-dob-month">Month</label>
+          <input id="di-not-dob-month" name="di-not-dob-month" class="nhsw-input nhsw-date-input__input nhsw-date-input__input--month" type="text" inputmode="numeric" maxlength="2" autocomplete="off">
+        </div>    <div class="nhsw-date-input__item">
+          <label class="nhsw-label nhsw-date-input__label" for="di-not-dob-year">Year</label>
+          <input id="di-not-dob-year" name="di-not-dob-year" class="nhsw-input nhsw-date-input__input nhsw-date-input__input--year" type="text" inputmode="numeric" maxlength="4" autocomplete="off">
+        </div>  </div>
+    </fieldset></div>
+  {% endraw %}{% endcapture %}
+  {% include example-preview.html id="di-not-dob" open_url="/examples/date-input-not-date-of-birth.html" body=example_body %}
+
+  {% capture html_sample %}{% raw %}&lt;div class="nhsw-form-group"&gt;&lt;fieldset class="nhsw-fieldset" role="group" aria-describedby="appointment-date-hint"&gt;  &lt;legend class="nhsw-fieldset__legend nhsw-h2"&gt;Appointment date&lt;/legend&gt;    &lt;div class="nhsw-hint" id="appointment-date-hint"&gt;For example, 27 3 2027&lt;/div&gt;  &lt;div class="nhsw-date-input"&gt;    &lt;div class="nhsw-date-input__item"&gt;
+      &lt;label class="nhsw-label nhsw-date-input__label" for="appointment-date-day"&gt;Day&lt;/label&gt;
+      &lt;input id="appointment-date-day" name="appointment-date-day" class="nhsw-input nhsw-date-input__input nhsw-date-input__input--day" type="text" inputmode="numeric" maxlength="2" autocomplete="off"&gt;
+    &lt;/div&gt;    &lt;div class="nhsw-date-input__item"&gt;
+      &lt;label class="nhsw-label nhsw-date-input__label" for="appointment-date-month"&gt;Month&lt;/label&gt;
+      &lt;input id="appointment-date-month" name="appointment-date-month" class="nhsw-input nhsw-date-input__input nhsw-date-input__input--month" type="text" inputmode="numeric" maxlength="2" autocomplete="off"&gt;
+    &lt;/div&gt;    &lt;div class="nhsw-date-input__item"&gt;
+      &lt;label class="nhsw-label nhsw-date-input__label" for="appointment-date-year"&gt;Year&lt;/label&gt;
+      &lt;input id="appointment-date-year" name="appointment-date-year" class="nhsw-input nhsw-date-input__input nhsw-date-input__input--year" type="text" inputmode="numeric" maxlength="4" autocomplete="off"&gt;
+    &lt;/div&gt;  &lt;/div&gt;
+&lt;/fieldset&gt;&lt;/div&gt;{% endraw %}{% endcapture %}
+  {% capture njk_sample %}{% raw %}{% from "date-input/macro.njk" import nhswDateInput %}
+
+{{ nhswDateInput({
+  id: "appointment-date",
+  fieldset: { legend: { text: "Appointment date" } },
+  hint: { text: "For example, 27 3 2027" },
+  autocomplete: "off"
+}) }}{% endraw %}{% endcapture %}
+  {% include code-viewer.html id="di-not-dob" html=html_sample njk=njk_sample toggleable=true %}
+
   <h3 class="nhsw-h3">Error messages</h3>
 
     <h4 class="nhsw-h4">Error message 1</h4>

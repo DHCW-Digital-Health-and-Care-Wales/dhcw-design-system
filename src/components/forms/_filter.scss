@@ -1,0 +1,330 @@
+@use "../../tokens/colours" as c;
+@use "../../tokens/typography" as t;
+@use "../../tokens/spacing" as s;
+@use "../../utilities/breakpoints" as b;
+@use "../../utilities/focus-ring" as u;
+
+// Filter (nhswFilter): a bar that is always shown (the "Filters" toggle with the
+// number applied, the applied filters as removable chips, and "Clear filters"),
+// and a panel of filter groups that the toggle opens and closes.
+// Without JavaScript the toggle stays hidden, its words show as plain text in
+// nhsw-filter__title, and the panel is always shown. nhsw-behaviours.js
+// (data-module="nhsw-filter") swaps them and hides the closed panel.
+//
+// Selectors that adjust the shared button and link classes are written with two
+// classes, so they win over .nhsw-button and .nhsw-link wherever this partial
+// sits in the stylesheet.
+
+$nhsw-filter-border-width: 1px;
+$nhsw-filter-target-size: 40px;        // toggle, chips and Clear filters (WCAG 2.5.8 needs 24px)
+$nhsw-filter-icon-size: 20px;
+$nhsw-filter-chip-icon-size: 16px;
+$nhsw-filter-hover-underline: 3px;
+$nhsw-filter-focus-outline: 3px;       // forced colours only
+$nhsw-filter-focus-outline-offset: 2px;
+
+.nhsw-filter {
+  box-sizing: border-box;
+  margin-bottom: s.$nhsw-space-16;
+  border: $nhsw-filter-border-width solid c.$nhswales-grey-border-colour;
+  background-color: c.$nhswales-page-background-grey;
+
+  @include b.nhsw-from-tablet {
+    margin-bottom: s.$nhsw-space-24;
+  }
+}
+
+// Hidden parts really are hidden: .nhsw-button sets display.
+.nhsw-filter .nhsw-filter__toggle[hidden],
+.nhsw-filter .nhsw-filter__title[hidden],
+.nhsw-filter .nhsw-filter__panel[hidden] {
+  display: none;
+}
+
+// The bar: one column below 769px (toggle, chips, clear), then one row of
+// toggle | chips | clear, aligned to the top.
+.nhsw-filter__bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: s.$nhsw-space-8;
+  align-items: start;
+  padding: s.$nhsw-space-16;
+
+  @include b.nhsw-from-tablet {
+    padding: s.$nhsw-space-16 s.$nhsw-space-24;
+  }
+
+  @include b.nhsw-from-desktop {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: s.$nhsw-space-16;
+  }
+}
+
+// The toggle: a link-style button in dark text, bold and underlined. Hover
+// thickens the underline; focus is the design system's own button focus.
+.nhsw-filter__toggle.nhsw-button {
+  display: inline-flex;
+  align-items: center;
+  gap: s.$nhsw-space-8;
+  justify-self: start;
+  width: auto;
+  min-height: $nhsw-filter-target-size;
+  margin: 0;
+  padding: 0;
+  color: c.$nhswales-primary-text-colour;
+  font-size: t.$nhsw-font-size-body-mobile;
+  font-weight: t.$nhsw-font-weight-bold;
+  text-align: left;
+
+  @include b.nhsw-from-tablet {
+    font-size: t.$nhsw-font-size-body;
+  }
+
+  @include b.nhsw-from-desktop {
+    grid-column: 1;
+  }
+}
+
+// The visible words and count, as one flex item beside the icon (hidden from
+// assistive technology when a count is shown: the name is in a visually
+// hidden span). min-width lets long (for example Welsh) words wrap.
+.nhsw-filter__label {
+  min-width: 0;
+}
+
+.nhsw-filter__toggle-text {
+  min-width: 0;
+}
+
+.nhsw-filter__toggle.nhsw-button--link:not(:disabled):not(:focus):hover {
+  color: c.$nhswales-primary-text-colour;
+  text-decoration-thickness: $nhsw-filter-hover-underline;
+}
+
+// The same words without JavaScript: plain text, not a control.
+.nhsw-filter__title {
+  display: inline-flex;
+  align-items: center;
+  gap: s.$nhsw-space-8;
+  justify-self: start;
+  min-height: $nhsw-filter-target-size;
+  margin: 0;
+  color: c.$nhswales-primary-text-colour;
+  font-size: t.$nhsw-font-size-body-mobile;
+  font-weight: t.$nhsw-font-weight-bold;
+
+  @include b.nhsw-from-tablet {
+    font-size: t.$nhsw-font-size-body;
+  }
+
+  @include b.nhsw-from-desktop {
+    grid-column: 1;
+  }
+}
+
+.nhsw-filter__icon {
+  flex: 0 0 auto;
+  width: $nhsw-filter-icon-size;
+  height: $nhsw-filter-icon-size;
+  fill: currentColor;
+}
+
+// Applied filters: every chip stays visible and they wrap onto more rows.
+.nhsw-filter__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: s.$nhsw-space-8;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include b.nhsw-from-desktop {
+    grid-column: 2;
+  }
+}
+
+.nhsw-filter__chips-item {
+  max-width: 100%;
+  margin: 0;
+}
+
+// A chip is one link: white, a 1px border, bold dark text and a decorative x.
+// Long text wraps in full; it is never cut short.
+.nhsw-filter__chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: s.$nhsw-space-8;
+  max-width: 100%;
+  min-height: $nhsw-filter-target-size;
+  padding: s.$nhsw-space-4 s.$nhsw-space-12;
+  border: $nhsw-filter-border-width solid c.$nhswales-secondary-border-colour;
+  background-color: c.$nhswales-page-background-white;
+  color: c.$nhswales-primary-text-colour;
+  font-size: t.$nhsw-font-size-body-small;
+  line-height: t.$nhsw-line-height-body-small;
+  font-weight: t.$nhsw-font-weight-bold;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:visited {
+    color: c.$nhswales-primary-text-colour;
+  }
+
+  // Hover is dark blue with white text and an underline, but never while the
+  // chip has focus: focus always wins.
+  @media (hover: hover) {
+    &:hover:not(:focus) {
+      border-color: c.$nhswales-secondary-border-colour;
+      background-color: c.$nhswales-primary-button;
+      color: c.$nhswales-exceptional-text-colour;
+    }
+  }
+
+  &:focus {
+    outline: none;
+    @include u.nhsw-link-focus-state(c.$nhswales-primary-text-colour);
+  }
+
+  @media (forced-colors: active) {
+    border-color: ButtonText;
+
+    &:focus {
+      outline: $nhsw-filter-focus-outline solid Highlight;
+    }
+  }
+}
+
+.nhsw-filter__chip-text {
+  min-width: 0;
+}
+
+@media (hover: hover) {
+  .nhsw-filter__chip:hover:not(:focus) .nhsw-filter__chip-text {
+    text-decoration: underline;
+  }
+}
+
+.nhsw-filter__chip-icon {
+  flex: 0 0 auto;
+  width: $nhsw-filter-chip-icon-size;
+  height: $nhsw-filter-chip-icon-size;
+}
+
+// Clear filters: link colour, underlined and bold, a 40px target, on the right
+// from 769px. The same look whether or not it can be used.
+.nhsw-filter .nhsw-filter__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: $nhsw-filter-target-size;
+  font-size: t.$nhsw-font-size-body-small;
+  font-weight: t.$nhsw-font-weight-bold;
+
+  @include b.nhsw-from-desktop {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+
+// The clear address is visited all the time, so a visited colour would mean nothing.
+.nhsw-filter__clear.nhsw-link:visited:not(:hover):not(:focus) {
+  color: c.$nhswales-link-colour;
+}
+
+// Unavailable (nothing applied): no href, aria-disabled="true", not focusable.
+// It looks like the working link, with no hover change. In forced colours it
+// takes the system's disabled colour.
+.nhsw-filter__clear--unavailable {
+  color: c.$nhswales-link-colour;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  cursor: default;
+
+  @media (forced-colors: active) {
+    color: GrayText;
+  }
+}
+
+// The panel: a line between it and the bar, and the same grey.
+.nhsw-filter__panel {
+  padding: s.$nhsw-space-16;
+  border-top: $nhsw-filter-border-width solid c.$nhswales-grey-border-colour;
+
+  @include b.nhsw-from-tablet {
+    padding: s.$nhsw-space-24;
+  }
+}
+
+// Label-sized legends sit 4px above their hint, as a label does. The shared
+// .nhsw-fieldset__legend:has(+ .nhsw-hint) rule (16px) is meant for
+// heading-sized legends.
+.nhsw-filter__panel .nhsw-fieldset__legend.nhsw-label {
+  margin-bottom: s.$nhsw-space-4;
+}
+
+.nhsw-filter__form {
+  margin: 0;
+}
+
+// Columns: 1 below 769px, 2 from 769px (column 3 goes under column 1), and 3
+// from 990px. The DOM order (column 1, 2, 3) is the reading order.
+.nhsw-filter__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: s.$nhsw-space-40;
+
+  @include b.nhsw-from-desktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include b.nhsw-from-large-desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.nhsw-filter__column {
+  min-width: 0;
+
+  @include b.nhsw-from-desktop {
+    &:nth-child(3) {
+      grid-column: 1;
+    }
+  }
+
+  @include b.nhsw-from-large-desktop {
+    &:nth-child(3) {
+      grid-column: auto;
+    }
+  }
+}
+
+// maxColumns: 2 or 1.
+.nhsw-filter__columns--max-2 {
+  @include b.nhsw-from-large-desktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nhsw-filter__columns--max-1 {
+  @include b.nhsw-from-desktop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nhsw-filter__actions {
+  margin: 0;
+}
+
+// Focus in forced colours: the button and link focus states are a background
+// and a shadow, which forced colours drop. Scoped under .nhsw-filter so they
+// win over .nhsw-button:focus:not(:active) { outline: none }.
+@media (forced-colors: active) {
+  .nhsw-filter .nhsw-filter__toggle.nhsw-button:focus,
+  .nhsw-filter .nhsw-filter__clear:focus,
+  .nhsw-filter .nhsw-filter__actions .nhsw-button:focus {
+    outline: $nhsw-filter-focus-outline solid Highlight;
+    outline-offset: $nhsw-filter-focus-outline-offset;
+  }
+}

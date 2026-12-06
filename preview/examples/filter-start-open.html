@@ -1,0 +1,23 @@
+---
+layout: example
+title: Filter open when the page loads example
+---
+<div class="nhsw-filter" id="ward-filter" data-module="nhsw-filter" data-open="true">
+  <div class="nhsw-filter__bar">
+    <button type="button" class="nhsw-filter__toggle nhsw-button nhsw-button--link" id="ward-filter-toggle" aria-expanded="true" aria-controls="ward-filter-panel" hidden><svg class="nhsw-filter__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 3h18v2.5H1zM4.5 8.75h11v2.5h-11zM8 14.5h4V17H8z"/></svg><span class="nhsw-filter__label"><span class="nhsw-filter__toggle-text">Filters</span></span></button>
+    <p class="nhsw-filter__title"><svg class="nhsw-filter__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 3h18v2.5H1zM4.5 8.75h11v2.5h-11zM8 14.5h4V17H8z"/></svg><span class="nhsw-filter__label"><span class="nhsw-filter__toggle-text">Filters</span></span></p>    <a class="nhsw-filter__clear nhsw-filter__clear--unavailable" role="link" aria-disabled="true" aria-describedby="ward-filter-clear-reason">Clear filters</a>
+    <span class="nhsw-visually-hidden" id="ward-filter-clear-reason">No filters to clear</span>  </div>
+  <div class="nhsw-filter__panel" id="ward-filter-panel">
+    <form class="nhsw-filter__form" method="get" action="#ward-filter" novalidate>      <div class="nhsw-filter__columns">        <div class="nhsw-filter__column"><div class="nhsw-form-group"><fieldset class="nhsw-fieldset" aria-describedby="ward-hint">  <legend class="nhsw-fieldset__legend nhsw-label">Ward</legend>    <div class="nhsw-hint" id="ward-hint">Select all that apply</div>  <div class="nhsw-checkboxes nhsw-checkboxes--small">    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="ward-1" name="ward" type="checkbox" value="ward-1">
+      <label class="nhsw-label nhsw-checkboxes__label" for="ward-1">Ward 1</label>    </div>    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="ward-2" name="ward" type="checkbox" value="ward-2">
+      <label class="nhsw-label nhsw-checkboxes__label" for="ward-2">Ward 2</label>    </div>  </div>
+</fieldset></div>        </div>        <div class="nhsw-filter__column"><div class="nhsw-form-group">  <label class="nhsw-label" for="consultant">Consultant</label>  <select class="nhsw-select" id="consultant" name="consultant">    <option value="">Any consultant</option>    <option value="rhian-pugh">Dr Rhian Pugh</option>    <option value="owain-davies">Mr Owain Davies</option>    <option value="sian-morgan">Ms Sian Morgan</option>  </select>
+</div>        </div>      </div>
+      <div class="nhsw-filter__actions">
+        <button type="submit" class="nhsw-button nhsw-button--secondary" data-prevent-double-click="true">Apply filters</button>
+      </div>
+    </form>
+  </div>
+</div>

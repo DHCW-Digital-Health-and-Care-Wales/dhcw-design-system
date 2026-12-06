@@ -1,0 +1,473 @@
+name: Filter
+macro: nhswFilter
+description: >
+  A filter bar and panel for narrowing a long list of results by several filters
+  at once. The bar shows a "Filters" toggle with the number applied, each applied
+  filter as a removable chip and "Clear filters". The panel is a GET form of
+  existing form macros in up to 3 columns, with an "Apply filters" button. Without
+  JavaScript the panel is always shown.
+params:
+  - name: id
+    type: string
+    required: true
+    description: "Root id. Also gives {id}-toggle, {id}-panel, {id}-applied-label and {id}-clear-reason."
+  - name: action
+    type: string
+    required: true
+    description: "Address the form submits to (the same page). \"#{id}\" is added to it."
+  - name: groups
+    type: array
+    required: true
+    description: "[{ type, column, params }]. type is \"checkboxes\", \"radios\", \"search\" (one per panel), \"select\" or \"dateRange\". column is 1, 2 or 3 (default: group n goes in column ((n - 1) mod 3) + 1). params are the inner macro's params. Checkboxes and radios are small unless params.classes is given; legends default to nhsw-label. Give a no-filter radio or checkbox option, such as \"All\", a value of its own (for example \"all\") and treat that value as no filter: the radios macro leaves out an empty value, so the browser would send \"on\". A radios item may have conditional: { dateRange: { start, end } } to reveal a start and end date (optional; not in the examples). dateRange params are { fieldset, start, end }, each date being nhswDateInput params. Every date the filter renders has autocomplete \"off\" unless its params say otherwise."
+  - name: applied
+    type: array
+    required: false
+    description: "[{ text, removeHref, removeText }]. The applied filters, as chips, built from the last valid set. Empty or missing: no chips, no count, and \"Clear filters\" is unavailable."
+  - name: clearHref
+    type: string
+    required: false
+    description: "The page with no filters. \"#{id}\" is added to it. Ignored when nothing is applied."
+  - name: appliedState
+    type: string
+    required: false
+    description: "The applied set (for example the previous query string), sent back in a hidden field named {id}-applied, so the service can keep the last valid set after a date error."
+  - name: open
+    type: boolean
+    required: false
+    description: "Start with the panel open, on every load. Default false."
+  - name: focusToggle
+    type: boolean
+    required: false
+    description: "Single-page apps: move focus to the toggle when the behaviour starts, once for this element. Default false."
+  - name: maxColumns
+    type: number
+    required: false
+    description: "1, 2 or 3. Default 3."
+  - name: toggleText
+    type: string
+    required: false
+    description: "Default \"Filters\"."
+  - name: countOneText
+    type: string
+    required: false
+    description: "Default \"1 filter applied\" (spoken after the toggle text)."
+  - name: countManyText
+    type: string
+    required: false
+    description: "Default \"{count} filters applied\"."
+  - name: countText
+    type: object
+    required: false
+    description: "Plural forms { zero, one, two, few, many, other } with {count}, in place of countOneText and countManyText. Welsh uses all six."
+  - name: appliedLabelText
+    type: string
+    required: false
+    description: "Default \"Applied filters\" (hidden name of the chip list)."
+  - name: removeText
+    type: string
+    required: false
+    description: "Default \"Remove filter: {filter}\". A chip's own removeText replaces it. If there is none (for example with lang \"cy\" and no Welsh removeText), the chip's own text is its name."
+  - name: clearText
+    type: string
+    required: false
+    description: "Default \"Clear filters\"."
+  - name: clearUnavailableText
+    type: string
+    required: false
+    description: "Default \"No filters to clear\" (hidden reason the unavailable \"Clear filters\" gives)."
+  - name: applyText
+    type: string
+    required: false
+    description: "Default \"Apply filters\"."
+  - name: lang
+    type: string
+    required: false
+    description: "\"cy\" writes none of the English defaults, so pass every string param in Welsh. Also sets lang on the root."
+  - name: classes
+    type: string
+    required: false
+    description: "Extra classes on the root."
+  - name: attributes
+    type: object
+    required: false
+    description: "Extra HTML attributes on the root."
+examples:
+  - name: nothing-applied
+    data:
+      id: test-filter
+      action: ''
+      groups:
+        - type: search
+          column: 1
+          params:
+            id: search
+            name: search
+            label:
+              text: Search test results
+        - type: checkboxes
+          column: 1
+          params:
+            idPrefix: test-set
+            name: test-set
+            fieldset:
+              legend:
+                text: Test set
+            hint:
+              text: Select all that apply
+            items:
+              - text: Biochemistry
+                value: biochemistry
+              - text: ECG
+                value: ecg
+              - text: Haematology
+                value: haematology
+              - text: Microbiology
+                value: microbiology
+              - text: Radiology
+                value: radiology
+        - type: select
+          column: 2
+          params:
+            id: status
+            name: status
+            label:
+              text: Status
+            items:
+              - value: ''
+                text: Any status
+              - value: final
+                text: Final
+              - value: preliminary
+                text: Preliminary
+        - type: radios
+          column: 3
+          params:
+            idPrefix: date
+            name: date
+            fieldset:
+              legend:
+                text: Date range
+            items:
+              - value: all
+                text: All
+                checked: true
+              - value: 3m
+                text: Last 3 months
+              - value: 6m
+                text: Last 6 months
+              - value: 9m
+                text: Last 9 months
+              - value: 12m
+                text: Last 12 months
+  - name: applied
+    data:
+      id: test-filter
+      action: ''
+      clearHref: '?'
+      applied:
+        - text: ECG
+          removeHref: ?test-set=haematology&date=3m
+        - text: Haematology
+          removeHref: ?test-set=ecg&date=3m
+        - text: Last 3 months
+          removeHref: ?test-set=ecg&test-set=haematology
+      groups:
+        - type: search
+          column: 1
+          params:
+            id: search
+            name: search
+            label:
+              text: Search test results
+        - type: checkboxes
+          column: 1
+          params:
+            idPrefix: test-set
+            name: test-set
+            fieldset:
+              legend:
+                text: Test set
+            hint:
+              text: Select all that apply
+            items:
+              - text: Biochemistry
+                value: biochemistry
+              - text: ECG
+                value: ecg
+                checked: true
+              - text: Haematology
+                value: haematology
+                checked: true
+              - text: Microbiology
+                value: microbiology
+              - text: Radiology
+                value: radiology
+        - type: select
+          column: 2
+          params:
+            id: status
+            name: status
+            label:
+              text: Status
+            items:
+              - value: ''
+                text: Any status
+              - value: final
+                text: Final
+              - value: preliminary
+                text: Preliminary
+        - type: radios
+          column: 3
+          params:
+            idPrefix: date
+            name: date
+            fieldset:
+              legend:
+                text: Date range
+            items:
+              - value: all
+                text: All
+              - value: 3m
+                text: Last 3 months
+                checked: true
+              - value: 6m
+                text: Last 6 months
+              - value: 9m
+                text: Last 9 months
+              - value: 12m
+                text: Last 12 months
+  - name: many-applied
+    data:
+      id: test-filter
+      action: ''
+      clearHref: '?'
+      applied:
+        - text: Biochemistry
+          removeHref: ?test-set=ecg&test-set=haematology&test-set=microbiology&test-set=radiology&status=final&date=12m&search=full+blood+count
+        - text: ECG
+          removeHref: ?test-set=biochemistry&test-set=haematology&test-set=microbiology&test-set=radiology&status=final&date=12m&search=full+blood+count
+        - text: Haematology
+          removeHref: ?test-set=biochemistry&test-set=ecg&test-set=microbiology&test-set=radiology&status=final&date=12m&search=full+blood+count
+        - text: Microbiology
+          removeHref: ?test-set=biochemistry&test-set=ecg&test-set=haematology&test-set=radiology&status=final&date=12m&search=full+blood+count
+        - text: Radiology
+          removeHref: ?test-set=biochemistry&test-set=ecg&test-set=haematology&test-set=microbiology&status=final&date=12m&search=full+blood+count
+        - text: 'Status: Final'
+          removeHref: ?test-set=biochemistry&test-set=ecg&test-set=haematology&test-set=microbiology&test-set=radiology&date=12m&search=full+blood+count
+        - text: Last 12 months
+          removeHref: ?test-set=biochemistry&test-set=ecg&test-set=haematology&test-set=microbiology&test-set=radiology&status=final&search=full+blood+count
+        - text: 'Search: full blood count'
+          removeText: 'Remove search: full blood count'
+          removeHref: ?test-set=biochemistry&test-set=ecg&test-set=haematology&test-set=microbiology&test-set=radiology&status=final&date=12m
+      groups:
+        - type: search
+          column: 1
+          params:
+            id: search
+            name: search
+            label:
+              text: Search test results
+            value: full blood count
+        - type: checkboxes
+          column: 1
+          params:
+            idPrefix: test-set
+            name: test-set
+            fieldset:
+              legend:
+                text: Test set
+            hint:
+              text: Select all that apply
+            items:
+              - text: Biochemistry
+                value: biochemistry
+                checked: true
+              - text: ECG
+                value: ecg
+                checked: true
+              - text: Haematology
+                value: haematology
+                checked: true
+              - text: Microbiology
+                value: microbiology
+                checked: true
+              - text: Radiology
+                value: radiology
+                checked: true
+        - type: select
+          column: 2
+          params:
+            id: status
+            name: status
+            label:
+              text: Status
+            items:
+              - value: ''
+                text: Any status
+              - value: final
+                text: Final
+                selected: true
+              - value: preliminary
+                text: Preliminary
+        - type: radios
+          column: 3
+          params:
+            idPrefix: date
+            name: date
+            fieldset:
+              legend:
+                text: Date range
+            items:
+              - value: all
+                text: All
+              - value: 3m
+                text: Last 3 months
+              - value: 6m
+                text: Last 6 months
+              - value: 9m
+                text: Last 9 months
+              - value: 12m
+                text: Last 12 months
+                checked: true
+  - name: start-open
+    data:
+      id: ward-filter
+      action: ''
+      open: true
+      groups:
+        - type: checkboxes
+          column: 1
+          params:
+            idPrefix: ward
+            name: ward
+            fieldset:
+              legend:
+                text: Ward
+            hint:
+              text: Select all that apply
+            items:
+              - text: Ward 1
+                value: ward-1
+              - text: Ward 2
+                value: ward-2
+        - type: select
+          column: 2
+          params:
+            id: consultant
+            name: consultant
+            label:
+              text: Consultant
+            items:
+              - value: ''
+                text: Any consultant
+              - value: rhian-pugh
+                text: Dr Rhian Pugh
+              - value: owain-davies
+                text: Mr Owain Davies
+              - value: sian-morgan
+                text: Ms Sian Morgan
+  - name: one-group
+    data:
+      id: appointment-filter
+      action: ''
+      clearHref: '?'
+      applied:
+        - text: Last 3 months
+          removeHref: '?'
+      groups:
+        - type: radios
+          params:
+            idPrefix: appointment-date
+            name: date
+            classes: ''
+            fieldset:
+              legend:
+                text: Date range
+            items:
+              - value: all
+                text: All
+              - value: 3m
+                text: Last 3 months
+                checked: true
+              - value: 6m
+                text: Last 6 months
+              - value: 12m
+                text: Last 12 months
+  - name: single-page-app-after-a-change
+    data:
+      id: test-filter
+      action: ''
+      clearHref: '?'
+      applied:
+        - text: ECG
+          removeHref: ?test-set=haematology&date=3m
+        - text: Haematology
+          removeHref: ?test-set=ecg&date=3m
+        - text: Last 3 months
+          removeHref: ?test-set=ecg&test-set=haematology
+      groups:
+        - type: search
+          column: 1
+          params:
+            id: search
+            name: search
+            label:
+              text: Search test results
+        - type: checkboxes
+          column: 1
+          params:
+            idPrefix: test-set
+            name: test-set
+            fieldset:
+              legend:
+                text: Test set
+            hint:
+              text: Select all that apply
+            items:
+              - text: Biochemistry
+                value: biochemistry
+              - text: ECG
+                value: ecg
+                checked: true
+              - text: Haematology
+                value: haematology
+                checked: true
+              - text: Microbiology
+                value: microbiology
+              - text: Radiology
+                value: radiology
+        - type: select
+          column: 2
+          params:
+            id: status
+            name: status
+            label:
+              text: Status
+            items:
+              - value: ''
+                text: Any status
+              - value: final
+                text: Final
+              - value: preliminary
+                text: Preliminary
+        - type: radios
+          column: 3
+          params:
+            idPrefix: date
+            name: date
+            fieldset:
+              legend:
+                text: Date range
+            items:
+              - value: all
+                text: All
+              - value: 3m
+                text: Last 3 months
+                checked: true
+              - value: 6m
+                text: Last 6 months
+              - value: 9m
+                text: Last 9 months
+              - value: 12m
+                text: Last 12 months
+      focusToggle: true

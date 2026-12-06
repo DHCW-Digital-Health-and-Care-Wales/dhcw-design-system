@@ -18,6 +18,12 @@
     values         object   - { day, month, year } - initial values
     classes        string   - extra classes on the .nhsw-date-input container
     attributes     object   - extra HTML attributes on the .nhsw-date-input container
+    labels         object   - { day, month, year } field labels, default Day, Month and Year
+    autocomplete   string or object - autocomplete on the three fields. A string (for example "off")
+                               sets all three; { day, month, year } sets each part, and a part left out
+                               keeps its default. Default { day: "bday-day", month: "bday-month",
+                               year: "bday-year" }, for a date of birth. Pass "off" (or the right token)
+                               for any date that is not the user's own date of birth
 #}
 {%- macro nhswDateInput(params) -%}
 {%- set namePrefix = params.namePrefix or params.id -%}
@@ -32,7 +38,14 @@
 {%- set defaultLabels = { day: "Day", month: "Month", year: "Year" } -%}
 {%- set labels = params.labels or {} -%}
 {%- set maxlengths = { day: 2, month: 2, year: 4 } -%}
-{%- set autocompletes = { day: "bday-day", month: "bday-month", year: "bday-year" } -%}
+{%- set defaultAutocompletes = { day: "bday-day", month: "bday-month", year: "bday-year" } -%}
+{%- if params.autocomplete is string -%}
+{%- set autocompletes = { day: params.autocomplete, month: params.autocomplete, year: params.autocomplete } -%}
+{%- elif params.autocomplete -%}
+{%- set autocompletes = { day: params.autocomplete.day or defaultAutocompletes.day, month: params.autocomplete.month or defaultAutocompletes.month, year: params.autocomplete.year or defaultAutocompletes.year } -%}
+{%- else -%}
+{%- set autocompletes = defaultAutocompletes -%}
+{%- endif -%}
 <div class="nhsw-form-group{% if params.errorMessage %} nhsw-form-group--error{% endif %}">
 {%- call nhswFieldset({ legend: params.fieldset.legend if params.fieldset else none, role: "group", describedBy: describedBy }) %}
 {%- if params.hint %}

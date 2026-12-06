@@ -48,6 +48,14 @@ params:
     type: object
     required: false
     description: "{ day, month, year } field labels. Default to Day, Month and Year."
+  - name: autocomplete
+    type: string or object
+    required: false
+    description: >
+      The autocomplete attribute of the three fields. A string, such as "off", sets all three.
+      An object { day, month, year } sets each part; a part left out keeps its default.
+      Default { day: "bday-day", month: "bday-month", year: "bday-year" }, for a date of birth.
+      Pass "off" (or the right token) for any date that is not the user's own date of birth.
 examples:
   - name: default
     data:
@@ -94,3 +102,12 @@ examples:
       values:
         day: "1"
         month: "3"
+  - name: not-date-of-birth
+    data:
+      id: "appointment-date"
+      fieldset:
+        legend:
+          text: "Appointment date"
+      hint:
+        text: "For example, 27 3 2027"
+      autocomplete: "off"

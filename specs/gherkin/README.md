@@ -15,7 +15,7 @@ Where a component has little or no automated coverage (e.g. it isn't named in `.
 | Callouts | [notification-banner](notification-banner.md), [warning-callout](warning-callout.md), [warning-text](warning-text.md) |
 | Components | [buttons](buttons.md) |
 | Content | [cards](cards.md), [details](details.md), [inset-text](inset-text.md), [pagination](pagination.md), [panel](panel.md), [summary-list](summary-list.md), [table](table.md), [tabs](tabs.md), [tag](tag.md) |
-| Forms | [checkboxes](checkboxes.md), [date-input](date-input.md), [input](input.md), [radios](radios.md), [select](select.md), [textarea](textarea.md) |
+| Forms | [checkboxes](checkboxes.md), [date-input](date-input.md), [filter](filter.md), [input](input.md), [radios](radios.md), [select](select.md), [textarea](textarea.md) |
 | Site | [footer](footer.md), [header](header.md), [site-navigation](site-navigation.md) |
 
 ## Keeping this in sync

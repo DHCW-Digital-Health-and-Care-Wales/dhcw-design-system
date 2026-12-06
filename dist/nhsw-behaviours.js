@@ -1267,6 +1267,123 @@
     return cleanup;
   }
 
+  // Filter panel (nhswFilter, data-module="nhsw-filter"). The macro renders the toggle with
+  // `hidden` and the panel shown, so without JavaScript the panel is always open. Starting shows
+  // the toggle, hides the plain-text title and closes the panel unless the service set
+  // data-open="true" or the panel holds an error. Closing resets the form, so choices that were not
+  // applied are discarded. The script writes no text: every string is in the macro's markup.
+  //
+  // Focus goes to the toggle, so screen reader users hear what is now applied:
+  // - after a reload whose address ends in #{id} (apply, remove a chip, clear), once per page load;
+  // - in a single-page app, when the markup has data-focus-toggle="true", once per element;
+  // - after destroy then initAll replaced a filter while focus was inside it, if focus has fallen to
+  //   the page body.
+  // An error summary on the page always keeps focus.
+  var filterPageLoad = false;
+  var filterFocused = new WeakSet();
+  var filterRestoreToggleId = null;
+
+  function nextFrame(callback) {
+    return window.requestAnimationFrame ? window.requestAnimationFrame(callback) : setTimeout(callback, 16);
+  }
+
+  function cancelFrame(id) {
+    if (window.cancelAnimationFrame) window.cancelAnimationFrame(id);
+    clearTimeout(id);
+  }
+
+  function initFilter(root) {
+    var toggle = root.querySelector('.nhsw-filter__toggle');
+    var panel = root.querySelector('.nhsw-filter__panel');
+    if (!toggle || !panel) return null;
+    var title = root.querySelector('.nhsw-filter__title');
+    var form = panel.querySelector('form');
+    var cleanup = createCleanup();
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    cleanup.listen(toggle, 'click', function () {
+      var open = toggle.getAttribute('aria-expanded') !== 'true';
+      if (!open && form) {
+        form.reset();
+        // Put conditional reveals back in step with the reset radios and checkboxes.
+        Array.prototype.forEach.call(form.querySelectorAll('[data-aria-controls]'), function (input) {
+          input.dispatchEvent(new Event('change'));
+        });
+      }
+      setOpen(open);
+    });
+
+    var reason = null;
+    if (filterPageLoad && window.location.hash === '#' + root.id) {
+      reason = 'reload';
+    } else if (root.getAttribute('data-focus-toggle') === 'true' && !filterFocused.has(root)) {
+      reason = 'requested';
+    } else if (filterRestoreToggleId && filterRestoreToggleId === toggle.id) {
+      reason = 'restore';
+    }
+
+    if (reason) {
+      var frame = null;
+      var focusToggle = function () {
+        frame = nextFrame(function () {
+          frame = nextFrame(function () {
+            frame = null;
+            var summary = document.querySelector('.nhsw-error-summary');
+            if (summary) {
+              // The summary keeps focus. After a reload the browser's scroll to the fragment moves it
+              // off screen and can take focus from it, so bring it back and give focus back to it.
+              if (reason === 'reload') {
+                summary.scrollIntoView();
+                var active = document.activeElement;
+                if ((!active || active === document.body) && summary.getAttribute('tabindex') !== null) {
+                  summary.focus({ preventScroll: true });
+                }
+              }
+              return;
+            }
+            var current = document.activeElement;
+            if (reason === 'restore' && current && current !== document.body) return;
+            if (reason === 'requested') filterFocused.add(root);
+            toggle.focus({ preventScroll: reason === 'reload' });
+          });
+        });
+      };
+      cleanup.add(function () {
+        if (frame === null) return;
+        cancelFrame(frame);
+        frame = null;
+        // Stopped before focus was restored (React starts effects twice): try again next time.
+        if (reason === 'restore') filterRestoreToggleId = toggle.id;
+      });
+      // After a reload, wait for the browser's own scroll to the fragment.
+      if (reason === 'reload' && document.readyState !== 'complete') {
+        cleanup.listen(window, 'load', focusToggle);
+      } else {
+        focusToggle();
+      }
+    }
+
+    // Changed last, so a script error leaves the no-JavaScript state.
+    cleanup.attribute(toggle, 'hidden');
+    cleanup.attribute(toggle, 'aria-expanded');
+    cleanup.attribute(panel, 'hidden');
+    if (title) cleanup.attribute(title, 'hidden');
+    toggle.hidden = false;
+    if (title) title.hidden = true;
+    setOpen(root.getAttribute('data-open') === 'true' || !!panel.querySelector('.nhsw-form-group--error'));
+
+    // Runs first on destroy: remember the toggle if focus was inside this filter, so the next
+    // initAll can put focus back on the new toggle with the same id.
+    cleanup.add(function () {
+      if (toggle.id && root.contains(document.activeElement)) filterRestoreToggleId = toggle.id;
+    });
+    return cleanup;
+  }
+
   var BEHAVIOURS = [
     { selector: '[data-max-length]', init: initCharacterCount },
     { selector: '[data-aria-controls]', init: initConditional },
@@ -1278,7 +1395,8 @@
     { selector: '.nhsw-site-header__nav', init: initSiteNavigation },
     { selector: '.nhsw-error-summary', init: initErrorSummary },
     { selector: '[data-nhsw-copy-code]', init: initCopyCode },
-    { selector: '[data-module="nhsw-autocomplete"]', init: initAutocomplete }
+    { selector: '[data-module="nhsw-autocomplete"]', init: initAutocomplete },
+    { selector: '[data-module="nhsw-filter"]', init: initFilter }
   ];
 
   var active = new Map();
@@ -1296,6 +1414,8 @@
         active.set(element, started);
       });
     });
+    // A filter's focus record from the last destroy lasts for one initAll only.
+    filterRestoreToggleId = null;
   }
 
   function destroy(scope) {
@@ -1314,6 +1434,8 @@
   if (typeof document === 'undefined') return;
 
   window.NhswBehaviours = api;
+  filterPageLoad = true;
   initAll();
+  filterPageLoad = false;
   document.addEventListener('click', preventDoubleClick);
 }());

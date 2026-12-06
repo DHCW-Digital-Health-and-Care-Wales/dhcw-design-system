@@ -1,0 +1,257 @@
+{%- from "button/macro.njk" import nhswButton -%}
+{%- from "checkboxes/macro.njk" import nhswCheckboxes -%}
+{%- from "radios/macro.njk" import nhswRadios -%}
+{%- from "input/macro.njk" import nhswInput -%}
+{%- from "select/macro.njk" import nhswSelect -%}
+{%- from "date-input/macro.njk" import nhswDateInput -%}
+{%- from "fieldset/macro.njk" import nhswFieldset -%}
+
+{#
+  nhswFilter(params) - a filter bar and panel for narrowing a long list of results.
+
+  The bar is always shown: a "Filters" toggle with the number applied, every applied filter as a
+  removable chip (a link to the page without it), and "Clear filters" (a link to the page with no
+  filters, or an unavailable control when nothing is applied). The toggle opens and closes the
+  panel, a plain GET form of filter groups in up to 3 columns with an "Apply filters" button.
+  Nothing is applied until the form is submitted. The service reloads the page with the filters
+  in the address and builds the chips; the component fetches nothing.
+
+  Without JavaScript the toggle is plain text and the panel is always shown. nhsw-behaviours.js
+  (data-module="nhsw-filter") shows the toggle, closes the panel and moves focus to the toggle
+  after a reload whose address ends in #{id}.
+
+  params:
+    id                    string  (required) - root id. Also gives {id}-toggle, {id}-panel,
+                                    {id}-applied-label and {id}-clear-reason
+    action                string  (required) - address the form submits to (the same page).
+                                    "#{id}" is added to it
+    groups                array   (required) - the filter groups, in order:
+                                    [{ type, column, params }]
+                                    type: "checkboxes" (nhswCheckboxes, small by default),
+                                          "radios" (nhswRadios, small by default; an item may
+                                          have conditional: { dateRange: { start, end } } to reveal
+                                          a start and end date, see dateRange),
+                                          "search" (nhswInput, full width, spellcheck on,
+                                          autocomplete off; one per panel, a second is ignored),
+                                          "select" (nhswSelect, passed through unchanged),
+                                          "dateRange" (a fieldset holding two nhswDateInput:
+                                          params { fieldset, start, end }, each date nhswDateInput
+                                          params; autocomplete defaults to "off")
+                                    column: 1, 2 or 3. Default: group n goes in column
+                                          ((n - 1) mod 3) + 1
+                                    params: the inner macro's params. Legends default to the
+                                          nhsw-label class; pass classes to replace any default
+                                    No-filter options: give radios and checkboxes a value of their
+                                          own (for example "all") and treat it as no filter. The
+                                          radios macro leaves out an empty value, so the browser
+                                          would send "on". A select option may have value "".
+    applied               array   - the applied filters, for the chips:
+                                    [{ text, removeHref, removeText }]. Build them from the last
+                                    valid set, never from rejected input. Empty or missing: no
+                                    chips, no count, and "Clear filters" is unavailable
+    clearHref             string  - the page with no filters. "#{id}" is added to it. Ignored
+                                    when nothing is applied
+    appliedState          string  - optional. The applied set (for example the previous query
+                                    string), sent back in a hidden field named {id}-applied so
+                                    the service can keep the last valid set after a date error
+    open                  bool    - start with the panel open. Default false
+    focusToggle           bool    - single-page apps: move focus to the toggle when the behaviour
+                                    starts, once for this element. Default false
+    maxColumns            number  - 1, 2 or 3. Default 3. Groups in a higher column move to
+                                    column ((column - 1) mod maxColumns) + 1
+    toggleText            string  - default "Filters"
+    countOneText          string  - default "1 filter applied" (spoken after the toggle text)
+    countManyText         string  - default "{count} filters applied"
+    countText             object  - plural forms { zero, one, two, few, many, other } with
+                                    {count}; used in place of countOneText and countManyText.
+                                    Welsh uses all six
+    appliedLabelText      string  - default "Applied filters" (hidden name of the chip list)
+    removeText            string  - default "Remove filter: {filter}". A chip's own removeText
+                                    replaces it. If there is none (for example with lang "cy" and no
+                                    Welsh removeText), the chip's own text is its name
+    clearText             string  - default "Clear filters"
+    clearUnavailableText  string  - default "No filters to clear" (hidden reason)
+    applyText             string  - default "Apply filters"
+    lang                  string  - "cy": no English defaults are written, so pass every string
+                                    param in Welsh. Also sets lang on the root
+    classes               string  - extra classes on the root
+    attributes            object  - extra HTML attributes on the root
+#}
+
+{%- macro _nhswFilterDates(dates) -%}
+{%- for part in [dates.start, dates.end] %}
+{%- if part %}
+{{ nhswDateInput({
+  id: part.id,
+  namePrefix: part.namePrefix,
+  fieldset: { legend: { text: part.fieldset.legend.text, html: part.fieldset.legend.html, classes: part.fieldset.legend.classes if part.fieldset.legend.classes is defined else "nhsw-label" } } if (part.fieldset and part.fieldset.legend) else part.fieldset,
+  hint: part.hint,
+  errorMessage: part.errorMessage,
+  errorFields: part.errorFields,
+  values: part.values,
+  labels: part.labels,
+  classes: part.classes,
+  attributes: part.attributes,
+  autocomplete: part.autocomplete if part.autocomplete is defined else "off"
+}) }}
+{%- endif %}
+{%- endfor %}
+{%- endmacro -%}
+
+{%- macro _nhswFilterGroup(group, searchSeen) -%}
+{%- set p = group.params or {} -%}
+{%- set legend = { text: p.fieldset.legend.text, html: p.fieldset.legend.html, classes: p.fieldset.legend.classes if p.fieldset.legend.classes is defined else "nhsw-label" } if (p.fieldset and p.fieldset.legend) else none -%}
+{%- if group.type == "checkboxes" %}
+{{ nhswCheckboxes({
+  fieldset: { legend: legend } if legend else none,
+  hint: p.hint,
+  errorMessage: p.errorMessage,
+  classes: p.classes if p.classes is defined else "nhsw-checkboxes--small",
+  attributes: p.attributes,
+  name: p.name,
+  idPrefix: p.idPrefix,
+  items: p.items
+}) }}
+{%- elif group.type == "radios" %}
+{%- set items = [] %}
+{%- for item in (p.items or []) %}
+{%- if item.conditional and item.conditional.dateRange %}
+{%- set datesHtml %}{{ _nhswFilterDates(item.conditional.dateRange) }}{% endset %}
+{%- set _ = items.push({ text: item.text, html: item.html, value: item.value, id: item.id, checked: item.checked, disabled: item.disabled, hint: item.hint, divider: item.divider, conditional: { html: datesHtml } }) %}
+{%- else %}
+{%- set _ = items.push(item) %}
+{%- endif %}
+{%- endfor %}
+{{ nhswRadios({
+  fieldset: { legend: legend } if legend else none,
+  hint: p.hint,
+  errorMessage: p.errorMessage,
+  classes: p.classes if p.classes is defined else "nhsw-radios--small",
+  attributes: p.attributes,
+  name: p.name,
+  idPrefix: p.idPrefix,
+  items: items
+}) }}
+{%- elif group.type == "search" %}
+{%- if not searchSeen.length %}
+{%- set _ = searchSeen.push(true) %}
+{{ nhswInput({
+  id: p.id,
+  name: p.name,
+  type: "text",
+  value: p.value,
+  label: p.label,
+  hint: p.hint,
+  errorMessage: p.errorMessage,
+  classes: p.classes if p.classes is defined else "nhsw-input--full",
+  attributes: p.attributes,
+  spellcheck: p.spellcheck if p.spellcheck is defined else true,
+  autocomplete: "off",
+  formGroup: p.formGroup
+}) }}
+{%- endif %}
+{%- elif group.type == "select" %}
+{{ nhswSelect(p) }}
+{%- elif group.type == "dateRange" %}
+<div class="nhsw-form-group">
+{%- call nhswFieldset({ legend: legend, classes: p.fieldset.classes if p.fieldset else none, attributes: p.fieldset.attributes if p.fieldset else none }) %}
+{{ _nhswFilterDates(p) }}
+{%- endcall %}
+</div>
+{%- endif %}
+{%- endmacro -%}
+
+{%- macro nhswFilter(params) -%}
+{%- set id = params.id -%}
+{%- set cy = params.lang == "cy" -%}
+{%- set applied = params.applied or [] -%}
+{%- set count = applied | length -%}
+{%- set open = params.open == true -%}
+{%- set toggleText = params.toggleText or ("" if cy else "Filters") -%}
+{%- set appliedLabelText = params.appliedLabelText or ("" if cy else "Applied filters") -%}
+{%- set removeText = params.removeText or ("" if cy else "Remove filter: {filter}") -%}
+{%- set clearText = params.clearText or ("" if cy else "Clear filters") -%}
+{%- set clearUnavailableText = params.clearUnavailableText or ("" if cy else "No filters to clear") -%}
+{%- set applyText = params.applyText or ("" if cy else "Apply filters") -%}
+{%- if params.countText -%}
+  {%- if cy -%}
+    {%- if count == 0 %}{% set category = "zero" %}{% elif count == 1 %}{% set category = "one" %}{% elif count == 2 %}{% set category = "two" %}{% elif count == 3 %}{% set category = "few" %}{% elif count == 6 %}{% set category = "many" %}{% else %}{% set category = "other" %}{% endif -%}
+  {%- else -%}
+    {%- set category = "one" if count == 1 else "other" -%}
+  {%- endif -%}
+  {%- set countTemplate = params.countText[category] or params.countText.other or "" -%}
+{%- elif count == 1 -%}
+  {%- set countTemplate = params.countOneText or ("" if cy else "1 filter applied") -%}
+{%- else -%}
+  {%- set countTemplate = params.countManyText or ("" if cy else "{count} filters applied") -%}
+{%- endif -%}
+{%- set countSpoken = countTemplate | replace("{count}", count | string) -%}
+{%- set maxColumns = params.maxColumns if (params.maxColumns == 1 or params.maxColumns == 2) else 3 -%}
+{%- set placed = [] -%}
+{%- for group in (params.groups or []) -%}
+  {%- set column = group.column if (group.column == 1 or group.column == 2 or group.column == 3) else (loop.index0 % 3) + 1 -%}
+  {%- set _ = placed.push({ group: group, column: ((column - 1) % maxColumns) + 1 }) -%}
+{%- endfor -%}
+{%- set searchSeen = [] -%}
+{%- set icon -%}
+<svg class="nhsw-filter__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 3h18v2.5H1zM4.5 8.75h11v2.5h-11zM8 14.5h4V17H8z"/></svg>
+{%- endset -%}
+{#- The visible words and count are hidden from assistive technology, and the whole name is
+    in one visually hidden span ("Filters, 3 filters applied"), so it needs no special CSS and
+    has no stray space. With nothing applied the visible word is the name. -#}
+{%- set labelHtml -%}
+{%- if count > 0 -%}
+<span class="nhsw-filter__label" aria-hidden="true"><span class="nhsw-filter__toggle-text">{{ toggleText }}</span> ({{ count }})</span><span class="nhsw-visually-hidden">{{ toggleText }}, {{ countSpoken }}</span>
+{%- else -%}
+<span class="nhsw-filter__label"><span class="nhsw-filter__toggle-text">{{ toggleText }}</span></span>
+{%- endif -%}
+{%- endset -%}
+<div class="nhsw-filter{% if params.classes %} {{ params.classes }}{% endif %}" id="{{ id }}" data-module="nhsw-filter" data-open="{{ 'true' if open else 'false' }}"{% if params.focusToggle %} data-focus-toggle="true"{% endif %}{% if params.lang %} lang="{{ params.lang }}"{% endif %}{% for attrName, attrValue in (params.attributes or {}) %} {{ attrName }}="{{ attrValue }}"{% endfor %}>
+  <div class="nhsw-filter__bar">
+    <button type="button" class="nhsw-filter__toggle nhsw-button nhsw-button--link" id="{{ id }}-toggle" aria-expanded="{{ 'true' if open else 'false' }}" aria-controls="{{ id }}-panel" hidden>{{ icon | safe }}{{ labelHtml | safe }}</button>
+    <p class="nhsw-filter__title">{{ icon | safe }}{{ labelHtml | safe }}</p>
+{%- if count > 0 %}
+    <p id="{{ id }}-applied-label" hidden>{{ appliedLabelText }}</p>
+    <ul class="nhsw-filter__chips" aria-labelledby="{{ id }}-applied-label">
+{%- for chip in applied %}
+      <li class="nhsw-filter__chips-item">
+        <a class="nhsw-filter__chip" href="{{ (chip.removeHref or '').split('#')[0] }}#{{ id }}">
+          {% set removeName = (chip.removeText or removeText) | replace("{filter}", chip.text) %}
+          <span class="nhsw-visually-hidden">{{ removeName if removeName else chip.text }}</span>
+          <span class="nhsw-filter__chip-text" aria-hidden="true">{{ chip.text }}</span>
+          <svg class="nhsw-filter__chip-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3 13 13M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </li>
+{%- endfor %}
+    </ul>
+    <a class="nhsw-link nhsw-filter__clear" href="{{ (params.clearHref or (params.action or '').split('?')[0]).split('#')[0] }}#{{ id }}">{{ clearText }}</a>
+{%- else %}
+    <a class="nhsw-filter__clear nhsw-filter__clear--unavailable" role="link" aria-disabled="true" aria-describedby="{{ id }}-clear-reason">{{ clearText }}</a>
+    <span class="nhsw-visually-hidden" id="{{ id }}-clear-reason">{{ clearUnavailableText }}</span>
+{%- endif %}
+  </div>
+  <div class="nhsw-filter__panel" id="{{ id }}-panel">
+    <form class="nhsw-filter__form" method="get" action="{{ (params.action or '').split('#')[0] }}#{{ id }}" novalidate>
+{%- if params.appliedState is defined and params.appliedState !== none %}
+      <input type="hidden" name="{{ id }}-applied" value="{{ params.appliedState }}">
+{%- endif %}
+      <div class="nhsw-filter__columns{% if maxColumns < 3 %} nhsw-filter__columns--max-{{ maxColumns }}{% endif %}">
+{%- for column in range(1, maxColumns + 1) %}
+{%- set inColumn = [] %}
+{%- for item in placed %}{% if item.column == column %}{% set _ = inColumn.push(item.group) %}{% endif %}{% endfor %}
+{%- if inColumn.length %}
+        <div class="nhsw-filter__column">
+{%- for group in inColumn %}
+{{ _nhswFilterGroup(group, searchSeen) }}
+{%- endfor %}
+        </div>
+{%- endif %}
+{%- endfor %}
+      </div>
+      <div class="nhsw-filter__actions">
+        {{ nhswButton({ text: applyText, type: "submit", classes: "nhsw-button--secondary", attributes: { "data-prevent-double-click": "true" } }) }}
+      </div>
+    </form>
+  </div>
+</div>
+{%- endmacro -%}

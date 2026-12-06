@@ -1,5 +1,7 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeAll, vi } from 'vitest';
+import { configure } from '../../../src/nunjucks.config.js';
 import { runScript } from '../support/load-script.js';
+import { spokenText } from '../support/accessible-text.js';
 
 const BUILDS = [
   ['source', 'dist/nhsw-behaviours.js'],
@@ -41,6 +43,36 @@ const TABS_HTML = `
     <div class="nhsw-tabs__panel" id=":r1:">Second</div>
   </div>
 `;
+
+// ST-017 filter, rendered by the real nhswFilter macro (ui-spec 3.11).
+let nunjucksEnv;
+beforeAll(() => {
+  nunjucksEnv = configure({ noCache: true });
+});
+function filterHtml(id, extra = {}) {
+  const params = {
+    id,
+    action: '/test-results',
+    clearHref: '/test-results',
+    applied: [
+      { text: 'ECG', removeHref: '/test-results?test-set=haematology' },
+      { text: 'Haematology', removeHref: '/test-results?test-set=ecg' },
+    ],
+    groups: [{
+      type: 'checkboxes',
+      params: {
+        idPrefix: `${id}-set`,
+        name: 'test-set',
+        fieldset: { legend: { text: 'Test set' } },
+        items: [{ text: 'ECG', value: 'ecg', checked: true }, { text: 'Haematology', value: 'haematology', checked: true }],
+      },
+    }],
+    ...extra,
+  };
+  return nunjucksEnv.renderString('{% from "filter/macro.njk" import nhswFilter %}{{ nhswFilter(params) }}', { params });
+}
+const nextFrame = () => new Promise((resolve) => window.requestAnimationFrame(() => resolve()));
+const twoFrames = async () => { await nextFrame(); await nextFrame(); };
 
 const NAV_HTML = `
   <nav class="nhsw-site-header__nav">
@@ -328,6 +360,198 @@ describe.each(BUILDS)('nhsw-behaviours.js lifecycle (%s)', (label, SCRIPT) => {
       byId('phone').checked = true;
       byId('none').click();
       expect(byId('phone').checked).toBe(false);
+    });
+  });
+
+  describe('filter (nhsw-filter, ST-017)', () => {
+    const toggle = (id = 'test-filter') => byId(`${id}-toggle`);
+    const panel = (id = 'test-filter') => byId(`${id}-panel`);
+    const title = (id = 'test-filter') => byId(id).querySelector('.nhsw-filter__title');
+
+    it('starts on filter markup added after the page has loaded, and opens and closes it ("Filters added after the page has loaded work once started")', () => {
+      load('');
+      const container = addToPage(filterHtml('test-filter', { applied: [] }));
+      api().initAll(container);
+      expect(toggle().hidden).toBe(false);
+      expect(panel().hidden).toBe(true);
+      toggle().click();
+      expect(panel().hidden).toBe(false);
+      expect(toggle().getAttribute('aria-expanded')).toBe('true');
+      toggle().click();
+      expect(toggle().getAttribute('aria-expanded')).toBe('false');
+      expect(container.querySelector('.nhsw-filter__clear').getAttribute('aria-disabled')).toBe('true');
+    });
+
+    it('binds once however many times it is started ("Starting the filters twice does not double their behaviour")', () => {
+      load(filterHtml('test-filter'));
+      api().initAll();
+      api().initAll(byId('test-filter'));
+      toggle().click();
+      expect(panel().hidden).toBe(false);
+      expect(toggle().getAttribute('aria-expanded')).toBe('true');
+    });
+
+    it('puts the markup back as the macro rendered it and stops listening ("Stopping the filters removes their behaviour and puts back the markup")', () => {
+      document.body.innerHTML = filterHtml('test-filter');
+      const rendered = byId('test-filter').outerHTML;
+      runScript(SCRIPT);
+      toggle().click();
+
+      api().destroy(byId('test-filter'));
+
+      expect(byId('test-filter').outerHTML).toBe(rendered);
+      expect(toggle().hidden).toBe(true);
+      expect(title().hidden).toBe(false);
+      expect(panel().hidden).toBe(false);
+      expect(toggle().getAttribute('aria-expanded')).toBe('false');
+      toggle().click();
+      expect(panel().hidden).toBe(false);
+      expect(toggle().getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('cancels a focus frame that has not run yet', async () => {
+      load('');
+      const container = addToPage(filterHtml('test-filter', { focusToggle: true }));
+      api().initAll(container);
+      api().destroy(container);
+      await twoFrames();
+      expect(document.activeElement).not.toBe(toggle());
+    });
+
+    it('works again after destroy and initAll, one action per press ("Filters work again after being stopped and started again")', () => {
+      load(filterHtml('test-filter'));
+      api().destroy();
+      api().initAll();
+      toggle().click();
+      expect(panel().hidden).toBe(false);
+      toggle().click();
+      expect(panel().hidden).toBe(true);
+    });
+
+    it('starts again from data-open, not from how it was left', () => {
+      load(filterHtml('test-filter'));
+      toggle().click();
+      api().destroy();
+      api().initAll();
+      expect(panel().hidden).toBe(true);
+    });
+
+    it('starts open on markup added later when the service chose open ("Filters started without a reload open or closed as the service chose")', () => {
+      load('');
+      const container = addToPage(filterHtml('ward-filter', { open: true }));
+      api().initAll(container);
+      expect(panel('ward-filter').hidden).toBe(false);
+      expect(toggle('ward-filter').getAttribute('aria-expanded')).toBe('true');
+      toggle('ward-filter').click();
+      expect(panel('ward-filter').hidden).toBe(true);
+    });
+
+    it('stopping one filter leaves another working ("Stopping one set of filters leaves others on the page working")', () => {
+      load('');
+      const first = addToPage(filterHtml('first-filter'));
+      addToPage(filterHtml('second-filter'));
+      api().initAll();
+      api().destroy(first);
+      toggle('first-filter').click();
+      toggle('second-filter').click();
+      expect(panel('first-filter').hidden).toBe(false);
+      expect(toggle('first-filter').hidden).toBe(true);
+      expect(panel('second-filter').hidden).toBe(false);
+      expect(toggle('second-filter').getAttribute('aria-expanded')).toBe('true');
+      toggle('second-filter').click();
+      expect(panel('second-filter').hidden).toBe(true);
+    });
+
+    it('focuses the toggle once for data-focus-toggle, not again when restarted on the same nodes ("focusToggle focuses the toggle once after a re-render")', async () => {
+      load('');
+      const container = addToPage('<h2 id="results" tabindex="-1">Results</h2>' + filterHtml('test-filter', { focusToggle: true }));
+      api().initAll(container);
+      await twoFrames();
+      expect(document.activeElement).toBe(toggle());
+
+      byId('results').focus();
+      api().destroy(container);
+      api().initAll(container);
+      await twoFrames();
+      expect(document.activeElement).toBe(byId('results'));
+    });
+
+    it('leaves focus with an error summary when asked to focus the toggle', async () => {
+      load('');
+      const container = addToPage('<div class="nhsw-error-summary" tabindex="-1"><h2>There is a problem</h2></div>' + filterHtml('test-filter', { focusToggle: true }));
+      api().initAll(container);
+      await twoFrames();
+      expect(document.activeElement).not.toBe(toggle());
+    });
+
+    it('puts focus back on the new toggle after an app replaces the filters while focus was in them (A11Y-3, "Focus isn\'t lost when an app replaces the filters")', async () => {
+      load('');
+      const container = addToPage(filterHtml('test-filter'));
+      api().initAll(container);
+      container.querySelectorAll('.nhsw-filter__chip')[1].focus();
+
+      api().destroy(container);
+      container.innerHTML = filterHtml('test-filter', { applied: [{ text: 'ECG', removeHref: '/test-results' }] });
+      api().initAll(container);
+      await twoFrames();
+
+      expect(document.activeElement).toBe(toggle());
+      expect(spokenText(toggle())).toBe('Filters, 1 filter applied');
+    });
+
+    it('never takes focus from somewhere the app has put it ("Restoring focus never takes it from somewhere else")', async () => {
+      load('');
+      const container = addToPage(filterHtml('test-filter'));
+      const heading = addToPage('<h2 id="results" tabindex="-1">Results</h2>');
+      api().initAll(container);
+      toggle().focus();
+
+      api().destroy(container);
+      container.innerHTML = filterHtml('test-filter', { applied: [] });
+      heading.querySelector('h2').focus();
+      api().initAll(container);
+      await twoFrames();
+
+      expect(document.activeElement).toBe(byId('results'));
+    });
+
+    it('forgets where focus was after the next initAll, so it never steals focus later', async () => {
+      load('');
+      const container = addToPage(filterHtml('test-filter'));
+      api().initAll(container);
+      toggle().focus();
+
+      api().destroy(container);
+      container.innerHTML = '';
+      api().initAll(container);
+      container.innerHTML = filterHtml('test-filter');
+      api().initAll(container);
+      await twoFrames();
+
+      expect(document.activeElement).not.toBe(toggle());
+    });
+
+    it('does not move focus to the toggle on a later initAll because of #{id} in the address', async () => {
+      window.history.replaceState(null, '', '#test-filter');
+      try {
+        load('');
+        const container = addToPage(filterHtml('test-filter'));
+        api().initAll(container);
+        await twoFrames();
+        expect(document.activeElement).not.toBe(toggle());
+      } finally {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    });
+
+    it('needs nothing to start or stop for the unavailable Clear filters', () => {
+      document.body.innerHTML = filterHtml('test-filter', { applied: [] });
+      const clear = document.querySelector('.nhsw-filter__clear');
+      const before = clear.outerHTML;
+      runScript(SCRIPT);
+      expect(clear.outerHTML).toBe(before);
+      api().destroy();
+      expect(clear.outerHTML).toBe(before);
     });
   });
 });

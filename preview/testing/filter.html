@@ -1,0 +1,93 @@
+---
+layout: simple
+title: Filter — manual test checklist
+extra_scripts:
+  - /assets/nhsw-test-tracker.js
+---
+<p class="nhsw-body"><a class="nhsw-link" href="{{ '/testing/index.html' | relative_url }}">&larr; All manual test checklists</a></p>
+
+<h1 class="nhsw-h1">Filter</h1>
+<p class="nhsw-body">Manual QA checklist for the filter component. These scenarios are not exercised by the automated suite (<code>npm test</code>, <code>npm run test:e2e</code>) — see <code>specs/gherkin/filter.md</code> for the full Gherkin source, including what <em>is</em> already covered automatically. Each check links to a working example to try it on.</p>
+
+<p class="nhsw-body">
+  <a class="nhsw-button nhsw-button--secondary nhsw-button--inline" href="{{ '/examples/filter-default.html' | relative_url }}" target="_blank" rel="noopener">View a full demo page</a>
+  &mdash; the filter with 3 filters applied, on a page with a header and footer.
+</p>
+
+<div class="nhsw-inset-text">
+  <span class="nhsw-visually-hidden">Information: </span>
+  <p class="nhsw-body"><a class="nhsw-link" href="{{ '/components/filter.html' | relative_url }}" target="_blank" rel="noopener">Open the Filter documentation page</a></p>
+  <p class="nhsw-body"><strong>Live example fixtures:</strong> <a class="nhsw-link" href="{{ '/examples/filter-default.html' | relative_url }}" target="_blank" rel="noopener">filter-default.html</a>, <a class="nhsw-link" href="{{ '/examples/filter-nothing-applied.html' | relative_url }}" target="_blank" rel="noopener">filter-nothing-applied.html</a>, <a class="nhsw-link" href="{{ '/examples/filter-many-applied.html' | relative_url }}" target="_blank" rel="noopener">filter-many-applied.html</a>, <a class="nhsw-link" href="{{ '/examples/filter-start-open.html' | relative_url }}" target="_blank" rel="noopener">filter-start-open.html</a>, <a class="nhsw-link" href="{{ '/examples/filter-one-group.html' | relative_url }}" target="_blank" rel="noopener">filter-one-group.html</a></p>
+  <p class="nhsw-body">The example pages are static: applying, removing and clearing reload the same example, so the chips do not change. Check what is announced and what can be reached, not the results.</p>
+</div>
+
+<div class="nhsw-form-group" data-module="nhsw-test-tracker" data-tracker-key="filter">
+  <p class="nhsw-body"><strong data-tracker-count>0 of 9 checks complete</strong></p>
+
+  <fieldset class="nhsw-fieldset">
+    <legend class="nhsw-fieldset__legend nhsw-h2">Manual test scenarios</legend>
+    <div class="nhsw-checkboxes">
+      <div class="nhsw-checkboxes__item">
+        <input class="nhsw-checkboxes__input" id="filter-manual-1" name="filter-manual-tests" type="checkbox" aria-describedby="filter-manual-1-hint">
+        <label class="nhsw-label nhsw-checkboxes__label" for="filter-manual-1">Filter using voice control (WCAG 2.2 SC 2.5.3)</label>
+        <div class="nhsw-hint nhsw-checkboxes__hint" id="filter-manual-1-hint">Given Dragon (Windows) or Voice Control (macOS or iOS) on <a class="nhsw-link" href="{{ '/examples/filter-nothing-applied.html' | relative_url }}" target="_blank" rel="noopener">filter-nothing-applied.html</a>. When I say "Click Filters", "Click ECG" and "Click Apply filters", then on <a class="nhsw-link" href="{{ '/examples/filter-default.html' | relative_url }}" target="_blank" rel="noopener">filter-default.html</a> "Click ECG" (or "Tap ECG"). Then each action happens: the panel opens, ECG is ticked, the form is sent, and the ECG chip is followed.</div>
+      </div>
+      <div class="nhsw-checkboxes__item">
+        <input class="nhsw-checkboxes__input" id="filter-manual-2" name="filter-manual-tests" type="checkbox" aria-describedby="filter-manual-2-hint">
+        <label class="nhsw-label nhsw-checkboxes__label" for="filter-manual-2">Remove controls can be used by saying their visible text (A11Y-5)</label>
+        <div class="nhsw-hint nhsw-checkboxes__hint" id="filter-manual-2-hint">Given iOS Voice Control on <a class="nhsw-link" href="{{ '/examples/filter-default.html' | relative_url }}" target="_blank" rel="noopener">filter-default.html</a>. When I say "Tap ECG". Then the ECG chip is followed. If it is not, record it: chips then need visible-text-first names ("ECG, remove filter").</div>
+      </div>
+      <div class="nhsw-checkboxes__item">
+        <input class="nhsw-checkboxes__input" id="filter-manual-3" name="filter-manual-tests" type="checkbox" aria-describedby="filter-manual-3-hint">
+        <label class="nhsw-label nhsw-checkboxes__label" for="filter-manual-3">Filter using a screen reader on a phone</label>
+        <div class="nhsw-hint nhsw-checkboxes__hint" id="filter-manual-3-hint">Given VoiceOver on an iPhone (and TalkBack on Android) on <a class="nhsw-link" href="{{ '/examples/filter-nothing-applied.html' | relative_url }}" target="_blank" rel="noopener">filter-nothing-applied.html</a>. When I open the filters, choose Haematology and apply them. Then I hear "Filters, collapsed" and "expanded", every option and "Apply filters"; on <a class="nhsw-link" href="{{ '/examples/filter-default.html' | relative_url }}" target="_blank" rel="noopener">filter-default.html</a> I hear "Applied filters, list, 3 items" and "Remove filter: Haematology, link", and can activate it.</div>
+      </div>
+      <div class="nhsw-checkboxes__item">
+        <input class="nhsw-checkboxes__input" id="filter-manual-4" name="filter-manual-tests" type="checkbox" aria-describedby="filter-manual-4-hint">
+        <label class="nhsw-label nhsw-checkboxes__label" for="filter-manual-4">The unavailable way to clear filters is understood with a screen reader (WCAG 2.2 SC 4.1.2)</label>
+        <div class="nhsw-hint nhsw-checkboxes__hint" id="filter-manual-4-hint">Given NVDA with Firefox and Chrome, and JAWS with Chrome, on <a class="nhsw-link" href="{{ '/examples/filter-nothing-applied.html' | relative_url }}" target="_blank" rel="noopener">filter-nothing-applied.html</a>. When I read the filter bar in browse mode. Then I hear "Clear filters", that it is unavailable (or dimmed), and "No filters to clear", without it being confusing that the reason is read again as text. And pressing Tab from "Filters" does not land on it.</div>
+      </div>
+      <div class="nhsw-checkboxes__item">
+        <input class="nhsw-checkboxes__input" id="filter-manual-5" name="filter-manual-tests" type="checkbox" aria-describedby="filter-manual-5-hint">
+        <label class="nhsw-label nhsw-checkboxes__label" for="filter-manual-5">Focus after a change is helpful with a screen reader (ui-spec Open question 1)</label>
+        <div class="nhsw-hint nhsw-checkboxes__hint" id="filter-manual-5-hint">Given NVDA or JAWS on <a class="nhsw-link" href="{{ '/examples/filter-default.html' | relative_url }}" target="_blank" rel="noopener">filter-default.html</a>. When I follow a chip, "Clear filters" or "Apply filters" (the page reloads with #test-filter in the address). Then I hear "Filters, 3 filters applied, collapsed, button" once, it isn't disorientating, with no pause or odd reading around the comma.</div>
+      </div>
+      <div class="nhsw-checkboxes__item">
+        <input class="nhsw-checkboxes__input" id="filter-manual-6" name="filter-manual-tests" type="checkbox" aria-describedby="filter-manual-6-hint">
+        <label class="nhsw-label nhsw-checkboxes__label" for="filter-manual-6">Applied filters and the toggle are read once and in order</label>
+        <div class="nhsw-hint nhsw-checkboxes__hint" id="filter-manual-6-hint">Given NVDA, JAWS and VoiceOver on <a class="nhsw-link" href="{{ '/examples/filter-many-applied.html' | relative_url }}" target="_blank" rel="noopener">filter-many-applied.html</a>. When I read the bar from top to bottom. Then "Applied filters" is read only as the list's name, all 8 chips are read in order with their "Remove filter" names, and "(8)" is not read as well as "8 filters applied".</div>
+      </div>
+      <div class="nhsw-checkboxes__item">
+        <input class="nhsw-checkboxes__input" id="filter-manual-7" name="filter-manual-tests" type="checkbox" aria-describedby="filter-manual-7-hint">
+        <label class="nhsw-label nhsw-checkboxes__label" for="filter-manual-7">Windows high contrast mode (WCAG 2.2 SC 2.4.7, 1.4.11)</label>
+        <div class="nhsw-hint nhsw-checkboxes__hint" id="filter-manual-7-hint">Given Windows contrast themes (Aquatic and Desert) in Edge, on <a class="nhsw-link" href="{{ '/examples/filter-default.html' | relative_url }}" target="_blank" rel="noopener">filter-default.html</a> and <a class="nhsw-link" href="{{ '/examples/filter-nothing-applied.html' | relative_url }}" target="_blank" rel="noopener">filter-nothing-applied.html</a>. When I tab to "Filters", each chip, "Clear filters" and "Apply filters". Then each shows a clear outline; chip borders are visible; the unavailable "Clear filters" shows in the disabled colour.</div>
+      </div>
+      <div class="nhsw-checkboxes__item">
+        <input class="nhsw-checkboxes__input" id="filter-manual-8" name="filter-manual-tests" type="checkbox" aria-describedby="filter-manual-8-hint">
+        <label class="nhsw-label nhsw-checkboxes__label" for="filter-manual-8">Screen magnifier and 200% text-only zoom (WCAG 2.2 SC 1.4.4)</label>
+        <div class="nhsw-hint nhsw-checkboxes__hint" id="filter-manual-8-hint">Given Windows Magnifier or ZoomText, and Firefox's "Zoom text only" at 200%, on <a class="nhsw-link" href="{{ '/examples/filter-many-applied.html' | relative_url }}" target="_blank" rel="noopener">filter-many-applied.html</a> with the filters open. Then every chip, group and option can be read and used, nothing overlaps or is cut off, and the reading order is the visual order.</div>
+      </div>
+      <div class="nhsw-checkboxes__item">
+        <input class="nhsw-checkboxes__input" id="filter-manual-9" name="filter-manual-tests" type="checkbox" aria-describedby="filter-manual-9-hint">
+        <label class="nhsw-label nhsw-checkboxes__label" for="filter-manual-9">Touch targets on a real phone</label>
+        <div class="nhsw-hint nhsw-checkboxes__hint" id="filter-manual-9-hint">Given a phone (iOS Safari and Android Chrome) on <a class="nhsw-link" href="{{ '/examples/filter-many-applied.html' | relative_url }}" target="_blank" rel="noopener">filter-many-applied.html</a>. When I tap "Filters", each chip, "Clear filters", the small checkboxes and radios, and "Apply filters". Then each is easy to tap without hitting its neighbour, and tapping the unavailable "Clear filters" on <a class="nhsw-link" href="{{ '/examples/filter-nothing-applied.html' | relative_url }}" target="_blank" rel="noopener">filter-nothing-applied.html</a> does nothing.</div>
+      </div>
+    </div>
+  </fieldset>
+
+  <p class="nhsw-body">
+    <button class="nhsw-button nhsw-button--secondary nhsw-button--small" type="button" data-tracker-reset>Reset checklist</button>
+  </p>
+</div>
+
+<div class="nhsw-inset-text">
+  <span class="nhsw-visually-hidden">Information: </span>
+  <h2 class="nhsw-h2">Additional implementation advice</h2>
+  <p class="nhsw-body">These aren't testable against the isolated component in this library — they depend on how the service around it is built. Worth checking whenever a service uses this component.</p>
+  <ul class="nhsw-body">
+    <li><strong>Results and the result count</strong> — the service shows them, builds the chips from the last valid set after a date error, and says in an empty list that filters are on.</li>
+    <li><strong>Switching language keeps the applied filters</strong>, and <strong>filters never carry over to another patient</strong> — both depend on how the service builds its addresses.</li>
+    <li><strong>Single-page apps</strong> — call <code>destroy</code> before removing the filter's markup, render the applied set as the fields' defaults, and announce a changed result count in a polite live region.</li>
+    <li><strong>Treat "All" and "Any status" as no filter</strong> — check what the service receives for them: a radio rendered with an empty value is sent as "on".</li>
+  </ul>
+</div>

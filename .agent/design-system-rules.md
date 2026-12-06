@@ -198,7 +198,7 @@ Check the component's docs page before using it. The most common rules:
 - Give radios a way out ("I do not know", "None of these") where appropriate. Give checkboxes a "none" option last, after an "or" divider, with `data-checkbox-exclusive`.
 - Conditional reveals only for a simple related question; anything bigger goes on the next page.
 - Select only for long lists, as a last resort (prefer `nhsw-autocomplete` when users search a long known list).
-- Date input: three fields (day, month, year) in a fieldset with a legend, a hint such as "For example, 15 3 1984", `inputmode="numeric"`, no automatic focus movement. Use `bday-day`, `bday-month`, `bday-year` autocomplete for date of birth.
+- Date input: three fields (day, month, year) in a fieldset with a legend, a hint such as "For example, 15 3 1984", `inputmode="numeric"`, no automatic focus movement. Use `bday-day`, `bday-month`, `bday-year` autocomplete for date of birth. For any other date, such as a filter or appointment date, pass `autocomplete: "off"` (or the right token) to `nhswDateInput`.
 
 **Errors (GOV.UK Design System, NHS digital service manual and DHCW rules)**
 - **Placement and markup:**

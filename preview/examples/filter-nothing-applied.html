@@ -1,0 +1,40 @@
+---
+layout: example
+title: Filter with nothing applied example
+---
+<div class="nhsw-filter" id="results-filter" data-module="nhsw-filter" data-open="false">
+  <div class="nhsw-filter__bar">
+    <button type="button" class="nhsw-filter__toggle nhsw-button nhsw-button--link" id="results-filter-toggle" aria-expanded="false" aria-controls="results-filter-panel" hidden><svg class="nhsw-filter__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 3h18v2.5H1zM4.5 8.75h11v2.5h-11zM8 14.5h4V17H8z"/></svg><span class="nhsw-filter__label"><span class="nhsw-filter__toggle-text">Filters</span></span></button>
+    <p class="nhsw-filter__title"><svg class="nhsw-filter__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 3h18v2.5H1zM4.5 8.75h11v2.5h-11zM8 14.5h4V17H8z"/></svg><span class="nhsw-filter__label"><span class="nhsw-filter__toggle-text">Filters</span></span></p>    <a class="nhsw-filter__clear nhsw-filter__clear--unavailable" role="link" aria-disabled="true" aria-describedby="results-filter-clear-reason">Clear filters</a>
+    <span class="nhsw-visually-hidden" id="results-filter-clear-reason">No filters to clear</span>  </div>
+  <div class="nhsw-filter__panel" id="results-filter-panel">
+    <form class="nhsw-filter__form" method="get" action="#results-filter" novalidate>      <div class="nhsw-filter__columns">        <div class="nhsw-filter__column"><div class="nhsw-form-group">  <label class="nhsw-label" for="search">Search test results</label>  <input class="nhsw-input nhsw-input--full" id="search" name="search" type="text" autocomplete="off" spellcheck="true"></div><div class="nhsw-form-group"><fieldset class="nhsw-fieldset" aria-describedby="test-set-hint">  <legend class="nhsw-fieldset__legend nhsw-label">Test set</legend>    <div class="nhsw-hint" id="test-set-hint">Select all that apply</div>  <div class="nhsw-checkboxes nhsw-checkboxes--small">    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="test-set-1" name="test-set" type="checkbox" value="biochemistry">
+      <label class="nhsw-label nhsw-checkboxes__label" for="test-set-1">Biochemistry</label>    </div>    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="test-set-2" name="test-set" type="checkbox" value="ecg">
+      <label class="nhsw-label nhsw-checkboxes__label" for="test-set-2">ECG</label>    </div>    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="test-set-3" name="test-set" type="checkbox" value="haematology">
+      <label class="nhsw-label nhsw-checkboxes__label" for="test-set-3">Haematology</label>    </div>    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="test-set-4" name="test-set" type="checkbox" value="microbiology">
+      <label class="nhsw-label nhsw-checkboxes__label" for="test-set-4">Microbiology</label>    </div>    <div class="nhsw-checkboxes__item">
+      <input class="nhsw-checkboxes__input" id="test-set-5" name="test-set" type="checkbox" value="radiology">
+      <label class="nhsw-label nhsw-checkboxes__label" for="test-set-5">Radiology</label>    </div>  </div>
+</fieldset></div>        </div>        <div class="nhsw-filter__column"><div class="nhsw-form-group">  <label class="nhsw-label" for="status">Status</label>  <select class="nhsw-select" id="status" name="status">    <option value="">Any status</option>    <option value="final">Final</option>    <option value="preliminary">Preliminary</option>  </select>
+</div>        </div>        <div class="nhsw-filter__column"><div class="nhsw-form-group"><fieldset class="nhsw-fieldset">  <legend class="nhsw-fieldset__legend nhsw-label">Date range</legend>    <div class="nhsw-radios nhsw-radios--small">    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="date-1" name="date" type="radio" value="all" checked>
+      <label class="nhsw-label nhsw-radios__label" for="date-1">All</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="date-2" name="date" type="radio" value="3m">
+      <label class="nhsw-label nhsw-radios__label" for="date-2">Last 3 months</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="date-3" name="date" type="radio" value="6m">
+      <label class="nhsw-label nhsw-radios__label" for="date-3">Last 6 months</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="date-4" name="date" type="radio" value="9m">
+      <label class="nhsw-label nhsw-radios__label" for="date-4">Last 9 months</label>    </div>    <div class="nhsw-radios__item">
+      <input class="nhsw-radios__input" id="date-5" name="date" type="radio" value="12m">
+      <label class="nhsw-label nhsw-radios__label" for="date-5">Last 12 months</label>    </div>  </div>
+</fieldset></div>        </div>      </div>
+      <div class="nhsw-filter__actions">
+        <button type="submit" class="nhsw-button nhsw-button--secondary" data-prevent-double-click="true">Apply filters</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 const pages = [
   'action-link', 'back-link', 'breadcrumbs', 'buttons', 'cards', 'checkboxes',
-  'date-input', 'details', 'error-summary', 'expander', 'file-upload',
+  'date-input', 'details', 'error-summary', 'expander', 'file-upload', 'filter',
   'footer', 'header', 'input', 'inset-text', 'notification-banner',
   'pagination', 'panel', 'radios', 'select', 'site-navigation', 'skip-link',
   'summary-list', 'table', 'tabs', 'tag', 'textarea', 'warning-callout',

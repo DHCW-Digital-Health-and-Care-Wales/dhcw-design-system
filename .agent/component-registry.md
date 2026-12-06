@@ -65,6 +65,7 @@ Supports:
 - nhsw-date-input__label
 - nhsw-date-input__input--day / --month / --year
 - errorFields param (marks only a subset of the three fields invalid)
+- autocomplete param: a string (for example "off") for all three fields, or { day, month, year }; defaults to bday-day, bday-month and bday-year, for a date of birth
 
 Requires:
 - nhsw-fieldset
@@ -144,6 +145,41 @@ Requires:
 - nhsw-form-group
 - nhsw-warning-text
 - nhsw-button--link
+
+## nhsw-filter
+Filter bar and panel for narrowing a long list of results by several filters at once (`nhswFilter`). The bar is always shown: a "Filters" toggle with the number applied, each applied filter as a removable chip (a link to the page without it), and "Clear filters" (a link to the page with no filters, or unavailable when nothing is applied). The panel is a plain GET form of existing form macros in up to 3 columns, with a secondary "Apply filters" button. `nhsw-behaviours.js` (`data-module="nhsw-filter"`) shows the toggle, opens and closes the panel (closing resets the form) and moves focus to the toggle after a reload to `#{id}`, after `data-focus-toggle="true"`, or after a single-page app replaces the filter while focus was inside it. Without JavaScript the panel is always shown and the toggle's words are plain text.
+
+Supports:
+- nhsw-filter__bar
+- nhsw-filter__toggle (on an nhsw-button nhsw-button--link; dark text, bold, underlined, 40px)
+- nhsw-filter__label (the visible toggle text and count, one flex item beside the icon; `aria-hidden` when a count is shown, with the whole name, "Filters, 3 filters applied", in an nhsw-visually-hidden span)
+- nhsw-filter__toggle-text
+- nhsw-filter__title (the toggle's words without JavaScript)
+- nhsw-filter__icon (20px filter icon, also in the title)
+- nhsw-filter__chips, holding nhsw-filter__chips-item list items
+- nhsw-filter__chip (a link; 40px, white, 1px secondary border, bold; dark blue with white text on hover)
+- nhsw-filter__chip-text
+- nhsw-filter__chip-icon (16px x)
+- nhsw-filter__clear (on an nhsw-link; link colour, underlined, bold, 40px)
+- nhsw-filter__clear--unavailable (nothing applied: no href, role="link", aria-disabled="true", described by a visually hidden reason; looks the same as the link)
+- nhsw-filter__panel
+- nhsw-filter__form
+- nhsw-filter__columns (1 column, 2 from 769px, 3 from 990px)
+- nhsw-filter__columns--max-1 / --max-2 (`maxColumns`)
+- nhsw-filter__column
+- nhsw-filter__actions
+- Group types: checkboxes (small by default), radios (small by default; give a no-filter option such as "All" a value of its own, for example `all`; an item's `conditional.dateRange` reveals a start and end date), search (one per panel), select (unchanged), dateRange. Every date the filter renders has autocomplete "off"
+- Strings: every visible and spoken string is a macro param; with `lang: "cy"` none of the English defaults are written
+
+Requires:
+- nhsw-button
+- nhsw-button--link
+- nhsw-button--secondary
+- nhsw-link
+- nhsw-visually-hidden
+- nhsw-form-group
+- nhsw-fieldset
+- nhsw-label
 
 ## nhsw-input
 Single-line text input, with optional prefix/suffix and character-count support.
