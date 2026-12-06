@@ -40,8 +40,8 @@ describe('textarea shares the standard input styling (border, background, placeh
 
   it('disabled state greys out the background and text', () => {
     const disabled = block(css, '\\.nhsw-textarea:disabled, \\.nhsw-textarea\\[disabled\\]');
-    expect(disabled).toMatch(/background-color:\s*#f0f4f5/);
-    expect(disabled).toMatch(/color:\s*#4c6272/);
+    expect(disabled).toMatch(/background-color:\s*#dbe0e3/);
+    expect(disabled).toMatch(/color:\s*#212b32/);
   });
 
   it('inherits its font family instead of falling back to the browser default textarea font', () => {

@@ -51,7 +51,7 @@ describe('date picker toggle, dialog and day states', () => {
     const expanded = block(css, '\\.nhsw-date-picker__toggle\\[aria-expanded=true\\]');
     expect(expanded).toMatch(/background-color:\s*#005aa8/i);
     const disabled = block(css, '\\.nhsw-date-picker__toggle:disabled, \\.nhsw-date-picker__toggle\\[disabled\\]');
-    expect(disabled).toMatch(/background-color:\s*#f0f4f5/);
+    expect(disabled).toMatch(/background-color:\s*#dbe0e3/);
   });
 
   it('dialog has a white background and a drop shadow', () => {

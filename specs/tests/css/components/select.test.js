@@ -21,8 +21,8 @@ describe('select shares the standard input styling (border, background, placehol
 
   it('disabled state greys out the background and text', () => {
     const disabled = block(css, '\\.nhsw-select:disabled, \\.nhsw-select\\[disabled\\]');
-    expect(disabled).toMatch(/background-color:\s*#f0f4f5/);
-    expect(disabled).toMatch(/color:\s*#4c6272/);
+    expect(disabled).toMatch(/background-color:\s*#dbe0e3/);
+    expect(disabled).toMatch(/color:\s*#212b32/);
   });
 
   it('invalid state (aria-invalid or .nhsw-is-invalid) shows a red border', () => {
