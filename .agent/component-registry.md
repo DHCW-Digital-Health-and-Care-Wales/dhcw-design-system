@@ -572,6 +572,7 @@ Dashboard page shell (macro: `nhswDashboard`, `src/components/dashboard/`, used 
 
 Supports:
 - nhsw-dashboard__sidebar, __brand, __nav-group, __nav-link (+ --current), __nav-icon
+- nhsw-dashboard__nav-text (plain text in the navigation, not a link, such as the location the user has set; macro: a `nav` entry `{ text }` with no items)
 - nhsw-dashboard__main, __topbar, __chip, __chip-icon, __exit, __content
 
 Requires:

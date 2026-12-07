@@ -8,11 +8,11 @@ describe('code example boxed variant', () => {
     css = compileProbe('@use "components/content/code-example";');
   });
 
-  it('puts the code in a grey area, with 16px of padding and 24px from the tablet breakpoint', () => {
+  it('puts the code in a grey area with no padding, so the box lines up with the text above and below', () => {
     const boxed = block(css, '\\.nhsw-code-example--boxed');
-    expect(boxed).toMatch(/padding:\s*16px/);
+    expect(boxed).toMatch(/padding:\s*0/);
     expect(boxed).toMatch(/background-color:\s*#f0f4f5/);
-    expect(css).toMatch(/@media \(min-width: 40\.0625em\)\s*\{\s*\.nhsw-code-example--boxed\s*\{[^}]*padding:\s*24px/);
+    expect(css).not.toMatch(/@media \(min-width: 40\.0625em\)\s*\{\s*\.nhsw-code-example--boxed\s*\{/);
   });
 
   it('draws the box like the basic card: white, with a 1px grey outline', () => {

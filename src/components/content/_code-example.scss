@@ -24,13 +24,10 @@
   }
 }
 
+// No padding around the white box, so its edges line up with the text above and below.
 .nhsw-code-example--boxed {
-  padding: s.$nhsw-space-16;
+  padding: 0;
   background-color: c.$nhswales-page-background-grey;
-
-  @include b.nhsw-from-tablet {
-    padding: s.$nhsw-space-24;
-  }
 
   .nhsw-code-example__box {
     box-sizing: border-box;

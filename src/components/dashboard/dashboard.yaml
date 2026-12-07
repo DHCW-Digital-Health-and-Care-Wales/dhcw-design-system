@@ -24,7 +24,9 @@ params:
     description: >
       Groups of links, each group separated by a divider:
       [{ items: [{ text, href, icon, current, disabled }] }]. A disabled item has no link. icon is one of home,
-      school, building, people, search, calendar, envelope or user.
+      school, building, people, search, calendar, envelope or user. An entry with text
+      and no items, { text }, is shown as plain text rather than a link, for
+      example the name of the location the user has set.
   - name: ariaLabel
     type: string
     required: false
@@ -71,3 +73,20 @@ examples:
           - { text: "Jane Doe", icon: "user" }
           - { text: "Aneurin Bevan University Health Board", icon: "pin" }
         exit: { text: "Exit", href: "/exit" }
+  - name: with-location-text
+    call: true
+    content: '<h1 class="nhsw-h1">Home</h1>'
+    data:
+      serviceName: "Welsh Immunisation System"
+      nav:
+        - items:
+            - { text: "Home", href: "/", icon: "home", current: true }
+        - text: "19 HILLS HEALTH & WELLBEING VACCINATION TEAM"
+        - items:
+            - { text: "Overview", href: "/overview", icon: "school" }
+            - { text: "Sessions", href: "/sessions", icon: "school" }
+            - { text: "Stock", href: "/stock", icon: "school" }
+        - items:
+            - { text: "Locations", href: "/locations", icon: "building" }
+            - { text: "Patient search", href: "/patients", icon: "people" }
+            - { text: "Advanced Patient Search", href: "/advanced", icon: "search" }

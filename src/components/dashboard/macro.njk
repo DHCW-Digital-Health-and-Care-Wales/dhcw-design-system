@@ -23,6 +23,8 @@
     serviceUrl   string  - href for the service name link, defaults to "/"
     logoSrc      string  - defaults to "/assets/dhcw-icon.svg"
     nav          array   - required, groups of links: [{ items: [{ text, href, icon, current }] }].
+                           An entry with text and no items is plain text, not a link, such as
+                           the name of the user's location: [{ text: "19 Hills vaccination team" }]
                            icon is one of home, school, building, people, search, calendar,
                            envelope, user
     ariaLabel    string  - accessible name for the navigation, defaults to "Service navigation"
@@ -41,12 +43,16 @@
     </a>
     <nav aria-label="{{ params.ariaLabel or 'Service navigation' }}">
 {%- for group in params.nav %}
+{%- if group.text and not group.items %}
+      <p class="nhsw-dashboard__nav-text">{{ group.text }}</p>
+{%- else %}
       <ul class="nhsw-dashboard__nav-group">
 {%- for item in group.items %}
         <li><a class="nhsw-dashboard__nav-link{% if item.current %} nhsw-dashboard__nav-link--current{% endif %}{% if item.disabled %} nhsw-dashboard__nav-link--disabled{% endif %}"{% if item.disabled %} aria-disabled="true"{% else %} href="{{ item.href }}"{% endif %}{% if item.current %} aria-current="page"{% endif %}>
 {%- if item.icon %}<svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{{ nhswDashboardIcons[item.icon] }}"/></svg>{% endif %}<span>{{ item.text }}</span></a></li>
 {%- endfor %}
       </ul>
+{%- endif %}
 {%- endfor %}
     </nav>
   </div>

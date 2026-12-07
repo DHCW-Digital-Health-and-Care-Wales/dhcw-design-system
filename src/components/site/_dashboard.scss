@@ -63,6 +63,20 @@ $nhsw-dashboard-header-height: 67px;
     border-bottom: 1px solid $nhsw-dashboard-nav-divider;
   }
 
+  // Plain text in the navigation, such as the name of the location the user has set:
+  // not a link, so no hover, focus or current styles. It lines up with the link text
+  // and has the same divider under it as a group of links.
+  &__nav-text {
+    margin: 0 0 s.$nhsw-space-8;
+    padding: s.$nhsw-space-12 s.$nhsw-space-16;
+    border-bottom: 1px solid $nhsw-dashboard-nav-divider;
+    color: c.$nhswales-exceptional-text-colour;
+    font-family: t.$nhsw-font-family-base;
+    font-size: 1.1rem;
+    line-height: 24px;
+    overflow-wrap: break-word;
+  }
+
   // The white edge on hover and for the current page is drawn by a border that is
   // always there (transparent) with the padding reduced to match, so the text does
   // not shift when it appears.

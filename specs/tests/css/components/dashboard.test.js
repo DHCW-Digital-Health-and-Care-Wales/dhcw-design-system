@@ -115,4 +115,13 @@ describe('dashboard logo section and top bar are the same height', () => {
   it('the side menu has no space above the logo section, so the two start level', () => {
     expect(block(css, '\\.nhsw-dashboard__sidebar')).toMatch(/padding:\s*0 0 1rem/);
   });
+
+  it('plain navigation text (nav-text) lines up with the link text, with a divider under it and no link styles', () => {
+    const text = block(css, '\\.nhsw-dashboard__nav-text');
+    expect(text).toMatch(/padding:\s*12px 16px/);
+    expect(text).toMatch(/border-bottom:\s*1px solid rgba\(255, 255, 255, 0\.2\)/);
+    expect(text).toMatch(/color:\s*#ffffff/);
+    expect(text).toMatch(/font-size:\s*1\.1rem/);
+    expect(css).not.toMatch(/\.nhsw-dashboard__nav-text:(hover|focus)/);
+  });
 });
