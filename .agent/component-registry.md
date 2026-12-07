@@ -549,6 +549,7 @@ Supports:
 - nhsw-site-header__nav-link (+ --current)
 - nhsw-site-header__nav-badge
 - nhsw-site-header__nav--reverse
+- nhsw-site-header__nav--secondary (sub-section links in the page content: transparent, regular-weight links, grey rule, link-blue current bar, outlined badges; macro `variant: "secondary"`)
 - nhsw-site-header__nav--no-menu (opt-out: hides the navigation on small screens instead of moving items that do not fit into the "More" menu, which is the default)
 - nhsw-site-header__nav--enhanced (added by the behaviour script: the bar stops wrapping and overflow goes to the menu)
 - nhsw-site-header__menu (hidden list item holding the "More" button, shown by the script when items overflow)

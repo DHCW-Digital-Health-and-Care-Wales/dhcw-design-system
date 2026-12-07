@@ -203,6 +203,52 @@ tabs:
   </section>
 
   <section class="preview-section">
+    <h3 class="nhsw-h3">Secondary navigation</h3>
+
+    {% capture example_body %}{% raw %}
+      <nav class="nhsw-site-header__nav nhsw-site-header__nav--secondary" aria-label="Secondary navigation">
+        <div class="nhsw-site-header__nav-container">
+          <ul class="nhsw-site-header__nav-list">
+            <li><a class="nhsw-site-header__nav-link nhsw-site-header__nav-link--current" href="#" aria-current="page"><span>Incoming deliveries</span></a></li>
+            <li><a class="nhsw-site-header__nav-link" href="#"><span>Transfers</span><span class="nhsw-tag nhsw-tag--blue nhsw-site-header__nav-badge">3</span></a></li>
+            <li><a class="nhsw-site-header__nav-link" href="#"><span>Wastage</span></a></li>
+            <li><a class="nhsw-site-header__nav-link" href="#"><span>Stock check</span></a></li>
+            <li><a class="nhsw-site-header__nav-link" href="#"><span>Monitoring</span></a></li>
+          </ul>
+        </div>
+      </nav>
+    {% endraw %}{% endcapture %}
+    {% include example-preview.html id="sn-secondary" open_url="/examples/site-navigation-secondary.html" body=example_body %}
+
+    {% capture html_sample %}{% raw %}&lt;nav class="nhsw-site-header__nav nhsw-site-header__nav--secondary" aria-label="Secondary navigation"&gt;
+  &lt;div class="nhsw-site-header__nav-container"&gt;
+    &lt;ul class="nhsw-site-header__nav-list"&gt;
+      &lt;li&gt;&lt;a class="nhsw-site-header__nav-link nhsw-site-header__nav-link--current" href="/incoming-deliveries" aria-current="page"&gt;&lt;span&gt;Incoming deliveries&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="nhsw-site-header__nav-link" href="/transfers"&gt;&lt;span&gt;Transfers&lt;/span&gt;&lt;span class="nhsw-tag nhsw-tag--blue nhsw-site-header__nav-badge"&gt;3&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="nhsw-site-header__nav-link" href="/wastage"&gt;&lt;span&gt;Wastage&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="nhsw-site-header__nav-link" href="/stock-check"&gt;&lt;span&gt;Stock check&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="nhsw-site-header__nav-link" href="/monitoring"&gt;&lt;span&gt;Monitoring&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;{% endraw %}{% endcapture %}
+    {% capture njk_sample %}{% raw %}{% from "site-navigation/macro.njk" import nhswSiteNavigation %}
+
+{{ nhswSiteNavigation({
+  variant: "secondary",
+  items: [
+    { text: "Incoming deliveries", href: "/incoming-deliveries", current: true },
+    { text: "Transfers", href: "/transfers", badge: 3 },
+    { text: "Wastage", href: "/wastage" },
+    { text: "Stock check", href: "/stock-check" },
+    { text: "Monitoring", href: "/monitoring" }
+  ]
+}) }}{% endraw %}{% endcapture %}
+    {% include code-viewer.html id="sn-secondary" html=html_sample njk=njk_sample toggleable=true %}
+    <p class="nhsw-body">Use this variant for links between the sub-sections of a page or record, for example below a page heading or a patient banner. Use it alongside the main site navigation, not instead of it.</p>
+    <p class="nhsw-body">Give it its own label, such as "Secondary navigation", so screen reader users can tell it apart from the main navigation.</p>
+  </section>
+
+  <section class="preview-section">
     <h3 class="nhsw-h3">Site navigation with an overflow menu</h3>
 
 

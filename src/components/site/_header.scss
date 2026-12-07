@@ -461,6 +461,54 @@
   }
 }
 
+// Secondary navigation: a row of sub-section links placed in the page content,
+// below a page heading or patient banner. Transparent, so it sits on white or grey
+// pages; regular-weight links without underlines, a thin grey rule along the bottom
+// and a link-blue bar under the current item. Badges are outlined blue squares.
+.nhsw-site-header__nav--secondary {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: inset 0 -2px 0 0 c.$nhswales-grey-border-colour;
+
+  .nhsw-site-header__nav-container {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .nhsw-site-header__nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: s.$nhsw-space-16 0;
+    font-weight: t.$nhsw-font-weight-regular;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &--current {
+      box-shadow: inset 0 -4px 0 0 c.$nhswales-link-colour;
+      color: c.$nhswales-primary-text-colour;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+
+  .nhsw-site-header__nav-badge {
+    margin: 0 0 0 s.$nhsw-space-8;
+    border-color: c.$nhsw-colour-tag-blue-text;
+    font-size: t.$nhsw-font-size-body-small;
+    font-weight: t.$nhsw-font-weight-bold;
+    line-height: 1;
+  }
+
+  .nhsw-site-header__menu-list .nhsw-site-header__nav-link--current {
+    box-shadow: inset 4px 0 0 0 c.$nhswales-link-colour;
+  }
+}
+
 .nhsw-site-header__hero-band {
   background-color: c.$nhswales-page-background-blue;
   color: c.$nhswales-exceptional-text-colour;

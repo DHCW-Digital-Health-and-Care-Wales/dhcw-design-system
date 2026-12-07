@@ -3,7 +3,10 @@
 
   params:
     items       array   - required, [{ text, href, current, badge }]
-    ariaLabel   string  - defaults to "Primary navigation"
+    variant     string  - "secondary" for a row of sub-section links in the page content
+                          (nhsw-site-header__nav--secondary)
+    ariaLabel   string  - defaults to "Primary navigation", or "Secondary navigation" with
+                          variant "secondary"
     overflowMenu                  bool   - defaults to true: the navigation is never hidden on a
                                            small screen or at high zoom, and items that do not fit
                                            move into a "More" menu, as in the NHS.UK header. The menu
@@ -17,7 +20,8 @@
 #}
 {%- macro nhswSiteNavigation(params) -%}
 {%- set withMenu = params.overflowMenu != false -%}
-<nav class="nhsw-site-header__nav{% if not withMenu %} nhsw-site-header__nav--no-menu{% endif %}{% if params.classes %} {{ params.classes }}{% endif %}" aria-label="{{ params.ariaLabel or 'Primary navigation' }}"{% for name, value in (params.attributes or {}) %} {{ name }}="{{ value }}"{% endfor %}>
+{%- set isSecondary = params.variant == "secondary" -%}
+<nav class="nhsw-site-header__nav{% if isSecondary %} nhsw-site-header__nav--secondary{% endif %}{% if not withMenu %} nhsw-site-header__nav--no-menu{% endif %}{% if params.classes %} {{ params.classes }}{% endif %}" aria-label="{{ params.ariaLabel or ('Secondary navigation' if isSecondary else 'Primary navigation') }}"{% for name, value in (params.attributes or {}) %} {{ name }}="{{ value }}"{% endfor %}>
   <div class="nhsw-site-header__nav-container">
     <ul class="nhsw-site-header__nav-list">
 {%- for item in (params.items or []) %}

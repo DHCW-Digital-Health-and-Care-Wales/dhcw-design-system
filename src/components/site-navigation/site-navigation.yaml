@@ -6,7 +6,8 @@ description: >
   variant for use on dark header backgrounds. By default the navigation is
   hidden on small screens. The overflow menu variant keeps it available on
   small screens and at high zoom: items that do not fit the available width
-  move into a "More" menu.
+  move into a "More" menu. The secondary variant is a lighter row of
+  sub-section links for use in the page content.
 params:
   - name: items
     type: array
@@ -15,10 +16,19 @@ params:
       [{ text, href, current, badge }] navigation items. current adds the
       current-page styling and aria-current="page"; badge appends a small
       badge inside the link.
+  - name: variant
+    type: string
+    required: false
+    description: >
+      "secondary" for a row of sub-section links placed in the page content,
+      for example below a page heading or patient banner. Adds
+      nhsw-site-header__nav--secondary.
   - name: ariaLabel
     type: string
     required: false
-    description: aria-label for the nav element. Defaults to "Primary navigation".
+    description: >
+      aria-label for the nav element. Defaults to "Primary navigation", or
+      "Secondary navigation" with variant "secondary".
   - name: overflowMenu
     type: boolean
     required: false
@@ -85,3 +95,19 @@ examples:
           badge: "3"
         - text: "Navigation Item 2"
           href: "/item-2"
+  - name: secondary
+    data:
+      variant: "secondary"
+      items:
+        - text: "Incoming deliveries"
+          href: "/incoming-deliveries"
+          current: true
+        - text: "Transfers"
+          href: "/transfers"
+          badge: "3"
+        - text: "Wastage"
+          href: "/wastage"
+        - text: "Stock check"
+          href: "/stock-check"
+        - text: "Monitoring"
+          href: "/monitoring"

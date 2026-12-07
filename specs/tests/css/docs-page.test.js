@@ -270,7 +270,7 @@ describe('the Site navigation examples open the same design as they show on the 
     const norm = (s) => s.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
     const pattern = /\{% capture example_body %\}\{% raw %\}((?:(?!\{% capture)[\s\S])*?)\{% endraw %\}\{% endcapture %\}\s*\{% include example-preview\.html id="([^"]+)" open_url="([^"]+)"/g;
     const examples = [...page.matchAll(pattern)];
-    expect(examples.length).toBe(5);
+    expect(examples.length).toBe(6);
     for (const [, body, id, url] of examples) {
       const opened = read(`preview${url}`).replace(/^---[\s\S]*?---\s*/, '');
       expect(norm(opened), id).toBe(norm(body));

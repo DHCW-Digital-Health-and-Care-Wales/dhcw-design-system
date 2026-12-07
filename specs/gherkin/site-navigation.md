@@ -3,7 +3,7 @@
 **Component classes:** `.nhsw-site-header__nav`, `__nav-container`, `__nav-list`, `__nav-link`, `--current`
 **Doc page:** `preview/components/site-navigation.html`
 **Source:** `src/components/site/_header.scss` (this doc page documents the same nav markup/classes as the header component, focused on the navigation pattern in isolation)
-**Example fixtures:** `site-navigation-default.html`, `site-navigation-dark.html`, `site-navigation-tag.html`
+**Example fixtures:** `site-navigation-default.html`, `site-navigation-dark.html`, `site-navigation-tag.html`, `site-navigation-secondary.html`
 
 ## Automated test coverage
 
@@ -96,6 +96,48 @@ Feature: Site navigation — automated coverage
       Given the nhswSiteNavigation macro with overflowMenu: true, and every navigation in the preview pages and code samples
       Then the nav has the --overflow class and its list ends with a hidden menu item holding a "Browse More" button with aria-expanded="false"
       And a navigation without the --overflow class has neither
+  Rule: The secondary variant is a lighter row of sub-section links for the page content
+
+    @automated
+    # specs/tests/njk/site-navigation-secondary.test.js
+    Scenario: The macro's secondary variant adds the modifier and its own label
+      Given nhswSiteNavigation is called with variant "secondary"
+      Then the nav has the classes nhsw-site-header__nav and nhsw-site-header__nav--secondary
+      And its aria-label defaults to "Secondary navigation", which a service can override with a Welsh label
+
+    @automated
+    # specs/tests/css/components/site-navigation-secondary.test.js
+    Scenario: Secondary navigation styling
+      Given the compiled CSS for .nhsw-site-header__nav--secondary
+      Then the bar is transparent with a 2px #d8dde0 rule along the bottom
+      And links are regular weight with no underline
+      And the current link is #212b32 with a 4px #005aa8 bar beneath it
+
+    @automated
+    # specs/tests/css/components/site-navigation-secondary.test.js
+    Scenario: The secondary badge is outlined and lines up with its label
+      Given the compiled CSS for .nhsw-site-header__nav--secondary .nhsw-site-header__nav-badge
+      Then it has a #004281 border, 16px bold text with a line height of 1, and sits 8px after the label
+      And the link centres the label and badge vertically
+
+    @automated
+    # specs/e2e/site-navigation.spec.js
+    Scenario: The secondary badge is centred on its label and big enough to read
+      Given the secondary navigation example on a wide screen
+      Then the badge is at least 24px tall, its centre is within 2px of the label's, and it starts within 10px of the label
+
+    @automated
+    # specs/e2e/site-navigation.spec.js
+    Scenario: The secondary navigation still works at 400% zoom (a 320px wide viewport)
+      Given the secondary navigation example in a 320px wide viewport
+      Then items that do not fit move into the "More" menu, which opens, and the page does not scroll sideways
+
+    @automated
+    # specs/e2e/site-navigation.spec.js
+    Scenario: Secondary links are reachable from the keyboard with the yellow focus style
+      Given the secondary navigation example
+      When a link receives focus
+      Then its text has the #ffeb3b focus background
 ```
 
 ## Manual test scenarios
@@ -174,4 +216,16 @@ Feature: Site navigation — manual verification
     Given a navigation item with an expanded submenu
     When the submenu is displayed
     Then it is visually clear which parent navigation item the submenu belongs to
+
+  @manual
+  Scenario: Secondary navigation is distinguishable from the main navigation
+    Given a page with both the main site navigation and a secondary navigation
+    When a screen reader user lists the page landmarks
+    Then they hear two navigation regions with different names, such as "Primary navigation" and "Secondary navigation"
+
+  @manual
+  Scenario: Secondary navigation sits on white and grey page backgrounds
+    Given a secondary navigation on a white page and on a grey (#f0f4f5) page
+    When it is viewed in normal and Windows high contrast (forced colours) modes
+    Then the links, the current page bar and the badge stay visible and readable
 ```
