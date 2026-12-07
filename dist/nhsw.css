@@ -3765,13 +3765,8 @@ body {
 }
 
 .nhsw-code-example--boxed {
-  padding: var(--nhsw-space-16);
+  padding: 0;
   background-color: var(--nhswales-page-background-grey);
-}
-@media (min-width: 40.0625em) {
-  .nhsw-code-example--boxed {
-    padding: var(--nhsw-space-24);
-  }
 }
 .nhsw-code-example--boxed .nhsw-code-example__box {
   box-sizing: border-box;
@@ -6337,6 +6332,16 @@ body {
   padding: 0 0 0.5rem;
   list-style: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.nhsw-dashboard__nav-text {
+  margin: 0 0 var(--nhsw-space-8);
+  padding: var(--nhsw-space-12) var(--nhsw-space-16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--nhswales-exceptional-text-colour);
+  font-family: var(--nhsw-font-family-base);
+  font-size: 1.1rem;
+  line-height: 24px;
+  overflow-wrap: break-word;
 }
 .nhsw-dashboard__nav-link {
   display: flex;
