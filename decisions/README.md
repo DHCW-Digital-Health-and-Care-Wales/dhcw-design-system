@@ -12,7 +12,7 @@ Architecture decision records (ADRs) for the DHCW design system. This follows th
 | [Publish To The Public Npm Registry](publish-to-the-public-npm-registry.md) | 1 | Accepted | 2026-12-02 |
 | [Put Global Page Styles Behind An Option](put-global-page-styles-behind-an-option.md) | 1 | Accepted | 2026-12-02 |
 | [Read Script Text From Data Attributes](read-script-text-from-data-attributes.md) | 1 | Accepted | 2026-12-02 |
-| [Release Only For Features, Fixes And Breaking Changes](release-only-for-features-fixes-and-breaking-changes.md) | 1 | Accepted | 2026-12-02 |
+| [Release Only For Features, Fixes And Breaking Changes](release-only-for-features-fixes-and-breaking-changes.md) | 1 | Accepted | 2026-12-11 |
 | [Use One Canonical Design System](use-one-canonical-design-system.md) | 3 | Proposed | 2026-12-01 |
 
 ## Which decisions belong here

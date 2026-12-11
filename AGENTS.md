@@ -37,7 +37,7 @@ Before creating or changing components, styles, macros, scripts or documentation
   - Visible labels with matching `for`/`id`; hints and errors wired via `aria-describedby` and `aria-invalid="true"`; `fieldset` + `legend` for radios, checkboxes and date inputs.
   - Yellow (`#ffeb3b`) focus indicators on white or light grey backgrounds **must** include a dark `$nhswales-primary-text-colour` border, underline or inner outline so the focus state achieves at least 3:1 contrast (WCAG 1.4.11, 2.4.7), and must stay visible under `@media (forced-colors: active)`.
   - Minimum 24 × 24 CSS px target size (WCAG 2.5.8). Run axe with `wcag22aa` included when testing new or changed components.
-- **Public repository & releases:** never include internal credentials, real patient data or non-test NHS numbers. Never run `npm publish` or `npm version` manually. Conventional Commits merged to `main` trigger semantic releases automatically (`feat:` = minor release, `fix:` = patch release, `!` / `BREAKING CHANGE:` = major release; `docs(site):`, `test:`, `refactor:`, `chore:` do not publish a new package version).
+- **Public repository & releases:** never include internal credentials, real patient data or non-test NHS numbers. Never run `npm publish` or `npm version` manually. Conventional Commits merged to `main` trigger semantic releases automatically (`feat:` = minor release, `fix:` = patch release, `!` / `BREAKING CHANGE:` = major release; `docs(site):`, `test:`, `refactor:`, `chore:` do not publish a new package version). Only commits that change `src/` or the build scripts listed in `LIBRARY_PATHS` in `scripts/next-version.js` count.
 
 ## Skills in this repository
 

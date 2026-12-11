@@ -66,7 +66,9 @@ The type decides whether the change causes a release, and which kind:
 | `feat!`, `fix!` or `BREAKING CHANGE:` | A change that can break existing users | Minor version while the version is below 1.0.0, major after |
 | `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` | Everything else | No release on its own |
 
-If a change to published files should reach users, use `feat` or `fix`. Use `docs(site)` for changes that only affect the documentation site, so they do not cause a release.
+If a change to published files should reach users, use `feat` or `fix`. Use `docs(site)` for changes that only affect the documentation site.
+
+A `feat`, `fix` or breaking commit only causes a release when it changes the library: anything in `src/`, or one of the scripts that build the published files (`LIBRARY_PATHS` in `scripts/next-version.js`). A `feat` that only changes the docs site, tests or CI does not release.
 
 Examples:
 
@@ -89,7 +91,7 @@ The fundamental principles for contributing to the code base are:
 - All changes should be made through short-lived branches
 - All changes are reviewed and validated before merging
 - Development and testing can take place in parallel on individual branches
-- Merging into `main` publishes a new version to NPM automatically when the change is a `feat`, a `fix` or a breaking change. Other changes do not cause a release.
+- Merging into `main` publishes a new version to NPM automatically when the change is a `feat`, a `fix` or a breaking change that changes the library. Other changes do not cause a release.
 - The new version number is worked out from the commit messages (see Commit messages above).
 - Consuming applications should have ultimate control for when they'd like to adopt a new version.
 
@@ -123,7 +125,7 @@ Releases and versioning depends on the commits applied via Commitizen commit sta
 
 Versions follow [semantic versioning](https://semver.org/). Nobody edits the version by hand. When a change reaches `main` and the tests pass, the pipeline in `.github/workflows/ci.yml` looks at the commit messages since the last release (`scripts/next-version.js`) and:
 
-1. Works out the next version: a breaking change is a major version (a minor version while the version is below 1.0.0), a `feat` is a minor version and a `fix` is a patch version. If there is no `feat`, `fix` or breaking change, nothing is released.
+1. Works out the next version: a breaking change is a major version (a minor version while the version is below 1.0.0), a `feat` is a minor version and a `fix` is a patch version. Only commits that change the library count. If none of them is a `feat`, `fix` or breaking change, nothing is released. A `Release-As` line still forces a release.
 2. Commits the new version number to `package.json` and tags the commit. The compiled files in `dist/` are built in the pipeline and are not committed.
 3. Creates the GitHub release, with the built files attached and generated release notes, and publishes the package, built files included, to npm.
 
