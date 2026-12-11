@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { JSDOM } from 'jsdom';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 
 describe('nhswErrorSummary opts in to the script that moves focus to it (SCEN-ERROR-003)', () => {
   let env;

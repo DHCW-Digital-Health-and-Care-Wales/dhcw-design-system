@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 
 describe('nhswTabs count badge', () => {
   let env;

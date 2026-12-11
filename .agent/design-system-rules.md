@@ -4,9 +4,9 @@ Rules for any agent (or person) building interfaces with the Digital Health and 
 
 Where these rules come from:
 
-- **Values** (tokens, spacing, breakpoints, class names) are taken from the code in `src/`. If this file and the code disagree, the code is right and this file needs fixing.
+- **Values** (tokens, spacing, breakpoints, class names) are taken from the code in `packages/web/src/`. If this file and the code disagree, the code is right and this file needs fixing.
 - **Usage guidance** (when to use what, content and accessibility rules) is taken from the published guidance on the [docs site](https://dhcw-digital-health-and-care-wales.github.io/dhcw-design-system/).
-- **Class and modifier lists** live in [`component-registry.md`](component-registry.md); macro params live in each `src/components/<name>/<name>.yaml`.
+- **Class and modifier lists** live in [`component-registry.md`](component-registry.md); macro params live in each `packages/web/src/components/<name>/<name>.yaml`.
 
 ## Design principles
 
@@ -28,9 +28,9 @@ Please note that our organisation is called Digital Health and Care Wales, so br
 
 ## Colour
 
-Use tokens from `src/tokens/_colours.scss`. Never hard-code a hex value or invent a colour.
+Use tokens from `packages/web/src/tokens/_colours.scss`. Never hard-code a hex value or invent a colour.
 
-Colour tokens are defined in `src/tokens/colours.tokens.json` (W3C design token format). `src/tokens/_colours.scss` is generated from it by `npm run build:tokens`, which `npm run build:css` also runs. To add or change a colour, edit the JSON and rebuild. Do not edit the Sass file by hand.
+Colour tokens are defined in `packages/web/src/tokens/colours.tokens.json` (W3C design token format). `packages/web/src/tokens/_colours.scss` is generated from it by `npm run build:tokens`, which `npm run build:css` also runs. To add or change a colour, edit the JSON and rebuild. Do not edit the Sass file by hand.
 
 Core tokens (named as on the docs site's Colours page):
 
@@ -86,13 +86,13 @@ Usage:
 
 ### Spacing tokens
 
-Spacing values are defined in `src/tokens/spacing.tokens.json`, and `src/tokens/_spacing.scss` is generated from it by `npm run build:tokens`. Do not edit the Sass file by hand.
+Spacing values are defined in `packages/web/src/tokens/spacing.tokens.json`, and `packages/web/src/tokens/_spacing.scss` is generated from it by `npm run build:tokens`. Do not edit the Sass file by hand.
 
 For `margin`, `padding` and `gap`, use the scale tokens instead of typing the number: `$nhsw-space-4`, `$nhsw-space-8`, `$nhsw-space-12`, `$nhsw-space-16`, `$nhsw-space-20`, `$nhsw-space-24`, `$nhsw-space-32`, `$nhsw-space-40` and `$nhsw-space-48`. A test fails if one of these values is typed as a raw number. Other values, such as 10px or 6px, are not on the scale, so check with design before adding more.
 
 ### Breakpoints
 
-Use the breakpoint mixins in `src/utilities/_breakpoints.scss` rather than writing media queries.
+Use the breakpoint mixins in `packages/web/src/utilities/_breakpoints.scss` rather than writing media queries.
 
 - Mobile: below 40.0625em (641px)
 - Tablet: 40.0625em (641px)
@@ -101,7 +101,7 @@ Use the breakpoint mixins in `src/utilities/_breakpoints.scss` rather than writi
 
 ### Page structure
 
-From `src/tokens/_spacing.scss`:
+From `packages/web/src/tokens/_spacing.scss`:
 
 - Max page width: 960px (`$nhsw-page-width`); wide variant 1200px. The container centres automatically above 1024px.
 - `nhsw-wide-container` is 1100px (`$nhsw-page-width-wide-container`) and centres from 1180px. Pair it with the `--wide` header, navigation, phase banner and footer containers.
@@ -274,6 +274,6 @@ Services must work equally well in Welsh and English. The components don't yet p
 These apply only to changes to the design system itself, not to services that use it.
 
 - Generate static HTML preview and documentation pages under `preview/`.
-- Edit `src/tokens/colours.tokens.json` and `src/tokens/spacing.tokens.json` (`npm run build:tokens`) rather than hand-editing `_colours.scss` or `_spacing.scss`. Edit `src/js/nhsw-behaviours.js` for behaviours, then run `npm run build:js`. Never edit or commit anything in `dist/`.
-- Keep `.agent/component-registry.md`, `src/components/all-components.njk`, and this file in step with `src/` and the docs site when anything changes.
+- Edit `packages/web/src/tokens/colours.tokens.json` and `packages/web/src/tokens/spacing.tokens.json` (`npm run build:tokens`) rather than hand-editing `_colours.scss` or `_spacing.scss`. Edit `packages/web/src/js/nhsw-behaviours.js` for behaviours, then run `npm run build:js`. Never edit or commit anything in `dist/`.
+- Keep `.agent/component-registry.md`, `packages/web/src/components/all-components.njk`, and this file in step with `packages/web/src/` and the docs site when anything changes.
 - Run `npm run build:css` after changing Sass or preview pages, `npm run render:njk` after changing macros or YAML examples, and `npm test` before opening a pull request.

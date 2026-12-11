@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { compileProbe } from '../support/compile-scss.js';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 const walk = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(`${dir}/${entry.name}`) : [`${dir}/${entry.name}`]));

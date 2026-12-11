@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-back-link`
 **Doc page:** `preview/components/back-link.html`
-**Source:** `src/components/actions/_back-link.scss`
+**Source:** `packages/web/src/components/actions/_back-link.scss`
 **Example fixtures:** `back-link-default.html`, `back-link-dark.html`
 
 ## Automated test coverage

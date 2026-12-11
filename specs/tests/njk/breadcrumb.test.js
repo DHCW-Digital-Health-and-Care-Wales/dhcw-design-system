@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 
 describe('nhswBreadcrumb never renders a non-link "current page" item', () => {
   let env;

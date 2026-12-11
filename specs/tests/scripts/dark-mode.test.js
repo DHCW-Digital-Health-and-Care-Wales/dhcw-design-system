@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as sass from 'sass';
-import { darkModeScss, DARK_TOKENS_FILE, DARK_MODE_FILE, DARK_MODE_SELECTOR } from '../../../scripts/build-tokens.mjs';
+import { darkModeScss, DARK_TOKENS_FILE, DARK_MODE_FILE, DARK_MODE_SELECTOR } from '../../../packages/web/scripts/build-tokens.mjs';
 import { contrastRatio } from '../support/contrast.js';
 
 const ROOT = path.resolve(import.meta.dirname, '../../..');
@@ -12,14 +12,14 @@ const readText = (rel) => normalise(fs.readFileSync(path.join(ROOT, rel), 'utf8'
 const readJson = (rel) => JSON.parse(readText(rel));
 const named = (source) => Object.entries(source).filter(([name]) => !name.startsWith('$'));
 
-const light = readJson('src/tokens/colours.tokens.json');
-const dark = readJson(`src/tokens/${DARK_TOKENS_FILE}`);
+const light = readJson('packages/web/src/tokens/colours.tokens.json');
+const dark = readJson(`packages/web/src/tokens/${DARK_TOKENS_FILE}`);
 
 // Sass drops the quotes from an attribute selector when it compiles it.
 const COMPILED_SELECTOR = /\[data-nhsw-theme="?dark"?\]/;
 
 const compile = (options = '') =>
-  sass.compileString(`@use "src" as nhsw${options ? ` with (${options})` : ''};`, { loadPaths: [ROOT] }).css;
+  sass.compileString(`@use "packages/web/src" as nhsw${options ? ` with (${options})` : ''};`, { loadPaths: [ROOT] }).css;
 
 // A token's value in the dark theme: its dark value if it has one, otherwise its
 // light value, following aliases.
@@ -57,19 +57,19 @@ describe('the placeholder dark theme tokens', () => {
 });
 
 describe('the generated dark mode Sass', () => {
-  const committed = readText(`src/tokens/${DARK_MODE_FILE}`);
+  const committed = readText(`packages/web/src/tokens/${DARK_MODE_FILE}`);
 
   it('matches the JSON, so nobody edits one without the other', () => {
     expect(committed).toBe(darkModeScss(light, dark));
   });
 
   it('is forwarded with the other tokens, after the custom properties it overrides', () => {
-    const index = readText('src/tokens/_index.scss');
+    const index = readText('packages/web/src/tokens/_index.scss');
     expect(index.indexOf('@forward "dark-mode";')).toBeGreaterThan(index.indexOf('@forward "custom-properties";'));
   });
 
   it('is off by default', () => {
-    expect(readText('src/tokens/_options.scss')).toMatch(/^\$nhsw-dark-mode: false !default;$/m);
+    expect(readText('packages/web/src/tokens/_options.scss')).toMatch(/^\$nhsw-dark-mode: false !default;$/m);
     expect(compile()).not.toContain('data-nhsw-theme');
   });
 
@@ -132,11 +132,11 @@ describe('the dark theme meets WCAG 2.2 AA contrast', () => {
 });
 
 describe('components pick tokens by role, so a theme can change them', () => {
-  const stylesheets = fs.readdirSync(path.join(ROOT, 'src/components'), { recursive: true }).filter((file) => file.endsWith('.scss'));
+  const stylesheets = fs.readdirSync(path.join(ROOT, 'packages/web/src/components'), { recursive: true }).filter((file) => file.endsWith('.scss'));
 
   it('use the text colour, not the page background, for white text and icons', () => {
     for (const file of stylesheets) {
-      const scss = readText(`src/components/${file}`);
+      const scss = readText(`packages/web/src/components/${file}`);
       expect(scss, file).not.toMatch(/^\s*(color|fill):\s*c\.\$nhswales-page-background-white;/m);
     }
   });

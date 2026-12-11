@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
-const { configure, COMPONENTS_ROOT } = require('../src/nunjucks.config');
+const { configure, COMPONENTS_ROOT } = require('../packages/web/src/nunjucks.config');
 
 const OUTPUT_ROOT = path.join(__dirname, '..', 'njk-preview');
 

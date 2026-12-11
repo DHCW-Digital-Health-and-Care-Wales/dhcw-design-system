@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 import { projectRoot, extractExamples, importLinesFor } from '../support/doc-code-samples.js';
 
 const read = (rel) => fs.readFileSync(path.join(projectRoot, rel), 'utf8');

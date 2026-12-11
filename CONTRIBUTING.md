@@ -16,9 +16,9 @@ npm ci
 |---|---|
 | `npm test` | Runs the unit tests: styles, markup, templates, scripts and tokens |
 | `npm run test:e2e` | Builds the documentation site and runs the browser tests in Chromium |
-| `npm run build:css` | Builds the design tokens, then compiles the Sass |
-| `npm run build:js` | Builds the scripts from `src/js` into `dist/` and `preview/dist/`, with minified copies |
-| `npm run build:tokens` | Regenerates `src/tokens/_colours.scss` and `src/tokens/_spacing.scss` from the `.tokens.json` files in the same folder |
+| `npm run build:css` | Builds the design tokens, compiles the Sass into `packages/web/dist/`, and copies it to `preview/dist/` |
+| `npm run build:js` | Builds the scripts from `packages/web/src/js` into `packages/web/dist/`, with minified copies, and copies them to `preview/dist/` |
+| `npm run build:tokens` | Regenerates `packages/web/src/tokens/_colours.scss` and `packages/web/src/tokens/_spacing.scss` from the `.tokens.json` files in the same folder |
 | `npm run render:njk` | Renders every Nunjucks example, to check the macros |
 | `npm run report:tests` | Runs all the tests and writes a report to `test-reports/` |
 
@@ -26,8 +26,9 @@ npm ci
 
 | Folder | What is in it |
 |---|---|
-| `src/` | The Sass, tokens, Nunjucks macros and browser scripts (`src/js/`) that are published |
-| `dist/` | The built files that are published. Not committed: `npm run build:npm` makes them |
+| `packages/web/` | The published npm package, `dhcw-design-system`, with its own `package.json` and build scripts |
+| `packages/web/src/` | The Sass, tokens, Nunjucks macros and browser scripts (`packages/web/src/js/`) that are published |
+| `packages/web/dist/` | The built files that are published. Not committed: `npm run build:npm` makes them |
 | `preview/` | The documentation site and its examples |
 | `specs/` | The automated tests |
 | `decisions/` | Architecture decision records |
@@ -36,8 +37,8 @@ npm ci
 ## Making a change
 
 - Add/update automated tests with every new requirement/functionality.
-- Use tokens for any new colour variants to be used. To add/change a colour, edit `src/tokens/colours.tokens.json` and run `npm run build:tokens`. It's really important to not edit `src/tokens/_colours.scss` by hand.
-- Use the spacing scale tokens (`$nhsw-space-8`, `$nhsw-space-16` and so on, defined in `src/tokens/spacing.tokens.json`) for margin, padding and gap, instead of typing the number. A test fails if you type one of the scale values (4, 8, 12, 16, 20, 24, 32, 40 or 48px).
+- Use tokens for any new colour variants to be used. To add/change a colour, edit `packages/web/src/tokens/colours.tokens.json` and run `npm run build:tokens`. It's really important to not edit `packages/web/src/tokens/_colours.scss` by hand.
+- Use the spacing scale tokens (`$nhsw-space-8`, `$nhsw-space-16` and so on, defined in `packages/web/src/tokens/spacing.tokens.json`) for margin, padding and gap, instead of typing the number. A test fails if you type one of the scale values (4, 8, 12, 16, 20, 24, 32, 40 or 48px).
 - Avoid hardcoding English in a component or script, so that out components are accessible to services offered in Welsh and English. See "Welsh and other languages" in the README.
 - Meet WCAG 2.2 AA. The accessibility rules are in `.agent/design-system-rules.md`.
 - Check that the unit and browser tests pass before you push.
@@ -68,7 +69,7 @@ The type decides whether the change causes a release, and which kind:
 
 If a change to published files should reach users, use `feat` or `fix`. Use `docs(site)` for changes that only affect the documentation site.
 
-A `feat`, `fix` or breaking commit only causes a release when it changes the library: anything in `src/`, or one of the scripts that build the published files (`LIBRARY_PATHS` in `scripts/next-version.js`). A `feat` that only changes the docs site, tests or CI does not release.
+A `feat`, `fix` or breaking commit only causes a release when it changes the library: anything in `packages/web/`, or in `src/` for commits made before the package moved there (`LIBRARY_PATHS` in `scripts/next-version.js`). A `feat` that only changes the docs site, tests or CI does not release.
 
 Examples:
 
@@ -126,7 +127,7 @@ Releases and versioning depends on the commits applied via Commitizen commit sta
 Versions follow [semantic versioning](https://semver.org/). Nobody edits the version by hand. When a change reaches `main` and the tests pass, the pipeline in `.github/workflows/ci.yml` looks at the commit messages since the last release (`scripts/next-version.js`) and:
 
 1. Works out the next version: a breaking change is a major version (a minor version while the version is below 1.0.0), a `feat` is a minor version and a `fix` is a patch version. Only commits that change the library count. If none of them is a `feat`, `fix` or breaking change, nothing is released. A `Release-As` line still forces a release.
-2. Commits the new version number to `package.json` and tags the commit. The compiled files in `dist/` are built in the pipeline and are not committed.
+2. Commits the new version number to `packages/web/package.json` and tags the commit. The compiled files in `packages/web/dist/` are built in the pipeline and are not committed.
 3. Creates the GitHub release, with the built files attached and generated release notes, and publishes the package, built files included, to npm.
 
 Notes for maintainers:

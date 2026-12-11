@@ -2,8 +2,8 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { runScript } from '../support/load-script.js';
 
 const BUILDS = [
-  ['source', 'src/js/nhsw-date-picker.js'],
-  ['minified', 'dist/nhsw-date-picker.min.js'],
+  ['source', 'packages/web/src/js/nhsw-date-picker.js'],
+  ['minified', 'packages/web/dist/nhsw-date-picker.min.js'],
 ];
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => `Month${i + 1}`).join(',');

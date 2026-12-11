@@ -51,7 +51,7 @@ describe('session row matches its list-item structure', () => {
 describe('session row markup', () => {
   it('the statuses render as Tag components and the recurring marker is a real link, outside the title link', async () => {
     const nunjucks = (await import('nunjucks')).default;
-    const env = nunjucks.configure('src/components', { autoescape: true });
+    const env = nunjucks.configure('packages/web/src/components', { autoescape: true });
     const html = env.renderString('{% from "session-row/macro.njk" import nhswSessionRow %}{{ nhswSessionRow({ title: "T", meta: "8am to 5pm", recurring: true, badges: [{ label: "To do", value: "21 of 87" }, { label: "Free", value: "11" }], href: "#" }) }}');
     expect(html).toContain('<strong class="nhsw-tag nhsw-tag--blue">To do<br>21 of 87</strong>');
     expect(html).toContain('<strong class="nhsw-tag nhsw-tag--white">Free<br>11</strong>');
@@ -77,7 +77,7 @@ describe('session row recurring marker', () => {
   });
   it('the macro adds the icon and text when recurring is true', async () => {
     const nunjucks = (await import('nunjucks')).default;
-    const env = nunjucks.configure('src/components', { autoescape: true });
+    const env = nunjucks.configure('packages/web/src/components', { autoescape: true });
     const html = env.renderString('{% from "session-row/macro.njk" import nhswSessionRow %}{{ nhswSessionRow({ title: "T", meta: "8am to 5pm", recurring: true, href: "#" }) }}');
     expect(html).toContain('nhsw-session-row__recurring');
     expect(html).toContain('<svg class="nhsw-session-row__icon"');
@@ -88,7 +88,7 @@ describe('session row recurring marker', () => {
 describe('session row with a location', () => {
   it('renders the location as its own column and keeps links out of a link', async () => {
     const nunjucks = (await import('nunjucks')).default;
-    const env = nunjucks.configure('src/components', { autoescape: true });
+    const env = nunjucks.configure('packages/web/src/components', { autoescape: true });
     const html = env.renderString('{% from "session-row/macro.njk" import nhswSessionRow %}{{ nhswSessionRow({ title: "T", detail: "D", location: { text: "Place", href: "#" }, href: "#" }) }}');
     expect(html).toContain('<div class="nhsw-session-row"');
     expect(html).toContain('<a class="nhsw-session-row__title" href="#">T</a>');

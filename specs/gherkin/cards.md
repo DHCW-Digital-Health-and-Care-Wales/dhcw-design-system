@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-card`, `.nhsw-card__icon`, `.nhsw-card__title`, `.nhsw-card__description`
 **Doc page:** `preview/components/cards.html`
-**Source:** `src/components/cards/_card.scss`
+**Source:** `packages/web/src/components/cards/_card.scss`
 **Example fixtures:** `card-basic.html`, `card-chevron.html`, `card-icon.html`, `card-image.html`, `card-links.html`, `card-actions.html`, `card-grid.html`, `card-nonclickable.html`, `card-stat.html`
 
 ## Automated test coverage

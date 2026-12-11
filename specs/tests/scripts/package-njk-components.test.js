@@ -19,10 +19,10 @@ import AdmZip from 'adm-zip';
 // exported functions directly without going through the require.main===module
 // CLI guard.
 const require = createRequire(import.meta.url);
-const { findNjkComponentDirs, packageReadme, main } = require('../../../scripts/package-njk-components.js');
+const { findNjkComponentDirs, packageReadme, main } = require('../../../packages/web/scripts/package-njk-components.js');
 
 const ROOT = path.resolve(import.meta.dirname, '../../..');
-const COMPONENTS_SRC = path.join(ROOT, 'src', 'components');
+const COMPONENTS_SRC = path.join(ROOT, 'packages', 'web', 'src', 'components');
 
 describe('findNjkComponentDirs', () => {
   const dirs = findNjkComponentDirs();
@@ -97,7 +97,7 @@ describe('main (end-to-end zip contents)', () => {
     expect(readme).toContain('nhsw-date-picker.js');
   });
 
-  it('writes components/README.md matching the real src/components/README.md verbatim', () => {
+  it('writes components/README.md matching the real packages/web/src/components/README.md verbatim', () => {
     const real = fs.readFileSync(path.join(COMPONENTS_SRC, 'README.md'), 'utf8');
     expect(readEntry('components/README.md')).toBe(real);
   });

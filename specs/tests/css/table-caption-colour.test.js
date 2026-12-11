@@ -6,7 +6,7 @@ const root = path.resolve(import.meta.dirname, '../../..');
 let css = '';
 
 beforeAll(() => {
-  css = compileSource('src/index.scss');
+  css = compileSource('packages/web/src/index.scss');
 });
 
 describe('table captions use the default text colour', () => {

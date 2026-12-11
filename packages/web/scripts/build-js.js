@@ -1,16 +1,16 @@
 'use strict';
 
 // Builds the browser scripts. The source is in src/js; this writes each script
-// as it is and minified into dist/ (published to npm and attached to GitHub
-// releases) and preview/dist/ (served by the docs site). Neither folder is
-// committed: CI and the release job build them.
+// as it is and minified into dist/, which is published to npm and attached to
+// GitHub releases, and isn't committed. The repository's build:js script then
+// copies them into the docs site (scripts/copy-package-to-preview.js).
 
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SCRIPTS = ['nhsw-behaviours', 'nhsw-date-picker'];
-const OUT_DIRS = ['dist', 'preview/dist'];
+const OUT_DIRS = ['dist'];
 
 function outputs(name) {
   return OUT_DIRS.flatMap((dir) => [`${dir}/${name}.js`, `${dir}/${name}.min.js`]);
@@ -33,7 +33,7 @@ function buildScripts(root = ROOT, minify = require('esbuild').transformSync) {
 if (require.main === module) {
   try {
     buildScripts();
-    console.log('Built the scripts into dist/ and preview/dist/.');
+    console.log('Built the scripts into dist/.');
   } catch (err) {
     console.error(err.message);
     process.exit(1);

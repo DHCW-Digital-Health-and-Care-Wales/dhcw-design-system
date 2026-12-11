@@ -58,6 +58,6 @@ describe('CONTRIBUTING.md', () => {
   });
 
   it('tells people the colour tokens come from the JSON file', () => {
-    expect(text).toContain('src/tokens/colours.tokens.json');
+    expect(text).toContain('packages/web/src/tokens/colours.tokens.json');
   });
 });

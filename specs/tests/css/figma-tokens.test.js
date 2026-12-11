@@ -9,7 +9,7 @@ import { compileProbe, readCustomProperty } from '../support/compile-scss.js';
 //   - Typography: Properties panel > Styles > Text styles, expanded for both
 //     the "Tablet and Desktop" and "Mobile" groups (each entry lists size/line-height in px).
 // Checked 2026-08-11. If the Figma file changes, update BOTH the expectations
-// here and the token files in src/tokens/ — this suite exists specifically to
+// here and the token files in packages/web/src/tokens/ — this suite exists specifically to
 // catch the two drifting from each other.
 // (Button spacing, read from the same Figma file, now lives in
 // components/buttons.test.js alongside the rest of the button coverage.)

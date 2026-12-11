@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { compileProbe, block } from '../../support/compile-scss.js';
-import { configure } from '../../../../src/nunjucks.config.js';
+import { configure } from '../../../../packages/web/src/nunjucks.config.js';
 
 describe('header, navigation, phase banner and footer can line up with the 960px width container', () => {
   it.each([

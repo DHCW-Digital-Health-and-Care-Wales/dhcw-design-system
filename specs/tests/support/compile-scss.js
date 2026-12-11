@@ -6,7 +6,7 @@ const projectRoot = path.resolve(import.meta.dirname, '../../..');
 
 const tokenValues = new Map();
 for (const set of ['colours', 'typography', 'spacing']) {
-  const source = JSON.parse(fs.readFileSync(path.join(projectRoot, 'src', 'tokens', `${set}.tokens.json`), 'utf8'));
+  const source = JSON.parse(fs.readFileSync(path.join(projectRoot, 'packages', 'web', 'src', 'tokens', `${set}.tokens.json`), 'utf8'));
   for (const [name, token] of Object.entries(source)) {
     if (!name.startsWith('$')) tokenValues.set(name, token.$value);
   }
@@ -39,7 +39,7 @@ export function compileSource(file) {
  * than grep-ing the full compiled nhsw.css for a substring.
  */
 export function compileProbe(scssBody) {
-  return resolveTokenVariables(sass.compileString(scssBody, { loadPaths: [path.join(projectRoot, 'src')] }).css);
+  return resolveTokenVariables(sass.compileString(scssBody, { loadPaths: [path.join(projectRoot, 'packages', 'web', 'src')] }).css);
 }
 
 export function readCustomProperty(css, name) {

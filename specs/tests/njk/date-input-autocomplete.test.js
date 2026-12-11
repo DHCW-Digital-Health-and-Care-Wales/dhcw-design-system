@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { JSDOM } from 'jsdom';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 
 // ST-017, A11Y-1 and ui-spec 3.2: nhswDateInput gains an `autocomplete` param.
 // A string puts that value on all 3 fields; { day, month, year } sets each part and a

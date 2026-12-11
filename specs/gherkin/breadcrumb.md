@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-breadcrumb`
 **Doc page:** `preview/components/breadcrumbs.html`
-**Source:** `src/components/navigation/_breadcrumb.scss`
+**Source:** `packages/web/src/components/navigation/_breadcrumb.scss`
 **Example fixtures:** `breadcrumb-default.html`, `breadcrumb-dark.html`
 
 ## Automated test coverage
@@ -66,7 +66,7 @@ Feature: Breadcrumb — automated coverage
       And it does not contain the page's own title ("Contact us")
 ```
 
-> Note: the `nhswBreadcrumb` macro (`src/components/breadcrumb/macro.njk`) no longer supports rendering a non-linked "current page" item — every item passed in `items` is rendered as a real link, and the mobile "Back to" link points at the last item. This matches the "you don't need to show the current page — that's what the H1 is for" guidance on the doc page's own "How to use" tab, which every example, fixture and this site's own pages now follow. The `.nhsw-breadcrumb__current` SCSS rule (`src/components/navigation/_breadcrumb.scss`) is kept for styling purposes but is no longer emitted by anything in this library.
+> Note: the `nhswBreadcrumb` macro (`packages/web/src/components/breadcrumb/macro.njk`) no longer supports rendering a non-linked "current page" item — every item passed in `items` is rendered as a real link, and the mobile "Back to" link points at the last item. This matches the "you don't need to show the current page — that's what the H1 is for" guidance on the doc page's own "How to use" tab, which every example, fixture and this site's own pages now follow. The `.nhsw-breadcrumb__current` SCSS rule (`packages/web/src/components/navigation/_breadcrumb.scss`) is kept for styling purposes but is no longer emitted by anything in this library.
 
 > **Coverage gap:** `nhsw-breadcrumb` is not named in `.agent/component-registry.md` or `.agent/design-system-rules.md`, so `component-registry.test.js` does not check its classes exist, and its fixtures contain no form inputs or `<svg>`, so `accessibility.test.js` doesn't exercise it either. Link hover/focus states, the separator, and this site's own no-current-page navigation behaviour are covered by the automated scenarios above; everything below is manual-only.
 

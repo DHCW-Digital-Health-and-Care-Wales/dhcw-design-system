@@ -83,7 +83,7 @@ describe('cookie banner wiring', () => {
   });
 
   it('shows a hidden banner when the page is pending, so it appears at the top without a script delay', () => {
-    const scss = fs.readFileSync(path.join(root, 'src/components/site/_cookie-banner.scss'), 'utf8');
+    const scss = fs.readFileSync(path.join(root, 'packages/web/src/components/site/_cookie-banner.scss'), 'utf8');
     expect(scss).toMatch(/\.nhsw-cookie-banner-pending \.nhsw-cookie-banner\[hidden\]\s*\{\s*display:\s*block;/);
   });
 });

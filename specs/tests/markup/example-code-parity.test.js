@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 import { projectRoot, findDocPages, extractExamples, importLinesFor, canonicalHtml } from '../support/doc-code-samples.js';
 
 // Every live example on a component page has a code window with an HTML tab and a

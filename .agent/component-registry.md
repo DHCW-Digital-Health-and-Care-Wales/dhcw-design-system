@@ -1,6 +1,6 @@
 # NHSW Components
 
-Every component below has a Nunjucks macro under `src/components/<name>/macro.njk` (the authoritative param docs for each one), except `nhsw-input-wrapper`, which has no macro of its own — it's rendered internally by `nhswInput` when `prefix`/`suffix` params are used.
+Every component below has a Nunjucks macro under `packages/web/src/components/<name>/macro.njk` (the authoritative param docs for each one), except `nhsw-input-wrapper`, which has no macro of its own — it's rendered internally by `nhswInput` when `prefix`/`suffix` params are used.
 
 ### Actions
 
@@ -373,7 +373,7 @@ Supports:
 - nhsw-table-responsive (implies `firstCellIsHeader`; adds ARIA table roles and a hidden `nhsw-table-responsive__heading` mobile label in each data cell)
 
 ## nhsw-tabs__list
-A set of tabs (macro: `nhswTabs`, `src/components/tabs/`). The outer wrapper div carries no styling of its own — `nhsw-tabs__list` is the first styled element. Renders correct static initial markup only — the shipped JS handles click/arrow-key switching.
+A set of tabs (macro: `nhswTabs`, `packages/web/src/components/tabs/`). The outer wrapper div carries no styling of its own — `nhsw-tabs__list` is the first styled element. Renders correct static initial markup only — the shipped JS handles click/arrow-key switching.
 
 Supports:
 - nhsw-tabs__list
@@ -401,7 +401,7 @@ Supports:
 - nhsw-tag-group (wraps multiple tags with consistent spacing)
 
 ## nhsw-timeout-modal
-Session-timeout warning dialog (macro: `nhswTimeout`, `src/components/timeout/`). Renders correct static initial markup only — the shipped JS drives the countdown, live region and dismiss button.
+Session-timeout warning dialog (macro: `nhswTimeout`, `packages/web/src/components/timeout/`). Renders correct static initial markup only — the shipped JS drives the countdown, live region and dismiss button.
 
 Supports:
 - nhsw-timeout-modal__title
@@ -498,7 +498,7 @@ Supports:
 Add `nhsw-has-bottom-nav` to `<body>` separately to give page content the bottom padding needed so it's never obscured by the fixed bar.
 
 ## nhsw-site-footer
-Site footer (macro: `nhswFooter`, `src/components/footer/`) with three mutually-exclusive modes: links/copyright (default, optionally with nav columns), org/version, or open-licence.
+Site footer (macro: `nhswFooter`, `packages/web/src/components/footer/`) with three mutually-exclusive modes: links/copyright (default, optionally with nav columns), org/version, or open-licence.
 
 Supports:
 - nhsw-site-footer__container (+ --stacked, licence mode; --wide, lines up with nhsw-wide-container)
@@ -523,7 +523,7 @@ Requires:
 - nhsw-button
 
 ## nhsw-site-header
-Site header (macro: `nhswHeader`, `src/components/header/`): logo/service name, optional search form, an optional nav row, and an optional full-width hero band.
+Site header (macro: `nhswHeader`, `packages/web/src/components/header/`): logo/service name, optional search form, an optional nav row, and an optional full-width hero band.
 
 Supports:
 - nhsw-site-header__container (+ --centered; --wide, lines up with nhsw-wide-container)
@@ -541,7 +541,7 @@ Pass `phaseBanner` (`{ tag, text, html }`) to show an Alpha/Beta `nhsw-phase-ban
 - header variants: nhsw-site-header--light (white header), nhsw-site-header--compact (shorter bar for the logged-in header), nhsw-site-header__logo--icon (small icon in place of the full logo); account information is bordered chips (nhsw-site-header__account-info > __user) with a 32px icon square (__user-icon) holding a transparent glyph, then the sign out link
 
 ## nhsw-site-header__nav
-Primary navigation row (macro: `nhswSiteNavigation`, `src/components/site-navigation/`) — never hidden: items that do not fit move into a "More" menu, as in the NHS.UK header. Pass `overflowMenu: false` to hide it below the tablet breakpoint instead. Callable standalone, or via `nhswHeader`'s `nav` param.
+Primary navigation row (macro: `nhswSiteNavigation`, `packages/web/src/components/site-navigation/`) — never hidden: items that do not fit move into a "More" menu, as in the NHS.UK header. Pass `overflowMenu: false` to hide it below the tablet breakpoint instead. Callable standalone, or via `nhswHeader`'s `nav` param.
 
 Supports:
 - nhsw-site-header__nav-container (+ --wide, lines up with nhsw-wide-container)
@@ -560,7 +560,7 @@ Requires:
 - nhsw-site-header
 
 ## nhsw-phase-banner
-Phase banner (macro: `nhswPhaseBanner`, `src/components/phase-banner/`): a phase tag such as Beta or Alpha followed by a sentence and a feedback link. The docs site includes it under the primary navigation on every page via `preview/_includes/phase-banner.html`.
+Phase banner (macro: `nhswPhaseBanner`, `packages/web/src/components/phase-banner/`): a phase tag such as Beta or Alpha followed by a sentence and a feedback link. The docs site includes it under the primary navigation on every page via `preview/_includes/phase-banner.html`.
 
 Supports:
 - nhsw-phase-banner__container, __content, __tag, __text
@@ -568,7 +568,7 @@ Supports:
 - nhsw-phase-banner--reverse (inside the dark header, white text and a solid blue tag)
 
 ## nhsw-dashboard
-Dashboard page shell (macro: `nhswDashboard`, `src/components/dashboard/`, used with `{% call %}`): left-hand navigation with icons, a top bar with location/user chips and an Exit link, the page content and the footer. Used by the dashboard page templates.
+Dashboard page shell (macro: `nhswDashboard`, `packages/web/src/components/dashboard/`, used with `{% call %}`): left-hand navigation with icons, a top bar with location/user chips and an Exit link, the page content and the footer. Used by the dashboard page templates.
 
 Supports:
 - nhsw-dashboard__sidebar, __brand, __nav-group, __nav-link (+ --current), __nav-icon
@@ -597,7 +597,7 @@ Supports:
 - nhsw-code--highlight (monospace on a white background with ligatures off, for commands and values users need to type exactly)
 
 ## nhsw-step-list
-Ordered list of instructions with each number in a navy square (macro: `nhswStepList`, `src/components/step-list/`).
+Ordered list of instructions with each number in a navy square (macro: `nhswStepList`, `packages/web/src/components/step-list/`).
 
 Supports:
 - nhsw-step-list__item
@@ -605,7 +605,7 @@ Supports:
 - nhsw-step-list--tight (12px below the list, for a note that belongs to it)
 
 ## nhsw-kbd
-A keyboard key in a dark outline, such as Enter (macro: `nhswKbd`, `src/components/kbd/`).
+A keyboard key in a dark outline, such as Enter (macro: `nhswKbd`, `packages/web/src/components/kbd/`).
 
 ## nhsw-section-break
 Space between two sections of content, with an optional thin line. It is an `hr` element, with no macro (documented on the Styles Layout page). Add a size class to set the space above and below.

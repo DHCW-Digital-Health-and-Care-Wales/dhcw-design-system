@@ -9,17 +9,13 @@ const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
 const HEADER = /^(\w+)(?:\([^)]*\))?(!)?:\s*\S/;
 const LEVELS = ['patch', 'minor', 'breaking'];
 
-// The files that make up the published package, or build what it ships. A
+// The published package: its source, and the scripts that build what it ships. A
 // feat, fix or breaking commit only releases when it changes one of these, so
 // a docs site or test change labelled feat or fix doesn't publish a new version.
 // A Release-As line still forces a release whatever a commit changes.
-const LIBRARY_PATHS = [
-  'src/',
-  'scripts/build-js.js',
-  'scripts/build-tokens.mjs',
-  'scripts/package-njk-components.js',
-  'scripts/prepare-npm-package.js',
-];
+// src/ is where the package was before it moved into packages/web, so commits
+// made before the move still count. Nothing new can be added there.
+const LIBRARY_PATHS = ['packages/web/', 'src/'];
 
 function touchesLibrary(files) {
   return files.some((file) => LIBRARY_PATHS.some((library) => (library.endsWith('/') ? file.startsWith(library) : file === library)));
@@ -117,7 +113,7 @@ function commits(since, cwd = ROOT) {
 
 function determine(cwd = ROOT) {
   const tag = latestTag(cwd);
-  const current = tag ? tag.slice(1) : JSON.parse(fs.readFileSync(path.join(cwd, 'package.json'), 'utf8')).version;
+  const current = tag ? tag.slice(1) : JSON.parse(fs.readFileSync(path.join(cwd, 'packages/web/package.json'), 'utf8')).version;
   return { current, ...nextVersion(current, commits(tag, cwd)) };
 }
 

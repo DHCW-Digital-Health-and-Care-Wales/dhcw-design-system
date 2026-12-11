@@ -1,80 +1,37 @@
 {
-  "name": "dhcw-design-system",
-  "version": "1.7.0",
-  "description": "Digital Health and Care Wales design system: Sass styles, JavaScript behaviours and Nunjucks components.",
-  "keywords": [
-    "design-system",
-    "nhs",
-    "nhs-wales",
-    "dhcw",
-    "sass",
-    "nunjucks",
-    "accessibility"
-  ],
-  "homepage": "https://dhcw-digital-health-and-care-wales.github.io/dhcw-design-system/",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system.git"
-  },
-  "bugs": {
-    "url": "https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/issues"
-  },
+  "name": "dhcw-design-system-repo",
+  "private": true,
+  "description": "Monorepo for the DHCW Design System. The published package is in packages/web; the docs site is in preview/.",
   "license": "MIT",
-  "files": [
-    "src",
-    "dist/nhsw.css",
-    "dist/nhsw.css.map",
-    "dist/nhsw.min.css",
-    "dist/nhsw-behaviours.js",
-    "dist/nhsw-behaviours.min.js",
-    "dist/nhsw-date-picker.js",
-    "dist/nhsw-date-picker.min.js",
-    "dist/assets/nhsw-logo.svg",
-    "dist/assets/nhsw-logo-dark.svg",
-    "dist/assets/dhcw-icon.svg",
-    "dist/assets/dhcw-icon-white.svg",
-    "LICENSE",
-    "LICENSE-CONTENT.md",
-    "README.md"
+  "workspaces": [
+    "packages/*"
   ],
-  "style": "dist/nhsw.min.css",
-  "sass": "src/index.scss",
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "node scripts/build-preview-site.js && playwright test",
+    "build:tokens": "npm run build:tokens -w dhcw-design-system",
+    "build:css": "npm run build:css -w dhcw-design-system && node scripts/copy-package-to-preview.js && node scripts/build-search-index.js",
+    "watch:css": "sass --watch packages/web/src/index.scss:preview/dist/nhsw.css",
+    "build:js": "npm run build:js -w dhcw-design-system && node scripts/copy-package-to-preview.js",
     "build:preview": "node scripts/build-preview-site.js",
     "build:search": "node scripts/build-search-index.js",
-    "build:tokens": "node scripts/build-tokens.mjs",
-    "prebuild:css": "node scripts/build-tokens.mjs",
-    "build:css": "sass src/index.scss preview/dist/nhsw.css && sass src/index.scss preview/dist/nhsw.min.css --style=compressed --no-source-map",
-    "postbuild:css": "node -e \"const f=require('fs');f.mkdirSync('preview/dist',{recursive:true});f.copyFileSync('src/js/nhsw-date-picker.js','preview/dist/nhsw-date-picker.js');f.copyFileSync('src/js/nhsw-behaviours.js','preview/dist/nhsw-behaviours.js');\" && node scripts/build-search-index.js",
-    "watch:css": "sass --watch src/index.scss:preview/dist/nhsw.css",
-    "build:js": "node scripts/build-js.js",
     "render:njk": "node scripts/render-njk-examples.js",
-    "package:njk": "node scripts/package-njk-components.js",
-    "build:npm": "npm run build:css && npm run build:js && node scripts/prepare-npm-package.js",
+    "package:njk": "npm run package:njk -w dhcw-design-system",
+    "build:npm": "npm run build:npm -w dhcw-design-system",
     "report:tests": "node scripts/generate-test-report.js",
     "report:tests:reuse": "node scripts/generate-test-report.js --reuse",
-    "pack:check": "npm run build:npm && npm pack --dry-run",
-    "prepublishOnly": "node scripts/prepare-npm-package.js --check"
+    "pack:check": "npm run build:npm && npm pack --dry-run -w dhcw-design-system"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.62.1",
     "adm-zip": "^0.6.0",
-    "archiver": "^8.0.0",
-    "esbuild": "^0.28.2",
     "js-yaml": "^5.3.0",
     "jsdom": "^31.0.1",
     "liquidjs": "^10.29.0",
     "nunjucks": "^3.2.4",
     "playwright": "^1.62.1",
-    "sass": "^1.93.2",
-    "style-dictionary": "^5.8.0",
     "vitest": "^5.1.2"
   },
   "overrides": {

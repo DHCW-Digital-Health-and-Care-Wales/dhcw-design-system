@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { load as loadYaml } from 'js-yaml';
-import { configure, COMPONENTS_ROOT } from '../../../src/nunjucks.config.js';
+import { configure, COMPONENTS_ROOT } from '../../../packages/web/src/nunjucks.config.js';
 
 const componentDirs = fs
   .readdirSync(COMPONENTS_ROOT, { withFileTypes: true })

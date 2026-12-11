@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-details`, `__summary`, `__summary-text`, `__text`
 **Doc page:** `preview/components/details.html`
-**Source:** `src/components/content/_details.scss`
+**Source:** `packages/web/src/components/content/_details.scss`
 **Example fixtures:** `details-default.html`, `details-multiple.html`, `details-open.html`
 
 ## Automated test coverage
