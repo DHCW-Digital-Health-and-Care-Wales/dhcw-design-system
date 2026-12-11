@@ -102,16 +102,17 @@ describe('releasing on every push to main, with a version worked out from the co
       expect(stepNamed(job, 'Set version').run).toContain('--no-git-tag-version');
     });
 
-    it('builds the compiled files and copies them into dist before committing them', () => {
+    it('builds the compiled files and copies them into dist before attaching them to the release', () => {
       const copy = stepNamed(job, 'Copy built CSS into dist');
       expect(copy.run).toContain('prepare-npm-package.js');
       expect(names.indexOf('Copy built CSS into dist')).toBeGreaterThan(names.indexOf('Build CSS and JS'));
-      expect(names.indexOf('Copy built CSS into dist')).toBeLessThan(names.indexOf('Commit version bump'));
+      expect(names.indexOf('Copy built CSS into dist')).toBeLessThan(names.indexOf('Create GitHub release'));
     });
 
-    it('commits the version and the compiled files, tags it and pushes, so a tagged install gets current styles', () => {
+    it('commits only the new version, not the compiled files, then tags it and pushes', () => {
       const run = stepNamed(job, 'Commit version bump').run;
-      for (const file of DIST_FILES) expect(run, file).toContain(file);
+      expect(run).toContain('git add package.json package-lock.json');
+      expect(run).not.toContain('dist/');
       expect(run).toContain('chore(release): v$VERSION [skip ci]');
       expect(run).toContain('git tag');
       expect(run).toContain('git push origin HEAD:main');
@@ -120,8 +121,8 @@ describe('releasing on every push to main, with a version worked out from the co
     it('creates the GitHub release with the built files, before publishing', () => {
       const release = stepNamed(job, 'Create GitHub release');
       expect(release.uses).toMatch(/^softprops\/action-gh-release@/);
-      expect(release.with.files).toContain('dist/nhsw-nunjucks-components.zip');
-      expect(release.with.files).toContain('preview/dist/nhsw.min.css');
+      for (const file of [...DIST_FILES, 'dist/nhsw.css.map']) expect(release.with.files, file).toContain(file);
+      expect(release.with.files).not.toContain('preview/dist/');
       expect(names.indexOf('Create GitHub release')).toBeLessThan(names.indexOf('Publish to npm'));
     });
 

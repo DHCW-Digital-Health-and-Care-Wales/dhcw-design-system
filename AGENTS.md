@@ -15,9 +15,9 @@ Before creating or changing components, styles, macros, scripts or documentation
 | Area | Source of truth (edit these) | Generated (never hand-edit; rebuild with scripts) |
 |---|---|---|
 | Tokens | `src/tokens/colours.tokens.json`, `src/tokens/spacing.tokens.json`, `src/tokens/_typography.scss` | `src/tokens/_colours.scss`, `src/tokens/_spacing.scss` (`npm run build:tokens`) |
-| Styles | `src/index.scss`, `src/utilities/`, `src/foundations/`, `src/components/<group>/_*.scss`, `src/layouts/` | `preview/dist/nhsw.css`, `preview/dist/nhsw.min.css` (`npm run build:css`), `dist/nhsw.css` (release automation) |
+| Styles | `src/index.scss`, `src/utilities/`, `src/foundations/`, `src/components/<group>/_*.scss`, `src/layouts/` | `preview/dist/nhsw.css`, `preview/dist/nhsw.min.css` (`npm run build:css`), `dist/nhsw.css` (`npm run build:npm`, not committed) |
 | Macros | `src/components/<name>/macro.njk`, `<name>.yaml`, `src/components/all-components.njk` | `dist/nhsw-nunjucks-components.zip` (`npm run package:njk`) |
-| JavaScript | `dist/nhsw-behaviours.js`, `dist/nhsw-date-picker.js` (hand-written directly in `dist/`) | `dist/*.min.js`, `preview/dist/*.js` (`npm run build:js`) |
+| JavaScript | `src/js/nhsw-behaviours.js`, `src/js/nhsw-date-picker.js` | `dist/*.js`, `preview/dist/*.js` (`npm run build:js`, not committed) |
 | Docs site | `preview/` (layouts, components, examples, patterns, styles, testing) | `preview/assets/search-index.js` (`npm run build:search`, included in `build:css`), `preview/_site_test/` (`npm run build:preview`) |
 | Tests | `specs/tests/` (Vitest), `specs/e2e/` (Playwright + axe), `specs/gherkin/` | `test-reports/`, `playwright-report/` |
 

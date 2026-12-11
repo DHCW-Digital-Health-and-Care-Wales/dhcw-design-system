@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { runScript } from '../support/load-script.js';
 
-// Covers dist/nhsw-behaviours.js — the shipped component behaviour that
+// Covers src/js/nhsw-behaviours.js — the shipped component behaviour that
 // ships in releases (alongside nhsw-date-picker.js) for any app consuming
 // the Nunjucks macros directly, not just this docs site. Docs-site-only
 // authoring tooling (code samples, the HTML/Figma reveal toggle) is
@@ -11,7 +11,7 @@ import { runScript } from '../support/load-script.js';
 // upgrade, or a hand-edit of the .min.js, would fail CI rather than only
 // showing up once a consuming app hits it in production.
 const BUILDS = [
-  ['source', 'dist/nhsw-behaviours.js'],
+  ['source', 'src/js/nhsw-behaviours.js'],
   ['minified', 'dist/nhsw-behaviours.min.js'],
 ];
 

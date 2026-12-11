@@ -17,7 +17,7 @@ npm ci
 | `npm test` | Runs the unit tests: styles, markup, templates, scripts and tokens |
 | `npm run test:e2e` | Builds the documentation site and runs the browser tests in Chromium |
 | `npm run build:css` | Builds the design tokens, then compiles the Sass |
-| `npm run build:js` | Builds the minified scripts |
+| `npm run build:js` | Builds the scripts from `src/js` into `dist/` and `preview/dist/`, with minified copies |
 | `npm run build:tokens` | Regenerates `src/tokens/_colours.scss` and `src/tokens/_spacing.scss` from the `.tokens.json` files in the same folder |
 | `npm run render:njk` | Renders every Nunjucks example, to check the macros |
 | `npm run report:tests` | Runs all the tests and writes a report to `test-reports/` |
@@ -26,8 +26,8 @@ npm ci
 
 | Folder | What is in it |
 |---|---|
-| `src/` | The Sass, tokens and Nunjucks macros that are published |
-| `dist/` | The browser scripts, and the built files that are published |
+| `src/` | The Sass, tokens, Nunjucks macros and browser scripts (`src/js/`) that are published |
+| `dist/` | The built files that are published. Not committed: `npm run build:npm` makes them |
 | `preview/` | The documentation site and its examples |
 | `specs/` | The automated tests |
 | `decisions/` | Architecture decision records |
@@ -124,8 +124,8 @@ Releases and versioning depends on the commits applied via Commitizen commit sta
 Versions follow [semantic versioning](https://semver.org/). Nobody edits the version by hand. When a change reaches `main` and the tests pass, the pipeline in `.github/workflows/ci.yml` looks at the commit messages since the last release (`scripts/next-version.js`) and:
 
 1. Works out the next version: a breaking change is a major version (a minor version while the version is below 1.0.0), a `feat` is a minor version and a `fix` is a patch version. If there is no `feat`, `fix` or breaking change, nothing is released.
-2. Rebuilds the compiled files in `dist/`, commits them with the new version number and tags the commit, so a tagged install gets current styles.
-3. Creates the GitHub release, with the built files and generated release notes, and publishes the package to npm.
+2. Commits the new version number to `package.json` and tags the commit. The compiled files in `dist/` are built in the pipeline and are not committed.
+3. Creates the GitHub release, with the built files attached and generated release notes, and publishes the package, built files included, to npm.
 
 Notes for maintainers:
 

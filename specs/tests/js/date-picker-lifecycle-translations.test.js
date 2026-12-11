@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { runScript } from '../support/load-script.js';
 
 const BUILDS = [
-  ['source', 'dist/nhsw-date-picker.js'],
+  ['source', 'src/js/nhsw-date-picker.js'],
   ['minified', 'dist/nhsw-date-picker.min.js'],
 ];
 

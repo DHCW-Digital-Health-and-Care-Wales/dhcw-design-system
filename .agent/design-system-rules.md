@@ -274,6 +274,6 @@ Services must work equally well in Welsh and English. The components don't yet p
 These apply only to changes to the design system itself, not to services that use it.
 
 - Generate static HTML preview and documentation pages under `preview/`.
-- Edit `src/tokens/colours.tokens.json` and `src/tokens/spacing.tokens.json` (`npm run build:tokens`) rather than hand-editing `_colours.scss` or `_spacing.scss`. Edit `dist/nhsw-behaviours.js` directly for behaviours, then run `npm run build:js`.
+- Edit `src/tokens/colours.tokens.json` and `src/tokens/spacing.tokens.json` (`npm run build:tokens`) rather than hand-editing `_colours.scss` or `_spacing.scss`. Edit `src/js/nhsw-behaviours.js` for behaviours, then run `npm run build:js`. Never edit or commit anything in `dist/`.
 - Keep `.agent/component-registry.md`, `src/components/all-components.njk`, and this file in step with `src/` and the docs site when anything changes.
 - Run `npm run build:css` after changing Sass or preview pages, `npm run render:njk` after changing macros or YAML examples, and `npm test` before opening a pull request.

@@ -3,7 +3,7 @@ import { runScript } from '../support/load-script.js';
 
 // Covers only the docs-site's own authoring tooling (code samples, the
 // HTML reveal toggle) — not real component behaviour. That's shipped
-// separately as dist/nhsw-behaviours.js and tested in behaviours.test.js.
+// separately as src/js/nhsw-behaviours.js and tested in behaviours.test.js.
 const SCRIPT = 'preview/assets/nhsw-docs.js';
 
 function setBody(html) {

@@ -31,7 +31,7 @@ Use this checklist whenever adding a new component or modifying an existing one 
    - **Every user-visible string must be a parameter** with an English default so services can pass Welsh translations.
    - **Error examples (`references/css-and-errors.md`):** any YAML or docs error example must follow GOV.UK / NHS Digital / DHCW wording (`"Enter …"`, `"Select …"`, `"[Thing] must …"`, sentence case, no full stop, identical in `nhswErrorSummary` and `nhswErrorMessage`, no `"please"` / `"invalid"` / `"required"`).
 4. **JavaScript behaviour (if interactive):**
-   - Edit `dist/nhsw-behaviours.js` (or `dist/nhsw-date-picker.js`) directly — there is no `src/js/` directory.
+   - Edit `src/js/nhsw-behaviours.js` (or `src/js/nhsw-date-picker.js`). `dist/` is built output and isn't committed.
    - Read any dynamic/announced text from `data-nhsw-*` attributes rather than hard-coding English. Guard cleanly so the script does nothing when the component isn't on the page.
    - Run `npm run build:js` to minify and copy to `preview/dist/`.
 5. **Registry and rules:**

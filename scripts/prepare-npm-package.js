@@ -2,8 +2,9 @@
 
 // Gathers the built CSS and JavaScript into dist/ so that `npm publish` ships
 // them. The CSS is built into preview/dist by `npm run build:css`; the
-// JavaScript already lives in dist/. Run with --check to only verify that every
-// file the package promises is present (this is what prepublishOnly does).
+// JavaScript is built into dist/ from src/js by `npm run build:js`. Nothing in
+// dist/ is committed. Run with --check to only verify that every file the
+// package promises is present (this is what prepublishOnly does).
 
 const fs = require('fs');
 const path = require('path');

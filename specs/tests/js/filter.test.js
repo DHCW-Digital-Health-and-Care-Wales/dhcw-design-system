@@ -8,7 +8,7 @@ import { runScript } from '../support/load-script.js';
 // behaviours-lifecycle.test.js.
 
 const BUILDS = [
-  ['source', 'dist/nhsw-behaviours.js'],
+  ['source', 'src/js/nhsw-behaviours.js'],
   ['minified', 'dist/nhsw-behaviours.min.js'],
 ];
 

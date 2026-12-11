@@ -5,7 +5,7 @@ import { runScript } from '../support/load-script.js';
 // upgrade, or a hand-edit of the .min.js, would fail CI rather than only
 // showing up once a consuming app hits it in production.
 const BUILDS = [
-  ['source', 'dist/nhsw-date-picker.js'],
+  ['source', 'src/js/nhsw-date-picker.js'],
   ['minified', 'dist/nhsw-date-picker.min.js'],
 ];
 

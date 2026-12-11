@@ -35,25 +35,26 @@ for the current version number and use it in place of `vX.Y.Z` below.
 - [Nunjucks](https://mozilla.github.io/nunjucks/) 3.2 or later, only if you
   use the macros
 
-### Option 1: install with npm from GitHub (recommended)
+### Option 1: install with npm (recommended)
 
-Pin a release tag so your service only changes when you choose to upgrade:
+Pin a version so your service only changes when you choose to upgrade:
 
 ```bash
-npm install github:DHCW-Digital-Health-and-Care-Wales/dhcw-design-system#vX.Y.Z
+npm install dhcw-design-system@X.Y.Z
 ```
 
 This adds `dhcw-design-system` to your `dependencies` and installs the Sass
 source, the compiled CSS and the JavaScript into
 `node_modules/dhcw-design-system/`. To upgrade, run the same command with the
-newer tag.
+newer version.
 
-If a version has also been published to the npm registry, you can install it
-by name instead:
+#### Installing from a GitHub tag
 
-```bash
-npm install dhcw-design-system@X.Y.Z
-```
+Release tags up to and including v1.7.0 contain the compiled files, so
+`npm install github:DHCW-Digital-Health-and-Care-Wales/dhcw-design-system#v1.7.0`
+still works. Later tags contain only the source, so a tagged install from
+GitHub would have no compiled CSS or JavaScript. Move to the npm install above
+when you next upgrade.
 
 ### Option 2: download the release files
 
