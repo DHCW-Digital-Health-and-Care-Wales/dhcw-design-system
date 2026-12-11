@@ -10,30 +10,30 @@ Use this checklist whenever adding a new component or modifying an existing one 
 ## 1. Read before editing
 
 1. Read `.agent/design-system-rules.md`, `.agent/component-registry.md`, and `references/css-and-errors.md` (strict BEM class creation & GOV.UK/NHS/DHCW error-message rules).
-2. Find the closest existing component in `src/components/`, `preview/components/` and `specs/tests/` and match its structure and naming (`nhsw-block__element--modifier`).
-3. If modifying an existing component, search across `src/`, `preview/`, `specs/` and `.agent/` for all existing references to its classes and macro.
+2. Find the closest existing component in `packages/web/src/components/`, `preview/components/` and `specs/tests/` and match its structure and naming (`nhsw-block__element--modifier`).
+3. If modifying an existing component, search across `packages/web/src/`, `preview/`, `specs/` and `.agent/` for all existing references to its classes and macro.
 
 ## 2. Build in layer order
 
 1. **Tokens (rare — confirm first):**
-   - Edit `src/tokens/colours.tokens.json` or `src/tokens/spacing.tokens.json` (never `_colours.scss` or `_spacing.scss` directly), then run `npm run build:tokens`.
+   - Edit `packages/web/src/tokens/colours.tokens.json` or `packages/web/src/tokens/spacing.tokens.json` (never `_colours.scss` or `_spacing.scss` directly), then run `npm run build:tokens`.
    - If a core `$nhswales-*` colour token changes, also update `.agent/design-system-rules.md`, `specs/tests/css/figma-tokens.test.js` and `specs/tests/css/components/colour-swatch.test.js`.
-2. **Styles (`src/components/<group>/_<name>.scss`):**
+2. **Styles (`packages/web/src/components/<group>/_<name>.scss`):**
    - Import tokens (`@use "../../tokens/colours" as c;`, `spacing as s`, `typography as t`, `utilities/breakpoints as b`).
-   - Forward the partial in `src/components/<group>/_index.scss`.
+   - Forward the partial in `packages/web/src/components/<group>/_index.scss`.
    - **Strict CSS class rules (`references/css-and-errors.md`):** `nhsw-<block>[__<element>][--<modifier>]` in lowercase kebab-case; **no BEM grandchildren** (`__a__b` is banned — flatten to `__a-b`); modifiers always paired with base class in HTML and named semantically (never CSS values); explicit element classes instead of bare tag selectors (safe with `$nhsw-page-styles: false`); no `#id` selectors, no `.js-*` classes, Sass nesting ≤ 2 levels, no `!important`.
    - Spacing in `px` only, using `$nhsw-space-*` tokens for `margin`, `padding` and `gap`. Responsive rules via `@include b.nhsw-from-tablet` / `-from-desktop` / `-from-large-desktop` (no raw media queries, no hex values, no inline styles).
    - Pair yellow (`#ffeb3b`) focus states on white or light grey surfaces with a dark `$nhswales-primary-text-colour` border/underline (≥ 3:1 contrast, WCAG 1.4.11 / 2.4.7) and ensure visibility in `@media (forced-colors: active)`.
    - Keep interactive targets at least 24 × 24 CSS px (WCAG 2.5.8).
-3. **Nunjucks macro (`src/components/<name>/`):**
+3. **Nunjucks macro (`packages/web/src/components/<name>/`):**
    - Create or update `macro.njk` (`nhsw<PascalName>`) and `<name>.yaml` (`name`, `macro`, `description`, `params`, and `examples` covering key states including error states).
-   - Export new macros in `src/components/all-components.njk` (`specs/tests/njk/components.test.js` enforces this).
+   - Export new macros in `packages/web/src/components/all-components.njk` (`specs/tests/njk/components.test.js` enforces this).
    - **Every user-visible string must be a parameter** with an English default so services can pass Welsh translations.
    - **Error examples (`references/css-and-errors.md`):** any YAML or docs error example must follow GOV.UK / NHS Digital / DHCW wording (`"Enter …"`, `"Select …"`, `"[Thing] must …"`, sentence case, no full stop, identical in `nhswErrorSummary` and `nhswErrorMessage`, no `"please"` / `"invalid"` / `"required"`).
 4. **JavaScript behaviour (if interactive):**
-   - Edit `dist/nhsw-behaviours.js` (or `dist/nhsw-date-picker.js`) directly — there is no `src/js/` directory.
+   - Edit `packages/web/src/js/nhsw-behaviours.js` (or `packages/web/src/js/nhsw-date-picker.js`). `packages/web/dist/` is built output and isn't committed.
    - Read any dynamic/announced text from `data-nhsw-*` attributes rather than hard-coding English. Guard cleanly so the script does nothing when the component isn't on the page.
-   - Run `npm run build:js` to minify and copy to `preview/dist/`.
+   - Run `npm run build:js` from the repository root to build into `packages/web/dist/` and copy to `preview/dist/`.
 5. **Registry and rules:**
    - Add every new or renamed `nhsw-*` class and modifier to `.agent/component-registry.md` (`specs/tests/css/component-registry.test.js` verifies every documented class exists in compiled CSS).
    - Update `.agent/design-system-rules.md` only where usage guidance or token tables changed.

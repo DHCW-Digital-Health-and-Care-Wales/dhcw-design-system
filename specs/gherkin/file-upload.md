@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-file-upload`, `.nhsw-file-upload__status`, `.nhsw-file-upload__actions`
 **Doc page:** `preview/components/file-upload.html`
-**Source:** `src/components/forms/_file-upload.scss`
+**Source:** `packages/web/src/components/forms/_file-upload.scss`
 **Example fixtures:** `file-upload-default.html`, `file-upload-reverse.html`
 
 ## Automated test coverage

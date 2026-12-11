@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const require = createRequire(import.meta.url);
-const { levelOf, bump, nextVersion, latestTag, commitMessages, determine } = require('../../../scripts/next-version.js');
+const { LIBRARY_PATHS, touchesLibrary, levelOf, bump, nextVersion, latestTag, commitMessages, commits, determine } = require('../../../scripts/next-version.js');
 
 describe('levelOf: what a commit message means for the version', () => {
   it.each([
@@ -102,6 +102,61 @@ describe('nextVersion', () => {
   });
 });
 
+describe('only changes to the library cause a release', () => {
+  it('counts everything in the package folder, and where the package was before it moved there', () => {
+    expect(LIBRARY_PATHS).toEqual(['packages/web/', 'src/']);
+  });
+
+  it('has nothing left in the old package folder, so only commits from before the move match it', () => {
+    expect(fs.existsSync(path.resolve(import.meta.dirname, '../../../src'))).toBe(false);
+  });
+
+  it.each([
+    [['packages/web/src/components/button/macro.njk'], true],
+    [['packages/web/src/js/nhsw-behaviours.js'], true],
+    [['packages/web/src/tokens/colours.tokens.json'], true],
+    [['packages/web/scripts/build-js.js'], true],
+    [['packages/web/package.json'], true],
+    [['scripts/build-js.js'], false],
+    [['src/components/actions/_button.scss'], true],
+    [['packages/webby/file.js'], false],
+    [['preview/components/buttons.html', 'packages/web/src/index.scss'], true],
+    [['preview/components/buttons.html'], false],
+    [['specs/tests/js/behaviours.test.js'], false],
+    [['.github/workflows/ci.yml', 'README.md', 'package.json'], false],
+    [['scripts/next-version.js'], false],
+    [['srcs/file.scss', 'scripts/build-js.js.bak'], false],
+    [[], false],
+  ])('%j changes the library: %s', (files, expected) => {
+    expect(touchesLibrary(files)).toBe(expected);
+  });
+
+  it('does not release for a feat or fix that only changes the docs site, tests or CI', () => {
+    const result = nextVersion('1.0.0', [
+      { message: 'feat(docs): add a page', files: ['preview/new-page.html'] },
+      { message: 'fix(ci): correct a step', files: ['.github/workflows/ci.yml'] },
+    ]);
+    expect(result).toMatchObject({ release: false, version: '1.0.0' });
+    expect(result.reason).toContain('changed the library');
+  });
+
+  it('takes the level from the commits that change the library only', () => {
+    const result = nextVersion('1.0.0', [
+      { message: 'feat(docs): add a page', files: ['preview/new-page.html'] },
+      { message: 'fix(button): correct the focus ring', files: ['packages/web/src/components/actions/_button.scss'] },
+    ]);
+    expect(result).toMatchObject({ release: true, version: '1.0.1' });
+  });
+
+  it('still releases for a Release-As line, whatever the commit changes', () => {
+    expect(nextVersion('1.0.0', [{ message: 'docs: x\n\nRelease-As: 2.0.0', files: ['README.md'] }])).toMatchObject({ release: true, version: '2.0.0' });
+  });
+
+  it('counts a commit whose files are not known, as before', () => {
+    expect(nextVersion('1.0.0', ['feat: a'])).toMatchObject({ release: true, version: '1.1.0' });
+  });
+});
+
 describe('reading the git history', { timeout: 30000 }, () => {
   const run = (cwd, ...args) => execFileSync('git', ['-c', 'commit.gpgsign=false', ...args], { cwd, encoding: 'utf8' });
 
@@ -110,12 +165,24 @@ describe('reading the git history', { timeout: 30000 }, () => {
     run(cwd, 'init', '-q', '-b', 'main');
     run(cwd, 'config', 'user.email', 'test@example.com');
     run(cwd, 'config', 'user.name', 'Test');
-    fs.writeFileSync(path.join(cwd, 'package.json'), JSON.stringify({ version: '0.1.0' }));
+    fs.mkdirSync(path.join(cwd, 'packages/web'), { recursive: true });
+    fs.writeFileSync(path.join(cwd, 'packages/web/package.json'), JSON.stringify({ version: '0.1.0' }));
     for (const step of steps) {
       if (step.tag) {
         run(cwd, 'tag', step.tag);
+      } else if (step.merge) {
+        run(cwd, 'checkout', '-q', '-b', 'topic');
+        fs.mkdirSync(path.join(cwd, path.dirname(step.file)), { recursive: true });
+        fs.appendFileSync(path.join(cwd, step.file), 'change\n');
+        run(cwd, 'add', '-A');
+        run(cwd, 'commit', '-q', '-m', 'work in progress');
+        run(cwd, 'checkout', '-q', 'main');
+        run(cwd, 'merge', '-q', '--no-ff', 'topic', '-m', step.merge);
+        run(cwd, 'branch', '-q', '-D', 'topic');
       } else {
-        fs.appendFileSync(path.join(cwd, 'file.txt'), `${step.message}\n`);
+        const file = step.file || 'file.txt';
+        fs.mkdirSync(path.join(cwd, path.dirname(file)), { recursive: true });
+        fs.appendFileSync(path.join(cwd, file), `${step.message}\n`);
         run(cwd, 'add', '-A');
         run(cwd, 'commit', '-q', '-m', step.message);
       }
@@ -127,11 +194,11 @@ describe('reading the git history', { timeout: 30000 }, () => {
 
   it('looks at the commits since the highest version tag, ignoring other tags', () => {
     const cwd = repository([
-      { message: 'feat: first' },
+      { message: 'feat: first', file: 'packages/web/src/a.scss' },
       { tag: 'v0.1.9' },
       { tag: 'v0.1.10' },
       { tag: 'backup-pre-squash-main' },
-      { message: 'fix: second' },
+      { message: 'fix: second', file: 'packages/web/src/a.scss' },
       { message: 'docs: third' },
     ]);
     try {
@@ -143,8 +210,8 @@ describe('reading the git history', { timeout: 30000 }, () => {
     }
   });
 
-  it('reads the version from package.json when there are no tags, and counts every commit', () => {
-    const cwd = repository([{ message: 'feat: first' }]);
+  it('reads the version from the package when there are no tags, and counts every commit', () => {
+    const cwd = repository([{ message: 'feat: first', file: 'packages/web/src/a.scss' }]);
     try {
       expect(latestTag(cwd)).toBeNull();
       expect(determine(cwd)).toMatchObject({ current: '0.1.0', release: true, version: '0.2.0' });
@@ -157,6 +224,64 @@ describe('reading the git history', { timeout: 30000 }, () => {
     const cwd = repository([{ message: 'chore: start' }, { tag: 'v0.1.0' }, { message: 'feat: big change\n\n- one\n- two\n\nRelease-As: 1.0.0' }]);
     try {
       expect(determine(cwd)).toMatchObject({ release: true, version: '1.0.0' });
+    } finally {
+      cleanup(cwd);
+    }
+  });
+
+  it('lists the files each commit changed', () => {
+    const cwd = repository([{ message: 'chore: start' }, { tag: 'v1.0.0' }, { message: 'fix: a', file: 'packages/web/src/js/a.js' }, { message: 'docs: b', file: 'preview/b.html' }]);
+    try {
+      expect(commits('v1.0.0', cwd)).toEqual([
+        { message: 'docs: b', files: ['preview/b.html'] },
+        { message: 'fix: a', files: ['packages/web/src/js/a.js'] },
+      ]);
+    } finally {
+      cleanup(cwd);
+    }
+  });
+
+  it('does not release when a feat only changes the docs site', () => {
+    const cwd = repository([{ message: 'chore: start' }, { tag: 'v1.0.0' }, { message: 'feat(docs): new page', file: 'preview/page.html' }]);
+    try {
+      expect(determine(cwd)).toMatchObject({ current: '1.0.0', release: false, version: '1.0.0' });
+    } finally {
+      cleanup(cwd);
+    }
+  });
+
+  it('releases when a later fix changes the library', () => {
+    const cwd = repository([
+      { message: 'chore: start' },
+      { tag: 'v1.0.0' },
+      { message: 'feat(docs): new page', file: 'preview/page.html' },
+      { message: 'fix(tabs): keyboard focus', file: 'packages/web/src/components/tabs/_tabs.scss' },
+    ]);
+    try {
+      expect(determine(cwd)).toMatchObject({ release: true, version: '1.0.1' });
+    } finally {
+      cleanup(cwd);
+    }
+  });
+
+  it('still releases for a library commit made before the move into packages/web', () => {
+    const cwd = repository([
+      { message: 'chore: start' },
+      { tag: 'v1.0.0' },
+      { message: 'feat(tokens): add a theme', file: 'src/tokens/dark.json' },
+      { message: 'build: move the package', file: 'packages/web/src/tokens/dark.json' },
+    ]);
+    try {
+      expect(determine(cwd)).toMatchObject({ release: true, version: '1.1.0' });
+    } finally {
+      cleanup(cwd);
+    }
+  });
+
+  it('counts a merge commit titled feat by what it brought into main', () => {
+    const cwd = repository([{ message: 'chore: start' }, { tag: 'v1.0.0' }, { merge: 'feat(footer): add a licence line', file: 'packages/web/src/components/site/_footer.scss' }]);
+    try {
+      expect(determine(cwd)).toMatchObject({ release: true, version: '1.1.0' });
     } finally {
       cleanup(cwd);
     }

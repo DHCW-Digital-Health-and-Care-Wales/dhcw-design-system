@@ -8,7 +8,7 @@
 // Every request it is given is recorded, so a test can say what "the service is given".
 // Test material only: it is not part of the design system.
 
-const { configure } = require('../../../src/nunjucks.config.js');
+const { configure } = require('../../../packages/web/src/nunjucks.config.js');
 
 const env = configure({ noCache: true });
 const ID = 'test-filter';

@@ -4,14 +4,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import * as sass from 'sass';
-import { buildTokens, TOKEN_SETS, CUSTOM_PROPERTIES_FILE } from '../../../scripts/build-tokens.mjs';
+import { buildTokens, TOKEN_SETS, CUSTOM_PROPERTIES_FILE } from '../../../packages/web/scripts/build-tokens.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../../..');
 const normalise = (text) => text.replace(/^﻿/, '').replace(/\r\n/g, '\n');
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const readText = (rel) => normalise(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const entries = (source) => Object.entries(source).filter(([name]) => !name.startsWith('$'));
-const pkg = readJson('package.json');
+const pkg = readJson('packages/web/package.json');
 
 const SETS = {
   colours: { type: 'color', value: /^#[0-9a-fA-F]{6}$/ },
@@ -30,9 +30,9 @@ it('builds exactly the token sets this test knows about', () => {
 });
 
 describe.each(Object.entries(SETS))('%s tokens are defined once, in DTCG JSON, and the Sass is generated from them', (set, rules) => {
-  const source = readJson(`src/tokens/${set}.tokens.json`);
+  const source = readJson(`packages/web/src/tokens/${set}.tokens.json`);
   const tokens = entries(source);
-  const committed = readText(`src/tokens/_${set}.scss`);
+  const committed = readText(`packages/web/src/tokens/_${set}.scss`);
 
   it('declares a type for every token', () => {
     if (rules.type) {
@@ -87,7 +87,7 @@ describe('the generated Sass', () => {
     try {
       await buildTokens({ buildPath: directory + path.sep });
       for (const file of [...TOKEN_SETS.map((set) => `_${set}.scss`), CUSTOM_PROPERTIES_FILE]) {
-        expect(normalise(fs.readFileSync(path.join(directory, file), 'utf8')), file).toBe(readText(`src/tokens/${file}`));
+        expect(normalise(fs.readFileSync(path.join(directory, file), 'utf8')), file).toBe(readText(`packages/web/src/tokens/${file}`));
       }
     } finally {
       fs.rmSync(directory, { recursive: true, force: true });
@@ -95,8 +95,8 @@ describe('the generated Sass', () => {
   });
 
   it('is built by an npm script, before the CSS is built', () => {
-    expect(pkg.scripts['build:tokens']).toContain('build-tokens.mjs');
-    expect(pkg.scripts['prebuild:css']).toContain('build-tokens.mjs');
+    expect(pkg.scripts['build:tokens']).toBe('node scripts/build-tokens.mjs');
+    expect(pkg.scripts['build:css']).toMatch(/^npm run build:tokens && /);
   });
 
   it('ships the JSON in the npm package, next to the Sass', () => {
@@ -105,7 +105,7 @@ describe('the generated Sass', () => {
 });
 
 describe('the Sass variables that components use', () => {
-  const compile = (config) => sass.compileString(`@use "index"${config};`, { loadPaths: [path.join(ROOT, 'src')] }).css;
+  const compile = (config) => sass.compileString(`@use "index"${config};`, { loadPaths: [path.join(ROOT, 'packages', 'web', 'src')] }).css;
   const withVariables = compile('');
   const withoutVariables = compile(' with ($nhsw-css-variables: false)');
 
@@ -130,30 +130,30 @@ describe('the Sass variables that components use', () => {
   });
 
   it('keep the tokens marked sass-only as real values, because Sass uses them to work out breakpoints', () => {
-    const spacing = readJson('src/tokens/spacing.tokens.json');
+    const spacing = readJson('packages/web/src/tokens/spacing.tokens.json');
     const sassOnly = entries(spacing).filter(([, token]) => token.$extensions?.['com.dhcw.nhsw']?.sassOnly);
     expect(sassOnly.map(([name]) => name)).toEqual(['nhsw-page-width-wide-container', 'nhsw-container-margin-desktop']);
-    const generated = readText('src/tokens/_spacing.scss');
+    const generated = readText('packages/web/src/tokens/_spacing.scss');
     for (const [name] of sassOnly) {
       expect(generated).toContain(`$${name}: `);
       expect(generated).not.toContain(`$${name}: var(`);
-      expect(readText('src/tokens/_custom-properties.scss')).toContain(`--${name}: `);
+      expect(readText('packages/web/src/tokens/_custom-properties.scss')).toContain(`--${name}: `);
     }
   });
 });
 
 describe('the CSS custom properties', () => {
-  const committed = readText(`src/tokens/${CUSTOM_PROPERTIES_FILE}`);
+  const committed = readText(`packages/web/src/tokens/${CUSTOM_PROPERTIES_FILE}`);
   const declared = new Map([...committed.matchAll(/^\s+--([a-z0-9-]+): (.+);$/gm)].map((match) => [match[1], match[2]]));
 
   it('declare every token from every set once, with the same name', () => {
-    const names = TOKEN_SETS.flatMap((set) => entries(readJson(`src/tokens/${set}.tokens.json`)).map(([name]) => name));
+    const names = TOKEN_SETS.flatMap((set) => entries(readJson(`packages/web/src/tokens/${set}.tokens.json`)).map(([name]) => name));
     expect([...declared.keys()]).toEqual(names);
   });
 
   it('keep the value of tokens that hold a value, and point aliases at the other property', () => {
     for (const set of TOKEN_SETS) {
-      for (const [name, token] of entries(readJson(`src/tokens/${set}.tokens.json`))) {
+      for (const [name, token] of entries(readJson(`packages/web/src/tokens/${set}.tokens.json`))) {
         const reference = typeof token.$value === 'string' ? token.$value.match(/^\{([^}]+)\}$/) : null;
         expect(declared.get(name), name).toBe(reference ? `var(--${reference[1]})` : String(token.$value));
       }
@@ -163,11 +163,11 @@ describe('the CSS custom properties', () => {
   it('are wrapped in :root and switched by $nhsw-css-variables, which defaults to on', () => {
     expect(committed).toContain('@if o.$nhsw-css-variables {');
     expect(committed).toMatch(/^\s+:root \{$/m);
-    expect(readText('src/tokens/_options.scss')).toMatch(/^\$nhsw-css-variables: true !default;$/m);
+    expect(readText('packages/web/src/tokens/_options.scss')).toMatch(/^\$nhsw-css-variables: true !default;$/m);
   });
 
   it('are forwarded with the other tokens', () => {
-    expect(readText('src/tokens/_index.scss')).toContain('@forward "custom-properties";');
+    expect(readText('packages/web/src/tokens/_index.scss')).toContain('@forward "custom-properties";');
   });
 
   it('are documented in the README, with the option name', () => {
@@ -178,7 +178,7 @@ describe('the CSS custom properties', () => {
 });
 
 describe('the typography tokens', () => {
-  const source = readJson('src/tokens/typography.tokens.json');
+  const source = readJson('packages/web/src/tokens/typography.tokens.json');
 
   it.each([
     ['nhsw-font-family-base', 'fontFamily', 'Roboto, Arial, sans-serif'],
@@ -200,7 +200,7 @@ describe('the typography tokens', () => {
 
 describe('the spacing scale', () => {
   const scale = [4, 8, 12, 16, 20, 24, 32, 40, 48];
-  const source = readJson('src/tokens/spacing.tokens.json');
+  const source = readJson('packages/web/src/tokens/spacing.tokens.json');
 
   it.each(scale)('has nhsw-space-%i, which is that many pixels', (amount) => {
     expect(source[`nhsw-space-${amount}`]).toEqual({ $value: `${amount}px` });
@@ -215,7 +215,7 @@ const walk = (directory) => {
     else if (entry.name.endsWith('.scss') && path.basename(path.dirname(full)) !== 'tokens') stylesheets.push(full);
   }
 };
-walk(path.join(ROOT, 'src'));
+walk(path.join(ROOT, 'packages', 'web', 'src'));
 const sheets = stylesheets.map((file) => [path.relative(ROOT, file).split(path.sep).join('/'), file]);
 
 describe('no rule in a component stylesheet uses a raw hex colour', () => {

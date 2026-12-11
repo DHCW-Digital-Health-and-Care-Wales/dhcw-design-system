@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-button`, `--secondary`, `--outline`, `--exceptional`, `--warning`, `--warning-outline`, `--link`, `--small`, `.nhsw-button-group`
 **Doc page:** `preview/components/buttons.html`
-**Source:** `src/foundations/_button-base.scss`, `src/components/actions/_button.scss`, `src/components/actions/_button-group.scss`
+**Source:** `packages/web/src/foundations/_button-base.scss`, `packages/web/src/components/actions/_button.scss`, `packages/web/src/components/actions/_button-group.scss`
 **Example fixtures:** `button-primary.html`, `button-secondary.html`, `button-exceptional.html`, `button-warning.html`, `button-small.html`, `button-link.html`, `button-grouping.html`
 
 ## Automated test coverage

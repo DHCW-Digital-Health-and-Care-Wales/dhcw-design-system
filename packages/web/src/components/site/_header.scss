@@ -1,0 +1,636 @@
+@use "../../tokens/colours" as c;
+@use "../../tokens/typography" as t;
+@use "../../utilities/breakpoints" as b;
+@use "../../foundations/layout" as layout;
+
+@use "../../tokens/spacing" as s;
+.nhsw-site-header {
+  background-color: c.$nhswales-page-background-blue;
+  color: c.$nhswales-exceptional-text-colour;
+}
+
+.nhsw-site-header__container {
+  padding: 0 1rem;
+
+  @include b.nhsw-from-tablet {
+    padding: 0 2rem;
+  }
+
+  &--centered {
+    max-width: 68.75rem;
+    margin: 0 auto;
+  }
+
+  &--width {
+    padding-right: 0;
+    padding-left: 0;
+    @include layout.nhsw-container;
+  }
+
+  &--wide {
+    padding-right: 0;
+    padding-left: 0;
+    @include layout.nhsw-wide-container;
+  }
+
+  // Lines the logo up with the left edge of .nhsw-fluid-container content.
+  &--fluid {
+    padding: 0 s.$nhsw-space-16;
+
+    @include b.nhsw-from-desktop {
+      padding: 0 s.$nhsw-space-40;
+    }
+  }
+}
+
+.nhsw-site-header__top {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  min-height: 5.5rem;
+}
+
+// As in the NHS.UK header, the logo and service name take all the space the search
+// box and account area leave. When the search box no longer fits beside them it
+// wraps onto its own row at the full width, rather than disappearing.
+.nhsw-site-header__brand {
+  display: flex;
+  flex: 999 1 13.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  min-width: 0;
+  margin-right: auto;
+  color: c.$nhswales-exceptional-text-colour;
+  text-decoration: none;
+}
+
+.nhsw-site-header__logo {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.nhsw-site-header__logo img,
+.nhsw-site-header__logo svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 3rem;
+  border: 0;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.nhsw-site-header__title {
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 6rem;
+  min-width: 0;
+  max-width: 54ch;
+  color: c.$nhswales-exceptional-text-colour;
+  font-family: t.$nhsw-font-family-base;
+  font-size: t.$nhsw-font-size-body;
+  line-height: 1.1;
+  font-weight: t.$nhsw-font-weight-regular;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  text-wrap: balance;
+}
+
+
+
+
+
+// Account information, from the Figma header: bordered 40px chips with a 32px white icon
+// square holding a navy glyph, 16px text, and 32px between the chips and the sign out link.
+.nhsw-site-header__account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: s.$nhsw-space-8 s.$nhsw-space-32;
+  margin-left: auto;
+}
+
+.nhsw-site-header__account-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: s.$nhsw-space-8;
+}
+
+.nhsw-site-header__user {
+  display: inline-flex;
+  align-items: center;
+  gap: s.$nhsw-space-8;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: s.$nhsw-space-4 s.$nhsw-space-12 s.$nhsw-space-4 s.$nhsw-space-4;
+  border: 1px solid c.$nhswales-grey-border-colour;
+  border-radius: 4px;
+  color: c.$nhswales-exceptional-text-colour;
+  font-size: t.$nhsw-font-size-body-small;
+  line-height: t.$nhsw-line-height-body-small;
+}
+
+.nhsw-site-header__user-icon {
+  display: inline-flex;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: s.$nhsw-space-4;
+  border-radius: 4px;
+  background-color: c.$nhswales-page-background-white;
+  color: c.$nhswales-page-background-blue;
+
+  svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.nhsw-site-header__logout {
+  color: c.$nhswales-exceptional-text-colour;
+  font-size: t.$nhsw-font-size-body-small;
+  line-height: t.$nhsw-line-height-body-small;
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:focus {
+    outline: none;
+    background-color: c.$nhswales-focus-colour;
+    color: c.$nhswales-primary-text-colour;
+    text-decoration: none;
+    box-shadow: 0 -2px c.$nhswales-focus-colour, 0 4px c.$nhswales-primary-text-colour;
+  }
+}
+
+.nhsw-site-header__search {
+  display: flex;
+  flex: 0 1 16rem;
+  min-width: 0;
+}
+
+.nhsw-site-header__search-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 0.25rem 0 0 0.25rem;
+  box-sizing: border-box;
+  font: inherit;
+
+  &::placeholder {
+    font-size: t.$nhsw-font-size-body-small;
+  }
+
+  &:focus {
+    position: relative;
+    z-index: 1;
+    outline: 3px solid c.$nhswales-focus-colour;
+    outline-offset: 0;
+    box-shadow: inset 0 0 0 4px c.$nhswales-primary-border-colour;
+  }
+
+  &::-webkit-search-cancel-button,
+  &::-webkit-search-decoration {
+    -webkit-appearance: none;
+    display: none;
+  }
+}
+
+.nhsw-site-header__search-button {
+  position: relative;
+  flex-shrink: 0;
+  width: 3rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0 0.25rem 0.25rem 0;
+  background-color: c.$nhswales-link-colour;
+  color: c.$nhswales-exceptional-text-colour;
+  cursor: pointer;
+
+  &:hover {
+    background-color: c.$nhsw-colour-search-button-hover;
+    color: c.$nhswales-blue-text-colour;
+  }
+
+  &:focus {
+    outline: 3px solid transparent;
+    background-color: c.$nhswales-focus-colour;
+    color: c.$nhswales-primary-text-colour;
+  }
+}
+
+.nhsw-site-header__search-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2017%2018%27%3E%3Cpath%20fill-rule=%27evenodd%27%20clip-rule=%27evenodd%27%20d=%27M12.6043%2011.1943L16.7143%2015.2943C16.9036%2015.4821%2017.0101%2015.7377%2017.0101%2016.0043C17.0101%2016.2709%2016.9036%2016.5265%2016.7143%2016.7143C16.5265%2016.9036%2016.2709%2017.0101%2016.0043%2017.0101C15.7377%2017.0101%2015.4821%2016.9036%2015.2943%2016.7143L11.1943%2012.6043C8.25441%2014.8045%204.11403%2014.359%201.70951%2011.5837C-0.69502%208.80843%20-0.546265%204.64682%202.05028%202.05028C4.64682%20-0.546265%208.80843%20-0.69502%2011.5837%201.70951C14.359%204.11403%2014.8045%208.25441%2012.6043%2011.1943ZM7.00431%202.00431C4.24288%202.00431%202.00431%204.24288%202.00431%207.00431C2.00431%209.76573%204.24288%2012.0043%207.00431%2012.0043C9.76573%2012.0043%2012.0043%209.76573%2012.0043%207.00431C12.0043%204.24288%209.76573%202.00431%207.00431%202.00431Z%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.nhsw-site-header__nav {
+  border: 0 solid c.$nhswales-page-background-white;
+  background-color: c.$nhswales-page-background-white;
+  box-shadow: inset 0 -4px 0 0 c.$nhswales-grey-border-colour;
+
+  // The navigation is never hidden, as in the NHS.UK header. nhsw-behaviours.js
+  // moves items that do not fit into a "More" menu instead. While that menu is open
+  // the script gives the nav a bottom border as tall as the menu, in the nav's own
+  // colour, so the menu does not cover the content below it.
+  .nhsw-site-header__nav-list {
+    position: relative;
+  }
+}
+
+// Opt out of the "More" menu: the navigation is hidden on a small screen instead,
+// for services that use the bottom navigation there.
+.nhsw-site-header__nav--no-menu {
+  @media (max-width: 40rem) {
+    display: none;
+  }
+}
+
+.nhsw-site-header__nav-container {
+  padding: 0 1rem;
+
+  @include b.nhsw-from-tablet {
+    padding: 0 2rem;
+  }
+
+  &--centered {
+    max-width: 68.75rem;
+    margin: 0 auto;
+  }
+
+  &--width {
+    padding-right: 0;
+    padding-left: 0;
+    @include layout.nhsw-container;
+  }
+
+  &--wide {
+    padding-right: 0;
+    padding-left: 0;
+    @include layout.nhsw-wide-container;
+  }
+}
+
+.nhsw-site-header__nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2rem;
+
+  li {
+    display: flex;
+  }
+
+  // With the script running, items that do not fit move into the menu rather
+  // than wrapping onto a second row.
+  .nhsw-site-header__nav--enhanced & {
+    flex-wrap: nowrap;
+  }
+}
+
+.nhsw-site-header__nav-link {
+  display: inline-block;
+  padding: 1rem 0.25rem;
+  color: c.$nhswales-link-colour;
+  font-size: t.$nhsw-font-size-body;
+  font-weight: t.$nhsw-font-weight-extrabold;
+  text-decoration: underline;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:active {
+    text-decoration: underline;
+  }
+
+  &:focus {
+    outline: none;
+    text-decoration: none;
+
+    span {
+      background-color: c.$nhswales-focus-colour;
+      color: c.$nhswales-focus-text-colour;
+      text-decoration: none;
+      box-shadow: 0 4px 0 0 c.$nhswales-focus-text-colour;
+    }
+  }
+
+  &--current {
+    box-shadow: inset 0 -4px 0 0 c.$nhswales-primary-border-colour;
+    color: c.$nhswales-primary-text-colour;
+    text-decoration: none;
+    cursor: default;
+
+    &:hover {
+      color: c.$nhswales-primary-text-colour;
+    }
+  }
+}
+
+.nhsw-site-header__nav-badge {
+  margin-left: 0.8rem;
+  vertical-align: middle;
+}
+
+// "More" menu: shown by the script only when some items do not fit
+.nhsw-site-header__menu {
+  align-self: center;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.nhsw-site-header__menu-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+
+  &,
+  &:hover {
+    text-decoration: none;
+  }
+
+  &::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  &[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+}
+
+.nhsw-site-header__menu-list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: c.$nhswales-page-background-white;
+
+  li {
+    display: block;
+    border-bottom: 1px solid c.$nhswales-grey-border-colour;
+
+    &:last-child {
+      border-bottom-color: transparent;
+    }
+  }
+
+  .nhsw-site-header__nav-link {
+    display: block;
+    padding: 1rem 0.25rem;
+    white-space: normal;
+  }
+
+  .nhsw-site-header__nav-link--current {
+    padding-left: 1rem;
+    box-shadow: inset 4px 0 0 0 c.$nhswales-primary-border-colour;
+  }
+}
+
+.nhsw-site-header__nav--reverse {
+  border-color: c.$nhswales-site-navigation-reverse-background;
+  background-color: c.$nhswales-site-navigation-reverse-background;
+  box-shadow: inset 0 -4px 0 0 c.$nhswales-page-background-blue;
+
+  .nhsw-site-header__menu-list {
+    background-color: c.$nhswales-site-navigation-reverse-background;
+
+    li {
+      border-bottom-color: c.$nhsw-colour-site-header-border;
+
+      &:last-child {
+        border-bottom-color: transparent;
+      }
+    }
+
+    .nhsw-site-header__nav-link--current {
+      box-shadow: inset 4px 0 0 0 c.$nhswales-page-background-white;
+    }
+  }
+
+  .nhsw-site-header__nav-link {
+    color: c.$nhswales-exceptional-text-colour;
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    &--current {
+      box-shadow: inset 0 -4px 0 0 c.$nhswales-page-background-white;
+      color: c.$nhswales-exceptional-text-colour;
+
+      &:hover {
+        color: c.$nhswales-exceptional-text-colour;
+      }
+    }
+  }
+}
+
+// Secondary navigation: a row of sub-section links placed in the page content,
+// below a page heading or patient banner. Transparent, so it sits on white or grey
+// pages; regular-weight links without underlines, a thin grey rule along the bottom
+// and a link-blue bar under the current item. Badges are outlined blue squares.
+.nhsw-site-header__nav--secondary {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: inset 0 -2px 0 0 c.$nhswales-grey-border-colour;
+
+  .nhsw-site-header__nav-container {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .nhsw-site-header__nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: s.$nhsw-space-16 0;
+    font-weight: t.$nhsw-font-weight-regular;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &--current {
+      box-shadow: inset 0 -4px 0 0 c.$nhswales-link-colour;
+      color: c.$nhswales-primary-text-colour;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+
+  .nhsw-site-header__nav-badge {
+    margin: 0 0 0 s.$nhsw-space-8;
+    border-color: c.$nhsw-colour-tag-blue-text;
+    font-size: t.$nhsw-font-size-body-small;
+    font-weight: t.$nhsw-font-weight-bold;
+    line-height: 1;
+  }
+
+  .nhsw-site-header__menu-list .nhsw-site-header__nav-link--current {
+    box-shadow: inset 4px 0 0 0 c.$nhswales-link-colour;
+  }
+}
+
+.nhsw-site-header__hero-band {
+  background-color: c.$nhswales-page-background-blue;
+  color: c.$nhswales-exceptional-text-colour;
+}
+
+.nhsw-site-header__hero {
+  padding: 3rem 0;
+}
+
+.nhsw-site-header__hero-title {
+  max-width: 38ch;
+  margin: 0 0 1.5rem;
+  color: c.$nhswales-exceptional-text-colour;
+  font-size: t.$nhsw-font-size-h1-mobile;
+  line-height: t.$nhsw-line-height-h1-mobile;
+  font-weight: t.$nhsw-font-weight-bold;
+}
+
+.nhsw-site-header__hero-text {
+  max-width: 36rem;
+  margin: 0 0 2rem;
+  color: c.$nhswales-exceptional-text-colour;
+  font-size: t.$nhsw-font-size-body-mobile;
+  line-height: t.$nhsw-line-height-body-mobile;
+}
+
+@include b.nhsw-from-tablet {
+  .nhsw-site-header__hero-title {
+    font-size: t.$nhsw-font-size-h1;
+    line-height: t.$nhsw-line-height-h1;
+  }
+
+  .nhsw-site-header__hero-text {
+    font-size: t.$nhsw-font-size-body;
+    line-height: t.$nhsw-line-height-body;
+  }
+}
+
+.nhsw-site-header__hero--large {
+  @include b.nhsw-from-desktop {
+    max-width: 66.6667%;
+  }
+
+  .nhsw-site-header__hero-title {
+    max-width: 27ch;
+  }
+
+  .nhsw-site-header__hero-text {
+    max-width: none;
+
+    @include b.nhsw-from-tablet {
+      font-size: t.$nhsw-font-size-h3;
+      line-height: t.$nhsw-line-height-h3;
+    }
+  }
+
+  .nhsw-button {
+    line-height: t.$nhsw-line-height-body;
+  }
+}
+
+.nhsw-phase-banner:has(+ .nhsw-site-header__hero-band) .nhsw-phase-banner__container {
+  border-bottom: 0;
+}
+
+@media (max-width: 40rem) {
+  .nhsw-site-header__top {
+    padding: 0.75rem 0;
+  }
+
+  .nhsw-site-header__brand {
+    align-items: center;
+  }
+
+  .nhsw-site-header__search {
+    flex-basis: 100%;
+  }
+}
+
+// Header variants: a white (light) header, a compact bar for the logged-in header, the
+// small icon used in place of the full logo, and an outlined account chip.
+.nhsw-site-header--light {
+  background-color: c.$nhswales-page-background-white;
+  color: c.$nhswales-primary-text-colour;
+
+  .nhsw-site-header__brand,
+  .nhsw-site-header__title {
+    color: c.$nhswales-primary-text-colour;
+  }
+
+  .nhsw-site-header__user {
+    color: c.$nhswales-primary-text-colour;
+  }
+
+  .nhsw-site-header__user-icon {
+    background-color: c.$nhswales-link-colour;
+    color: c.$nhswales-exceptional-text-colour;
+  }
+
+  .nhsw-site-header__logout {
+    color: c.$nhswales-link-colour;
+  }
+}
+
+.nhsw-site-header--compact .nhsw-site-header__top {
+  min-height: 60px;
+  padding: 10px 0;
+}
+
+.nhsw-site-header--compact .nhsw-site-header__logo img {
+  height: 3rem;
+}
+
+.nhsw-site-header__logo--icon img,
+.nhsw-site-header__logo--icon svg {
+  height: 2.5rem;
+}
+
+
+
+.nhsw-site-header__nav--full {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+}

@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-summary-list`, `--no-border`, `__row--no-border`, `__actions`, plus `.nhsw-summary-card`
 **Doc page:** `preview/components/summary-list.html`
-**Source:** `src/components/content/_summary-list.scss`, `src/components/content/_summary-card.scss`
+**Source:** `packages/web/src/components/content/_summary-list.scss`, `packages/web/src/components/content/_summary-card.scss`
 **Example fixtures:** `summary-card-actions.html`, `summary-card-no-actions.html`, `summary-list-no-border.html`, `summary-cards-grouped.html`, `summary-list-immunisations.html`
 
 ## Automated test coverage

@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-inset-text`
 **Doc page:** `preview/components/inset-text.html`
-**Source:** `src/components/content/_inset-text.scss`
+**Source:** `packages/web/src/components/content/_inset-text.scss`
 **Example fixtures:** `inset-text-default.html`, `inset-text-heading.html`
 
 ## Automated test coverage

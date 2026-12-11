@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-select`, `--s`, `--m`, `--l`
 **Doc page:** `preview/components/select.html`
-**Source:** `src/components/forms/_select.scss`
+**Source:** `packages/web/src/components/forms/_select.scss`
 **Example fixtures:** `select-hint.html`, `select-error.html`, `select-service.html`, `select-widths.html`
 
 ## Automated test coverage

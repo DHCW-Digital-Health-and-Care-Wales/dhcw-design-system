@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, beforeAll, vi } from 'vitest';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 import { runScript } from '../support/load-script.js';
 
 // ST-017: the nhsw-filter behaviour in nhsw-behaviours.js, against ui-spec 3.7 and 3.11.
@@ -8,8 +8,8 @@ import { runScript } from '../support/load-script.js';
 // behaviours-lifecycle.test.js.
 
 const BUILDS = [
-  ['source', 'dist/nhsw-behaviours.js'],
-  ['minified', 'dist/nhsw-behaviours.min.js'],
+  ['source', 'packages/web/src/js/nhsw-behaviours.js'],
+  ['minified', 'packages/web/dist/nhsw-behaviours.min.js'],
 ];
 
 const ID = 'test-filter';

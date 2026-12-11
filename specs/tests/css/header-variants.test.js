@@ -150,7 +150,7 @@ describe('logged-in header markup follows the Figma account information', () => 
   });
 
   it('the header macro renders the same chip structure', () => {
-    const macro = read('src/components/header/macro.njk');
+    const macro = read('packages/web/src/components/header/macro.njk');
     expect(macro).toContain('nhsw-site-header__account-info');
     expect(macro).toContain('<span class="nhsw-site-header__user-icon" aria-hidden="true">');
     expect(macro).not.toContain('fill="#005AA8"');

@@ -8,16 +8,18 @@ Before creating or changing components, styles, macros, scripts or documentation
 
 - [`.agent/design-system-rules.md`](.agent/design-system-rules.md) — design principles, tokens, layout, component usage, WCAG 2.2 AA accessibility and Welsh language rules
 - [`.agent/component-registry.md`](.agent/component-registry.md) — every valid `nhsw-*` class and modifier (enforced by `specs/tests/css/component-registry.test.js`)
-- `src/components/<name>/<name>.yaml` — exact macro parameters and examples for any component you touch
+- `packages/web/src/components/<name>/<name>.yaml` — exact macro parameters and examples for any component you touch
 
 ## Repository architecture & generated files
 
+The repository is an npm workspace. The published package, `dhcw-design-system`, is in `packages/web/` with its own `package.json` and build scripts (`packages/web/scripts/`). The docs site, tests, CI and release scripts are at the root. Run npm scripts from the root; they call the package's scripts with `-w dhcw-design-system`.
+
 | Area | Source of truth (edit these) | Generated (never hand-edit; rebuild with scripts) |
 |---|---|---|
-| Tokens | `src/tokens/colours.tokens.json`, `src/tokens/spacing.tokens.json`, `src/tokens/_typography.scss` | `src/tokens/_colours.scss`, `src/tokens/_spacing.scss` (`npm run build:tokens`) |
-| Styles | `src/index.scss`, `src/utilities/`, `src/foundations/`, `src/components/<group>/_*.scss`, `src/layouts/` | `preview/dist/nhsw.css`, `preview/dist/nhsw.min.css` (`npm run build:css`), `dist/nhsw.css` (release automation) |
-| Macros | `src/components/<name>/macro.njk`, `<name>.yaml`, `src/components/all-components.njk` | `dist/nhsw-nunjucks-components.zip` (`npm run package:njk`) |
-| JavaScript | `dist/nhsw-behaviours.js`, `dist/nhsw-date-picker.js` (hand-written directly in `dist/`) | `dist/*.min.js`, `preview/dist/*.js` (`npm run build:js`) |
+| Tokens | `packages/web/src/tokens/colours.tokens.json`, `packages/web/src/tokens/spacing.tokens.json`, `packages/web/src/tokens/_typography.scss` | `packages/web/src/tokens/_colours.scss`, `packages/web/src/tokens/_spacing.scss` (`npm run build:tokens`) |
+| Styles | `packages/web/src/index.scss`, `packages/web/src/utilities/`, `packages/web/src/foundations/`, `packages/web/src/components/<group>/_*.scss`, `packages/web/src/layouts/` | `preview/dist/nhsw.css`, `preview/dist/nhsw.min.css` (`npm run build:css`), `packages/web/dist/nhsw.css` (`npm run build:npm`, not committed) |
+| Macros | `packages/web/src/components/<name>/macro.njk`, `<name>.yaml`, `packages/web/src/components/all-components.njk` | `packages/web/dist/nhsw-nunjucks-components.zip` (`npm run package:njk`) |
+| JavaScript | `packages/web/src/js/nhsw-behaviours.js`, `packages/web/src/js/nhsw-date-picker.js` | `packages/web/dist/*.js` (not committed), copied to `preview/dist/*.js` (`npm run build:js`) |
 | Docs site | `preview/` (layouts, components, examples, patterns, styles, testing) | `preview/assets/search-index.js` (`npm run build:search`, included in `build:css`), `preview/_site_test/` (`npm run build:preview`) |
 | Tests | `specs/tests/` (Vitest), `specs/e2e/` (Playwright + axe), `specs/gherkin/` | `test-reports/`, `playwright-report/` |
 
@@ -37,7 +39,7 @@ Before creating or changing components, styles, macros, scripts or documentation
   - Visible labels with matching `for`/`id`; hints and errors wired via `aria-describedby` and `aria-invalid="true"`; `fieldset` + `legend` for radios, checkboxes and date inputs.
   - Yellow (`#ffeb3b`) focus indicators on white or light grey backgrounds **must** include a dark `$nhswales-primary-text-colour` border, underline or inner outline so the focus state achieves at least 3:1 contrast (WCAG 1.4.11, 2.4.7), and must stay visible under `@media (forced-colors: active)`.
   - Minimum 24 × 24 CSS px target size (WCAG 2.5.8). Run axe with `wcag22aa` included when testing new or changed components.
-- **Public repository & releases:** never include internal credentials, real patient data or non-test NHS numbers. Never run `npm publish` or `npm version` manually. Conventional Commits merged to `main` trigger semantic releases automatically (`feat:` = minor release, `fix:` = patch release, `!` / `BREAKING CHANGE:` = major release; `docs(site):`, `test:`, `refactor:`, `chore:` do not publish a new package version).
+- **Public repository & releases:** never include internal credentials, real patient data or non-test NHS numbers. Never run `npm publish` or `npm version` manually. Conventional Commits merged to `main` trigger semantic releases automatically (`feat:` = minor release, `fix:` = patch release, `!` / `BREAKING CHANGE:` = major release; `docs(site):`, `test:`, `refactor:`, `chore:` do not publish a new package version). Only commits that change `packages/web/src/` or the build scripts listed in `LIBRARY_PATHS` in `scripts/next-version.js` count.
 
 ## Skills in this repository
 

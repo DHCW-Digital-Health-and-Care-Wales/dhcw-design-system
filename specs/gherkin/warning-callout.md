@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-warning-callout`, `__heading`, `__content`
 **Doc page:** `preview/components/warning-callout.html`
-**Source:** `src/components/callouts/_warning-callout.scss`
+**Source:** `packages/web/src/components/callouts/_warning-callout.scss`
 **Example fixtures:** `warning-callout-default.html`, `warning-callout-important.html`, `warning-callout-text.html`
 
 ## Automated test coverage

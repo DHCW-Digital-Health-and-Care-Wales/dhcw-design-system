@@ -9,6 +9,18 @@ const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
 const HEADER = /^(\w+)(?:\([^)]*\))?(!)?:\s*\S/;
 const LEVELS = ['patch', 'minor', 'breaking'];
 
+// The published package: its source, and the scripts that build what it ships. A
+// feat, fix or breaking commit only releases when it changes one of these, so
+// a docs site or test change labelled feat or fix doesn't publish a new version.
+// A Release-As line still forces a release whatever a commit changes.
+// src/ is where the package was before it moved into packages/web, so commits
+// made before the move still count. Nothing new can be added there.
+const LIBRARY_PATHS = ['packages/web/', 'src/'];
+
+function touchesLibrary(files) {
+  return files.some((file) => LIBRARY_PATHS.some((library) => (library.endsWith('/') ? file.startsWith(library) : file === library)));
+}
+
 function parse(version) {
   const match = SEMVER.exec(version);
   if (!match) throw new Error(`"${version}" is not a plain x.y.z version.`);
@@ -48,14 +60,21 @@ function forcedVersion(messages) {
   return null;
 }
 
-function nextVersion(current, allMessages) {
-  const messages = allMessages.filter((message) => !/^chore\(release\):/.test(message));
-  const forced = forcedVersion(messages);
+// Each commit is { message, files }, or just a message string when the files
+// aren't known, which counts as changing the library.
+function nextVersion(current, allCommits) {
+  const commits = allCommits
+    .map((commit) => (typeof commit === 'string' ? { message: commit, files: null } : commit))
+    .filter((commit) => !/^chore\(release\):/.test(commit.message));
+  const forced = forcedVersion(commits.map((commit) => commit.message));
   if (forced && compare(forced, current) > 0) return { release: true, version: forced, reason: 'a Release-As line' };
 
-  const levels = messages.map(levelOf).filter(Boolean);
+  const labelled = commits.filter((commit) => levelOf(commit.message));
+  if (!labelled.length) return { release: false, version: current, reason: 'no feat, fix or breaking commits since the last release' };
+
+  const levels = labelled.filter((commit) => commit.files === null || touchesLibrary(commit.files)).map((commit) => levelOf(commit.message));
   const top = LEVELS.filter((level) => levels.includes(level)).pop();
-  if (!top) return { release: false, version: current, reason: 'no feat, fix or breaking commits since the last release' };
+  if (!top) return { release: false, version: current, reason: 'no feat, fix or breaking commit since the last release changed the library' };
   return { release: true, version: bump(current, top), reason: `a ${top} change` };
 }
 
@@ -78,10 +97,24 @@ function commitMessages(since, cwd = ROOT) {
     .filter(Boolean);
 }
 
+// Commits since the tag, newest first, each with the files it changed. A merge
+// commit lists what it changed against its first parent, so a merge titled
+// feat or fix counts like any other commit.
+function commits(since, cwd = ROOT) {
+  const range = since ? `${since}..HEAD` : 'HEAD';
+  return git(['log', range, '--format=%x1d%B%x1e', '--name-only', '--diff-merges=first-parent'], cwd)
+    .split('\x1d')
+    .filter((entry) => entry.includes('\x1e'))
+    .map((entry) => {
+      const [message, files] = entry.split('\x1e');
+      return { message: message.trim(), files: files.split('\n').map((file) => file.trim()).filter(Boolean) };
+    });
+}
+
 function determine(cwd = ROOT) {
   const tag = latestTag(cwd);
-  const current = tag ? tag.slice(1) : JSON.parse(fs.readFileSync(path.join(cwd, 'package.json'), 'utf8')).version;
-  return { current, ...nextVersion(current, commitMessages(tag, cwd)) };
+  const current = tag ? tag.slice(1) : JSON.parse(fs.readFileSync(path.join(cwd, 'packages/web/package.json'), 'utf8')).version;
+  return { current, ...nextVersion(current, commits(tag, cwd)) };
 }
 
 function main() {
@@ -98,4 +131,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { levelOf, bump, nextVersion, latestTag, commitMessages, determine };
+module.exports = { LIBRARY_PATHS, touchesLibrary, levelOf, bump, nextVersion, latestTag, commitMessages, commits, determine };

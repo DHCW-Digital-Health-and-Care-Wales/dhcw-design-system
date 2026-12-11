@@ -11,13 +11,13 @@ const load = (rel) => loadYaml(read(rel));
 const ci = load('.github/workflows/ci.yml');
 
 const DIST_FILES = [
-  'dist/nhsw.css',
-  'dist/nhsw.min.css',
-  'dist/nhsw-behaviours.js',
-  'dist/nhsw-behaviours.min.js',
-  'dist/nhsw-date-picker.js',
-  'dist/nhsw-date-picker.min.js',
-  'dist/nhsw-nunjucks-components.zip',
+  'packages/web/dist/nhsw.css',
+  'packages/web/dist/nhsw.min.css',
+  'packages/web/dist/nhsw-behaviours.js',
+  'packages/web/dist/nhsw-behaviours.min.js',
+  'packages/web/dist/nhsw-date-picker.js',
+  'packages/web/dist/nhsw-date-picker.min.js',
+  'packages/web/dist/nhsw-nunjucks-components.zip',
 ];
 
 const stepNamed = (job, name) => job.steps.find((s) => s.name === name);
@@ -25,8 +25,7 @@ const stepNamed = (job, name) => job.steps.find((s) => s.name === name);
 describe('CI workflow: tests', () => {
   it('checks the npm package builds on every run', () => {
     const run = stepNamed(ci.jobs.test, 'Check npm package').run;
-    expect(run).toContain('prepare-npm-package.js');
-    expect(run).toContain('npm pack --dry-run');
+    expect(run).toBe('node packages/web/scripts/prepare-npm-package.js && npm pack --dry-run -w dhcw-design-system');
   });
 
   it('runs all the tests through the report script, shows the report in the job summary and uploads it, even when tests fail', () => {
@@ -97,21 +96,21 @@ describe('releasing on every push to main, with a version worked out from the co
       expect(job.if).toContain("'true'");
     });
 
-    it('sets the version it was given, without making a tag of its own yet', () => {
-      expect(stepNamed(job, 'Set version').run).toContain('npm version');
-      expect(stepNamed(job, 'Set version').run).toContain('--no-git-tag-version');
+    it('sets the version it was given on the package, without making a tag of its own yet', () => {
+      expect(stepNamed(job, 'Set version').run).toBe('npm version "$VERSION" --no-git-tag-version -w dhcw-design-system');
     });
 
-    it('builds the compiled files and copies them into dist before committing them', () => {
-      const copy = stepNamed(job, 'Copy built CSS into dist');
-      expect(copy.run).toContain('prepare-npm-package.js');
-      expect(names.indexOf('Copy built CSS into dist')).toBeGreaterThan(names.indexOf('Build CSS and JS'));
-      expect(names.indexOf('Copy built CSS into dist')).toBeLessThan(names.indexOf('Commit version bump'));
+    it('builds the compiled files and copies them into dist before attaching them to the release', () => {
+      const prepare = stepNamed(job, 'Prepare the npm package');
+      expect(prepare.run).toBe('node packages/web/scripts/prepare-npm-package.js');
+      expect(names.indexOf('Prepare the npm package')).toBeGreaterThan(names.indexOf('Build CSS and JS'));
+      expect(names.indexOf('Prepare the npm package')).toBeLessThan(names.indexOf('Create GitHub release'));
     });
 
-    it('commits the version and the compiled files, tags it and pushes, so a tagged install gets current styles', () => {
+    it('commits only the new version, not the compiled files, then tags it and pushes', () => {
       const run = stepNamed(job, 'Commit version bump').run;
-      for (const file of DIST_FILES) expect(run, file).toContain(file);
+      expect(run).toContain('git add packages/web/package.json package-lock.json');
+      expect(run).not.toContain('dist/');
       expect(run).toContain('chore(release): v$VERSION [skip ci]');
       expect(run).toContain('git tag');
       expect(run).toContain('git push origin HEAD:main');
@@ -120,8 +119,9 @@ describe('releasing on every push to main, with a version worked out from the co
     it('creates the GitHub release with the built files, before publishing', () => {
       const release = stepNamed(job, 'Create GitHub release');
       expect(release.uses).toMatch(/^softprops\/action-gh-release@/);
-      expect(release.with.files).toContain('dist/nhsw-nunjucks-components.zip');
-      expect(release.with.files).toContain('preview/dist/nhsw.min.css');
+      for (const file of [...DIST_FILES, 'packages/web/dist/nhsw.css.map']) expect(release.with.files, file).toContain(file);
+      expect(release.with.files).not.toContain('preview/dist/');
+      expect(release.with.files).not.toMatch(/^dist\//m);
       expect(names.indexOf('Create GitHub release')).toBeLessThan(names.indexOf('Publish to npm'));
     });
 
@@ -139,7 +139,7 @@ describe('releasing on every push to main, with a version worked out from the co
       expect(stepNamed(job, 'Update npm for trusted publishing').run).toContain('npm install -g npm@^11.5.1');
       const publish = stepNamed(job, 'Publish to npm');
       expect(publish.run).toContain('--access public');
-      expect(publish.run).toContain('npm publish');
+      expect(publish.run).toContain('npm publish -w dhcw-design-system');
       expect(publish.env).toBeUndefined();
       expect(read('.github/workflows/ci.yml')).not.toMatch(/NPM_TOKEN|NODE_AUTH_TOKEN/);
     });

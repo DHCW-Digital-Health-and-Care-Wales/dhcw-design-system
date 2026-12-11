@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-filter`, `__bar`, `__toggle`, `__toggle-text`, `__title`, `__icon`, `__chips`, `__chips-item`, `__chip`, `__chip-text`, `__chip-icon`, `__clear`, `__clear--unavailable`, `__panel`, `__form`, `__columns`, `__columns--max-1`, `__columns--max-2`, `__column`, `__actions`
 **Doc page:** `preview/components/filter.html` (not in the navigation yet)
-**Source:** `src/components/forms/_filter.scss`, `src/components/filter/macro.njk`, `dist/nhsw-behaviours.js` (`data-module="nhsw-filter"`)
+**Source:** `packages/web/src/components/forms/_filter.scss`, `packages/web/src/components/filter/macro.njk`, `packages/web/src/js/nhsw-behaviours.js` (`data-module="nhsw-filter"`)
 **Example fixtures:** `filter-default.html`, `filter-nothing-applied.html`, `filter-many-applied.html`, `filter-start-open.html`, `filter-one-group.html`
 **Story:** ST-017. Also covers the `autocomplete` param added to `nhswDateInput` for it.
 

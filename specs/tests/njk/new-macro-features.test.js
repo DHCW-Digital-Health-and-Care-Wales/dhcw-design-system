@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 
 describe('nhswCard previewSrc renders the framed preview variant', () => {
   let env;
@@ -7,7 +7,7 @@ describe('nhswCard previewSrc renders the framed preview variant', () => {
     env = configure({ noCache: true });
   });
 
-  it('renders nhsw-card__preview wrapping nhsw-card__preview-image with the given src/alt', () => {
+  it('renders nhsw-card__preview wrapping nhsw-card__preview-image with the given packages/web/src/alt', () => {
     const html = env.renderString(
       '{% from "card/macro.njk" import nhswCard %}{{ nhswCard(data) }}',
       { data: { title: 'Appointments', previewSrc: '/assets/example.jpg', previewAlt: 'Preview' } },

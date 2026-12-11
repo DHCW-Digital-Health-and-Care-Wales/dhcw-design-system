@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-site-footer`, `__container`
 **Doc page:** `preview/components/footer.html`
-**Source:** `src/components/site/_footer.scss`
+**Source:** `packages/web/src/components/site/_footer.scss`
 **Example fixtures:** `footer-default.html`, `footer-no-links.html`, `footer-navigation.html`
 
 ## Automated test coverage

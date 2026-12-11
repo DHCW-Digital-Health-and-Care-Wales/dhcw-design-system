@@ -1,0 +1,120 @@
+@use "../../tokens/colours" as c;
+@use "../../tokens/typography" as t;
+@use "../../utilities/breakpoints" as b;
+@use "../../utilities/focus-ring" as u;
+
+@use "../../tokens/spacing" as s;
+$nhsw-colour-action-link-hover-text: c.$nhswales-link-hover-colour;
+
+.nhsw-action-link {
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: s.$nhsw-space-24;
+  color: c.$nhswales-link-colour;
+  text-decoration: none;
+
+  &:hover {
+    .nhsw-action-link__text {
+      color: $nhsw-colour-action-link-hover-text;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.12em;
+    }
+  }
+
+  &:focus {
+    outline: none;
+    @include u.nhsw-link-focus-state;
+
+    .nhsw-action-link__text {
+      color: c.$nhswales-focus-text-colour;
+      text-decoration: none;
+    }
+
+    .nhsw-action-link__icon {
+      fill: c.$nhswales-focus-text-colour;
+    }
+  }
+
+  &:visited {
+    color: c.$nhswales-link-visited-colour;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    margin-right: s.$nhsw-space-8;
+    fill: c.$nhswales-link-colour;
+  }
+
+  &__text {
+    color: inherit;
+    font-size: t.$nhsw-font-size-h4-mobile;
+    font-weight: t.$nhsw-font-weight-bold;
+    line-height: t.$nhsw-line-height-h4-mobile;
+    overflow-wrap: anywhere;
+    min-width: 0;
+
+    @include b.nhsw-from-tablet {
+      font-size: t.$nhsw-font-size-h4;
+      line-height: t.$nhsw-line-height-h4;
+    }
+  }
+
+  &--navy {
+    .nhsw-action-link__icon {
+      fill: c.$nhswales-primary-button;
+    }
+
+    &:hover .nhsw-action-link__icon {
+      fill: c.$nhsw-colour-button-primary-hover;
+    }
+  }
+
+  &--red {
+    .nhsw-action-link__icon {
+      fill: c.$nhswales-delete-button;
+    }
+
+    &:hover .nhsw-action-link__icon {
+      fill: c.$nhsw-colour-button-delete-hover;
+    }
+  }
+
+  &--reverse {
+    color: c.$nhswales-exceptional-text-colour;
+
+    .nhsw-action-link__icon {
+      fill: c.$nhswales-exceptional-text-colour;
+    }
+
+    &:visited {
+      color: c.$nhswales-exceptional-text-colour;
+    }
+
+    &:hover .nhsw-action-link__icon {
+      fill: c.$nhswales-exceptional-text-colour;
+    }
+
+    &:hover .nhsw-action-link__text {
+      color: c.$nhswales-exceptional-text-colour;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.12em;
+    }
+
+    &:focus {
+      .nhsw-action-link__text {
+        color: c.$nhswales-focus-text-colour;
+        text-decoration: none;
+      }
+
+      .nhsw-action-link__icon {
+        fill: c.$nhswales-focus-text-colour;
+      }
+    }
+  }
+}

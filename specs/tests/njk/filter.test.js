@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { JSDOM } from 'jsdom';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 import { spokenText, shownText } from '../support/accessible-text.js';
 
 // ST-017: nhswFilter macro. Written from story.feature, ui-spec.md 3.2, 3.3, 3.4a, 3.5

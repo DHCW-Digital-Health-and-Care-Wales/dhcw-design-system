@@ -5,7 +5,7 @@
 - Proposer: To be confirmed
 - Authors: To be confirmed
 - Stakeholders / Reviewers: Joel Andrew Howe, Senior Technical Architect
-- Updated: 2026-12-02
+- Updated: 2026-12-11
 
 ## Summary
 
@@ -55,3 +55,11 @@ The `version` job in `.github/workflows/ci.yml` decides whether a release runs. 
 Written after the change was made, to record it. Related: [Publish To The Public Npm Registry](publish-to-the-public-npm-registry.md).
 
 Agreed by Joel Andrew Howe, Senior Technical Architect, on 2026-12-02.
+
+### Amendment, 2026-12-11
+
+A `feat`, `fix` or breaking commit now only causes a release when it changes the library: anything in the package's source, or one of the scripts that build the published files. These are listed in `LIBRARY_PATHS` in `scripts/next-version.js`. A commit typed `feat` or `fix` that only changes the documentation site, tests or CI no longer publishes a new version. Checked against the history, 10 of the first 83 releases changed nothing in the package and would not have been made under this rule.
+
+A merge commit is judged by what it brings into `main`, so a merge titled `feat` or `fix` that changes the library still releases. A `Release-As` line still forces a release whatever the commit changes. Changes to the root `package.json`, such as Dependabot updates to development tools, don't count; use `Release-As` if one of those has to reach users.
+
+This rule is meant to carry over when releases move to Changesets.

@@ -2,8 +2,8 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { runScript } from '../support/load-script.js';
 
 const BUILDS = [
-  ['source', 'dist/nhsw-behaviours.js'],
-  ['minified', 'dist/nhsw-behaviours.min.js'],
+  ['source', 'packages/web/src/js/nhsw-behaviours.js'],
+  ['minified', 'packages/web/dist/nhsw-behaviours.min.js'],
 ];
 
 const SNIPPET = `

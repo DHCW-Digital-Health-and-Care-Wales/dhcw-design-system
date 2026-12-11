@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { contrastRatio } from '../support/contrast.js';
 
-const tokens = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../../src/tokens/colours.tokens.json'), 'utf8'));
+const tokens = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../../packages/web/src/tokens/colours.tokens.json'), 'utf8'));
 const token = (name) => {
   const value = tokens[name].$value;
   const reference = value.match(/^\{([^}]+)\}$/);

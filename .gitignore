@@ -1,7 +1,10 @@
-﻿node_modules/
+node_modules/
 .DS_Store
 project-export.txt
-dist/*.map
+/packages/web/dist/
+/packages/web/README.md
+/packages/web/LICENSE
+/packages/web/LICENSE-CONTENT.md
 .vs/
 _site/
 .bundle/
@@ -13,5 +16,4 @@ preview/_site_test/
 test-results/
 playwright-report/
 test-reports/
-dist/assets/
 /UNIFICATION-REMAINING-WORK.md

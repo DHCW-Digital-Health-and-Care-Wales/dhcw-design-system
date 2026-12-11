@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { JSDOM } from 'jsdom';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 
 describe('nhswInsetText tells screen reader users the content is set apart (WCAG 2.2 SC 1.3.1), as the NHS.UK inset text does', () => {
   let env;

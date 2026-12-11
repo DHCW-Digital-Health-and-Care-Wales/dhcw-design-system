@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-skip-link`
 **Doc page:** `preview/components/skip-link.html`
-**Source:** `src/components/navigation/_skip-link.scss`
+**Source:** `packages/web/src/components/navigation/_skip-link.scss`
 **Example fixtures:** `skip-link-default.html`
 
 ## Automated test coverage

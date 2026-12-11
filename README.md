@@ -12,7 +12,7 @@ behaviour without re-implementing it each time — in the spirit of
 [NHS.UK Frontend](https://github.com/nhsuk/nhsuk-frontend).
 
 - **42 components** — actions, forms, navigation, content, cards and
-  layout — see [`src/components/`](src/components/) for the full list, or
+  layout — see [`src/components/`](packages/web/src/components/) for the full list, or
   browse them with live examples on the docs site below.
 - **Accessible by default** — components are built and tested against
   WCAG 2.2 AA (colour contrast, focus visibility, keyboard behaviour).
@@ -35,25 +35,26 @@ for the current version number and use it in place of `vX.Y.Z` below.
 - [Nunjucks](https://mozilla.github.io/nunjucks/) 3.2 or later, only if you
   use the macros
 
-### Option 1: install with npm from GitHub (recommended)
+### Option 1: install with npm (recommended)
 
-Pin a release tag so your service only changes when you choose to upgrade:
+Pin a version so your service only changes when you choose to upgrade:
 
 ```bash
-npm install github:DHCW-Digital-Health-and-Care-Wales/dhcw-design-system#vX.Y.Z
+npm install dhcw-design-system@X.Y.Z
 ```
 
 This adds `dhcw-design-system` to your `dependencies` and installs the Sass
 source, the compiled CSS and the JavaScript into
 `node_modules/dhcw-design-system/`. To upgrade, run the same command with the
-newer tag.
+newer version.
 
-If a version has also been published to the npm registry, you can install it
-by name instead:
+#### Installing from a GitHub tag
 
-```bash
-npm install dhcw-design-system@X.Y.Z
-```
+Release tags up to and including v1.7.0 contain the compiled files, so
+`npm install github:DHCW-Digital-Health-and-Care-Wales/dhcw-design-system#v1.7.0`
+still works. Later tags contain only the source, so a tagged install from
+GitHub would have no compiled CSS or JavaScript. Move to the npm install above
+when you next upgrade.
 
 ### Option 2: download the release files
 
@@ -231,7 +232,7 @@ const env = nunjucks.configure(
 If you downloaded the release files instead, unzip
 `nhsw-nunjucks-components.zip` into your project and point the loader at the
 `components` folder inside it. See
-[`src/components/README.md`](src/components/README.md) for macro conventions
+[`src/components/README.md`](packages/web/src/components/README.md) for macro conventions
 and a worked example.
 
 ### 4. Check your page shell
@@ -275,6 +276,24 @@ If you `@use` single token files such as `tokens/colours` instead of the whole
 library, the variables there hold `var(--name)` too, so include the whole
 library, or set the option to `false`, to get values you can use in Sass maths.
 
+### Dark mode (placeholder)
+
+A placeholder dark theme is included so teams can try it. Its colours haven't
+been agreed with the User Centred Design community or tested with users, so
+don't use it in a live service yet. It's off by default and needs the CSS
+custom properties. To try it, compile with it turned on and set the attribute
+on the page, or on the part of the page you want dark:
+
+```scss
+@use "dhcw-design-system/src" as nhsw with ($nhsw-dark-mode: true);
+```
+
+```html
+<html lang="en" data-nhsw-theme="dark">
+```
+
+The dark values are in `src/tokens/colours.dark.tokens.json`.
+
 ### Using AI coding agents
 
 [`.agent/design-system-rules.md`](.agent/design-system-rules.md) and
@@ -313,7 +332,7 @@ Significant decisions, and the reasons for them, are recorded in
 
 ```bash
 npm install
-npm run build:css   # compile src/index.scss once, expanded + minified
+npm run build:css   # compile packages/web/src/index.scss once, expanded + minified
 npm run watch:css   # rebuild on every change
 npm test             # Vitest: component styling, accessibility and token checks
 npm run test:e2e     # Playwright: renders preview/ and exercises it in a real browser
@@ -328,18 +347,24 @@ test fixture, not a substitute for the real Jekyll build above.
 
 ### Project layout
 
+The repository is an npm workspace. Run npm scripts from the root.
+
 ```
-src/
-├─ tokens/        design tokens — colour, spacing, type
-├─ utilities/      shared mixins (focus states, hidden-control pattern, ...)
-├─ foundations/     shared styling recipes used by several components
-├─ layouts/        page-shell partials (header, footer, width containers)
-└─ components/     one folder per component: _*.scss + macro.njk + *.yaml
+packages/web/   the published npm package, dhcw-design-system
+├─ src/
+│  ├─ tokens/       design tokens — colour, spacing, type
+│  ├─ utilities/     shared mixins (focus states, hidden-control pattern, ...)
+│  ├─ foundations/    shared styling recipes used by several components
+│  ├─ layouts/       page-shell partials (header, footer, width containers)
+│  ├─ components/    one folder per component: _*.scss + macro.njk + *.yaml
+│  └─ js/          the browser scripts
+├─ scripts/      builds the package: tokens, scripts, Nunjucks zip
+└─ dist/        built files, not committed
 
 preview/    Jekyll docs/preview site — every component's live examples,
             plus manual QA checklists under preview/testing/
 specs/      Vitest specs (CSS + accessibility) and Playwright e2e specs
-scripts/    build/render/package tooling used by npm scripts and CI
+scripts/    docs site, test report and release tooling used by npm scripts and CI
 ```
 
 ## Testing and quality gates
@@ -357,15 +382,18 @@ scripts/    build/render/package tooling used by npm scripts and CI
 
 ## Releasing
 
-Every merge to `main` that passes CI is automatically tagged and released
-with a patch version bump, and published to npm. For a deliberate minor or major
-release, run the [Release workflow](.github/workflows/release.yml) manually from
-the Actions tab, choose the bump level and set **publish_npm** to `publish`.
+Releases are automatic. When a change reaches `main` and CI passes, the
+pipeline ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) reads the
+commit messages since the last release. If a `feat`, `fix` or breaking commit
+changed the package in `packages/web/`, it works out the next version, tags it,
+attaches the built files to a GitHub release and publishes the package to npm.
+Changes that only touch the docs site, tests or CI don't release. See
+[CONTRIBUTING.md](CONTRIBUTING.md#releases) for the details.
 
-Both workflows publish with
+The package is published with
 [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so no npm
-token is stored. The package's settings on npmjs.com must list `ci.yml` and
-`release.yml` as trusted publishers, each allowed to use `npm publish`.
+token is stored. The package's settings on npmjs.com must list `ci.yml` as a
+trusted publisher, allowed to use `npm publish`.
 
 ## Contributing
 

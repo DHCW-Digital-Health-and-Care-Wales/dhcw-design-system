@@ -8,11 +8,11 @@ const projectRoot = path.resolve(import.meta.dirname, '../../..');
 let compiledCss = '';
 
 beforeAll(() => {
-  const result = sass.compile(path.join(projectRoot, 'src/index.scss'));
+  const result = sass.compile(path.join(projectRoot, 'packages/web/src/index.scss'));
   compiledCss = result.css;
 });
 
-it('compiles src/index.scss without errors and produces non-empty CSS', () => {
+it('compiles packages/web/src/index.scss without errors and produces non-empty CSS', () => {
   expect(compiledCss.length).toBeGreaterThan(0);
 });
 
@@ -23,7 +23,7 @@ it('compiles src/index.scss without errors and produces non-empty CSS', () => {
  * honest as new components/modifiers are added or renamed.
  */
 // Not CSS classes — referenced in prose as asset and script filenames
-// (assets/nhsw-logo.svg, assets/nhsw-logo-dark.svg, dist/nhsw-behaviours.js), and as the
+// (assets/nhsw-logo.svg, assets/nhsw-logo-dark.svg, packages/web/src/js/nhsw-behaviours.js), and as the
 // data attributes that the Copy code button and its live region use.
 const NOT_CLASSES = new Set(['nhsw-logo', 'nhsw-logo-dark', 'nhsw-behaviours', 'nhsw-copy-code', 'nhsw-copy-status']);
 
@@ -64,7 +64,7 @@ describe('tag colour modifiers listed in the registry all resolve to distinct ru
 });
 
 const tokenSource = ['colours', 'spacing', 'typography']
-  .map((name) => fs.readFileSync(path.join(projectRoot, `src/tokens/_${name}.scss`), 'utf8').replace(/^﻿/, ''))
+  .map((name) => fs.readFileSync(path.join(projectRoot, `packages/web/src/tokens/_${name}.scss`), 'utf8').replace(/^﻿/, ''))
   .join('\n');
 const tokenValues = new Map([...tokenSource.matchAll(/^\$([a-z0-9-]+)\s*:\s*([^;]+);/gim)].map((m) => [m[1], m[2].trim().toLowerCase()]));
 const rulesText = fs.existsSync(rulesPath) ? fs.readFileSync(rulesPath, 'utf8') : '';
@@ -74,13 +74,13 @@ function extractTokens(text) {
   return [...new Set(matches.map((token) => token.slice(1)))].filter((name) => !name.endsWith('-')).sort();
 }
 
-describe('every SCSS token named in .agent/design-system-rules.md is defined in src/tokens', () => {
+describe('every SCSS token named in .agent/design-system-rules.md is defined in packages/web/src/tokens', () => {
   it.each(extractTokens(rulesText))('%s', (token) => {
     expect(tokenValues.has(token)).toBe(true);
   });
 });
 
-describe('colour values in the rules colour table match src/tokens/_colours.scss', () => {
+describe('colour values in the rules colour table match packages/web/src/tokens/_colours.scss', () => {
   const rows = rulesText
     .split('\n')
     .filter((line) => line.startsWith('|') && line.includes('$nhswales-'))
@@ -101,7 +101,7 @@ describe('colour values in the rules colour table match src/tokens/_colours.scss
   });
 });
 
-describe('spacing values stated in .agent/design-system-rules.md match src/tokens/_spacing.scss', () => {
+describe('spacing values stated in .agent/design-system-rules.md match packages/web/src/tokens/_spacing.scss', () => {
   const stated = [
     ['Error message margin-bottom', 'nhsw-error-margin-bottom'],
     ['Hint margin-bottom', 'nhsw-hint-margin-bottom'],

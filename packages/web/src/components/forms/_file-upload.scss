@@ -1,0 +1,83 @@
+@use "../../tokens/colours" as c;
+
+@use "../../tokens/spacing" as s;
+.nhsw-file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: s.$nhsw-space-20;
+  padding: 28px;
+  border: 1px dashed c.$nhswales-secondary-border-colour;
+
+  &:hover {
+    background-color: c.$nhswales-page-background-white;
+
+    .nhsw-file-upload__input:not(:focus) + .nhsw-file-upload__button {
+      background-color: c.$nhsw-colour-button-secondary-hover;
+      box-shadow: 0 2px 0 c.$nhsw-colour-button-secondary-hover-box-shadow;
+    }
+  }
+
+  &--has-file {
+    background-color: c.$nhswales-page-background-white;
+    border-style: solid;
+  }
+}
+
+.nhsw-file-upload__status {
+  display: block;
+  padding: 10px;
+  overflow-wrap: break-word;
+  background-color: c.$nhsw-colour-file-upload-status-background;
+  color: c.$nhswales-primary-text-colour;
+
+  &--filled {
+    background-color: c.$nhswales-secondary-text-colour;
+    color: c.$nhswales-exceptional-text-colour;
+  }
+}
+
+.nhsw-file-upload__actions {
+  display: flex;
+  align-items: center;
+  gap: s.$nhsw-space-20;
+}
+
+.nhsw-file-upload__button {
+  flex-shrink: 0;
+}
+
+.nhsw-file-upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+
+  &:focus + .nhsw-file-upload__button {
+    background-color: c.$nhswales-focus-colour;
+    color: c.$nhswales-primary-text-colour;
+    border: none;
+    box-shadow: 0 2px 0 c.$nhswales-primary-border-colour;
+  }
+}
+
+.nhsw-file-upload__hint {
+  color: c.$nhswales-primary-text-colour;
+}
+
+.nhsw-file-upload--reverse {
+  box-sizing: border-box;
+  max-width: 343px;
+
+  .nhsw-file-upload__actions {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+}
+
+.nhsw-file-upload--full {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+}

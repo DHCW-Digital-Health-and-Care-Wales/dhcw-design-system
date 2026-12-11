@@ -89,7 +89,7 @@ describe('dashboard top bar chips match the logged-in header', () => {
 
   it('use the same glyphs and chip markup in the macro and the page template examples', () => {
     const fs = require('node:fs');
-    const macro = fs.readFileSync('src/components/dashboard/macro.njk', 'utf8');
+    const macro = fs.readFileSync('packages/web/src/components/dashboard/macro.njk', 'utf8');
     expect(macro).toContain('<span class="nhsw-dashboard__chip-icon" aria-hidden="true"><svg');
     expect(macro).toContain('fill="currentColor"');
     for (const slug of ['dashboard-default', 'dashboard-transactional', 'dashboard-content']) {

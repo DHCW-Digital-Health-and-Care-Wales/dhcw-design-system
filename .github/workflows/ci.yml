@@ -54,7 +54,7 @@ jobs:
           path: test-reports/
 
       - name: Check npm package
-        run: node scripts/prepare-npm-package.js && npm pack --dry-run
+        run: node packages/web/scripts/prepare-npm-package.js && npm pack --dry-run -w dhcw-design-system
 
   version:
     needs: test
@@ -115,7 +115,7 @@ jobs:
         run: npm ci
 
       - name: Set version
-        run: npm version "$VERSION" --no-git-tag-version
+        run: npm version "$VERSION" --no-git-tag-version -w dhcw-design-system
 
       - name: Build CSS and JS
         run: npm run build:css && npm run build:js
@@ -123,14 +123,14 @@ jobs:
       - name: Package Nunjucks components
         run: npm run package:njk
 
-      - name: Copy built CSS into dist
-        run: node scripts/prepare-npm-package.js
+      - name: Prepare the npm package
+        run: node packages/web/scripts/prepare-npm-package.js
 
       - name: Commit version bump
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json package-lock.json dist/nhsw.css dist/nhsw.min.css dist/nhsw-behaviours.js dist/nhsw-behaviours.min.js dist/nhsw-date-picker.js dist/nhsw-date-picker.min.js dist/nhsw-nunjucks-components.zip
+          git add packages/web/package.json package-lock.json
           git commit -m "chore(release): v$VERSION [skip ci]"
           git tag "v$VERSION"
           git push origin HEAD:main
@@ -143,14 +143,14 @@ jobs:
           name: v${{ env.VERSION }}
           generate_release_notes: true
           files: |
-            preview/dist/nhsw.css
-            preview/dist/nhsw.css.map
-            preview/dist/nhsw.min.css
-            preview/dist/nhsw-date-picker.js
-            preview/dist/nhsw-date-picker.min.js
-            preview/dist/nhsw-behaviours.js
-            preview/dist/nhsw-behaviours.min.js
-            dist/nhsw-nunjucks-components.zip
+            packages/web/dist/nhsw.css
+            packages/web/dist/nhsw.css.map
+            packages/web/dist/nhsw.min.css
+            packages/web/dist/nhsw-behaviours.js
+            packages/web/dist/nhsw-behaviours.min.js
+            packages/web/dist/nhsw-date-picker.js
+            packages/web/dist/nhsw-date-picker.min.js
+            packages/web/dist/nhsw-nunjucks-components.zip
 
       - name: Update npm for trusted publishing
         run: npm install -g npm@^11.5.1
@@ -159,4 +159,4 @@ jobs:
         run: |
           ARGS="--access public"
           if [ "${{ github.event.repository.private }}" = "false" ]; then ARGS="$ARGS --provenance"; fi
-          npm publish $ARGS
+          npm publish -w dhcw-design-system $ARGS

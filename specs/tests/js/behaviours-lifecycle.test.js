@@ -1,11 +1,11 @@
 import { describe, it, expect, afterEach, beforeAll, vi } from 'vitest';
-import { configure } from '../../../src/nunjucks.config.js';
+import { configure } from '../../../packages/web/src/nunjucks.config.js';
 import { runScript } from '../support/load-script.js';
 import { spokenText } from '../support/accessible-text.js';
 
 const BUILDS = [
-  ['source', 'dist/nhsw-behaviours.js'],
-  ['minified', 'dist/nhsw-behaviours.min.js'],
+  ['source', 'packages/web/src/js/nhsw-behaviours.js'],
+  ['minified', 'packages/web/dist/nhsw-behaviours.min.js'],
 ];
 
 const COUNT_HTML = `

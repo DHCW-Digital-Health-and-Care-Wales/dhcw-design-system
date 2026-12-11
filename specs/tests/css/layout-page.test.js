@@ -7,8 +7,8 @@ const root = path.resolve(import.meta.dirname, '../../..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
 const page = read('preview/styles/layout.html');
-const spacing = read('src/tokens/_spacing.scss');
-const breakpoints = read('src/utilities/_breakpoints.scss');
+const spacing = read('packages/web/src/tokens/_spacing.scss');
+const breakpoints = read('packages/web/src/utilities/_breakpoints.scss');
 
 const px = {};
 for (const m of spacing.matchAll(/\$(nhsw-[\w-]+):\s*([\d.]+)px/g)) px[m[1]] = Number(m[2]);

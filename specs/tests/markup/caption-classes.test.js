@@ -13,7 +13,7 @@ function collect(dir, exts) {
   });
 }
 
-const files = [...collect(path.join(root, 'preview'), ['.html']), ...collect(path.join(root, 'src'), ['.njk'])].map((file) => ({
+const files = [...collect(path.join(root, 'preview'), ['.html']), ...collect(path.join(root, 'packages', 'web', 'src'), ['.njk'])].map((file) => ({
   rel: path.relative(root, file).split(path.sep).join('/'),
   text: fs.readFileSync(file, 'utf8'),
 }));
@@ -50,7 +50,7 @@ describe('every <caption> and <figcaption> uses a caption class', () => {
   });
 
   it('the table macro defaults to the regular (m) caption size', () => {
-    const macro = fs.readFileSync(path.join(root, 'src/components/table/macro.njk'), 'utf8');
+    const macro = fs.readFileSync(path.join(root, 'packages/web/src/components/table/macro.njk'), 'utf8');
     expect(macro).toContain('captionSize = params.captionSize or "m"');
     expect(macro).toContain('nhsw-caption-{{ captionSize }}');
   });

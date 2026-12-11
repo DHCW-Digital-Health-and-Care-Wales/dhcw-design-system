@@ -346,7 +346,7 @@ describe('panel without an icon: large is the default 48px title, small is 32px'
   });
 
   it('icon: false renders the plain, full size title with no icon', async () => {
-    const { configure } = await import('../../../src/nunjucks.config.js');
+    const { configure } = await import('../../../packages/web/src/nunjucks.config.js');
     const html = configure({ noCache: true }).renderString('{% from "panel/macro.njk" import nhswPanel %}{{ nhswPanel({ titleText: "T", icon: false, html: "B" }) }}');
     expect(html).toContain('<h1 class="nhsw-panel__title">T</h1>');
     expect(html).not.toContain('nhsw-panel__icon');

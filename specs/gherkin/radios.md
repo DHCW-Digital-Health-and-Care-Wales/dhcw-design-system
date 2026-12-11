@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-radios`, `--inline`, `__hint`, `__divider`, `__conditional`, `__conditional--hidden`, `__input`, `__label`
 **Doc page:** `preview/components/radios.html`
-**Source:** `src/components/forms/_radios.scss`, behaviour in `preview/assets/nhsw-docs.js`
+**Source:** `packages/web/src/components/forms/_radios.scss`, behaviour in `preview/assets/nhsw-docs.js`
 **Example fixtures:** `radios-default.html`, `radios-error.html`, `radios-inline.html`, `radios-hints.html`, `radios-divider.html`, `radios-conditional.html`, `radios-small.html`
 
 ## Automated test coverage

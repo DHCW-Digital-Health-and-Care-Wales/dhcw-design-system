@@ -2,7 +2,7 @@
 
 **Component classes:** `.nhsw-textarea`
 **Doc page:** `preview/components/textarea.html`
-**Source:** `src/components/forms/_textarea.scss`, character-counter behaviour in `preview/assets/nhsw-docs.js`
+**Source:** `packages/web/src/components/forms/_textarea.scss`, character-counter behaviour in `preview/assets/nhsw-docs.js`
 **Example fixtures:** `textarea-default.html`, `textarea-sized.html`, `textarea-error.html`, `textarea-consent.html`
 
 ## Automated test coverage

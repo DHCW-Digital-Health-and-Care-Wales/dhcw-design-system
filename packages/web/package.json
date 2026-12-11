@@ -1,0 +1,61 @@
+{
+  "name": "dhcw-design-system",
+  "version": "1.7.0",
+  "description": "Digital Health and Care Wales design system: Sass styles, JavaScript behaviours and Nunjucks components.",
+  "keywords": [
+    "design-system",
+    "nhs",
+    "nhs-wales",
+    "dhcw",
+    "sass",
+    "nunjucks",
+    "accessibility"
+  ],
+  "homepage": "https://dhcw-digital-health-and-care-wales.github.io/dhcw-design-system/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system.git",
+    "directory": "packages/web"
+  },
+  "bugs": {
+    "url": "https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/issues"
+  },
+  "license": "MIT",
+  "files": [
+    "src",
+    "dist/nhsw.css",
+    "dist/nhsw.css.map",
+    "dist/nhsw.min.css",
+    "dist/nhsw-behaviours.js",
+    "dist/nhsw-behaviours.min.js",
+    "dist/nhsw-date-picker.js",
+    "dist/nhsw-date-picker.min.js",
+    "dist/assets/nhsw-logo.svg",
+    "dist/assets/nhsw-logo-dark.svg",
+    "dist/assets/dhcw-icon.svg",
+    "dist/assets/dhcw-icon-white.svg",
+    "LICENSE",
+    "LICENSE-CONTENT.md",
+    "README.md"
+  ],
+  "style": "dist/nhsw.min.css",
+  "sass": "src/index.scss",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:css": "npm run build:tokens && sass src/index.scss dist/nhsw.css && sass src/index.scss dist/nhsw.min.css --style=compressed --no-source-map",
+    "build:js": "node scripts/build-js.js",
+    "build": "npm run build:css && npm run build:js",
+    "package:njk": "node scripts/package-njk-components.js",
+    "build:npm": "npm run build && node scripts/prepare-npm-package.js",
+    "prepublishOnly": "node scripts/prepare-npm-package.js --check"
+  },
+  "devDependencies": {
+    "archiver": "^8.0.0",
+    "esbuild": "^0.28.2",
+    "sass": "^1.93.2",
+    "style-dictionary": "^5.8.0"
+  }
+}

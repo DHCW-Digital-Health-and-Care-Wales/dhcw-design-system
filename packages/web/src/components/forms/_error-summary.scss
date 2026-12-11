@@ -1,0 +1,49 @@
+@use "../../tokens/colours" as c;
+@use "../../tokens/typography" as t;
+@use "../../utilities/focus-ring" as u;
+
+@use "../../tokens/spacing" as s;
+$nhsw-colour-error-summary-link-hover: #951c13;
+
+.nhsw-error-summary {
+  margin-bottom: s.$nhsw-space-24;
+  padding: s.$nhsw-space-24;
+  border: 4px solid c.$nhsw-colour-input-invalid;
+
+  &:focus {
+    @include u.nhsw-focus-ring;
+  }
+
+  &__title {
+    margin: 0 0 s.$nhsw-space-24;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin-bottom: s.$nhsw-space-8;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__link.nhsw-link {
+    color: c.$nhsw-colour-input-invalid;
+    font-weight: t.$nhsw-font-weight-bold;
+
+    &:hover {
+      color: $nhsw-colour-error-summary-link-hover;
+    }
+  }
+}
+
+.nhsw-error-summary--full {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+}

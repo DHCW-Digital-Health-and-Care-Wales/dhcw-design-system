@@ -5,15 +5,15 @@ Read and follow [`AGENTS.md`](../AGENTS.md), [`.agent/design-system-rules.md`](.
 ## Core design system rules
 
 - **Use real tokens and strict `nhsw-` BEM classes:**
-  - Check `.agent/component-registry.md` and `src/tokens/` first; never invent page-specific or one-off classes.
+  - Check `.agent/component-registry.md` and `packages/web/src/tokens/` first; never invent page-specific or one-off classes.
   - Follow `nhsw-<block>[__<element>][--<modifier>]` (lowercase kebab-case): **no BEM grandchildren** (`__a__b` → `__a-b`), never use a `--modifier` without its base class, name modifiers semantically (never raw CSS values like `--bold` or `--16px`), avoid bare tag selectors (`ul`, `p`, `div`, `table`) that leak when `$nhsw-page-styles: false`, avoid `#id` selectors, `.js-*` classes (use `data-module` / `data-nhsw-*`), deep Sass nesting (> 2 levels) and `!important`, write spacing in `px` with `$nhsw-space-*` tokens, and register every class in `.agent/component-registry.md`.
 - **Error messages, labels and hints (GOV.UK + NHS Digital + DHCW):**
   - Say what went wrong and how to fix it using the field's label (`"Enter your full name"`, `"Select yes if…"`, `"Date of birth must include a year"`, `"Enter an NHS number in the correct format, like 999 123 4567"`), sentence case, **no full stop**, and **word-for-word identical text** in `nhswErrorSummary` and `nhswErrorMessage`.
   - Prefix `<title>` with `"Error: "` (`"Gwall: "`), title the summary `"There is a problem"` (`"Mae problem wedi codi"`), link summary items to the errored input (first errored subfield on `nhsw-date-input`), never clear user input, and never use `"please"`, `"sorry"`, `"oops"`, `"invalid"`, `"illegal"`, `"this field is required"`, `"select an option"`, `"e.g."`, `"click"`, or negative contractions (`"don't"`, `"can't"`).
 - **Protect existing docs-page wording:** do not change the written content of existing pages under `preview/` (headings, descriptions, guidance text, lists, links) outside the example preview/code-viewer areas unless explicitly asked, and never as a side effect of another task. Report wording issues in your summary instead.
 - **Source vs generated files:**
-  - Edit `src/tokens/colours.tokens.json` and `spacing.tokens.json` (`npm run build:tokens`), never `_colours.scss` or `_spacing.scss`.
-  - Edit `dist/nhsw-behaviours.js` and `dist/nhsw-date-picker.js` directly, then run `npm run build:js` to update `.min.js` and `preview/dist/`.
+  - Edit `packages/web/src/tokens/colours.tokens.json` and `spacing.tokens.json` (`npm run build:tokens`), never `_colours.scss` or `_spacing.scss`.
+  - Edit `packages/web/src/js/nhsw-behaviours.js` and `packages/web/src/js/nhsw-date-picker.js`, then run `npm run build:js` from the repository root to build `packages/web/dist/` and copy the scripts to `preview/dist/`.
   - Run `npm run build:css` after Sass or preview changes, `npm run render:njk` after macro/YAML changes, and `npm test` to verify cross-cutting CSS, macro and markup rules.
 - **Bilingual (Welsh & English) by construction:** every user-visible string in a Nunjucks macro must be a parameter with an English default, and any string written by JavaScript must come from a `data-nhsw-*` attribute — never hard-coded English.
 - **WCAG 2.2 AA accessibility:** pair the yellow `#ffeb3b` focus colour with a dark `$nhswales-primary-text-colour` border/underline on light backgrounds (3:1 contrast, WCAG 1.4.11 / 2.4.7), keep focus visible in `forced-colors` mode, keep interactive targets ≥ 24 × 24 CSS px (WCAG 2.5.8), and include `wcag22aa` in Playwright axe scans.

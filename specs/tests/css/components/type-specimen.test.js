@@ -5,7 +5,7 @@ import { compileProbe, block } from '../../support/compile-scss.js';
 
 const root = process.cwd();
 const page = fs.readFileSync(path.join(root, 'preview/styles/typography.html'), 'utf8');
-const tokensScss = fs.readFileSync(path.join(root, 'src/tokens/_typography.scss'), 'utf8');
+const tokensScss = fs.readFileSync(path.join(root, 'packages/web/src/tokens/_typography.scss'), 'utf8');
 
 const tokenPx = {};
 for (const m of tokensScss.matchAll(/\$(nhsw-[\w-]+):\s*([\d.]+)rem/g)) {
