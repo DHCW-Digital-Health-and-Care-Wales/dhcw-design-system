@@ -157,10 +157,10 @@
         }
 
         &.nhsw-button--reverse {
-            color: c.$nhswales-page-background-white;
+            color: c.$nhswales-exceptional-text-colour;
 
             &:not(:disabled):not(:focus):hover {
-                color: c.$nhswales-page-background-white;
+                color: c.$nhswales-exceptional-text-colour;
                 text-decoration: none;
             }
         }

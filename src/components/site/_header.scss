@@ -444,7 +444,7 @@
   }
 
   .nhsw-site-header__nav-link {
-    color: c.$nhswales-page-background-white;
+    color: c.$nhswales-exceptional-text-colour;
 
     &:hover {
       text-decoration: none;
@@ -452,10 +452,10 @@
 
     &--current {
       box-shadow: inset 0 -4px 0 0 c.$nhswales-page-background-white;
-      color: c.$nhswales-page-background-white;
+      color: c.$nhswales-exceptional-text-colour;
 
       &:hover {
-        color: c.$nhswales-page-background-white;
+        color: c.$nhswales-exceptional-text-colour;
       }
     }
   }
@@ -605,7 +605,7 @@
 
   .nhsw-site-header__user-icon {
     background-color: c.$nhswales-link-colour;
-    color: c.$nhswales-page-background-white;
+    color: c.$nhswales-exceptional-text-colour;
   }
 
   .nhsw-site-header__logout {

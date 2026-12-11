@@ -53,10 +53,10 @@ $nhsw-colour-back-link-hover: c.$nhswales-link-hover-colour;
   }
 
   &--reverse {
-    color: c.$nhswales-page-background-white;
+    color: c.$nhswales-exceptional-text-colour;
 
     &:hover {
-      color: c.$nhswales-page-background-white;
+      color: c.$nhswales-exceptional-text-colour;
       text-decoration: none;
     }
 

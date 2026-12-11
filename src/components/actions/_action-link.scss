@@ -88,7 +88,7 @@ $nhsw-colour-action-link-hover-text: c.$nhswales-link-hover-colour;
     color: c.$nhswales-exceptional-text-colour;
 
     .nhsw-action-link__icon {
-      fill: c.$nhswales-page-background-white;
+      fill: c.$nhswales-exceptional-text-colour;
     }
 
     &:visited {
@@ -96,7 +96,7 @@ $nhsw-colour-action-link-hover-text: c.$nhswales-link-hover-colour;
     }
 
     &:hover .nhsw-action-link__icon {
-      fill: c.$nhswales-page-background-white;
+      fill: c.$nhswales-exceptional-text-colour;
     }
 
     &:hover .nhsw-action-link__text {

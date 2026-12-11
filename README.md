@@ -276,6 +276,24 @@ If you `@use` single token files such as `tokens/colours` instead of the whole
 library, the variables there hold `var(--name)` too, so include the whole
 library, or set the option to `false`, to get values you can use in Sass maths.
 
+### Dark mode (placeholder)
+
+A placeholder dark theme is included so teams can try it. Its colours haven't
+been agreed with the User Centred Design community or tested with users, so
+don't use it in a live service yet. It's off by default and needs the CSS
+custom properties. To try it, compile with it turned on and set the attribute
+on the page, or on the part of the page you want dark:
+
+```scss
+@use "dhcw-design-system/src" as nhsw with ($nhsw-dark-mode: true);
+```
+
+```html
+<html lang="en" data-nhsw-theme="dark">
+```
+
+The dark values are in `src/tokens/colours.dark.tokens.json`.
+
 ### Using AI coding agents
 
 [`.agent/design-system-rules.md`](.agent/design-system-rules.md) and

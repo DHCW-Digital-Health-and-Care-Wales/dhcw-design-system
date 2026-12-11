@@ -1,3 +1,6 @@
 $nhsw-page-styles: true !default;
 
 $nhsw-css-variables: true !default;
+
+// Placeholder dark theme. Off by default. Needs $nhsw-css-variables.
+$nhsw-dark-mode: false !default;

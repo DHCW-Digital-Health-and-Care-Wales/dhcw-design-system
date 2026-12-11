@@ -38,7 +38,7 @@ $nhsw-colour-expander-hover-border: #4c6272;
     border-color: c.$nhswales-page-background-white;
 
     .nhsw-expander__link-text {
-      color: c.$nhswales-page-background-white;
+      color: c.$nhswales-exceptional-text-colour;
     }
 
     .nhsw-expander__icon {
@@ -51,7 +51,7 @@ $nhsw-colour-expander-hover-border: #4c6272;
       box-shadow: none;
 
       .nhsw-expander__link-text {
-        color: c.$nhswales-page-background-white;
+        color: c.$nhswales-exceptional-text-colour;
         text-decoration: none;
       }
 
@@ -88,7 +88,7 @@ $nhsw-colour-expander-hover-border: #4c6272;
 
     .nhsw-expander__icon {
       background-color: c.$nhswales-focus-text-colour;
-      color: c.$nhswales-page-background-white;
+      color: c.$nhswales-exceptional-text-colour;
     }
   }
 }
@@ -110,7 +110,7 @@ $nhsw-colour-expander-hover-border: #4c6272;
   margin-right: s.$nhsw-space-12;
   border-radius: 50%;
   background-color: c.$nhswales-link-colour;
-  color: c.$nhswales-page-background-white;
+  color: c.$nhswales-exceptional-text-colour;
 
   &::before {
     content: "";

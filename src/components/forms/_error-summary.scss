@@ -8,7 +8,7 @@ $nhsw-colour-error-summary-link-hover: #951c13;
 .nhsw-error-summary {
   margin-bottom: s.$nhsw-space-24;
   padding: s.$nhsw-space-24;
-  border: 4px solid c.$nhswales-delete-button;
+  border: 4px solid c.$nhsw-colour-input-invalid;
 
   &:focus {
     @include u.nhsw-focus-ring;
@@ -33,7 +33,7 @@ $nhsw-colour-error-summary-link-hover: #951c13;
   }
 
   &__link.nhsw-link {
-    color: c.$nhswales-delete-button;
+    color: c.$nhsw-colour-input-invalid;
     font-weight: t.$nhsw-font-weight-bold;
 
     &:hover {

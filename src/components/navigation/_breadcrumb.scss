@@ -75,7 +75,7 @@ $nhsw-colour-breadcrumb-link-hover: c.$nhswales-link-hover-colour;
   &--reverse {
     .nhsw-breadcrumb__list-item,
     .nhsw-breadcrumb__current {
-      color: c.$nhswales-page-background-white;
+      color: c.$nhswales-exceptional-text-colour;
     }
 
     .nhsw-breadcrumb__list-item:not(:last-child)::after {
@@ -83,10 +83,10 @@ $nhsw-colour-breadcrumb-link-hover: c.$nhswales-link-hover-colour;
     }
 
     .nhsw-breadcrumb__link {
-      color: c.$nhswales-page-background-white;
+      color: c.$nhswales-exceptional-text-colour;
 
       &:hover {
-        color: c.$nhswales-page-background-white;
+        color: c.$nhswales-exceptional-text-colour;
         text-decoration: none;
       }
 
