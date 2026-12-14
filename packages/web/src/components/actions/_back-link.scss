@@ -52,6 +52,11 @@ $nhsw-colour-back-link-hover: c.$nhswales-link-hover-colour;
     font-family: inherit;
   }
 
+  &--flush {
+    margin-top: 0;
+    margin-bottom: s.$nhsw-space-24;
+  }
+
   &--reverse {
     color: c.$nhswales-exceptional-text-colour;
 

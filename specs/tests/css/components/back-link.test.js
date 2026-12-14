@@ -13,6 +13,12 @@ describe('back link hover/focus states', () => {
     expect(base).toMatch(/color:\s*#005aa8/);
   });
 
+  it('flush modifier removes the top margin and sets a 24px bottom margin', () => {
+    const flush = block(css, '\\.nhsw-back-link--flush');
+    expect(flush).toMatch(/margin-top:\s*0/);
+    expect(flush).toMatch(/margin-bottom:\s*24px/);
+  });
+
   it('hover recolours to #7c2855 and removes the underline', () => {
     const hover = block(css, '\\.nhsw-back-link:hover');
     expect(hover).toMatch(/color:\s*#7c2855/);

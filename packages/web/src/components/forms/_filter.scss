@@ -264,6 +264,14 @@ $nhsw-filter-focus-outline-offset: 2px;
   margin-bottom: s.$nhsw-space-4;
 }
 
+.nhsw-filter__panel .nhsw-checkboxes--small .nhsw-checkboxes__label {
+  font-size: t.$nhsw-font-size-body;
+}
+
+.nhsw-filter__panel .nhsw-radios--small .nhsw-radios__label {
+  font-size: t.$nhsw-font-size-body;
+}
+
 .nhsw-filter__form {
   margin: 0;
 }

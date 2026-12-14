@@ -259,3 +259,10 @@ describe('repository rules', () => {
     expect(css).not.toMatch(/\.nhsw-filter__[a-z-]+__/);
   });
 });
+
+describe('filter checkbox and radio labels', () => {
+  it('are 19px, larger than the small variant default', () => {
+    expect(block(css, '\\.nhsw-filter__panel \\.nhsw-checkboxes--small \\.nhsw-checkboxes__label')).toMatch(/font-size:\s*1\.1875rem/);
+    expect(block(css, '\\.nhsw-filter__panel \\.nhsw-radios--small \\.nhsw-radios__label')).toMatch(/font-size:\s*1\.1875rem/);
+  });
+});

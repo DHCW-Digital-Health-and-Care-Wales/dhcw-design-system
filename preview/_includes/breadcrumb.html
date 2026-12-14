@@ -1,6 +1,6 @@
 {% unless page.no_breadcrumb %}
 {% if page.breadcrumb_parent_title %}
-<nav class="nhsw-breadcrumb" aria-label="breadcrumb">
+<nav class="nhsw-breadcrumb nhsw-breadcrumb--flush" aria-label="breadcrumb">
   <p class="nhsw-breadcrumb__mobile-back">
     <a class="nhsw-back-link" href="{{ page.breadcrumb_parent_url | relative_url }}">Back to {{ page.breadcrumb_parent_title }}</a>
   </p>
@@ -14,7 +14,7 @@
 {% else %}
 {% assign on_components_index = false %}
 {% if page.url == '/components/' or page.url == '/components/index.html' %}{% assign on_components_index = true %}{% endif %}
-<nav class="nhsw-breadcrumb" aria-label="breadcrumb">
+<nav class="nhsw-breadcrumb nhsw-breadcrumb--flush" aria-label="breadcrumb">
   <p class="nhsw-breadcrumb__mobile-back">
     {% if on_components_index %}
     <a class="nhsw-back-link" href="{{ '/index.html' | relative_url }}">Back to Home</a>

@@ -9,6 +9,11 @@ $nhsw-colour-breadcrumb-link-hover: c.$nhswales-link-hover-colour;
 .nhsw-breadcrumb {
   margin-top: s.$nhsw-space-24;
 
+  &--flush {
+    margin-top: 0;
+    margin-bottom: s.$nhsw-space-24;
+  }
+
   &__mobile-back {
     display: block;
 

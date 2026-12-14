@@ -37,4 +37,22 @@ describe('site navigation: secondary variant', () => {
     expect(badge).toMatch(/font-size:\s*1rem/);
     expect(badge).toMatch(/line-height:\s*1\b/);
   });
+
+  it('has no background on the overflow menu', () => {
+    expect(block(css, '\\.nhsw-site-header__nav--secondary \\.nhsw-site-header__menu-list')).toMatch(/background-color:\s*transparent/);
+  });
+
+  it('recolours a link to #7c2855 on hover with no underline', () => {
+    const hover = block(css, '\\.nhsw-site-header__nav--secondary \\.nhsw-site-header__nav-link:hover');
+    expect(hover).toMatch(/color:\s*#7c2855/);
+    expect(hover).toMatch(/text-decoration:\s*none/);
+  });
+
+  it('paints the focus highlight on the whole link, not just the label', () => {
+    const focus = block(css, '\\.nhsw-site-header__nav--secondary \\.nhsw-site-header__nav-link:focus');
+    expect(focus).toMatch(/background-color:\s*#ffeb3b/);
+    expect(focus).toMatch(/box-shadow:\s*inset 0 -4px 0 0 #212b32/);
+    const span = block(css, '\\.nhsw-site-header__nav--secondary \\.nhsw-site-header__nav-link:focus span');
+    expect(span).toMatch(/background-color:\s*transparent/);
+  });
 });

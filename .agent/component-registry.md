@@ -19,6 +19,7 @@ Link back to the previous page. Defaults to text "Back" and href "#".
 
 Supports:
 - nhsw-back-link--reverse
+- nhsw-back-link--flush (no top margin, 24px bottom margin; used by the Prototype Kit and design system websites)
 - nhsw-back-link--button (styled to look like a button)
 
 ## nhsw-button
@@ -430,6 +431,7 @@ Supports:
 - nhsw-breadcrumb__current (styling kept in the stylesheet, no longer emitted by the macro)
 - nhsw-breadcrumb__mobile-back
 - nhsw-breadcrumb--reverse
+- nhsw-breadcrumb--flush (no top margin, 24px bottom margin; used by the Prototype Kit and design system websites)
 
 Requires:
 - nhsw-back-link (renders the mobile back link)

@@ -18,7 +18,7 @@ params:
   - name: classes
     type: string
     required: false
-    description: Extra classes, e.g. nhsw-back-link--reverse.
+    description: Extra classes, e.g. nhsw-back-link--reverse, or nhsw-back-link--flush for no top margin and a 24px bottom margin.
   - name: attributes
     type: object
     required: false
@@ -33,3 +33,8 @@ examples:
       text: "Back"
       href: "/previous-page"
       classes: "nhsw-back-link--reverse"
+  - name: flush
+    data:
+      text: "Back"
+      href: "/previous-page"
+      classes: "nhsw-back-link--flush"

@@ -14,6 +14,12 @@ describe('breadcrumb link hover/focus states', () => {
     expect(root).not.toMatch(/margin-bottom/);
   });
 
+  it('flush modifier removes the top margin and sets a 24px bottom margin', () => {
+    const flush = block(css, '\\.nhsw-breadcrumb--flush');
+    expect(flush).toMatch(/margin-top:\s*0/);
+    expect(flush).toMatch(/margin-bottom:\s*24px/);
+  });
+
   it('link hover recolours to #7c2855 and removes the underline', () => {
     const hover = block(css, '\\.nhsw-breadcrumb__link:hover');
     expect(hover).toMatch(/color:\s*#7c2855/);

@@ -20,7 +20,7 @@ params:
   - name: classes
     type: string
     required: false
-    description: Extra classes, e.g. nhsw-breadcrumb--reverse for dark backgrounds.
+    description: Extra classes, e.g. nhsw-breadcrumb--reverse for dark backgrounds, or nhsw-breadcrumb--flush for no top margin and a 24px bottom margin.
   - name: attributes
     type: object
     required: false
@@ -49,6 +49,14 @@ examples:
         - text: "Hospitals"
           href: "/hospitals"
       classes: "nhsw-breadcrumb--reverse"
+  - name: flush
+    data:
+      items:
+        - text: "Home"
+          href: "/"
+        - text: "NHS services"
+          href: "/nhs-services"
+      classes: "nhsw-breadcrumb--flush"
   - name: custom-mobile-back-text
     data:
       items:
