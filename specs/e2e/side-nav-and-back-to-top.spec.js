@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test.describe('Side navigation divider', () => {
-  for (const url of ['/components/buttons.html', '/styles/layout.html', '/prototype-kit/create-a-new-prototype/publish-and-share.html']) {
+  for (const url of ['/components/buttons.html', '/styles/layout.html']) {
     test(`ends with the navigation, not the page content, on ${url}`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(url);
@@ -40,7 +40,6 @@ test.describe('Side navigation sizing', () => {
     '/get-started/start-prototyping.html',
     '/components/buttons.html',
     '/styles/layout.html',
-    '/prototype-kit/create-a-new-prototype/publish-and-share.html',
   ];
 
   test('the Start prototyping side navigation has its heading', async ({ page }) => {
@@ -78,7 +77,6 @@ test.describe('Space around the main content', () => {
     '/get-started/start-prototyping.html',
     '/components/buttons.html',
     '/styles/layout.html',
-    '/prototype-kit/create-a-new-prototype/publish-and-share.html',
   ];
 
   for (const url of pages) {

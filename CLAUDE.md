@@ -40,7 +40,7 @@ When asked to create a page:
   - nhsw-wide-container, nhsw-width-container or nhsw-fluid-container
   - nhsw-site-footer
 - Add the page under `preview/`.
-- Preview site and prototype kit pages use `nhsw-wide-container`, with the `--wide` header, navigation, phase banner and footer containers. Their layouts already apply these. Standalone examples and page templates stay fluid.
+- Preview site pages use `nhsw-wide-container`, with the `--wide` header, navigation, phase banner and footer containers. Their layouts already apply these. Standalone examples and page templates stay fluid.
 - Link the page from `preview/index.html` if appropriate.
 - Do not add inline styles unless explicitly asked.
 - Do not invent colours, typography, spacing or one-off CSS.

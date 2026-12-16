@@ -47,8 +47,6 @@ test.describe('Previous and next content links', () => {
     { url: '/examples/pagination-content.html', sides: ['previous', 'next'] },
     { url: '/examples/pagination-next-only.html', sides: ['next'] },
     { url: '/components/pagination.html', sides: ['previous', 'next'], tab: '#tab-variants' },
-    { url: '/prototype-kit/set-up-your-computer/install-github-desktop.html', sides: ['previous', 'next'] },
-    { url: '/prototype-kit/create-a-new-prototype/open-and-run-the-prototype.html', sides: ['previous', 'next'] },
   ];
 
   for (const { url, sides, tab } of pages) {

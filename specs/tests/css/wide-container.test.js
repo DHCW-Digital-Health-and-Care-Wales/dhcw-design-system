@@ -51,21 +51,6 @@ describe('the wide phase banner', () => {
   });
 });
 
-describe('the prototype kit uses the wide container', () => {
-  it.each([
-    ['preview/_includes/prototype-kit-header.html', 'nhsw-site-header__container--wide'],
-    ['preview/_includes/prototype-kit-nav.html', 'nhsw-site-header__nav-container--wide'],
-    ['preview/_layouts/prototype-kit-guide.html', 'class="nhsw-wide-container"'],
-    ['preview/prototype-kit/index.html', 'class="nhsw-wide-container"'],
-    ['preview/prototype-kit/index.html', 'nhsw-site-header__container--wide'],
-  ])('%s uses %s', (file, name) => {
-    const html = read(file);
-    expect(html).toContain(name);
-    expect(html).not.toMatch(/nhsw-fluid-container|__container--fluid/);
-  });
-
-});
-
 describe('the preview site uses the wide container', () => {
   it.each(['component', 'simple', 'home', 'workshop'])('the %s layout wraps its content in it', (layout) => {
     const html = read(`preview/_layouts/${layout}.html`);

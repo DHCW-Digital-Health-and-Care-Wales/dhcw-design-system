@@ -1,0 +1,29 @@
+---
+layout: example
+title: Boxed code example
+---
+{% capture snippet %}{% raw %}<span class="nhsw-code-token--tag">&lt;a</span> <span class="nhsw-code-token--attr">class</span>=<span class="nhsw-code-token--value">"nhsw-link"</span> <span class="nhsw-code-token--attr">href</span>=<span class="nhsw-code-token--value">"/start"</span><span class="nhsw-code-token--tag">&gt;</span>Continue<span class="nhsw-code-token--tag">&lt;/a</span><span class="nhsw-code-token--tag">&gt;</span>{% endraw %}{% endcapture %}
+{% include code-example.html code=snippet variant="boxed" %}
+
+{% capture snippet %}{% raw %}<span class="nhsw-code-token--tag">&lt;form</span> <span class="nhsw-code-token--attr">method</span>=<span class="nhsw-code-token--value">"post"</span> <span class="nhsw-code-token--attr">action</span>=<span class="nhsw-code-token--value">"/contact"</span><span class="nhsw-code-token--tag">&gt;</span>
+  <span class="nhsw-code-token--tag">{{</span> <span class="nhsw-code-token--function">nhswRadios</span>({
+    <span class="nhsw-code-token--attr">name</span>: <span class="nhsw-code-token--value">"contact"</span>,
+    <span class="nhsw-code-token--attr">fieldset</span>: { <span class="nhsw-code-token--attr">legend</span>: { <span class="nhsw-code-token--attr">text</span>: <span class="nhsw-code-token--value">"How should we contact you?"</span> } },
+    <span class="nhsw-code-token--attr">items</span>: [
+      { <span class="nhsw-code-token--attr">value</span>: <span class="nhsw-code-token--value">"email"</span>, <span class="nhsw-code-token--attr">text</span>: <span class="nhsw-code-token--value">"Email"</span> },
+      { <span class="nhsw-code-token--attr">value</span>: <span class="nhsw-code-token--value">"phone"</span>, <span class="nhsw-code-token--attr">text</span>: <span class="nhsw-code-token--value">"Phone"</span> }
+    ]
+  }) <span class="nhsw-code-token--tag">}}</span>
+  <span class="nhsw-code-token--tag">{{</span> <span class="nhsw-code-token--function">nhswButton</span>({ <span class="nhsw-code-token--attr">text</span>: <span class="nhsw-code-token--value">"Continue"</span>, <span class="nhsw-code-token--attr">type</span>: <span class="nhsw-code-token--value">"submit"</span>, <span class="nhsw-code-token--attr">classes</span>: <span class="nhsw-code-token--value">"nhsw-button--primary"</span> }) <span class="nhsw-code-token--tag">}}</span>
+<span class="nhsw-code-token--tag">&lt;/form</span><span class="nhsw-code-token--tag">&gt;</span>{% endraw %}{% endcapture %}
+{% include code-example.html code=snippet variant="boxed" %}
+
+{% capture snippet %}{% raw %}router.post(<span class="nhsw-code-token--value">'/contact'</span>, (request, response) =&gt; {
+  <span class="nhsw-code-token--keyword">if</span> (request.session.data.contact === <span class="nhsw-code-token--value">'email'</span>) {
+    response.redirect(<span class="nhsw-code-token--value">'/email'</span>)
+    <span class="nhsw-code-token--keyword">return</span>
+  }
+
+  response.redirect(<span class="nhsw-code-token--value">'/phone'</span>)
+}){% endraw %}{% endcapture %}
+{% include code-example.html code=snippet variant="boxed" %}

@@ -1,12 +1,12 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
-const PAGE = '/prototype-kit/create-a-new-prototype/build-the-prototype.html';
+const PAGE = '/examples/code-example-boxed.html';
 const FIRST_SNIPPET = '<a class="nhsw-link" href="/start">Continue</a>';
 
 const boxes = (page) => page.locator('.nhsw-code-example--boxed');
 
-test.describe('Code snippets in the prototype kit', () => {
+test.describe('Boxed code examples', () => {
   test('are shown in a white box with a grey outline, inside a grey area', async ({ page }) => {
     await page.goto(PAGE);
     await expect(boxes(page)).toHaveCount(3);

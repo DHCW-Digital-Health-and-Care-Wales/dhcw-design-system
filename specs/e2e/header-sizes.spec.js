@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-for (const url of ['/components/buttons.html', '/prototype-kit/guides.html', '/examples/header-default.html']) {
+for (const url of ['/components/buttons.html', '/examples/header-default.html']) {
   test(`the header has a 48px logo beside a 19px service name and a 208px search input on ${url}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 800 });
     await page.goto(url);
@@ -35,7 +35,7 @@ for (const width of [320, 375]) {
   });
 }
 
-for (const url of ['/components/buttons.html', '/prototype-kit/guides.html', '/examples/header-default.html']) {
+for (const url of ['/components/buttons.html', '/examples/header-default.html']) {
   test(`the header top bar is 88px tall on a wide screen on ${url}`, async ({ page }) => {
     for (const width of [700, 1440]) {
       await page.setViewportSize({ width, height: 800 });

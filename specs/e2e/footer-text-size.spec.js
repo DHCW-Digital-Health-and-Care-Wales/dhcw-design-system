@@ -2,7 +2,6 @@ const { test, expect } = require('@playwright/test');
 
 const PAGES = [
   '/index.html',
-  '/prototype-kit/guides.html',
   '/examples/footer-default.html',
   '/examples/footer-licence.html',
   '/examples/footer-navigation.html',
