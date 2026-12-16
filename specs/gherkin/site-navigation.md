@@ -137,7 +137,7 @@ Feature: Site navigation — automated coverage
     Scenario: Secondary links are reachable from the keyboard with the yellow focus style
       Given the secondary navigation example
       When a link receives focus
-      Then its text has the #ffeb3b focus background
+      Then the whole link has the #ffeb3b focus background
 ```
 
 ## Manual test scenarios

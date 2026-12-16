@@ -207,7 +207,6 @@ test.describe('Secondary navigation variant', () => {
     const link = page.locator(`${SECONDARY} .nhsw-site-header__nav-link`, { hasText: 'Wastage' });
     await link.focus();
     await expect(link).toBeFocused();
-    const background = await link.locator('span').first().evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(background).toBe('rgb(255, 235, 59)');
+    await expect(link).toHaveCSS('background-color', 'rgb(255, 235, 59)');
   });
 });
