@@ -28,7 +28,13 @@
   }
 
   function loadClarity() {
-    if (!clarityId || window.clarity) return;
+    if (!clarityId) return;
+    if (!window.clarity) addClarity();
+    // Clarity needs to be told about consent for visitors in the UK.
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  }
+
+  function addClarity() {
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
