@@ -1,0 +1,95 @@
+---
+layout: simple
+title: Contents list — manual test checklist
+extra_scripts:
+  - /assets/nhsw-test-tracker.js
+---
+<p class="nhsw-body"><a class="nhsw-link" href="{{ '/testing/index.html' | relative_url }}">&larr; All manual test checklists</a></p>
+
+<h1 class="nhsw-h1">Contents list</h1>
+<p class="nhsw-body">Manual QA checklist for the contents list component. These scenarios are not exercised by the automated suite (<code>npm test</code> and <code>specs/e2e/contents-list.spec.js</code>) — see <code>specs/gherkin/contents-list.md</code> for the full Gherkin source, including what <em>is</em> already covered automatically. Each check links to an example page to open in a new tab. Each example page has only one contents list, so a screen reader finds one navigation area, as it would on a real page.</p>
+
+<p class="nhsw-body">
+  <a class="nhsw-button nhsw-button--secondary nhsw-button--inline" href="{{ '/examples/contents-list-default.html' | relative_url }}" target="_blank" rel="noopener">View a full demo page</a>
+  &mdash; the contents list on its own page, with "What is AMD?" as the current page.
+</p>
+
+<div class="nhsw-inset-text">
+  <span class="nhsw-visually-hidden">Information: </span>
+  <p class="nhsw-body"><a class="nhsw-link" href="{{ '/components/contents-list.html' | relative_url }}" target="_blank" rel="noopener">Open the Contents list documentation page</a></p>
+  <p class="nhsw-body"><strong>Live example fixtures:</strong> <a class="nhsw-link" href="{{ '/examples/contents-list-default.html' | relative_url }}" target="_blank" rel="noopener">contents-list-default.html</a>, <a class="nhsw-link" href="{{ '/examples/contents-list-no-current.html' | relative_url }}" target="_blank" rel="noopener">contents-list-no-current.html</a>, <a class="nhsw-link" href="{{ '/examples/contents-list-long-names.html' | relative_url }}" target="_blank" rel="noopener">contents-list-long-names.html</a></p>
+</div>
+
+<div class="nhsw-form-group" data-module="nhsw-test-tracker" data-tracker-key="contents-list">
+  <p class="nhsw-body"><strong data-tracker-count>0 of 8 checks complete</strong></p>
+
+  <fieldset class="nhsw-fieldset">
+    <legend class="nhsw-fieldset__legend nhsw-h2">Manual test scenarios</legend>
+    <div class="nhsw-checkboxes">
+        <div class="nhsw-checkboxes__item">
+          <input class="nhsw-checkboxes__input" id="contents-list-manual-1" name="contents-list-manual-tests" type="checkbox" aria-describedby="contents-list-manual-1-hint">
+          <label class="nhsw-label nhsw-checkboxes__label" for="contents-list-manual-1">Use the contents list in a high contrast mode</label>
+          <div class="nhsw-hint nhsw-checkboxes__hint" id="contents-list-manual-1-hint">Given you turn on your operating system's high contrast mode (Windows: Settings, Accessibility, Contrast themes). When you look at the contents list and press Tab to move through its links. Then you can see every page name, which link has focus (a visible underline under the focused link), and which page you are on (the bold page name that is not a link). The dash before each name is visible too.</div>
+          <p class="nhsw-body"><a class="nhsw-link" href="{{ '/examples/contents-list-default.html' | relative_url }}" target="_blank" rel="noopener">Open an example to check this scenario (opens in a new tab)</a></p>
+        </div>
+        <div class="nhsw-checkboxes__item">
+          <input class="nhsw-checkboxes__input" id="contents-list-manual-2" name="contents-list-manual-tests" type="checkbox" aria-describedby="contents-list-manual-2-hint">
+          <label class="nhsw-label nhsw-checkboxes__label" for="contents-list-manual-2">Screen readers announce the current page (WCAG 2.2 SC 4.1.2)</label>
+          <div class="nhsw-hint nhsw-checkboxes__hint" id="contents-list-manual-2-hint">Given NVDA with Firefox, JAWS with Chrome, or VoiceOver with Safari (macOS and iOS). When you move through the "Pages in this guide" list line by line. Then "What is AMD?" is announced as the current page, and is not announced as a link. Record which screen readers you used. If one does not say "current page", report it: the fallback (visually hidden "(current page)" text) needs a person to decide.</div>
+          <p class="nhsw-body"><a class="nhsw-link" href="{{ '/examples/contents-list-default.html' | relative_url }}" target="_blank" rel="noopener">Open an example to check this scenario (opens in a new tab)</a></p>
+        </div>
+        <div class="nhsw-checkboxes__item">
+          <input class="nhsw-checkboxes__input" id="contents-list-manual-3" name="contents-list-manual-tests" type="checkbox" aria-describedby="contents-list-manual-3-hint">
+          <label class="nhsw-label nhsw-checkboxes__label" for="contents-list-manual-3">Screen readers do not read the dash before each item (WCAG 2.2 SC 1.1.1)</label>
+          <div class="nhsw-hint nhsw-checkboxes__hint" id="contents-list-manual-3-hint">Given NVDA with Firefox, or VoiceOver with Safari. When you move through the "Pages in this guide" list. Then you hear each page name without "dash" or "em dash" before it.</div>
+          <p class="nhsw-body"><a class="nhsw-link" href="{{ '/examples/contents-list-no-current.html' | relative_url }}" target="_blank" rel="noopener">Open an example to check this scenario (opens in a new tab)</a></p>
+        </div>
+        <div class="nhsw-checkboxes__item">
+          <input class="nhsw-checkboxes__input" id="contents-list-manual-4" name="contents-list-manual-tests" type="checkbox" aria-describedby="contents-list-manual-4-hint">
+          <label class="nhsw-label nhsw-checkboxes__label" for="contents-list-manual-4">Screen readers find the contents list as page navigation, with its heading (WCAG 2.2 SC 1.3.1)</label>
+          <div class="nhsw-hint nhsw-checkboxes__hint" id="contents-list-manual-4-hint">Given a screen reader. When you list the landmarks or navigation regions on the page, and then the headings. Then you find a navigation region called "Pages in this guide", and a level 2 heading "Contents" at the start of it.</div>
+          <p class="nhsw-body"><a class="nhsw-link" href="{{ '/examples/contents-list-default.html' | relative_url }}" target="_blank" rel="noopener">Open an example to check this scenario (opens in a new tab)</a></p>
+        </div>
+        <div class="nhsw-checkboxes__item">
+          <input class="nhsw-checkboxes__input" id="contents-list-manual-5" name="contents-list-manual-tests" type="checkbox" aria-describedby="contents-list-manual-5-hint">
+          <label class="nhsw-label nhsw-checkboxes__label" for="contents-list-manual-5">Remains usable at 200% and 400% browser zoom (WCAG 2.2 SC 1.4.4 and 1.4.10)</label>
+          <div class="nhsw-hint nhsw-checkboxes__hint" id="contents-list-manual-5-hint">Given the long page names example in a browser window about 1280 pixels wide. When you zoom the browser to 200%, then 400%. Then every page name can be read in full, long names wrap in line after the dash, and you do not need to scroll sideways.</div>
+          <p class="nhsw-body"><a class="nhsw-link" href="{{ '/examples/contents-list-long-names.html' | relative_url }}" target="_blank" rel="noopener">Open an example to check this scenario (opens in a new tab)</a></p>
+        </div>
+        <div class="nhsw-checkboxes__item">
+          <input class="nhsw-checkboxes__input" id="contents-list-manual-6" name="contents-list-manual-tests" type="checkbox" aria-describedby="contents-list-manual-6-hint">
+          <label class="nhsw-label nhsw-checkboxes__label" for="contents-list-manual-6">Voice control follows each link by its name (WCAG 2.2 SC 2.5.3)</label>
+          <div class="nhsw-hint nhsw-checkboxes__hint" id="contents-list-manual-6-hint">Given Voice Control (macOS or iOS) or Dragon. When you say "click Symptoms". Then the Symptoms link is followed. Saying "click What is AMD" does nothing on this page, because it is the current page and not a link.</div>
+          <p class="nhsw-body"><a class="nhsw-link" href="{{ '/examples/contents-list-default.html' | relative_url }}" target="_blank" rel="noopener">Open an example to check this scenario (opens in a new tab)</a></p>
+        </div>
+        <div class="nhsw-checkboxes__item">
+          <input class="nhsw-checkboxes__input" id="contents-list-manual-7" name="contents-list-manual-tests" type="checkbox" aria-describedby="contents-list-manual-7-hint">
+          <label class="nhsw-label nhsw-checkboxes__label" for="contents-list-manual-7">Looks the same in Firefox and Safari</label>
+          <div class="nhsw-hint nhsw-checkboxes__hint" id="contents-list-manual-7-hint">Given the three example pages in Firefox and in Safari (macOS and iOS). Then each page name starts with a dark dash, the current page is bold and not underlined, the other names are underlined links, long names wrap in line after the dash, and a focused link has the yellow highlight with a dark underline.</div>
+          <p class="nhsw-body"><a class="nhsw-link" href="{{ '/examples/contents-list-long-names.html' | relative_url }}" target="_blank" rel="noopener">Open an example to check this scenario (opens in a new tab)</a></p>
+        </div>
+        <div class="nhsw-checkboxes__item">
+          <input class="nhsw-checkboxes__input" id="contents-list-manual-8" name="contents-list-manual-tests" type="checkbox" aria-describedby="contents-list-manual-8-hint">
+          <label class="nhsw-label nhsw-checkboxes__label" for="contents-list-manual-8">Enough space around the links that you don't tap the wrong one (WCAG 2.2 SC 2.5.8)</label>
+          <div class="nhsw-hint nhsw-checkboxes__hint" id="contents-list-manual-8-hint">Given the example on a phone. When you tap each link in turn with a finger. Then you reach the page you tapped each time, not the one above or below it.</div>
+          <p class="nhsw-body"><a class="nhsw-link" href="{{ '/examples/contents-list-no-current.html' | relative_url }}" target="_blank" rel="noopener">Open an example to check this scenario (opens in a new tab)</a></p>
+        </div>
+    </div>
+  </fieldset>
+
+  <p class="nhsw-body">
+    <button class="nhsw-button nhsw-button--secondary nhsw-button--small" type="button" data-tracker-reset>Reset checklist</button>
+  </p>
+</div>
+
+<div class="nhsw-inset-text">
+  <span class="nhsw-visually-hidden">Information: </span>
+  <h2 class="nhsw-h2">Additional implementation advice</h2>
+  <p class="nhsw-body">These aren't testable against the isolated component in this library — they depend on how the service around it is built. Worth checking whenever a service uses this component.</p>
+  <ul class="nhsw-body">
+        <li><strong>The right page is marked as current</strong> — the component shows whichever page the service marks as current. Check that each page in the group marks itself, and that an overview page marks none.</li>
+        <li><strong>Each link goes to the right page</strong> — every link in the fixtures here is <code>href="#"</code>; whether it lands on the right page depends on the addresses the service passes in.</li>
+        <li><strong>Welsh pages are fully Welsh</strong> — the built-in text is English. On a Welsh page, check the service passes Welsh page names, <code>ariaLabel</code> and <code>visuallyHiddenText</code>, and sets <code>lang="cy"</code> on the page, so screen readers use a Welsh voice.</li>
+        <li><strong>The same list, in the same order, on every page in the group</strong> (WCAG 2.2 SC 3.2.3) — this depends on the service passing the same items on each page.</li>
+  </ul>
+</div>

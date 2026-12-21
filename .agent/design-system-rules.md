@@ -233,6 +233,7 @@ Check the component's docs page before using it. The most common rules:
 **Navigation**
 - Breadcrumb trails stop at the current page's parent. The macro adds the mobile "Back to" link.
 - Site navigation never hides items: those that don't fit move into a "More" menu.
+- Contents list (`nhswContentsList`) goes near the top of each page in a small group of related pages (8 or fewer), with pagination at the bottom. Mark only the page the user is on as current; on a page outside the group, such as an overview, mark none. Do not use it for unrelated pages or the steps of a form. Pass Welsh page names, `ariaLabel` and `visuallyHiddenText` on Welsh pages.
 
 ## Do not
 - Create inline styles unless explicitly asked

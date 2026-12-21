@@ -1,0 +1,77 @@
+@use "../../tokens/colours" as c;
+@use "../../tokens/typography" as t;
+@use "../../tokens/spacing" as s;
+@use "../../utilities/breakpoints" as b;
+@use "../../utilities/focus-ring" as u;
+
+.nhsw-contents-list {
+  margin: 0 0 s.$nhsw-space-24;
+
+  @include b.nhsw-from-tablet {
+    margin-bottom: s.$nhsw-space-40;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    position: relative;
+    margin-bottom: s.$nhsw-space-8;
+    padding-left: s.$nhsw-space-24;
+    font-size: t.$nhsw-font-size-body-mobile;
+    line-height: t.$nhsw-line-height-body-mobile;
+    overflow-wrap: break-word;
+
+    @include b.nhsw-from-tablet {
+      font-size: t.$nhsw-font-size-body;
+      line-height: t.$nhsw-line-height-body;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    // The em dash before each item, as in the tabs component's contents list. It sits
+    // in the indent, so long names wrap in line after it. The second declaration gives
+    // the dash empty alternative text, so screen readers skip it where supported.
+    &::before {
+      content: "\2014";
+      content: "\2014" / "";
+      position: absolute;
+      left: 0;
+      color: c.$nhswales-primary-text-colour;
+    }
+  }
+
+  &__link {
+    color: c.$nhswales-link-colour;
+    text-decoration: underline;
+
+    &:visited {
+      color: c.$nhswales-link-visited-colour;
+    }
+
+    &:hover {
+      color: c.$nhswales-link-hover-colour;
+      text-decoration: none;
+    }
+
+    &:active {
+      color: c.$nhswales-link-active-colour;
+    }
+
+    &:focus {
+      outline: none;
+      @include u.nhsw-link-focus-state(c.$nhswales-focus-text-colour);
+      text-decoration: none;
+    }
+  }
+
+  &__current {
+    font-weight: t.$nhsw-font-weight-bold;
+    color: c.$nhswales-primary-text-colour;
+  }
+}

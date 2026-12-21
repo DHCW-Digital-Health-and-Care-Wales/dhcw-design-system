@@ -60,6 +60,8 @@ const PREVIEWS = {
     </div>`,
   },
 
+  'contents-list': { example: 'contents-list-default' },
+
   'date-input': {
     html: `<div class="nhsw-date-input">${dateItem('p-d', 'Day', 'day', '1')}${dateItem('p-m', 'Month', 'month', '12')}${dateItem('p-y', 'Year', 'year', '2000')}</div>`,
   },
