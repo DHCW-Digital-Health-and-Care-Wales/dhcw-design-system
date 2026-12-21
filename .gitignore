@@ -6,6 +6,11 @@ project-export.txt
 /packages/web/LICENSE
 /packages/web/LICENSE-CONTENT.md
 .vs/
+# .NET build output for the Blazor library
+/packages/blazor/**/bin/
+/packages/blazor/**/obj/
+/packages/blazor/**/TestResults/
+*.user
 _site/
 .bundle/
 .jekyll-cache/
