@@ -136,6 +136,16 @@
         _ => null,
     };
 
+    // True when the parent passes Value (as @bind-Value does). Listening to ValueChanged
+    // alone mustn't wipe the field, so we check for Value itself, not for ValueChanged.
+    private bool valueSupplied;
+
+    public override Task SetParametersAsync(ParameterView parameters)
+    {
+        valueSupplied = parameters.TryGetValue<string?>(nameof(Value), out _);
+        return base.SetParametersAsync(parameters);
+    }
+
     protected override void OnParametersSet()
     {
         if (Field is null)
@@ -144,7 +154,7 @@
         }
 
         // With @bind-Value, the bound property is the source of the value.
-        if (ValueChanged.HasDelegate)
+        if (valueSupplied)
         {
             Field.Value = Value;
         }

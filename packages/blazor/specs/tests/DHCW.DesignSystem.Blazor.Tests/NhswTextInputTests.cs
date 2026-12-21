@@ -85,6 +85,41 @@ public class NhswTextInputTests : BunitContext
     }
 
     [Fact]
+    public void Shows_and_then_clears_the_error_through_a_submit_and_fix_cycle()
+    {
+        var field = FullName();
+        field.Require("Enter your full name");
+        var input = RenderInput(field);
+
+        // The user submits an empty form.
+        field.Validate();
+        input.Render();
+        Assert.Equal("Error: Enter your full name", input.Find(".nhsw-error-message").TextContent);
+
+        // They fill it in and submit again.
+        input.Find("input").Input("Example Person");
+        field.Validate();
+        input.Render();
+        Assert.Empty(input.FindAll(".nhsw-error-message"));
+        Assert.Null(input.Find("input").GetAttribute("aria-invalid"));
+    }
+
+    [Fact]
+    public void Shows_an_error_from_a_custom_rule()
+    {
+        var field = new TextField("nhs-number", "NHS number");
+        field.AddRule(new CustomRule<string>(
+            value => value.Length == 10 && value.All(char.IsDigit),
+            "NHS number must be 10 digits"));
+        field.Value = "12345";
+        field.Validate();
+
+        var input = RenderInput(field);
+
+        Assert.Equal("Error: NHS number must be 10 digits", input.Find(".nhsw-error-message").TextContent);
+    }
+
+    [Fact]
     public void Shows_an_error_set_from_elsewhere()
     {
         var field = FullName();
@@ -154,6 +189,24 @@ public class NhswTextInputTests : BunitContext
 
         Assert.Equal("Example", input.Find("input").GetAttribute("value"));
         Assert.Equal("Example", field.Value);
+    }
+
+    [Fact]
+    public void Listening_for_changes_without_binding_keeps_the_field_value()
+    {
+        var field = FullName();
+        field.Value = "Example";
+        string? heard = null;
+
+        var input = RenderInput(field, p => p.Add(x => x.ValueChanged, (string? value) => heard = value));
+
+        Assert.Equal("Example", field.Value);
+        Assert.Equal("Example", input.Find("input").GetAttribute("value"));
+
+        input.Find("input").Input("Example Person");
+
+        Assert.Equal("Example Person", heard);
+        Assert.Equal("Example Person", field.Value);
     }
 
     [Fact]
