@@ -1,0 +1,19 @@
+@*
+    The design system's error message (packages/web/src/components/error-message/macro.njk).
+    Used inside the field components; you won't usually need it on its own.
+*@
+@namespace DHCW.DesignSystem.Blazor
+
+<p class="nhsw-error-message" id="@Id">@if (!string.IsNullOrWhiteSpace(Prefix)){<span class="nhsw-visually-hidden">@($"{Prefix}: ")</span>}@Text</p>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Id { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public string? Text { get; set; }
+
+    /// <summary>Hidden text read out before the message, such as "Error".</summary>
+    [Parameter]
+    public string? Prefix { get; set; } = "Error";
+}

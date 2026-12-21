@@ -1,0 +1,38 @@
+@* A small page used by the tests: an EditForm with core fields, the validator and an error summary. *@
+
+<EditForm Model="this" OnValidSubmit="() => ValidSubmits++" OnInvalidSubmit="() => InvalidSubmits++">
+    @if (WithDataAnnotations)
+    {
+        @* Blazor's own validator, which raises OnValidationStateChanged on every field change. *@
+        <DataAnnotationsValidator />
+    }
+    <NhswFormValidator Fields="Fields" />
+    <NhswErrorSummary Fields="Fields" />
+    <NhswTextInput Field="Name" />
+    <NhswDateInput Field="DateOfBirth" />
+    <NhswCheckboxes Field="Contact" />
+    <ValidationSummary />
+    <button type="submit">Continue</button>
+</EditForm>
+
+@code {
+    [Parameter]
+    public bool WithDataAnnotations { get; set; }
+
+    public TextField Name { get; } = new("name", "Full name");
+    public DateField DateOfBirth { get; } = new("dob", "Date of birth");
+    public CheckboxesField Contact { get; } = new("contact", "How should we contact you?",
+        [new FieldOption("email", "Email"), new FieldOption("phone", "Phone")]);
+
+    public int ValidSubmits { get; private set; }
+    public int InvalidSubmits { get; private set; }
+
+    public IFormField[] Fields => [Name, DateOfBirth, Contact];
+
+    protected override void OnInitialized()
+    {
+        Name.Require("Enter your full name");
+        DateOfBirth.Require("Enter your date of birth");
+        Contact.Require("Select how we should contact you");
+    }
+}

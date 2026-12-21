@@ -1,0 +1,42 @@
+@* The catalogue's side navigation, using the design system's side navigation styles. *@
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<nav class="nhsw-side-nav" aria-label="Components">
+    <p class="nhsw-side-nav__heading">Blazor components</p>
+    <ul class="nhsw-side-nav__list">
+        @foreach (var (path, title) in Pages)
+        {
+            @if (IsCurrent(path))
+            {
+                <li><a class="nhsw-side-nav__link nhsw-side-nav__link--current" href="@path" aria-current="page"><span>@title</span></a></li>
+            }
+            else
+            {
+                <li><a class="nhsw-side-nav__link" href="@path"><span>@title</span></a></li>
+            }
+        }
+    </ul>
+</nav>
+
+@code {
+    private static readonly (string Path, string Title)[] Pages =
+    [
+        ("/", "Overview"),
+        ("/text-input", "Text input"),
+        ("/select", "Select"),
+        ("/checkboxes", "Checkboxes"),
+        ("/date-input", "Date input"),
+        ("/error-summary", "Error summary and forms"),
+    ];
+
+    // The layout stays on screen between pages, so redraw when the address changes.
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    private bool IsCurrent(string path) =>
+        string.Equals("/" + Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0], path, StringComparison.OrdinalIgnoreCase);
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}

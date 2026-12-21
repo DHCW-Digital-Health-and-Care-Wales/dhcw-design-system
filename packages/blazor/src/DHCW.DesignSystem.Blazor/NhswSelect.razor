@@ -1,0 +1,62 @@
+@*
+    NhswSelect: the DHCW design system select (drop-down list), drawn from a core SelectField.
+    Same HTML as the nhswSelect macro (packages/web/src/components/select/macro.njk).
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswFieldBase<SelectField, string>
+
+<div class="@FormGroupCss">
+    <label class="@NhswCss.Label(LabelSize)" for="@Field.Id">@Field.Label</label>
+    @if (HasHint)
+    {
+        <div class="nhsw-hint" id="@HintId">@Field.Hint</div>
+    }
+    @if (HasError)
+    {
+        <NhswErrorMessage Id="@ErrorId" Text="@Field.ErrorMessage" Prefix="@ErrorPrefix" />
+    }
+    <select class="@SelectCss"
+            id="@Field.Id"
+            name="@Field.Id"
+            aria-describedby="@DescribedBy"
+            aria-invalid="@(HasError ? "true" : null)"
+            disabled="@(Field.IsDisabled || Field.IsReadOnly)"
+            @onchange="OnChangeAsync"
+            @attributes="AdditionalAttributes">
+        @foreach (var option in Field.Options)
+        {
+            <option value="@option.Value" selected="@(option.Value == Field.Value)" disabled="@option.IsDisabled">@option.Text</option>
+        }
+    </select>
+</div>
+
+@code {
+    [Parameter]
+    public NhswInputWidth Width { get; set; } = NhswInputWidth.Default;
+
+    [Parameter]
+    public NhswLabelSize LabelSize { get; set; } = NhswLabelSize.Default;
+
+    private string SelectCss =>
+        JoinClasses("nhsw-select", HasError ? "nhsw-is-invalid" : null, NhswCss.Width("nhsw-select", Width));
+
+    private async Task OnChangeAsync(ChangeEventArgs e)
+    {
+        // HTML has no read-only select, so a read-only field is shown disabled. Ignore changes anyway.
+        if (Field.IsDisabled || Field.IsReadOnly)
+        {
+            return;
+        }
+
+        var value = e.Value?.ToString();
+
+        // Ignore anything that isn't one of the options, such as a value from a tampered page.
+        if (!Field.IsAllowed(value))
+        {
+            return;
+        }
+
+        Field.Value = value;
+        await NotifyValueChangedAsync();
+    }
+}

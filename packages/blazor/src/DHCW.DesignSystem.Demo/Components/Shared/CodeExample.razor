@@ -1,0 +1,20 @@
+@* Shows the code for an example inside a "Show the code" disclosure, using the design system's details and code example styles. *@
+
+<details class="nhsw-details">
+    <summary class="nhsw-details__summary">
+        <span class="nhsw-details__summary-text">@SummaryText</span>
+    </summary>
+    <div class="nhsw-details__text">
+        <div class="nhsw-code-example">
+            <pre tabindex="0"><code>@Code.Trim()</code></pre>
+        </div>
+    </div>
+</details>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Code { get; set; } = default!;
+
+    [Parameter]
+    public string SummaryText { get; set; } = "Show the code";
+}

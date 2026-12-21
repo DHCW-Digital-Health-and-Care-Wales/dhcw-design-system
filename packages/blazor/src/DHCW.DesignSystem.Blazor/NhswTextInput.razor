@@ -9,17 +9,17 @@
     and the component shows the result.
 *@
 @namespace DHCW.DesignSystem.Blazor
-@using DHCW.DesignSystem.Core.Fields
+@inherits NhswFieldBase<TextField, string>
 
 <div class="@FormGroupCss">
-    <label class="@LabelCss" for="@Field.Id">@Field.Label</label>
+    <label class="@NhswCss.Label(LabelSize)" for="@Field.Id">@Field.Label</label>
     @if (HasHint)
     {
         <div class="nhsw-hint" id="@HintId">@Field.Hint</div>
     }
     @if (HasError)
     {
-        <p class="nhsw-error-message" id="@ErrorId">@if (!string.IsNullOrWhiteSpace(ErrorPrefix)){<span class="nhsw-visually-hidden">@($"{ErrorPrefix}: ")</span>}@Field.ErrorMessage</p>
+        <NhswErrorMessage Id="@ErrorId" Text="@Field.ErrorMessage" Prefix="@ErrorPrefix" />
     }
     <input class="@InputCss"
            id="@Field.Id"
@@ -37,22 +37,6 @@
 </div>
 
 @code {
-    /// <summary>The core field this input draws. Required.</summary>
-    [Parameter, EditorRequired]
-    public TextField Field { get; set; } = default!;
-
-    /// <summary>
-    /// Optional two-way binding, for example <c>@bind-Value="Patient.Name"</c>.
-    /// When you bind, your property is the source of the value and the field is kept in step with it.
-    /// Without binding, the field's own Value is used.
-    /// </summary>
-    [Parameter]
-    public string? Value { get; set; }
-
-    /// <summary>Called with the new value each time the user types.</summary>
-    [Parameter]
-    public EventCallback<string?> ValueChanged { get; set; }
-
     /// <summary>The input's name when the form is posted. Defaults to the field's id.</summary>
     [Parameter]
     public string? Name { get; set; }
@@ -71,102 +55,18 @@
     [Parameter]
     public NhswLabelSize LabelSize { get; set; } = NhswLabelSize.Default;
 
-    /// <summary>
-    /// Read out before the error message by screen readers. Defaults to "Error";
-    /// use "Gwall" on Welsh pages.
-    /// </summary>
-    [Parameter]
-    public string ErrorPrefix { get; set; } = "Error";
-
     /// <summary>Extra classes for the input, added after the design system's own.</summary>
     [Parameter]
     public string? InputClass { get; set; }
 
-    /// <summary>Any other attributes (for example data-testid) are passed through to the input.</summary>
-    [Parameter(CaptureUnmatchedValues = true)]
-    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
-
-    private string HintId => $"{Field.Id}-hint";
-    private string ErrorId => $"{Field.Id}-error";
-
-    private bool HasHint => !string.IsNullOrWhiteSpace(Field.Hint);
-    private bool HasError => !Field.IsValid;
-
     private string ResolvedName => string.IsNullOrWhiteSpace(Name) ? Field.Id : Name;
 
-    /// The hint and error ids, in that order, so screen readers read them after the label.
-    private string? DescribedBy
-    {
-        get
-        {
-            var ids = new List<string>();
-            if (HasHint) ids.Add(HintId);
-            if (HasError) ids.Add(ErrorId);
-            return ids.Count == 0 ? null : string.Join(" ", ids);
-        }
-    }
-
-    private string FormGroupCss => HasError ? "nhsw-form-group nhsw-form-group--error" : "nhsw-form-group";
-
-    private string LabelCss => LabelSize switch
-    {
-        NhswLabelSize.Small => "nhsw-label nhsw-label--s",
-        NhswLabelSize.Medium => "nhsw-label nhsw-label--m",
-        NhswLabelSize.Large => "nhsw-label nhsw-label--l",
-        NhswLabelSize.ExtraLarge => "nhsw-label nhsw-label--xl",
-        _ => "nhsw-label",
-    };
-
-    private string InputCss => JoinClasses("nhsw-input", HasError ? "nhsw-is-invalid" : null, WidthClass, InputClass);
-
-    private string? WidthClass => Width switch
-    {
-        NhswInputWidth.Full => "nhsw-input--full",
-        NhswInputWidth.ThreeQuarters => "nhsw-input--three-quarters",
-        NhswInputWidth.TwoThirds => "nhsw-input--two-thirds",
-        NhswInputWidth.Half => "nhsw-input--half",
-        NhswInputWidth.Third => "nhsw-input--third",
-        NhswInputWidth.Quarter => "nhsw-input--quarter",
-        NhswInputWidth.Characters2 => "nhsw-input--width-2",
-        NhswInputWidth.Characters3 => "nhsw-input--width-3",
-        NhswInputWidth.Characters4 => "nhsw-input--width-4",
-        NhswInputWidth.Characters5 => "nhsw-input--width-5",
-        NhswInputWidth.Characters10 => "nhsw-input--width-10",
-        NhswInputWidth.Characters20 => "nhsw-input--width-20",
-        _ => null,
-    };
-
-    // True when the parent passes Value (as @bind-Value does). Listening to ValueChanged
-    // alone mustn't wipe the field, so we check for Value itself, not for ValueChanged.
-    private bool valueSupplied;
-
-    public override Task SetParametersAsync(ParameterView parameters)
-    {
-        valueSupplied = parameters.TryGetValue<string?>(nameof(Value), out _);
-        return base.SetParametersAsync(parameters);
-    }
-
-    protected override void OnParametersSet()
-    {
-        if (Field is null)
-        {
-            throw new InvalidOperationException($"{nameof(NhswTextInput)} needs a {nameof(Field)}.");
-        }
-
-        // With @bind-Value, the bound property is the source of the value.
-        if (valueSupplied)
-        {
-            Field.Value = Value;
-        }
-    }
+    private string InputCss =>
+        JoinClasses("nhsw-input", HasError ? "nhsw-is-invalid" : null, NhswCss.Width("nhsw-input", Width), InputClass);
 
     private async Task OnInputAsync(ChangeEventArgs e)
     {
-        var value = e.Value?.ToString();
-        Field.Value = value;
-        await ValueChanged.InvokeAsync(value);
+        Field.Value = e.Value?.ToString();
+        await NotifyValueChangedAsync();
     }
-
-    private static string JoinClasses(params string?[] classes) =>
-        string.Join(" ", classes.Where(c => !string.IsNullOrWhiteSpace(c)));
 }

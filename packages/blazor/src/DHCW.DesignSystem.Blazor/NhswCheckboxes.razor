@@ -1,0 +1,93 @@
+@*
+    NhswCheckboxes: the DHCW design system checkboxes, drawn from a core CheckboxesField.
+    Same HTML as the nhswCheckboxes macro (packages/web/src/components/checkboxes/macro.njk).
+    The field's label is the question, shown as the fieldset's legend.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswFieldBase<CheckboxesField, IReadOnlyList<string>>
+
+<div class="@FormGroupCss">
+    <fieldset class="nhsw-fieldset" aria-describedby="@DescribedBy">
+        <legend class="@NhswCss.Legend(LegendStyle)">@Field.Label</legend>
+        @if (HasHint)
+        {
+            <div class="nhsw-hint" id="@HintId">@Field.Hint</div>
+        }
+        @if (HasError)
+        {
+            <NhswErrorMessage Id="@ErrorId" Text="@Field.ErrorMessage" Prefix="@ErrorPrefix" />
+        }
+        <div class="@CheckboxesCss" @attributes="AdditionalAttributes">
+            @for (var i = 0; i < Field.Options.Count; i++)
+            {
+                var option = Field.Options[i];
+                var itemId = ItemId(i);
+                var itemHintId = $"{itemId}-hint";
+
+                @if (option.IsExclusive && i > 0 && !Field.Options[i - 1].IsExclusive && !string.IsNullOrWhiteSpace(DividerText))
+                {
+                    <div class="nhsw-checkboxes__divider">@DividerText</div>
+                }
+                <div class="nhsw-checkboxes__item">
+                    <input class="nhsw-checkboxes__input"
+                           id="@itemId"
+                           name="@Field.Id"
+                           type="checkbox"
+                           value="@option.Value"
+                           checked="@Field.IsChecked(option.Value)"
+                           disabled="@(option.IsDisabled || Field.IsDisabled || Field.IsReadOnly)"
+                           aria-describedby="@(option.Hint is null ? null : itemHintId)"
+                           aria-invalid="@(HasError ? "true" : null)"
+                           @onchange="e => OnChangeAsync(option.Value, e)" />
+                    <label class="nhsw-label nhsw-checkboxes__label" for="@itemId">@option.Text</label>
+                    @if (option.Hint is not null)
+                    {
+                        <div class="nhsw-hint nhsw-checkboxes__hint" id="@itemHintId">@option.Hint</div>
+                    }
+                </div>
+            }
+        </div>
+    </fieldset>
+</div>
+
+@code {
+    [Parameter]
+    public NhswLegendStyle LegendStyle { get; set; } = NhswLegendStyle.Heading2;
+
+    /// <summary>Smaller checkboxes, for example in a filter panel.</summary>
+    [Parameter]
+    public bool Small { get; set; }
+
+    /// <summary>Checkboxes side by side, for two short options.</summary>
+    [Parameter]
+    public bool Inline { get; set; }
+
+    /// <summary>
+    /// Shown above an exclusive option such as "None of these". Defaults to "or";
+    /// set it to the Welsh word on Welsh pages, or to an empty string for no divider.
+    /// </summary>
+    [Parameter]
+    public string DividerText { get; set; } = "or";
+
+    /// <summary>The id of each checkbox: the field's id, then its position from 1, as the macro does.</summary>
+    public static string ItemIdFor(string fieldId, int index) => $"{fieldId}-{index + 1}";
+
+    private string ItemId(int index) => ItemIdFor(Field.Id, index);
+
+    private string CheckboxesCss => JoinClasses(
+        "nhsw-checkboxes",
+        Small ? "nhsw-checkboxes--small" : null,
+        Inline ? "nhsw-checkboxes--inline" : null);
+
+    private async Task OnChangeAsync(string value, ChangeEventArgs e)
+    {
+        // HTML has no read-only checkbox, so a read-only field is shown disabled. Ignore changes anyway.
+        if (Field.IsDisabled || Field.IsReadOnly)
+        {
+            return;
+        }
+
+        Field.SetChecked(value, e.Value is true || (e.Value is string text && bool.TryParse(text, out var on) && on));
+        await NotifyValueChangedAsync();
+    }
+}

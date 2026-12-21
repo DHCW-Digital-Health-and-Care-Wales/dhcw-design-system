@@ -10,10 +10,11 @@ namespace DHCW.DesignSystem.Core.Fields;
 /// <typeparam name="TValue">
 /// The type of value the field holds, for example <see cref="string"/> for a text input.
 /// </typeparam>
-public abstract class FieldBase<TValue>
+public abstract class FieldBase<TValue> : IFormField
 {
     private readonly List<IValidationRule<TValue>> _rules = [];
     private string? _requiredErrorMessage;
+    private TValue? _value;
 
     /// <param name="id">
     /// A unique id for the field. It becomes the HTML input's id and name, so it can't contain spaces.
@@ -40,8 +41,26 @@ public abstract class FieldBase<TValue>
     /// <summary>Optional help text shown under the label.</summary>
     public string? Hint { get; init; }
 
+    /// <summary>
+    /// What the answer is called inside automatic error messages. Set it when the label is a
+    /// question: with the label "What is your date of birth?" and the name "Date of birth",
+    /// messages read "Date of birth must include a month". Defaults to the label.
+    /// </summary>
+    public string? NameInErrors { get; init; }
+
+    /// <summary>The name automatic error messages use: <see cref="NameInErrors"/>, or the label.</summary>
+    protected string ErrorName => NameInErrors ?? Label;
+
     /// <summary>The value the user has entered, or the starting value.</summary>
-    public TValue? Value { get; set; }
+    public TValue? Value
+    {
+        get => _value;
+        set
+        {
+            _value = value;
+            OnValueChanged();
+        }
+    }
 
     /// <summary>
     /// Disabled fields can't be changed, aren't sent with the form, and are never validated.
@@ -127,6 +146,19 @@ public abstract class FieldBase<TValue>
     /// </summary>
     protected virtual bool IsEmpty(TValue? value) => value is null;
 
+    /// <summary>
+    /// Checks that what was entered can be understood at all, before any rules run.
+    /// For example, a date field checks the day, month and year make a real date.
+    /// Return an error message, or null when the format is fine.
+    /// Only called when the field isn't empty.
+    /// </summary>
+    protected virtual string? CheckFormat() => null;
+
+    /// <summary>Called whenever <see cref="Value"/> is set, so field types can keep related state in step.</summary>
+    protected virtual void OnValueChanged()
+    {
+    }
+
     private string? FindError()
     {
         if (IsDisabled)
@@ -139,7 +171,13 @@ public abstract class FieldBase<TValue>
             return _requiredErrorMessage;
         }
 
-        var context = new ValidationContext(Id, Label);
+        var formatError = CheckFormat();
+        if (formatError is not null)
+        {
+            return formatError;
+        }
+
+        var context = new ValidationContext(Id, ErrorName);
 
         foreach (var rule in _rules)
         {
