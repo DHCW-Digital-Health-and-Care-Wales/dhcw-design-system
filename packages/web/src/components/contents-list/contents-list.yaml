@@ -1,0 +1,121 @@
+name: Contents list
+macro: nhswContentsList
+description: >
+  Helps users move between a small group of related pages, such as pages about
+  one health condition. Shows every page in the group in order, with the page
+  the user is on in bold and not a link.
+params:
+  - name: items
+    type: array
+    required: true
+    description: >
+      [{ text, href, current, classes, attributes }], in the order the pages come
+      in the group. text is the page name as plain text, always escaped (there is
+      no html option). href is the address of the page, required unless the item
+      is current. current: true shows the page as bold text, not a link, and adds
+      aria-current="page" to its list item; mark only 1 item as current. classes
+      and attributes are added to the item's list item. Nothing is rendered if the
+      array is empty.
+  - name: ariaLabel
+    type: string
+    required: false
+    description: >
+      Accessible name of the navigation. Defaults to "Pages in this guide". Pass
+      Welsh text on Welsh pages.
+  - name: visuallyHiddenText
+    type: string
+    required: false
+    description: >
+      Text of the visually hidden heading. Defaults to "Contents". Pass Welsh text
+      on Welsh pages.
+  - name: id
+    type: string
+    required: false
+    description: An id for the nav element.
+  - name: classes
+    type: string
+    required: false
+    description: Extra classes for the nav element.
+  - name: attributes
+    type: object
+    required: false
+    description: Extra HTML attributes for the nav element.
+examples:
+  - name: default
+    data:
+      items:
+        - text: "What is AMD?"
+          href: "/amd"
+          current: true
+        - text: "Symptoms"
+          href: "/amd/symptoms"
+        - text: "Getting diagnosed"
+          href: "/amd/getting-diagnosed"
+        - text: "Treatments"
+          href: "/amd/treatments"
+        - text: "Living with AMD"
+          href: "/amd/living-with-amd"
+  - name: no-current-page
+    data:
+      items:
+        - text: "What is AMD?"
+          href: "/amd"
+        - text: "Symptoms"
+          href: "/amd/symptoms"
+        - text: "Getting diagnosed"
+          href: "/amd/getting-diagnosed"
+        - text: "Treatments"
+          href: "/amd/treatments"
+        - text: "Living with AMD"
+          href: "/amd/living-with-amd"
+  - name: long-page-names
+    data:
+      items:
+        - text: "What is age-related macular degeneration (AMD)?"
+          href: "/amd"
+          current: true
+        - text: "Symptoms of AMD and when to get help from an optician or GP"
+          href: "/amd/symptoms"
+        - text: "Getting diagnosed with AMD at an eye clinic"
+          href: "/amd/getting-diagnosed"
+        - text: "Treatments for wet AMD and dry AMD"
+          href: "/amd/treatments"
+        - text: "Living with AMD, including help with everyday tasks, money and support groups"
+          href: "/amd/living-with-amd"
+  - name: custom-text
+    data:
+      ariaLabel: "Sections of this guide"
+      visuallyHiddenText: "In this guide"
+      items:
+        - text: "What is AMD?"
+          href: "/amd"
+          current: true
+        - text: "Symptoms"
+          href: "/amd/symptoms"
+        - text: "Getting diagnosed"
+          href: "/amd/getting-diagnosed"
+        - text: "Treatments"
+          href: "/amd/treatments"
+        - text: "Living with AMD"
+          href: "/amd/living-with-amd"
+  - name: with-attributes
+    data:
+      id: "guide-contents"
+      classes: "app-extra"
+      attributes:
+        data-test: "cl"
+      items:
+        - text: "What is AMD?"
+          href: "/amd"
+          current: true
+        - text: "Symptoms"
+          href: "/amd/symptoms"
+          classes: "app-item-extra"
+          attributes:
+            data-test: "cl-symptoms"
+        - text: "Getting diagnosed"
+          href: "/amd/getting-diagnosed"
+        - text: "Treatments"
+          href: "/amd/treatments"
+        - text: "Living with AMD"
+          href: "/amd/living-with-amd"

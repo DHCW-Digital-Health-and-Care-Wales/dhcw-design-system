@@ -1,0 +1,42 @@
+{#
+  nhswContentsList(params)
+
+  params:
+    items               array   (required) - [{ text, href, current, classes, attributes }],
+                                in the order the pages come in the group.
+                                text is plain text and is always escaped: there is
+                                no html option. href is required unless current.
+                                current: true shows the page as bold text, not a
+                                link, with aria-current="page" on its list item.
+                                Mark only 1 item as current.
+    ariaLabel           string  - accessible name of the navigation.
+                                Defaults to "Pages in this guide".
+    visuallyHiddenText  string  - text of the visually hidden heading.
+                                Defaults to "Contents".
+    id                  string  - id for the nav element
+    classes             string  - extra classes for the nav element
+    attributes          object  - extra HTML attributes for the nav element
+
+  On Welsh pages, pass Welsh text for the page names, ariaLabel and
+  visuallyHiddenText. When items is empty, nothing is rendered, so the page
+  has no empty navigation landmark.
+#}
+{%- macro nhswContentsList(params) -%}
+{%- set items = params.items or [] -%}
+{%- if items.length -%}
+<nav class="nhsw-contents-list{% if params.classes %} {{ params.classes }}{% endif %}"{% if params.id %} id="{{ params.id }}"{% endif %} aria-label="{{ params.ariaLabel or 'Pages in this guide' }}"{% for name, value in (params.attributes or {}) %} {{ name }}="{{ value }}"{% endfor %}>
+  <h2 class="nhsw-visually-hidden">{{ params.visuallyHiddenText or "Contents" }}</h2>
+  <ol class="nhsw-contents-list__list">
+{% for item in items %}
+    <li class="nhsw-contents-list__item{% if item.classes %} {{ item.classes }}{% endif %}"{% if item.current %} aria-current="page"{% endif %}{% for name, value in (item.attributes or {}) %} {{ name }}="{{ value }}"{% endfor %}>
+{% if item.current %}
+      <span class="nhsw-contents-list__current">{{ item.text }}</span>
+{% else %}
+      <a class="nhsw-contents-list__link" href="{{ item.href }}">{{ item.text }}</a>
+{% endif %}
+    </li>
+{% endfor %}
+  </ol>
+</nav>
+{%- endif -%}
+{%- endmacro -%}

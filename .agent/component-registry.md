@@ -436,6 +436,20 @@ Supports:
 Requires:
 - nhsw-back-link (renders the mobile back link)
 
+## nhsw-contents-list
+Contents list for a small group of related pages (up to 8), such as pages about one health condition. A `<nav>` with an accessible name (default "Pages in this guide") and a visually hidden `h2` (default "Contents"), then an ordered list. Each item starts with an em dash; long names wrap in line after it. The current page is bold text, not a link, with `aria-current="page"` on its list item. Page names are plain text only (no `html` option). Renders nothing when there are no items.
+
+Supports:
+- nhsw-contents-list__list
+- nhsw-contents-list__item
+- nhsw-contents-list__link
+- nhsw-contents-list__current
+
+No modifier classes.
+
+Requires:
+- nhsw-visually-hidden (the hidden heading)
+
 ## nhsw-skip-link
 "Skip to main content" link.
 
