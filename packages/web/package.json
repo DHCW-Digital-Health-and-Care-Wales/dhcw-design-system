@@ -56,6 +56,6 @@
     "archiver": "^8.0.0",
     "esbuild": "^0.28.2",
     "sass": "^1.93.2",
-    "style-dictionary": "^5.8.0"
+    "style-dictionary": "^5.8.1"
   }
 }
