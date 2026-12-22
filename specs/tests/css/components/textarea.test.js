@@ -49,16 +49,3 @@ describe('textarea shares the standard input styling (border, background, placeh
     expect(textarea).toMatch(/font-family:\s*inherit/);
   });
 });
-
-describe('hint spacing above a textarea', () => {
-  let css = '';
-
-  beforeAll(() => {
-    css = compileProbe(`@use "components/forms/textarea";`);
-  });
-
-  it('a hint directly above a textarea sits 8px above the box, unless the label is XL', () => {
-    const hint = block(css, '\\.nhsw-form-group:not\\(:has\\(\\.nhsw-label--xl\\)\\) > \\.nhsw-hint:has\\(\\+ \\.nhsw-textarea\\)');
-    expect(hint).toMatch(/margin-bottom:\s*8px/);
-  });
-});

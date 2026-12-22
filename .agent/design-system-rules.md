@@ -122,8 +122,8 @@ From `packages/web/src/tokens/_spacing.scss`:
 
 - Form group margin-bottom: 16px on mobile, 24px from tablet.
 - Label margin-bottom: 4px, with or without a hint after it.
-- Hint margin-bottom: 16px.
-- Error message margin-bottom: 8px.
+- Hint margin-bottom: 16px, or 8px after a standard label (any label except `nhsw-label--m`, `nhsw-label--l` and `nhsw-label--xl`).
+- Error message margin-bottom: 16px.
 - Form group in error: 4px left border and 16px left padding.
 - Between form sections (for example after a group of fields, before a new heading): 40px.
 

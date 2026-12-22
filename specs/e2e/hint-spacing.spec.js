@@ -16,12 +16,30 @@ test.describe('space between a label or legend and its hint', () => {
     });
   }
 
-  test('hint to input is 16px', async ({ page }) => {
-    await page.goto('/examples/input-hint.html');
-    const gap = await page.evaluate(() => {
-      const hint = document.querySelector('.nhsw-label + .nhsw-hint');
-      return hint.nextElementSibling.getBoundingClientRect().top - hint.getBoundingClientRect().bottom;
+  for (const [name, url, selector, expected] of [
+    ['hint after a standard label', '/examples/input-hint.html', '.nhsw-label + .nhsw-hint', 8],
+    ['hint after an XL label', '/examples/textarea-default.html', '.nhsw-label--xl + .nhsw-hint', 16],
+    ['hint after a legend', '/examples/date-input-default.html', '.nhsw-fieldset__legend + .nhsw-hint', 16],
+    ['error message in a text field', '/examples/textarea-error.html', '.nhsw-error-message', 16],
+    ['error message in a date input', '/examples/date-input-error-1.html', '.nhsw-error-message', 16],
+  ]) {
+    test(`${name} to the field is ${expected}px`, async ({ page }) => {
+      await page.goto(url);
+      const gap = await page.evaluate((sel) => {
+        const el = document.querySelector(sel);
+        return el.nextElementSibling.getBoundingClientRect().top - el.getBoundingClientRect().bottom;
+      }, selector);
+      expect(gap).toBe(expected);
     });
-    expect(gap).toBe(16);
+  }
+
+  test('checkbox and radio hints keep no space below them', async ({ page }) => {
+    for (const [url, selector] of [
+      ['/examples/checkboxes-hints.html', '.nhsw-checkboxes__hint'],
+      ['/examples/radios-hints.html', '.nhsw-radios__hint'],
+    ]) {
+      await page.goto(url);
+      await expect(page.locator(selector).first()).toHaveCSS('margin-bottom', '0px');
+    }
   });
 });

@@ -15,3 +15,11 @@
     line-height: 1.47368;
   }
 }
+
+// A hint under a standard label sits 8px above what follows it, so the label, hint
+// and field read as one group. Under a larger label (m, l or xl) or a legend it keeps
+// the full 16px. :where() keeps the specificity low, so checkbox and radio hints,
+// which also follow a label, keep their own margins.
+:where(.nhsw-label:not(.nhsw-label--m, .nhsw-label--l, .nhsw-label--xl)) + .nhsw-hint {
+  margin-bottom: s.$nhsw-space-8;
+}
