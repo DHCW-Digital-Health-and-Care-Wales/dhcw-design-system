@@ -165,3 +165,19 @@ describe('secondary card', () => {
     expect(hover).toMatch(/box-shadow:\s*0 4px 0 #aeb7bd/);
   });
 });
+
+describe('secondary card title-link focus', () => {
+  let css = '';
+
+  beforeAll(() => {
+    css = compileProbe(`@use "components/cards/card";`);
+  });
+
+  it('uses the standard DHCW link focus: yellow background with a 4px dark bottom border and no underline', () => {
+    const focus = block(css, '\\.nhsw-card--secondary \\.nhsw-card__title-link:focus');
+    expect(focus).toMatch(/background-color:\s*#ffeb3b/);
+    expect(focus).toMatch(/border-bottom:\s*max\(4px, 0\.25rem\) solid #212b32/);
+    expect(focus).toMatch(/color:\s*#212b32/);
+    expect(focus).toMatch(/text-decoration:\s*none/);
+  });
+});

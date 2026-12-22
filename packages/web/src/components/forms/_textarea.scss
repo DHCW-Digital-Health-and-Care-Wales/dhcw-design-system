@@ -47,3 +47,10 @@
     }
   }
 }
+
+// A hint directly above a textarea sits 8px above the box, not the usual 16px,
+// so the label, hint and box read as one group. A textarea with an XL label
+// (a question that is also the page heading) keeps the full 16px.
+.nhsw-form-group:not(:has(.nhsw-label--xl)) > .nhsw-hint:has(+ .nhsw-textarea) {
+  margin-bottom: s.$nhsw-space-8;
+}
