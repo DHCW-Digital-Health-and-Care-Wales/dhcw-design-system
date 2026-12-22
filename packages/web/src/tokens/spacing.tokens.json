@@ -110,7 +110,7 @@
     "$value": "16px"
   },
   "nhsw-error-margin-bottom": {
-    "$value": "8px"
+    "$value": "16px"
   },
   "nhsw-form-group-error-border": {
     "$value": "4px"

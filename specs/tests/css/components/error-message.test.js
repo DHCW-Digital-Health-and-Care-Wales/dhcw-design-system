@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { compileProbe, block } from '../../support/compile-scss.js';
 
-describe('error-message margin-bottom reduced to 8px', () => {
-  it('error-message margin-bottom is 8px', () => {
+describe('error-message margin-bottom matches the design system spec (16px)', () => {
+  it('error-message margin-bottom is 16px', () => {
     const css = compileProbe(`@use "components/forms/error-message";`);
     const error = block(css, '\\.nhsw-error-message');
-    expect(error).toMatch(/margin-bottom:\s*8px/);
+    expect(error).toMatch(/margin-bottom:\s*16px/);
   });
 
   it('error-message text is the red invalid colour', () => {
