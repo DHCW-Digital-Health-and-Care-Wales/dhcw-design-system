@@ -1,55 +1,96 @@
+const fs = require('fs');
+const path = require('path');
 const { test, expect } = require('@playwright/test');
-const AxeBuilder = require('@axe-core/playwright').default;
+const { expectNoViolations, ready, submitAndSeeError } = require('./helpers');
 
 // Runs the full axe-core ruleset (WCAG 2.0/2.1/2.2 A and AA), the same rules as
 // specs/e2e/accessibility.spec.js uses for the design system's own pages, against
 // every page of the Blazor demo: first as it loads, then with its errors showing.
 
-const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-
-function describeViolations(violations) {
-  return violations
-    .map((v) => `[${v.impact}] ${v.id}: ${v.help}\n  ${v.nodes.map((n) => n.target.join(' ')).join('\n  ')}`)
-    .join('\n\n');
-}
-
-async function expectNoViolations(page) {
-  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
-  expect(results.violations, describeViolations(results.violations)).toEqual([]);
-}
-
-// The page is drawn on the server first and only becomes interactive once Blazor
-// connects, so keep selecting the button until the error appears.
-async function submitUntilErrorShows(page, button, error) {
-  await expect(async () => {
-    await button.click();
-    await expect(error).toBeVisible({ timeout: 1000 });
-  }).toPass({ timeout: 20000 });
-}
-
 const pages = [
-  { path: '/', name: 'Overview' },
-  { path: '/text-input', name: 'Text input' },
-  { path: '/select', name: 'Select' },
-  { path: '/checkboxes', name: 'Checkboxes' },
-  { path: '/date-input', name: 'Date input' },
-  { path: '/error-summary', name: 'Error summary and forms' },
+  '/',
+  '/action-link',
+  '/back-link',
+  '/breadcrumbs',
+  '/buttons',
+  '/cards',
+  '/checkboxes',
+  '/date-input',
+  '/details',
+  '/error-summary',
+  '/expander',
+  '/file-upload',
+  '/footer',
+  '/header',
+  '/inset-text',
+  '/notification-banner',
+  '/pagination',
+  '/panel',
+  '/radios',
+  '/select',
+  '/site-navigation',
+  '/skip-link',
+  '/summary-list',
+  '/table',
+  '/tabs',
+  '/tag',
+  '/textarea',
+  '/text-input',
+  '/warning-callout',
+  // Not in the menu on the design system's site
+  '/autocomplete',
+  '/bottom-nav',
+  '/dashboard',
+  '/date-picker',
+  '/error-message',
+  '/fieldset',
+  '/filter',
+  '/hint',
+  '/kbd',
+  '/label',
+  '/phase-banner',
+  '/session-row',
+  '/step-list',
+  '/summary-card',
+  '/timeout',
+  '/warning-text',
+  // Whole pages
+  '/examples/service',
+  '/examples/dashboard',
 ];
 
 test.describe('Blazor demo: axe-core, WCAG 2.2 A and AA', () => {
-  for (const { path, name } of pages) {
-    test(`${name} page has no violations when it loads`, async ({ page }) => {
-      await page.goto(path);
+  test('every page in the catalogue is tested', async ({ page }) => {
+    await page.goto('/');
+    const links = await page.locator('.nhsw-side-nav__link').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
+    expect(links).toEqual(pages);
+  });
+
+  test('the menu starts with the same components as the design system\'s site', async ({ page }) => {
+    const siteMenu = fs.readFileSync(path.join(__dirname, '../../../../preview/_data/side_nav.yml'), 'utf8');
+    const onSite = [...siteMenu.matchAll(/^- title: (.+?)\r?\n\s+url: \/components\/(.+)\.html/gm)]
+      .map(([, title, name]) => [title, name === 'index' ? '/' : `/${name}`]);
+    expect(onSite.length).toBeGreaterThan(20);
+
+    await page.goto('/');
+    const links = page.locator('.nhsw-side-nav__list').first().locator('a');
+    expect(await links.evaluateAll((all) => all.map((a) => [a.textContent.trim(), a.getAttribute('href')]))).toEqual(onSite);
+  });
+
+  for (const address of pages) {
+    test(`${address} has no violations when it loads`, async ({ page }) => {
+      await page.goto(address);
+      await ready(page);
       await expectNoViolations(page);
     });
   }
 
-  for (const path of ['/text-input', '/select', '/checkboxes', '/date-input']) {
-    test(`${path} has no violations with an error showing`, async ({ page }) => {
-      await page.goto(path);
+  for (const address of ['/text-input', '/textarea', '/select', '/radios', '/checkboxes', '/date-input', '/date-picker', '/autocomplete', '/file-upload']) {
+    test(`${address} has no violations with an error showing`, async ({ page }) => {
+      await page.goto(address);
       const continueButton = page.getByRole('button', { name: 'Continue' }).first();
       const firstNewError = page.locator('.nhsw-form-group--error .nhsw-error-message').first();
-      await submitUntilErrorShows(page, continueButton, firstNewError);
+      await submitAndSeeError(page, continueButton, firstNewError);
       await expectNoViolations(page);
     });
   }
@@ -57,7 +98,7 @@ test.describe('Blazor demo: axe-core, WCAG 2.2 A and AA', () => {
   test('the form shows an error summary that takes focus and has no violations', async ({ page }) => {
     await page.goto('/error-summary');
     const summary = page.locator('.nhsw-error-summary');
-    await submitUntilErrorShows(page, page.getByRole('button', { name: 'Continue' }), summary);
+    await submitAndSeeError(page, page.getByRole('button', { name: 'Continue' }), summary);
 
     await expect(summary).toBeFocused();
     await expect(page).toHaveTitle(/^Error: /);
@@ -73,7 +114,7 @@ test.describe('Blazor demo: axe-core, WCAG 2.2 A and AA', () => {
   test('error summary links move focus to the field with the problem', async ({ page }) => {
     await page.goto('/error-summary');
     const summary = page.locator('.nhsw-error-summary');
-    await submitUntilErrorShows(page, page.getByRole('button', { name: 'Continue' }), summary);
+    await submitAndSeeError(page, page.getByRole('button', { name: 'Continue' }), summary);
 
     await summary.getByRole('link', { name: 'Enter your full name' }).click();
     await expect(page.getByLabel('Full name')).toBeFocused();
@@ -88,7 +129,7 @@ test.describe('Blazor demo: axe-core, WCAG 2.2 A and AA', () => {
   test('a completed form has no violations', async ({ page }) => {
     await page.goto('/error-summary');
     const summary = page.locator('.nhsw-error-summary');
-    await submitUntilErrorShows(page, page.getByRole('button', { name: 'Continue' }), summary);
+    await submitAndSeeError(page, page.getByRole('button', { name: 'Continue' }), summary);
 
     await page.getByLabel('Full name').fill('Alex Jones');
     await page.locator('#dob-day').fill('15');

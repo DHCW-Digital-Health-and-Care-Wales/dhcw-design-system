@@ -1,0 +1,33 @@
+@page "/examples/dashboard"
+@layout ExampleLayout
+
+<PageTitle>Example of a staff service: DHCW design system for Blazor</PageTitle>
+
+<NhswDashboard ServiceName="Example staff service" ServiceHref="/examples/dashboard" LogoSrc="nhsw-assets/dhcw-icon-white.svg"
+               Navigation="navigation" Chips="@([new("Alex Jones", NhswDashboardIcon.User), new("Example clinic", NhswDashboardIcon.Building)])"
+               ExitHref="/" ExitText="Leave the example">
+    <ChildContent>
+        <h1 class="nhsw-h1">Today</h1>
+        <div class="nhsw-grid-row">
+            <div class="nhsw-grid-column-one-half">
+                <NhswCard Title="Appointments today" HeadingLevel="2" Stat="24" Href="/filter" />
+            </div>
+            <div class="nhsw-grid-column-one-half">
+                <NhswCard Title="Waiting for a result" HeadingLevel="2" Stat="7" Href="/filter" />
+            </div>
+        </div>
+        <NhswTable Caption="Next appointments" Head="@(["Time", "Clinic"])" Rows="@([["9:00am", "Example clinic"], ["9:20am", "Sample clinic"]])" />
+    </ChildContent>
+</NhswDashboard>
+
+@code {
+    private readonly NhswDashboardGroup[] navigation =
+    [
+        new(
+            new("Today", "/examples/dashboard") { Icon = NhswDashboardIcon.Home, IsCurrent = true },
+            new("Results", "/filter") { Icon = NhswDashboardIcon.Search },
+            new("Sessions", "/cards") { Icon = NhswDashboardIcon.Calendar }),
+        new("Settings"),
+        new(new NhswDashboardLink("Your details", "/summary-list") { Icon = NhswDashboardIcon.User }),
+    ];
+}

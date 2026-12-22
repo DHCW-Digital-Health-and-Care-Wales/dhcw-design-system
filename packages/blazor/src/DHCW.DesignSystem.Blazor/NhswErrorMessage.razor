@@ -1,19 +1,21 @@
-@*
-    The design system's error message (packages/web/src/components/error-message/macro.njk).
-    Used inside the field components; you won't usually need it on its own.
-*@
+@* What's wrong with an answer. Same HTML as the nhswErrorMessage macro. The field components draw their own. *@
 @namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
 
-<p class="nhsw-error-message" id="@Id">@if (!string.IsNullOrWhiteSpace(Prefix)){<span class="nhsw-visually-hidden">@($"{Prefix}: ")</span>}@Text</p>
+<p class="@Css("nhsw-error-message")" id="@Id" @attributes="OtherAttributes">@if (!string.IsNullOrWhiteSpace(Prefix)){<span class="nhsw-visually-hidden">@($"{Prefix}: ")</span>}@Show(ChildContent, Text)</p>
 
 @code {
     [Parameter, EditorRequired]
     public string Id { get; set; } = default!;
 
-    [Parameter, EditorRequired]
+    [Parameter]
     public string? Text { get; set; }
 
-    /// <summary>Hidden text read out before the message, such as "Error".</summary>
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Hidden text read out before the message. Defaults to "Error"; set it to the Welsh word on Welsh pages.</summary>
     [Parameter]
     public string? Prefix { get; set; } = "Error";
 }

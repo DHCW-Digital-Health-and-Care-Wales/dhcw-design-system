@@ -1,25 +1,28 @@
 @page "/"
 
-<PageTitle>DHCW design system for Blazor</PageTitle>
+<PageTitle>All components: DHCW design system for Blazor</PageTitle>
 
-<h1 class="nhsw-h1">DHCW design system for Blazor</h1>
+<h1 class="nhsw-h1">All components</h1>
 <p class="nhsw-lede-text">
-    Blazor components that draw the DHCW design system's form fields, with the same HTML,
-    styles and accessibility as the design system's own templates.
+    Blazor components for the DHCW design system, with the same HTML, styles and accessibility
+    as the design system's own templates.
 </p>
 
-<h2 class="nhsw-h2">Components</h2>
-<ul class="nhsw-body">
-    <li><a class="nhsw-link" href="/text-input">Text input</a>: a single line of text, such as a name or NHS number</li>
-    <li><a class="nhsw-link" href="/select">Select</a>: choose one option from a drop-down list</li>
-    <li><a class="nhsw-link" href="/checkboxes">Checkboxes</a>: choose any number of options</li>
-    <li><a class="nhsw-link" href="/date-input">Date input</a>: a date entered as day, month and year</li>
-    <li><a class="nhsw-link" href="/error-summary">Error summary and forms</a>: a whole form, with Blazor's EditForm and an error summary</li>
-</ul>
+@foreach (var group in Catalogue.Groups)
+{
+    <h2 class="nhsw-h2">@group.Title</h2>
+    <p class="nhsw-body">@group.Note</p>
+    <ul class="nhsw-body">
+        @foreach (var entry in group.Pages)
+        {
+            <li><a class="nhsw-link" href="@entry.Path">@entry.Title</a>: @entry.Description</li>
+        }
+    </ul>
+}
 
 <h2 class="nhsw-h2">How it works</h2>
 <p class="nhsw-body">
-    Each field has two parts. A <strong>core field</strong> (for example <code class="nhsw-code">TextField</code>)
+    Most components only show what you give them. Form fields have two parts. A <strong>core field</strong> (for example <code class="nhsw-code">TextField</code>)
     holds the label, hint, value and validation rules, and has no Blazor code in it. A
     <strong>component</strong> (for example <code class="nhsw-code">NhswTextInput</code>) draws that field
     in the design system's markup.

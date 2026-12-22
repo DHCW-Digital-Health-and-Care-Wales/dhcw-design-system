@@ -1,0 +1,23 @@
+@page "/session-row"
+
+<PageTitle>Session row: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Session row</h1>
+<p class="nhsw-lede-text">One session in a list, such as a vaccination clinic, for staff.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">The places are made up.</p>
+<NhswSessionRow Title="Example Hill Primary School" Href="/session-row" Time="9:00am to 3:00pm" Detail="Flu"
+                Badges="@([new("To do", "21 of 87"), new("Done", "66 of 87")])" />
+<NhswSessionRow Title="Sample Bay High School" Href="/session-row" Time="10:00am to 2:00pm" Detail="HPV" RecurringHref="/session-row"
+                Location="@(new("Main hall", "/session-row"))" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswSessionRow Title="Example Hill Primary School" Href="/sessions/1" Time="9:00am to 3:00pm" Detail="Flu"
+                        Badges="@([new("To do", "21 of 87"), new("Done", "66 of 87")])" />
+        """;
+}

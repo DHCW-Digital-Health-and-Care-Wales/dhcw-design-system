@@ -1,0 +1,45 @@
+@page "/cards"
+
+<PageTitle>Cards: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Cards</h1>
+<p class="nhsw-lede-text">Group related content, and give people a clear choice of what to do next.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">With <code class="nhsw-code">Href</code>, the whole card can be selected.</p>
+<div class="nhsw-grid-row">
+    <div class="nhsw-grid-column-one-half">
+        <NhswCard Title="Text input" Href="/text-input" Description="A single line of text, such as a name." />
+    </div>
+    <div class="nhsw-grid-column-one-half">
+        <NhswCard Title="Table" Href="/table" Description="Information to compare in rows and columns." />
+    </div>
+</div>
+
+<h2 class="nhsw-h2">Top task card</h2>
+<p class="nhsw-body">For the few things users need most.</p>
+<NhswCard Title="Start with a text input" Href="/text-input" Style="NhswCardStyle.TopTask" />
+
+<h2 class="nhsw-h2">With a number</h2>
+<NhswCard Title="Waiting for a result" Stat="12" Href="/filter" />
+
+<h2 class="nhsw-h2">With actions</h2>
+<NhswCard Title="Flu clinic" Actions="@([new NhswLink("Change", "/cards") { VisuallyHiddenText = "the flu clinic" }])">
+    <p class="nhsw-body">Monday 12 January, 9am to 4pm</p>
+</NhswCard>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswCard Title="Appointments" Href="/appointments" Description="Book, change or cancel an appointment." />
+
+        <NhswCard Title="Order a repeat prescription" Href="/order" Style="NhswCardStyle.TopTask" />
+
+        <NhswCard Title="Waiting for a result" Stat="12" Href="/results?status=waiting" />
+
+        <NhswCard Title="Flu clinic" Actions="@([new NhswLink("Change", "/clinic/1/edit") { VisuallyHiddenText = "the flu clinic" }])">
+            <p class="nhsw-body">Monday 12 January, 9am to 4pm</p>
+        </NhswCard>
+        """;
+}

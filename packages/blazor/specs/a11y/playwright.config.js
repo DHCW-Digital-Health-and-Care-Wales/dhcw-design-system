@@ -1,6 +1,6 @@
 'use strict';
 
-// Accessibility tests for the Blazor demo catalogue.
+// Browser tests for the Blazor demo catalogue: accessibility, and components that use the design system's scripts.
 // Run from the repo root (needs the .NET SDK and `npm ci`):
 //   npx playwright test -c packages/blazor/specs/a11y/playwright.config.js
 // Playwright starts the demo app itself, or reuses one already running on the port.
@@ -13,8 +13,9 @@ const DEMO_PROJECT = path.join(__dirname, '..', '..', 'src', 'DHCW.DesignSystem.
 
 module.exports = defineConfig({
   testDir: __dirname,
-  // One demo server, and Blazor Server keeps a live connection per page, so run one test at a time.
-  workers: 1,
+  // Every test has its own page, and one demo server is enough for a few at a time.
+  fullyParallel: true,
+  workers: 4,
   reporter: 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,

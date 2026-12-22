@@ -1,0 +1,33 @@
+@*
+    Lets keyboard users skip the header and go straight to the main content. Same HTML as the nhswSkipLink
+    macro. Put it first on the page, and give your main element the id "maincontent".
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+@* Blazor's own handling of links only scrolls, so it's turned off: focus has to move as well. *@
+<a class="@Css("nhsw-skip-link")"
+   href="@NhswPageAddress.Resolve(Navigation, $"#{TargetId}")"
+   data-enhance-nav="false"
+   @onclick="SkipAsync"
+   @onclick:preventDefault
+   @attributes="OtherAttributes">@Text</a>
+
+@code {
+    private NhswScript? _script;
+
+    /// <summary>The id of the element to go to.</summary>
+    [Parameter]
+    public string TargetId { get; set; } = "maincontent";
+
+    /// <summary>Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string Text { get; set; } = "Skip to main content";
+
+    private Task SkipAsync() => (_script ??= new(JS)).CallAsync("focusMain", TargetId);
+
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
+}

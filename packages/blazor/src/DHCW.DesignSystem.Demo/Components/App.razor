@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -18,6 +18,9 @@
 <body>
     <Routes @rendermode="InteractiveServer" />
     <ReconnectModal />
+    @* The design system's own scripts, for components such as tabs and the date picker. Before Blazor's. *@
+    <script src="nhsw/nhsw-behaviours.js"></script>
+    <script src="nhsw/nhsw-date-picker.js"></script>
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>
 

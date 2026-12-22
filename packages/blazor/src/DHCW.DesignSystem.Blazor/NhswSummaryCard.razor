@@ -1,0 +1,61 @@
+@* A summary list in a box with a title. Same HTML as the nhswSummaryCard macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-summary-card", FullWidth ? "nhsw-summary-card--full" : null)" @attributes="OtherAttributes">
+    @if (!string.IsNullOrEmpty(Title))
+    {
+        <div class="nhsw-summary-card__header">
+            @DrawHeading(HeadingLevel, "nhsw-h3 nhsw-summary-card__title", Show(null, Title))
+            @if (Actions.Count > 0)
+            {
+                <ul class="nhsw-summary-card__actions">
+                    @foreach (var action in Actions)
+                    {
+                        <li><a class="nhsw-link" href="@action.Href">@action.Text@if (!string.IsNullOrEmpty(action.VisuallyHiddenText)){<span class="nhsw-visually-hidden">@($" {action.VisuallyHiddenText}")</span>}</a></li>
+                    }
+                </ul>
+            }
+        </div>
+    }
+    @if (Sections.Count > 0)
+    {
+        @foreach (var section in Sections)
+        {
+            <p class="nhsw-summary-card__subheader nhsw-body"><strong>@section.Subheading</strong></p>
+            <div class="nhsw-summary-card__body">
+                <NhswSummaryList Rows="section.Rows" />
+            </div>
+        }
+    }
+    else
+    {
+        <div class="nhsw-summary-card__body">
+            <NhswSummaryList Rows="Rows" />
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public string? Title { get; set; }
+
+    /// <summary>The level of the title in the page's structure. It doesn't change how it looks.</summary>
+    [Parameter]
+    public int HeadingLevel { get; set; } = 2;
+
+    /// <summary>Links for the whole card, shown next to the title.</summary>
+    [Parameter]
+    public IReadOnlyList<NhswLink> Actions { get; set; } = [];
+
+    /// <summary>The rows, when the card isn't split into sections.</summary>
+    [Parameter]
+    public IReadOnlyList<NhswSummaryRow> Rows { get; set; } = [];
+
+    /// <summary>Use instead of <see cref="Rows"/> to split the card into groups with their own headings.</summary>
+    [Parameter]
+    public IReadOnlyList<NhswSummarySection> Sections { get; set; } = [];
+
+    [Parameter]
+    public bool FullWidth { get; set; }
+}

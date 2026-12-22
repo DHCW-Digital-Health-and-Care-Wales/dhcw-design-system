@@ -1,0 +1,38 @@
+@page "/header"
+
+<PageTitle>Header: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Header</h1>
+<p class="nhsw-lede-text">Goes at the top of every page, so users know which service they're using.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<ExamplePreview><NhswHeader ServiceName="Example service" ServiceHref="/header" LogoSrc="nhsw-assets/nhsw-logo.svg" /></ExamplePreview>
+
+<h2 class="nhsw-h2">With the user's name</h2>
+<ExamplePreview><NhswHeader ServiceName="Example service" ServiceHref="/header" LogoSrc="nhsw-assets/nhsw-logo.svg" UserName="Alex Jones" LogOutHref="/header" /></ExamplePreview>
+
+<h2 class="nhsw-h2">With a search</h2>
+<ExamplePreview><NhswHeader ServiceName="Example service" ServiceHref="/header" LogoSrc="nhsw-assets/nhsw-logo.svg" OnSearch="text => searched = text" /></ExamplePreview>
+<p class="nhsw-body" role="status">@(searched is null ? null : $"You searched for \"{searched}\".")</p>
+
+<h2 class="nhsw-h2">Light header</h2>
+<p class="nhsw-body">Use the design system's dark logo with it.</p>
+<ExamplePreview><NhswHeader ServiceName="Example service" ServiceHref="/header" LogoSrc="nhsw-assets/nhsw-logo-dark.svg" Light="true" /></ExamplePreview>
+
+<h2 class="nhsw-h2">Hero</h2>
+<p class="nhsw-body">A large introduction, which goes after the header and the site navigation. Its title is the page's h1.</p>
+<ExamplePreview>
+    <NhswHero Title="Manage your appointments" Text="Book, change or cancel an appointment." Action="@(new("See a whole page", "/examples/service"))" />
+</ExamplePreview>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private string? searched;
+
+    private const string Code = """
+        <NhswHeader ServiceName="Example service" LogoSrc="/assets/nhsw-logo.svg" UserName="@userName" LogOutHref="/log-out" SearchHref="/search" />
+
+        <NhswHero Title="Manage your appointments" Text="Book, change or cancel an appointment." Action="@(new("Start now", "/start"))" />
+        """;
+}

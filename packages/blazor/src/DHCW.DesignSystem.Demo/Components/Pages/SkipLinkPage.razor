@@ -1,0 +1,26 @@
+@page "/skip-link"
+
+<PageTitle>Skip link: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Skip link</h1>
+<p class="nhsw-lede-text">Lets keyboard users skip the header and menus, and go straight to the main content.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">Put <code class="nhsw-code">NhswSkipLink</code> first in your layout, and give your main element the id "maincontent". This page already has one: press <NhswKbd Text="Tab" /> when it has just loaded.</p>
+<ExamplePreview>
+    <p class="nhsw-body">Click into this box, then press <NhswKbd Text="Tab" /> to see the link.</p>
+    <NhswSkipLink />
+</ExamplePreview>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswSkipLink />
+        <NhswHeader ServiceName="Example service" />
+
+        <main class="nhsw-main-wrapper" id="maincontent">
+            @Body
+        </main>
+        """;
+}

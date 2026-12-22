@@ -3,32 +3,24 @@
 @inject NavigationManager Navigation
 
 <nav class="nhsw-side-nav" aria-label="Components">
-    <p class="nhsw-side-nav__heading">Blazor components</p>
-    <ul class="nhsw-side-nav__list">
-        @foreach (var (path, title) in Pages)
-        {
-            @if (IsCurrent(path))
-            {
-                <li><a class="nhsw-side-nav__link nhsw-side-nav__link--current" href="@path" aria-current="page"><span>@title</span></a></li>
-            }
-            else
-            {
-                <li><a class="nhsw-side-nav__link" href="@path"><span>@title</span></a></li>
-            }
-        }
-    </ul>
+    @* The first list has no heading and starts with "All components", like the menu on the design system's site. *@
+    @List([Catalogue.Overview, .. Catalogue.Groups[0].Pages])
+    @foreach (var group in Catalogue.Groups.Skip(1))
+    {
+        <p class="nhsw-side-nav__heading">@group.Title</p>
+        @List(group.Pages)
+    }
 </nav>
 
 @code {
-    private static readonly (string Path, string Title)[] Pages =
-    [
-        ("/", "Overview"),
-        ("/text-input", "Text input"),
-        ("/select", "Select"),
-        ("/checkboxes", "Checkboxes"),
-        ("/date-input", "Date input"),
-        ("/error-summary", "Error summary and forms"),
-    ];
+    private RenderFragment List(IEnumerable<Catalogue.Page> pages) =>
+        @<ul class="nhsw-side-nav__list">
+            @foreach (var entry in pages)
+            {
+                var isCurrent = IsCurrent(entry.Path);
+                <li><a class="nhsw-side-nav__link @(isCurrent ? "nhsw-side-nav__link--current" : null)" href="@entry.Path" aria-current="@(isCurrent ? "page" : null)"><span>@entry.Title</span></a></li>
+            }
+        </ul>;
 
     // The layout stays on screen between pages, so redraw when the address changes.
     protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;

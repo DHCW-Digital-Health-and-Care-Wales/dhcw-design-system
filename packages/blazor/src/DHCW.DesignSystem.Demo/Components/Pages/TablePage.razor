@@ -1,0 +1,28 @@
+@page "/table"
+
+<PageTitle>Table: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Table</h1>
+<p class="nhsw-lede-text">Information to compare. Not for laying out a page.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">Numbers line up on the right with <code class="nhsw-code">IsNumeric</code>, so they're easier to compare. The numbers are made up.</p>
+<NhswTable Caption="Vaccinations this week" FirstCellIsHeader="true" Responsive="true" Head="head" Rows="rows" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private readonly NhswTableCell[] head = ["Clinic", new("Booked") { IsNumeric = true }, new("Given") { IsNumeric = true }];
+
+    private readonly NhswTableCell[][] rows =
+    [
+        ["Example clinic", new("120") { IsNumeric = true }, new("98") { IsNumeric = true }],
+        ["Sample clinic", new("85") { IsNumeric = true }, new("85") { IsNumeric = true }],
+    ];
+
+    private const string Code = """
+        <NhswTable Caption="Vaccinations this week" FirstCellIsHeader="true" Responsive="true"
+                   Head="@(["Clinic", new("Booked") { IsNumeric = true }])"
+                   Rows="clinics.Select(c => new NhswTableCell[] { c.Name, new($"{c.Booked}") { IsNumeric = true } }).ToList()" />
+        """;
+}

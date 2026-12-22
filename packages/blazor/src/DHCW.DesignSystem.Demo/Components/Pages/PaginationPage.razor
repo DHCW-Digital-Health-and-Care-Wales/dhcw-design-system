@@ -1,0 +1,43 @@
+@page "/pagination"
+
+<PageTitle>Pagination: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Pagination</h1>
+<p class="nhsw-lede-text">Moves forwards and backwards through a series of pages.</p>
+
+<h2 class="nhsw-h2">Between the pages of a guide</h2>
+<NhswPagination AriaLabel="Guide" Previous="@(new("/notification-banner") { Label = "Notification banner" })" Next="@(new("/panel") { Label = "Panel" })" />
+
+<h2 class="nhsw-h2">Through a long list</h2>
+<p class="nhsw-body">This is page @current of 10.</p>
+<NhswPagination AriaLabel="Results" Pages="pages" Previous="@(current > 1 ? Link(current - 1) : null)" Next="@(current < 10 ? Link(current + 1) : null)" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    [SupplyParameterFromQuery(Name = "page")]
+    private int? PageNumber { get; set; }
+
+    private int current = 1;
+    private NhswPageNumber[] pages = [];
+
+    protected override void OnParametersSet()
+    {
+        current = Math.Clamp(PageNumber ?? 1, 1, 10);
+
+        var near = Enumerable.Range(1, 10).Where(n => n is 1 or 10 || Math.Abs(n - current) <= 1).ToList();
+        pages = near.SelectMany((n, i) => i > 0 && n - near[i - 1] > 1 ? new[] { NhswPageNumber.Gap, Number(n) } : [Number(n)]).ToArray();
+    }
+
+    private NhswPageNumber Number(int n) => new(n, $"?page={n}") { IsCurrent = n == current };
+
+    private static NhswPageLink Link(int n) => new($"?page={n}");
+
+    private const string Code = """
+        <NhswPagination Previous="@(new("/symptoms") { Label = "Symptoms" })" Next="@(new("/treatment") { Label = "Treatment" })" />
+
+        <NhswPagination Previous="@(new("?page=1"))"
+                        Next="@(new("?page=3"))"
+                        Pages="@([new(1, "?page=1"), new(2, "?page=2") { IsCurrent = true }, new(3, "?page=3")])" />
+        """;
+}

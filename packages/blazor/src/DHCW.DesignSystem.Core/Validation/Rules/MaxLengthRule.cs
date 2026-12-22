@@ -9,7 +9,7 @@ public sealed class MaxLengthRule : IValidationRule<string>
 
     /// <param name="maxLength">The most characters allowed.</param>
     /// <param name="errorMessage">
-    /// The message to show. Leave it out to use "{Label} must be {maxLength} characters or fewer".
+    /// The message to show. Leave it out to use "{Label} must be {maxLength} characters or less".
     /// Give your own when the label is a question, such as "What is your full name?".
     /// </param>
     public MaxLengthRule(int maxLength, string? errorMessage = null)
@@ -24,7 +24,7 @@ public sealed class MaxLengthRule : IValidationRule<string>
     public ValidationResult Validate(string value, ValidationContext context)
     {
         return value.Length > MaxLength
-            ? ValidationResult.Fail(_errorMessage ?? $"{context.Label} must be {MaxLength} characters or fewer")
+            ? ValidationResult.Fail(_errorMessage ?? $"{context.Label} must be {MaxLength} characters or less")
             : ValidationResult.Success();
     }
 }

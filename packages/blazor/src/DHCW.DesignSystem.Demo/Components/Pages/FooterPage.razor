@@ -1,0 +1,34 @@
+@page "/footer"
+
+<PageTitle>Footer: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Footer</h1>
+<p class="nhsw-lede-text">Goes at the bottom of every page, with links such as your accessibility statement.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<ExamplePreview><NhswFooter Links="links" /></ExamplePreview>
+
+<h2 class="nhsw-h2">With columns of links</h2>
+<ExamplePreview><NhswFooter Navigation="columns" Links="links" /></ExamplePreview>
+
+<h2 class="nhsw-h2">For staff services</h2>
+<p class="nhsw-body">Set <code class="nhsw-code">Organisation</code> and <code class="nhsw-code">VersionText</code> to only say who runs the service, and its version.</p>
+<ExamplePreview><NhswFooter Organisation="Digital Health and Care Wales" VersionText="Version 1.0" /></ExamplePreview>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private readonly NhswLink[] links = [new("Accessibility statement", "/footer"), new("Privacy policy", "/footer")];
+
+    private readonly NhswFooterColumn[] columns =
+    [
+        new("Your care", [new("Appointments", "/footer"), new("Prescriptions", "/footer")]),
+        new("Help", [new("Contact us", "/footer"), new("Give feedback", "/footer")]),
+    ];
+
+    private const string Code = """
+        <NhswFooter Links="@([new("Accessibility statement", "/accessibility"), new("Privacy policy", "/privacy")])" />
+
+        <NhswFooter Organisation="Digital Health and Care Wales" VersionText="Version 1.0" />
+        """;
+}

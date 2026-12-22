@@ -4,40 +4,38 @@
     The field's label is the question, shown as the fieldset's legend.
 *@
 @namespace DHCW.DesignSystem.Blazor
-@inherits NhswFieldBase<CheckboxesField, IReadOnlyList<string>>
+@inherits NhswChoicesBase<CheckboxesField, IReadOnlyList<string>>
 
 <div class="@FormGroupCss">
-    <fieldset class="nhsw-fieldset" aria-describedby="@DescribedBy">
-        <legend class="@NhswCss.Legend(LegendStyle)">@Field.Label</legend>
-        @if (HasHint)
-        {
-            <div class="nhsw-hint" id="@HintId">@Field.Hint</div>
-        }
-        @if (HasError)
-        {
-            <NhswErrorMessage Id="@ErrorId" Text="@Field.ErrorMessage" Prefix="@ErrorPrefix" />
-        }
-        <div class="@CheckboxesCss" @attributes="AdditionalAttributes">
+    <NhswFieldset Legend="@Field.Label" LegendStyle="LegendStyle" DescribedBy="@DescribedBy">
+        @HintAndError
+        <div class="@Css("nhsw-checkboxes", Small ? "nhsw-checkboxes--small" : null, Inline ? "nhsw-checkboxes--inline" : null)" @attributes="OtherAttributes">
             @for (var i = 0; i < Field.Options.Count; i++)
             {
                 var option = Field.Options[i];
-                var itemId = ItemId(i);
+                var isChosen = Field.IsChecked(option.Value);
+                var itemId = ItemIdFor(Field.Id, i);
                 var itemHintId = $"{itemId}-hint";
+                var followUpId = HasFollowUp(option) ? FollowUpId(itemId) : null;
+                var divider = DividerAbove(i);
 
-                @if (option.IsExclusive && i > 0 && !Field.Options[i - 1].IsExclusive && !string.IsNullOrWhiteSpace(DividerText))
+                @if (!string.IsNullOrWhiteSpace(divider))
                 {
-                    <div class="nhsw-checkboxes__divider">@DividerText</div>
+                    <div class="nhsw-checkboxes__divider">@divider</div>
                 }
                 <div class="nhsw-checkboxes__item">
                     <input class="nhsw-checkboxes__input"
                            id="@itemId"
-                           name="@Field.Id"
+                           name="@ResolvedName"
                            type="checkbox"
                            value="@option.Value"
-                           checked="@Field.IsChecked(option.Value)"
-                           disabled="@(option.IsDisabled || Field.IsDisabled || Field.IsReadOnly)"
+                           checked="@isChosen"
+                           disabled="@(option.IsDisabled || CannotChange)"
                            aria-describedby="@(option.Hint is null ? null : itemHintId)"
-                           aria-invalid="@(HasError ? "true" : null)"
+                           aria-invalid="@AriaInvalid"
+                           aria-controls="@followUpId"
+                           data-aria-controls="@followUpId"
+                           data-checkbox-exclusive="@option.IsExclusive"
                            @onchange="e => OnChangeAsync(option.Value, e)" />
                     <label class="nhsw-label nhsw-checkboxes__label" for="@itemId">@option.Text</label>
                     @if (option.Hint is not null)
@@ -45,44 +43,37 @@
                         <div class="nhsw-hint nhsw-checkboxes__hint" id="@itemHintId">@option.Hint</div>
                     }
                 </div>
+                @if (followUpId is not null)
+                {
+                    <div class="@NhswCss.Join("nhsw-checkboxes__conditional", isChosen ? null : "nhsw-checkboxes__conditional--hidden")" id="@followUpId" aria-live="polite">@FollowUp(option)</div>
+                }
             }
         </div>
-    </fieldset>
+    </NhswFieldset>
 </div>
 
 @code {
-    [Parameter]
-    public NhswLegendStyle LegendStyle { get; set; } = NhswLegendStyle.Heading2;
-
-    /// <summary>Smaller checkboxes, for example in a filter panel.</summary>
-    [Parameter]
-    public bool Small { get; set; }
-
-    /// <summary>Checkboxes side by side, for two short options.</summary>
-    [Parameter]
-    public bool Inline { get; set; }
-
     /// <summary>
-    /// Shown above an exclusive option such as "None of these". Defaults to "or";
-    /// set it to the Welsh word on Welsh pages, or to an empty string for no divider.
+    /// Shown above an exclusive option such as "None of these", unless the option has its own
+    /// <see cref="FieldOption.DividerBefore"/>. Defaults to "or"; set it to the Welsh word on Welsh
+    /// pages, or to an empty string for no divider.
     /// </summary>
     [Parameter]
     public string DividerText { get; set; } = "or";
 
     /// <summary>The id of each checkbox: the field's id, then its position from 1, as the macro does.</summary>
-    public static string ItemIdFor(string fieldId, int index) => $"{fieldId}-{index + 1}";
+    public static string ItemIdFor(string fieldId, int index) => OptionId(fieldId, index);
 
-    private string ItemId(int index) => ItemIdFor(Field.Id, index);
-
-    private string CheckboxesCss => JoinClasses(
-        "nhsw-checkboxes",
-        Small ? "nhsw-checkboxes--small" : null,
-        Inline ? "nhsw-checkboxes--inline" : null);
+    private string? DividerAbove(int index)
+    {
+        var option = Field.Options[index];
+        var startsExclusive = option.IsExclusive && index > 0 && !Field.Options[index - 1].IsExclusive;
+        return option.DividerBefore ?? (startsExclusive ? DividerText : null);
+    }
 
     private async Task OnChangeAsync(string value, ChangeEventArgs e)
     {
-        // HTML has no read-only checkbox, so a read-only field is shown disabled. Ignore changes anyway.
-        if (Field.IsDisabled || Field.IsReadOnly)
+        if (CannotChange)
         {
             return;
         }

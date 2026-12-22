@@ -1,0 +1,28 @@
+@page "/fieldset"
+
+<PageTitle>Fieldset: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Fieldset</h1>
+<p class="nhsw-lede-text">Groups related fields under one question. Screen readers read the question with each field.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">Radios, checkboxes and date inputs include one already. Use it yourself to group other fields.</p>
+<NhswFieldset Legend="What is your address?" LegendStyle="NhswLegendStyle.Heading3">
+    <NhswTextInput Field="line" Width="NhswInputWidth.TwoThirds" />
+    <NhswTextInput Field="postcode" Width="NhswInputWidth.Characters10" />
+</NhswFieldset>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private readonly TextField line = new("address-line", "Address line 1") { AutoComplete = "address-line1" };
+    private readonly TextField postcode = new("postcode", "Postcode") { AutoComplete = "postal-code" };
+
+    private const string Code = """
+        <NhswFieldset Legend="What is your address?">
+            <NhswTextInput Field="line" />
+            <NhswTextInput Field="postcode" />
+        </NhswFieldset>
+        """;
+}

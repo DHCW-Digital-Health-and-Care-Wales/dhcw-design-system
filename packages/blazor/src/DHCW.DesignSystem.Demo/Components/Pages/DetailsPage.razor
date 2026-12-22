@@ -1,0 +1,21 @@
+@page "/details"
+
+<PageTitle>Details: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Details</h1>
+<p class="nhsw-lede-text">A short explanation the user can choose to open. Don't hide anything that most people need.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<NhswDetails Summary="Where can I find my NHS number?">
+    <p>Your NHS number is a 10 digit number on any letter the NHS has sent you.</p>
+</NhswDetails>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswDetails Summary="Where can I find my NHS number?">
+            <p>Your NHS number is a 10 digit number on any letter the NHS has sent you.</p>
+        </NhswDetails>
+        """;
+}

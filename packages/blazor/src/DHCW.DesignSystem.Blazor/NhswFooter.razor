@@ -1,0 +1,110 @@
+@*
+    The footer at the bottom of every page. Same HTML as the nhswFooter macro. It has 3 forms, as the macro does:
+      - links and copyright, with columns of links above if you set Navigation
+      - links, an open licence and copyright, if you set Licence
+      - only an organisation and version, if you set Organisation or VersionText
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<footer class="@Css("nhsw-site-footer")" @attributes="OtherAttributes">
+    <div class="@NhswCss.Join("nhsw-site-footer__container", Licence is null ? null : "nhsw-site-footer__container--stacked", Width is NhswContainerWidth.Page ? "nhsw-site-footer__container--width" : null, Width is NhswContainerWidth.Wide ? "nhsw-site-footer__container--wide" : null)">
+        @if (!string.IsNullOrEmpty(Organisation) || !string.IsNullOrEmpty(VersionText))
+        {
+            @if (!string.IsNullOrEmpty(Organisation))
+            {
+                <p class="nhsw-body-s nhsw-site-footer__org">@Organisation</p>
+            }
+            @if (!string.IsNullOrEmpty(VersionText))
+            {
+                <p class="nhsw-body-s nhsw-site-footer__version">@VersionText</p>
+            }
+        }
+        else if (Licence is not null)
+        {
+            @LinkList
+            <div class="nhsw-site-footer__licence">
+                @if (Licence.BadgeSrc is not null)
+                {
+                    <img class="nhsw-site-footer__licence-badge" src="@Licence.BadgeSrc" alt="" width="50" height="25" aria-hidden="true" />
+                }
+                else
+                {
+                    <svg class="nhsw-site-footer__licence-badge" width="50" height="25" viewBox="0 0 500 250" aria-hidden="true" focusable="false"><path fill="#0b0c0c" fill-rule="evenodd" d="M111 39L134 39L156 45L181 61L191 72L197 82L206 69L221 55L241 44L255 40L290 40L306 45L321 53L338 68L344 76L344 80L308 103L297 91L288 86L281 84L264 84L257 86L245 93L236 104L231 118L231 132L237 148L245 157L254 163L269 167L282 166L296 160L299 157L296 151L289 145L289 143L281 136L279 132L349 132L349 209L346 209L330 190L313 202L295 209L285 211L260 211L250 209L230 201L217 192L205 180L198 168L188 182L174 195L154 206L140 210L104 210L88 205L72 196L54 179L41 156L36 135L36 115L38 104L48 80L55 70L67 58L86 46ZM407 39L408 165L462 165L462 209L363 209L363 67ZM114 84L99 90L87 102L81 117L81 133L89 151L102 162L119 167L132 166L147 159L158 147L164 130L163 115L156 100L144 89L131 84Z" /></svg>
+                }
+                <p class="nhsw-body-s nhsw-site-footer__licence-text">@(Licence.StartText + " ")<a class="nhsw-link" href="@Licence.Href">@Licence.Text</a>@Licence.EndText</p>
+            </div>
+            @Copyright
+        }
+        else if (Navigation is not null)
+        {
+            <div class="nhsw-site-footer__nav">
+                @foreach (var column in Navigation)
+                {
+                    <div class="nhsw-site-footer__nav-column">
+                        <p class="nhsw-body-s nhsw-site-footer__nav-heading">@column.Heading</p>
+                        <ul class="nhsw-body-s nhsw-site-footer__nav-list">
+                            @foreach (var link in column.Links)
+                            {
+                                <li><a class="nhsw-link" href="@link.Href">@link.Text</a></li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+            <div class="nhsw-site-footer__meta">
+                @LinkList
+                @Copyright
+            </div>
+        }
+        else
+        {
+            @LinkList
+            @Copyright
+        }
+    </div>
+</footer>
+
+@code {
+    /// <summary>Links to pages such as your accessibility statement.</summary>
+    [Parameter]
+    public IReadOnlyList<NhswLink> Links { get; set; } = [];
+
+    /// <summary>Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string CopyrightText { get; set; } = "© Digital Health and Care Wales";
+
+    /// <summary>Columns of links above the rest of the footer.</summary>
+    [Parameter]
+    public IReadOnlyList<NhswFooterColumn>? Navigation { get; set; }
+
+    /// <summary>The licence your content is available under.</summary>
+    [Parameter]
+    public NhswFooterLicence? Licence { get; set; }
+
+    /// <summary>For a footer that only says who runs the service, and its version.</summary>
+    [Parameter]
+    public string? Organisation { get; set; }
+
+    /// <summary>For a footer that only says who runs the service, and its version.</summary>
+    [Parameter]
+    public string? VersionText { get; set; }
+
+    [Parameter]
+    public NhswContainerWidth Width { get; set; }
+
+    // No list at all when there are no links: some screen readers announce empty lists.
+    private RenderFragment LinkList =>
+        @<text>@if (Links.Count > 0)
+        {
+            <ul class="nhsw-site-footer__links">
+                @foreach (var link in Links)
+                {
+                    <li><a class="nhsw-link" href="@link.Href">@link.Text</a></li>
+                }
+            </ul>
+        }</text>;
+
+    private RenderFragment Copyright =>
+        @<p class="nhsw-body-s nhsw-site-footer__copyright">@CopyrightText</p>;
+}

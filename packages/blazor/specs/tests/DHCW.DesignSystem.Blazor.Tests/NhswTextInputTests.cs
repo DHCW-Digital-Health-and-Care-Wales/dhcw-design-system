@@ -275,7 +275,7 @@ public class NhswTextInputTests : BunitContext
     public void Extra_attributes_and_classes_reach_the_input()
     {
         var input = RenderInput(FullName(), p => p
-            .Add(x => x.InputClass, "app-extra")
+            .AddUnmatched("class", "app-extra")
             .Add(x => x.InputMode, "numeric")
             .AddUnmatched("data-testid", "name-input"));
 

@@ -1,0 +1,19 @@
+@page "/warning-text"
+
+<PageTitle>Warning text: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Warning text</h1>
+<p class="nhsw-lede-text">A short warning, in one line of bold text.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">If it needs a heading or more than a sentence, use a <a class="nhsw-link" href="/warning-callout">warning callout</a>.</p>
+<NhswWarningText Text="Do not eat for 6 hours before your procedure." />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswWarningText Text="Do not eat for 6 hours before your procedure." />
+        """;
+}

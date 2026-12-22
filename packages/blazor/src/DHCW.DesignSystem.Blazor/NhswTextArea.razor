@@ -1,0 +1,60 @@
+@*
+    NhswTextArea: the DHCW design system textarea, for answers of more than one line, drawn from a core
+    TextAreaField. Same HTML as the nhswTextarea macro (packages/web/src/components/textarea/macro.njk).
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswTextFieldBase<TextAreaField>
+
+<div class="@FormGroupCss" @ref="Root" @key="RootKey">
+    <NhswLabel For="@Field.Id" Text="@Field.Label" Size="LabelSize" />
+    @HintAndError
+    <textarea class="@TextAreaCss"
+              id="@Field.Id"
+              name="@ResolvedName"
+              rows="@Rows"
+              @bind:get="Field.Value"
+              @bind:set="SetValueAsync"
+              @bind:event="oninput"
+              aria-describedby="@DescribedBy"
+              aria-invalid="@AriaInvalid"
+              autocomplete="@Field.AutoComplete"
+              maxlength="@CountedLength"
+              data-max-length="@CountedLength"
+              data-max-length-target="@(ShowCharacterCount ? CountId : null)"
+              disabled="@Field.IsDisabled"
+              readonly="@Field.IsReadOnly"
+              @attributes="OtherAttributes"></textarea>
+    @if (ShowCharacterCount)
+    {
+        <NhswHint Id="@CountId" Text="@CountText" class="nhsw-textarea__count" />
+    }
+</div>
+
+@code {
+    /// <summary>How many lines of text it shows.</summary>
+    [Parameter]
+    public int Rows { get; set; } = 5;
+
+    [Parameter]
+    public NhswTextAreaSize Size { get; set; }
+
+    [Parameter]
+    public bool FullWidth { get; set; }
+
+    /// <summary>Whether users can drag it to a different size.</summary>
+    [Parameter]
+    public bool Resizable { get; set; } = true;
+
+    private string TextAreaCss => Css(
+        "nhsw-textarea",
+        HasError ? "nhsw-is-invalid" : null,
+        Size switch
+        {
+            NhswTextAreaSize.Small => "nhsw-textarea--small",
+            NhswTextAreaSize.Large => "nhsw-textarea--large",
+            NhswTextAreaSize.ExtraLarge => "nhsw-textarea--xlarge",
+            _ => null,
+        },
+        FullWidth ? "nhsw-textarea--full" : null,
+        Resizable ? null : "nhsw-textarea--fixed");
+}

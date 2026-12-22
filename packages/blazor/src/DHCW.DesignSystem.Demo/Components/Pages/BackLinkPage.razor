@@ -1,0 +1,17 @@
+@page "/back-link"
+
+<PageTitle>Back link: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Back link</h1>
+<p class="nhsw-lede-text">Goes at the top of a page in a form, to take the user to the page before.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<NhswBackLink Href="/" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswBackLink Href="/previous-page" />
+        """;
+}

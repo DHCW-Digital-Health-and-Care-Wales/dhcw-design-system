@@ -1,0 +1,35 @@
+@page "/step-list"
+
+<PageTitle>Step list: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Step list</h1>
+<p class="nhsw-lede-text">Things to do in order.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">A step can be text, or your own markup.</p>
+<NhswStepList Steps="steps" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private readonly NhswContent[] steps =
+    [
+        "Wash your hands.",
+        "Open the test kit.",
+        "Follow the instructions in the box.",
+    ];
+
+    private const string Code = """
+        <NhswStepList Steps="steps" />
+
+        @code {
+            private readonly NhswContent[] steps =
+            [
+                "Wash your hands.",
+                "Open the test kit.",
+                new() { Markup = @<text>Follow <a class="nhsw-link" href="/instructions">the instructions</a>.</text> },
+            ];
+        }
+        """;
+}

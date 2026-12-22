@@ -1,0 +1,98 @@
+@* A table with a caption. Same HTML as the nhswTable macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<table class="@Css(Block, FullWidth ? $"{Block}--full" : null)" role="@Role("table")" @attributes="OtherAttributes">
+    @if (CaptionContent is not null || !string.IsNullOrEmpty(Caption))
+    {
+        <caption class="@CaptionCss">@Show(CaptionContent, Caption)</caption>
+    }
+    <thead class="nhsw-table__head" role="@Role("rowgroup")">
+        <tr class="nhsw-table__row" role="@Role("row")">
+            @foreach (var heading in Head)
+            {
+                <th scope="col" class="@NhswCss.Join("nhsw-table__header", heading.IsNumeric ? "nhsw-table__header--numeric" : null, heading.Class)" role="@Role("columnheader")">@heading.Show</th>
+            }
+        </tr>
+    </thead>
+    <tbody class="nhsw-table__body" role="@Role("rowgroup")">
+        @foreach (var row in Rows)
+        {
+            <tr class="nhsw-table__row" role="@Role("row")">
+                @for (var i = 0; i < row.Count; i++)
+                {
+                    var cell = row[i];
+
+                    @if (i == 0 && (FirstCellIsHeader || Responsive))
+                    {
+                        <th scope="row" class="@NhswCss.Join("nhsw-table__header", cell.Class)" role="@Role("rowheader")">@ColumnName(i)@cell.Show</th>
+                    }
+                    else
+                    {
+                        <td class="@NhswCss.Join("nhsw-table__cell", cell.IsNumeric ? "nhsw-table__cell--numeric" : null, cell.Class)" role="@Role("cell")">@ColumnName(i)@cell.Show</td>
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    /// <summary>What the table shows. Every table needs one, so screen reader users can find it.</summary>
+    [Parameter]
+    public string? Caption { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Caption"/>.</summary>
+    [Parameter]
+    public RenderFragment? CaptionContent { get; set; }
+
+    [Parameter]
+    public NhswTableCaptionSize CaptionSize { get; set; }
+
+    /// <summary>The column headings. Each can be a string.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<NhswTableCell> Head { get; set; } = [];
+
+    /// <summary>The rows, each a list of cells. A cell can be a string.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<IReadOnlyList<NhswTableCell>> Rows { get; set; } = [];
+
+    /// <summary>Makes the first cell of each row its heading.</summary>
+    [Parameter]
+    public bool FirstCellIsHeader { get; set; }
+
+    /// <summary>
+    /// On a small screen, shows each row as a block, with the column's heading next to each value.
+    /// The first cell of each row is always its heading.
+    /// </summary>
+    [Parameter]
+    public bool Responsive { get; set; }
+
+    [Parameter]
+    public bool FullWidth { get; set; }
+
+    private string Block => Responsive ? "nhsw-table-responsive" : "nhsw-table";
+
+    // The responsive style changes how the parts are displayed, which makes some browsers
+    // stop treating them as a table. The roles put that back.
+    private string? Role(string role) => Responsive ? role : null;
+
+    private RenderFragment? ColumnName(int column) => Responsive
+        ? @<span class="nhsw-table-responsive__heading" aria-hidden="true">@($"{(column < Head.Count ? Head[column].Text : null)} ")</span>
+        : null;
+
+    private string CaptionCss
+    {
+        get
+        {
+            var size = CaptionSize switch
+            {
+                NhswTableCaptionSize.Small => "s",
+                NhswTableCaptionSize.Large => "l",
+                NhswTableCaptionSize.ExtraLarge => "xl",
+                _ => "m",
+            };
+            return $"nhsw-table__caption nhsw-table__caption--{size} nhsw-caption-{size}";
+        }
+    }
+}

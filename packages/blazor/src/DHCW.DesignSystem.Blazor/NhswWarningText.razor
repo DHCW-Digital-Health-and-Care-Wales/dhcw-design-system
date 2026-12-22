@@ -1,0 +1,25 @@
+@* A one-line warning. Same HTML as the nhswWarningText macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-warning-text", Reverse ? "nhsw-warning-text--reverse" : null)" @attributes="OtherAttributes">
+    <span class="nhsw-warning-text__icon" aria-hidden="true">!</span>
+    <strong class="nhsw-warning-text__text"><span class="nhsw-visually-hidden">@HiddenPrefix</span>@(" ")@Show(ChildContent, Text)</strong>
+</div>
+
+@code {
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Read out first by screen readers. Defaults to "Warning"; set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string HiddenPrefix { get; set; } = "Warning";
+
+    /// <summary>For use on a dark background.</summary>
+    [Parameter]
+    public bool Reverse { get; set; }
+}

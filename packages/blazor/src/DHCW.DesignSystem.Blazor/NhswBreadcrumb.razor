@@ -1,0 +1,43 @@
+@*
+    Shows where a page is in the site. Same HTML as the nhswBreadcrumb macro. On phones it's a single link
+    back to the page above.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<nav class="@Css("nhsw-breadcrumb", Reverse ? "nhsw-breadcrumb--reverse" : null, Flush ? "nhsw-breadcrumb--flush" : null)" aria-label="@AriaLabel" @attributes="OtherAttributes">
+    @if (Items is [.., var parent])
+    {
+        <p class="nhsw-breadcrumb__mobile-back">
+            <a class="@NhswCss.Join("nhsw-back-link", Reverse ? "nhsw-back-link--reverse" : null)" href="@parent.Href">@(MobileBackText ?? $"Back to {parent.Text}")</a>
+        </p>
+    }
+    <ol class="nhsw-breadcrumb__list">
+        @foreach (var item in Items)
+        {
+            <li class="nhsw-breadcrumb__list-item"><a class="nhsw-breadcrumb__link" href="@item.Href">@item.Text</a></li>
+        }
+    </ol>
+</nav>
+
+@code {
+    /// <summary>The pages above this one, starting with the home page. Leave out this page: its name is in the h1.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<NhswLink> Items { get; set; } = [];
+
+    /// <summary>The link on phones. "Back to" and the last item's name unless you change it, as you should on Welsh pages.</summary>
+    [Parameter]
+    public string? MobileBackText { get; set; }
+
+    /// <summary>The name screen readers give it. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string AriaLabel { get; set; } = "breadcrumb";
+
+    /// <summary>For a dark background.</summary>
+    [Parameter]
+    public bool Reverse { get; set; }
+
+    /// <summary>Without space around it.</summary>
+    [Parameter]
+    public bool Flush { get; set; }
+}

@@ -1,0 +1,100 @@
+@*
+    A button. Same HTML as the nhswButton macro. It's a real button by default, a link that looks
+    like a button when you set Href, or a label for a hidden control when you set For.
+
+    Handle clicks as usual: <NhswButton Text="Save" @onclick="Save" />.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+@if (For is not null)
+{
+    <label class="@ButtonCss" for="@For" @attributes="OtherAttributes">@Show(ChildContent, Text)</label>
+}
+else if (Href is not null)
+{
+    @* A disabled link has no address, because browsers still follow a link marked as disabled. *@
+    <a class="@ButtonCss"
+       href="@(Disabled ? null : Href)"
+       role="button"
+       draggable="false"
+       disabled="@Disabled"
+       aria-disabled="@(Disabled ? "true" : null)"
+       @attributes="OtherAttributes">@Show(ChildContent, Text)</a>
+}
+else
+{
+    <button class="@ButtonCss"
+            type="@Type"
+            name="@Name"
+            value="@Value"
+            disabled="@Disabled"
+            aria-disabled="@(Disabled ? "true" : null)"
+            @attributes="OtherAttributes">@Show(ChildContent, Text)</button>
+}
+
+@code {
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public NhswButtonStyle Style { get; set; }
+
+    /// <summary>"button" by default. Use "submit" for the button that sends a form.</summary>
+    [Parameter]
+    public string Type { get; set; } = "button";
+
+    /// <summary>Makes it a link that looks like a button.</summary>
+    [Parameter]
+    public string? Href { get; set; }
+
+    /// <summary>Makes it a label for the control with this id.</summary>
+    [Parameter]
+    public string? For { get; set; }
+
+    [Parameter]
+    public string? Name { get; set; }
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public bool Small { get; set; }
+
+    /// <summary>Only as wide as its text on a phone, instead of the full width of the screen.</summary>
+    [Parameter]
+    public bool Inline { get; set; }
+
+    /// <summary>Full width on larger screens too.</summary>
+    [Parameter]
+    public bool FullWidth { get; set; }
+
+    /// <summary>For a link-style button on a dark background.</summary>
+    [Parameter]
+    public bool Reverse { get; set; }
+
+    private string ButtonCss => Css(
+        "nhsw-button",
+        Style switch
+        {
+            NhswButtonStyle.Primary => "nhsw-button--primary",
+            NhswButtonStyle.Secondary => "nhsw-button--secondary",
+            NhswButtonStyle.Exceptional => "nhsw-button--exceptional",
+            NhswButtonStyle.Warning => "nhsw-button--warning",
+            NhswButtonStyle.Outline => "nhsw-button--outline",
+            NhswButtonStyle.WarningOutline => "nhsw-button--warning-outline",
+            NhswButtonStyle.Link => "nhsw-button--link",
+            _ => null,
+        },
+        Small ? "nhsw-button--small" : null,
+        Inline ? "nhsw-button--inline" : null,
+        FullWidth ? "nhsw-button--full" : null,
+        Reverse ? "nhsw-button--reverse" : null);
+}

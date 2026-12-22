@@ -1,0 +1,53 @@
+@*
+    Tabs for switching between related content. Same HTML as the nhswTabs macro, plus type="button" so
+    a tab inside a form doesn't send it. The design system's own script switches between the tabs.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="@Css("nhsw-tabs", FullWidth ? "nhsw-tabs--full" : null)" @ref="_root" @key="TabIds" @attributes="OtherAttributes">
+    <ul class="nhsw-tabs__list" role="tablist">
+        @for (var i = 0; i < Items.Count; i++)
+        {
+            var item = Items[i];
+            var isFirst = i == 0;
+
+            <li role="presentation">
+                <button type="button" class="@NhswCss.Join("nhsw-tabs__tab", isFirst ? "nhsw-tabs__tab--selected" : null)" role="tab" aria-selected="@(isFirst ? "true" : "false")" aria-controls="@PanelId(i)" id="@TabId(i)"><span class="nhsw-tabs__tab-text">@item.Label</span>@if (item.Count > 0){@(" ")<strong class="nhsw-tag nhsw-tag--blue">@item.Count</strong>}</button>
+            </li>
+        }
+    </ul>
+    @for (var i = 0; i < Items.Count; i++)
+    {
+        <div class="@NhswCss.Join("nhsw-tabs__panel", i == 0 ? null : "nhsw-tabs__panel--hidden")" id="@PanelId(i)" role="tabpanel" aria-labelledby="@TabId(i)">@Show(Items[i].Content, Items[i].Text)</div>
+    }
+</div>
+
+@code {
+    private ElementReference _root;
+    private NhswScript? _script;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<NhswTab> Items { get; set; } = [];
+
+    /// <summary>The start of the ids of the tabs. Set it when a page has more than one set of tabs.</summary>
+    [Parameter]
+    public string IdPrefix { get; set; } = "tabs";
+
+    [Parameter]
+    public bool FullWidth { get; set; }
+
+    // Used as the @key, so adding or removing a tab draws the tabs again from the start, rather than
+    // changing them while the script is keeping track of which one is selected.
+    private string TabIds => string.Join("|", Items.Select((_, i) => TabId(i)));
+
+    private string TabId(int index) => $"{IdPrefix}-tab-{Items[index].Id ?? $"{index + 1}"}";
+
+    private string PanelId(int index) => $"{IdPrefix}-panel-{Items[index].Id ?? $"{index + 1}"}";
+
+    protected override Task OnAfterRenderAsync(bool firstRender) => (_script ??= new(JS)).StartAsync(_root);
+
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
+}

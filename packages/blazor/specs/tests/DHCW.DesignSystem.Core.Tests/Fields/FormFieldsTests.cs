@@ -41,7 +41,7 @@ public class FormFieldsTests
 
         FormFields.ValidateAll([name, dob]);
 
-        Assert.Equal("Full name must be 5 characters or fewer", name.ErrorMessage);
+        Assert.Equal("Full name must be 5 characters or less", name.ErrorMessage);
         Assert.Equal("Date of birth must include a month", dob.ErrorMessage);
     }
 

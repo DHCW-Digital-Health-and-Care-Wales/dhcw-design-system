@@ -1,0 +1,18 @@
+@page "/kbd"
+
+<PageTitle>Keyboard key: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Keyboard key</h1>
+<p class="nhsw-lede-text">Shows a key on the keyboard, in instructions.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">Press <NhswKbd Text="Ctrl" /> and <NhswKbd Text="S" /> to save.</p>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <p class="nhsw-body">Press <NhswKbd Text="Ctrl" /> and <NhswKbd Text="S" /> to save.</p>
+        """;
+}

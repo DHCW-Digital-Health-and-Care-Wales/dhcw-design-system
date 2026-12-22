@@ -1,0 +1,21 @@
+@page "/panel"
+
+<PageTitle>Panel: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Panel</h1>
+<p class="nhsw-lede-text">Tells the user they've finished something, on the last page of a form.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">
+    Its title is an h1, so in your service it should be the only one on the page. To see it in place,
+    <a class="nhsw-link" href="/error-summary">finish the example form</a>.
+</p>
+<NhswPanel Title="Details sent" Text="We'll contact you within 5 working days." />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswPanel Title="Details sent" Text="We'll contact you within 5 working days." />
+        """;
+}

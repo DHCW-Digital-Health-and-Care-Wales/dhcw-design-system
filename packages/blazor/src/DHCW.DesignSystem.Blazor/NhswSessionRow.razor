@@ -1,0 +1,82 @@
+@* A clinic session in a list of sessions. Same HTML as the nhswSessionRow macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-session-row")" @attributes="OtherAttributes">
+    <div class="nhsw-session-row__main">
+        <a class="nhsw-session-row__title" href="@Href">@Title</a>
+        @if (HasTime || RecurringHref is not null)
+        {
+            <div class="nhsw-session-row__meta">
+                @if (HasTime)
+                {
+                    <span class="nhsw-session-row__time">@Time</span>
+                }
+                @if (HasTime && RecurringHref is not null)
+                {
+                    <span class="nhsw-session-row__divider" aria-hidden="true"></span>
+                }
+                @if (RecurringHref is not null)
+                {
+                    <a class="nhsw-link nhsw-session-row__recurring" href="@RecurringHref"><svg class="nhsw-session-row__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M17 2l4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></svg>@($" {RecurringText}")</a>
+                }
+            </div>
+        }
+    </div>
+    @if (!string.IsNullOrEmpty(Detail))
+    {
+        <div class="nhsw-session-row__detail">@Detail</div>
+    }
+    @if (Location is not null)
+    {
+        <div class="nhsw-session-row__location"><a class="nhsw-link" href="@Location.Href">@Location.Text</a></div>
+    }
+    @if (Badges.Count > 0)
+    {
+        <div class="nhsw-session-row__badges">
+            @for (var i = 0; i < Badges.Count; i++)
+            {
+                <strong class="@NhswCss.Join("nhsw-tag", NhswTag.ColourCss(Badges[i].Colour ?? (i == 0 ? NhswTagColour.Blue : NhswTagColour.White)))">@Badges[i].Label<br>@Badges[i].Value</strong>
+            }
+        </div>
+    }
+    <svg class="nhsw-session-row__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" />
+    </svg>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public string Href { get; set; } = default!;
+
+    /// <summary>When the session is, such as "8am to 5pm".</summary>
+    [Parameter]
+    public string? Time { get; set; }
+
+    /// <summary>For a repeating session, where its "Recurring session" link goes.</summary>
+    [Parameter]
+    public string? RecurringHref { get; set; }
+
+    /// <summary>Defaults to "Recurring session". Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string RecurringText { get; set; } = "Recurring session";
+
+    /// <summary>More about the session, such as the vaccines given.</summary>
+    [Parameter]
+    public string? Detail { get; set; }
+
+    /// <summary>
+    /// A link to where the session is. Without one, the whole row is a link to the session. With one,
+    /// only the title and the location are links.
+    /// </summary>
+    [Parameter]
+    public NhswLink? Location { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<NhswSessionBadge> Badges { get; set; } = [];
+
+    private bool HasTime => !string.IsNullOrEmpty(Time);
+}

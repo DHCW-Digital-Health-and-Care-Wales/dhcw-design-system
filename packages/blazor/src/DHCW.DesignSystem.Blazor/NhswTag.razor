@@ -1,0 +1,37 @@
+@* A short status, such as "Due". Same HTML as the nhswTag macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<strong class="@Css("nhsw-tag", ColourCss(Colour), Border ? null : "nhsw-tag--no-border")" @attributes="OtherAttributes">@Show(ChildContent, Text)</strong>
+
+@code {
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public NhswTagColour Colour { get; set; }
+
+    [Parameter]
+    public bool Border { get; set; } = true;
+
+    internal static string? ColourCss(NhswTagColour colour) => colour switch
+    {
+        NhswTagColour.White => "nhsw-tag--white",
+        NhswTagColour.Grey => "nhsw-tag--grey",
+        NhswTagColour.Green => "nhsw-tag--green",
+        NhswTagColour.AquaGreen => "nhsw-tag--aqua-green",
+        NhswTagColour.Blue => "nhsw-tag--blue",
+        NhswTagColour.Purple => "nhsw-tag--purple",
+        NhswTagColour.Pink => "nhsw-tag--pink",
+        NhswTagColour.Red => "nhsw-tag--red",
+        NhswTagColour.Orange => "nhsw-tag--orange",
+        NhswTagColour.Yellow => "nhsw-tag--yellow",
+        NhswTagColour.DhcwBlue => "nhsw-tag--dhcw-blue",
+        NhswTagColour.None => "nhsw-tag--no-colour",
+        _ => null,
+    };
+}

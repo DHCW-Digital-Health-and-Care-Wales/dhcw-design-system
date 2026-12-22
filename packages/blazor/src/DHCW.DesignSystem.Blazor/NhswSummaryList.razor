@@ -1,0 +1,34 @@
+@* A list of facts and their values, for example to check answers. Same HTML as the nhswSummaryList macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<dl class="@Css("nhsw-summary-list", Border ? null : "nhsw-summary-list--no-border", FullWidth ? "nhsw-summary-list--full" : null)" @attributes="OtherAttributes">
+    @foreach (var row in Rows)
+    {
+        <div class="nhsw-summary-list__row">
+            <dt class="nhsw-summary-list__key">@row.Key.Show</dt>
+            <dd class="nhsw-summary-list__value">@row.Value.Show</dd>
+            @if (row.Actions.Count > 0)
+            {
+                <dd class="nhsw-summary-list__actions">
+                    @foreach (var action in row.Actions)
+                    {
+                        <a class="nhsw-link" href="@action.Href">@action.Text@if (!string.IsNullOrEmpty(action.VisuallyHiddenText)){<span class="nhsw-visually-hidden">@($" {action.VisuallyHiddenText}")</span>}</a>
+                    }
+                </dd>
+            }
+        </div>
+    }
+</dl>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<NhswSummaryRow> Rows { get; set; } = [];
+
+    /// <summary>Lines between the rows.</summary>
+    [Parameter]
+    public bool Border { get; set; } = true;
+
+    [Parameter]
+    public bool FullWidth { get; set; }
+}

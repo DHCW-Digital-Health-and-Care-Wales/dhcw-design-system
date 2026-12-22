@@ -1,0 +1,29 @@
+@page "/error-message"
+
+<PageTitle>Error message: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Error message</h1>
+<p class="nhsw-lede-text">Says what's wrong with an answer, above the box it's about.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">The field components include one already. Use it yourself to build a question the library doesn't have. Here it's on an ordinary HTML input, joined up with <code class="nhsw-code">aria-describedby</code>.</p>
+<div class="nhsw-form-group nhsw-form-group--error">
+    <NhswLabel For="colour" Text="Colour" />
+    <NhswHint Id="colour-hint" Text="Choose a colour for your calendar" />
+    <NhswErrorMessage Id="colour-error" Text="Choose a darker colour" />
+    <input type="color" id="colour" aria-describedby="colour-hint colour-error" aria-invalid="true" value="#ffff99" />
+</div>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <div class="nhsw-form-group nhsw-form-group--error">
+            <NhswLabel For="colour" Text="Colour" />
+            <NhswHint Id="colour-hint" Text="Choose a colour for your calendar" />
+            <NhswErrorMessage Id="colour-error" Text="Choose a darker colour" />
+            <input type="color" id="colour" aria-describedby="colour-hint colour-error" aria-invalid="true" />
+        </div>
+        """;
+}

@@ -1,0 +1,72 @@
+@*
+    Warns someone that they're about to be logged out. Same HTML as the nhswTimeout macro. The design
+    system's own script counts down, reads out the time left every 15 seconds, and closes the warning.
+
+    On Welsh pages, give the countdown its own words by setting these on the component, with "{count}"
+    where the number goes: data-nhsw-timeout-seconds-one, -seconds-other, -minutes-one, -minutes-other,
+    -minutes-and-seconds ("{minutes} and {seconds}") and -remaining ("{time} remaining").
+
+    It only shows the warning. The app decides when to show it, and logs the user out:
+
+        @if (aboutToLogOut)
+        {
+            <NhswTimeout Title="You will be logged out soon" CountdownSeconds="120" CountdownText="2 minutes" OnDismiss="StayLoggedIn" />
+        }
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<dialog class="@Css("nhsw-timeout-modal")" open role="dialog" aria-labelledby="@TitleId" aria-describedby="@DescriptionId" @ref="_root" @key="CountdownSeconds" @attributes="OtherAttributes">
+    <h2 class="nhsw-h3 nhsw-timeout-modal__title" id="@TitleId">@Title</h2>
+    <p class="nhsw-body nhsw-timeout-modal__text" id="@DescriptionId">
+        @TextBeforeCountdown
+        <span aria-hidden="true" data-nhsw-timeout-countdown data-seconds="@CountdownSeconds">@CountdownText</span>@TextAfterCountdown
+        <span class="nhsw-visually-hidden" role="status" aria-live="polite" data-nhsw-timeout-live></span>
+    </p>
+    <button class="nhsw-button nhsw-button--inline" type="button" data-nhsw-timeout-dismiss @onclick="OnDismiss">@DismissButtonText</button>
+</dialog>
+
+@code {
+    private ElementReference _root;
+    private NhswScript? _script;
+
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = default!;
+
+    /// <summary>How long is left when the warning appears. Changing it starts the countdown again.</summary>
+    [Parameter, EditorRequired]
+    public int CountdownSeconds { get; set; }
+
+    /// <summary>The same time in words, such as "2 minutes", shown until the countdown starts.</summary>
+    [Parameter, EditorRequired]
+    public string CountdownText { get; set; } = default!;
+
+    /// <summary>Called when the user chooses to stay logged in. Extend their session here.</summary>
+    [Parameter]
+    public EventCallback OnDismiss { get; set; }
+
+    /// <summary>The start of the ids in the warning.</summary>
+    [Parameter]
+    public string Id { get; set; } = "timeout";
+
+    /// <summary>Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string TextBeforeCountdown { get; set; } = "For your security, you will be logged out in";
+
+    [Parameter]
+    public string TextAfterCountdown { get; set; } = ".";
+
+    /// <summary>Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string DismissButtonText { get; set; } = "Stay logged in";
+
+    private string TitleId => $"{Id}-title";
+
+    private string DescriptionId => $"{Id}-description";
+
+    protected override Task OnAfterRenderAsync(bool firstRender) => (_script ??= new(JS)).StartAsync(_root);
+
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
+}

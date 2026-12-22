@@ -1,0 +1,55 @@
+@*
+    A heading that opens to show more. Same HTML as the nhswExpander macro, opened and closed by the
+    design system's own script.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="@Css("nhsw-expander", Reverse ? "nhsw-expander--reverse" : null, FullWidth ? "nhsw-expander--full" : null)" @ref="_root" @attributes="OtherAttributes">
+    <button type="button" class="nhsw-expander__button" aria-expanded="@(Open ? "true" : "false")" aria-controls="@ContentId">
+        <span class="nhsw-expander__heading">
+            <span class="nhsw-expander__icon" aria-hidden="true"></span>
+            <span class="nhsw-expander__link-text">@Heading</span>
+        </span>
+    </button>
+    <div class="nhsw-expander__content" id="@ContentId" hidden="@(!Open)">@ShowBody(ChildContent, Text)</div>
+</div>
+
+@code {
+    private ElementReference _root;
+    private NhswScript? _script;
+
+    [Parameter, EditorRequired]
+    public string Heading { get; set; } = default!;
+
+    /// <summary>What's shown when it's open.</summary>
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>The id of the content. Set it when 2 expanders on a page have the same heading.</summary>
+    [Parameter]
+    public string? Id { get; set; }
+
+    /// <summary>Start open.</summary>
+    [Parameter]
+    public bool Open { get; set; }
+
+    /// <summary>For use on a dark background.</summary>
+    [Parameter]
+    public bool Reverse { get; set; }
+
+    [Parameter]
+    public bool FullWidth { get; set; }
+
+    private string ContentId => Id ?? $"expander-{Heading.ToLowerInvariant().Replace(' ', '-')}";
+
+    protected override Task OnAfterRenderAsync(bool firstRender) => (_script ??= new(JS)).StartAsync(_root);
+
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
+}

@@ -22,8 +22,8 @@ public class NhswSelectTests : BunitContext
             <div class="nhsw-form-group">
               <label class="nhsw-label" for="reason">Reason for visit</label>
               <div class="nhsw-hint" id="reason-hint">Choose the main reason</div>
-              <select class="nhsw-select" id="reason" name="reason" aria-describedby="reason-hint">
-                <option value="">Select a reason</option>
+              <select class="nhsw-select" id="reason" name="reason" aria-describedby="reason-hint" value="">
+                <option value="" selected>Select a reason</option>
                 <option value="check-up">Check-up</option>
                 <option value="injury">Injury</option>
               </select>
@@ -46,8 +46,8 @@ public class NhswSelectTests : BunitContext
               <div class="nhsw-hint" id="reason-hint">Choose the main reason</div>
               <p class="nhsw-error-message" id="reason-error"><span class="nhsw-visually-hidden">Error: </span>Select a reason for your visit</p>
               <select class="nhsw-select nhsw-is-invalid nhsw-select--half" id="reason" name="reason"
-                      aria-describedby="reason-hint reason-error" aria-invalid="true">
-                <option value="">Select a reason</option>
+                      aria-describedby="reason-hint reason-error" aria-invalid="true" value="">
+                <option value="" selected>Select a reason</option>
                 <option value="check-up">Check-up</option>
                 <option value="injury">Injury</option>
               </select>

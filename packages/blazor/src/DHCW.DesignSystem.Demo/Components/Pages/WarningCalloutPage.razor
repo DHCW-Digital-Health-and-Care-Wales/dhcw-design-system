@@ -1,0 +1,25 @@
+@page "/warning-callout"
+
+<PageTitle>Warning callouts: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Warning callouts</h1>
+<p class="nhsw-lede-text">For something the user must see, even if they don't read the whole page.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<NhswWarningCallout Heading="School, nursery or work" Text="Stay away until you've had no symptoms for 2 days." />
+
+<h2 class="nhsw-h2">Important information</h2>
+<p class="nhsw-body">For something users should know that isn't urgent. Never use it for a real warning.</p>
+<NhswWarningCallout Heading="Bring your appointment letter" Text="It helps us find your details more quickly." Important="true" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswWarningCallout Heading="School, nursery or work">
+            <p>Stay away until you've had no symptoms for 2 days.</p>
+        </NhswWarningCallout>
+
+        <NhswWarningCallout Heading="Bring your appointment letter" Text="It helps us find your details more quickly." Important="true" />
+        """;
+}

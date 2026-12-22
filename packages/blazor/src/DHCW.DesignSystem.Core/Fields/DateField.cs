@@ -109,6 +109,20 @@ public class DateField : FieldBase<DateOnly?>
         }
     }
 
+    /// <inheritdoc />
+    public override Action Remember()
+    {
+        var restoreError = base.Remember();
+        var (day, month, year) = (Day, Month, Year);
+        var (formatErrorMessage, formatErrorParts) = (_formatErrorMessage, _formatErrorParts);
+        return () =>
+        {
+            restoreError();
+            SetParts(day, month, year);
+            (_formatErrorMessage, _formatErrorParts) = (formatErrorMessage, formatErrorParts);
+        };
+    }
+
     /// <summary>Setting the value directly (for example a starting value) fills the three boxes.</summary>
     protected override void OnValueChanged()
     {

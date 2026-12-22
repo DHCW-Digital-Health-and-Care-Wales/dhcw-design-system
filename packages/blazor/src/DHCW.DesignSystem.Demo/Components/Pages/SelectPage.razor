@@ -14,8 +14,10 @@
 
 <h2 class="nhsw-h2">Example</h2>
 <p class="nhsw-body">Select Continue without choosing to see the error.</p>
-<NhswSelect Field="reason" @bind-Value="chosen" Width="NhswInputWidth.TwoThirds" />
-<button type="button" class="nhsw-button nhsw-button--primary" @onclick="Continue">Continue</button>
+<form novalidate @onsubmit="Continue">
+    <NhswSelect Field="reason" @bind-Value="chosen" Width="NhswInputWidth.TwoThirds" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
 <p class="nhsw-body" role="status">@status</p>
 
 <CodeExample Code="@Code" />
@@ -52,7 +54,10 @@
     }
 
     private const string Code = """
-        <NhswSelect Field="reason" @bind-Value="chosen" Width="NhswInputWidth.TwoThirds" />
+        <form novalidate @onsubmit="Continue">
+            <NhswSelect Field="reason" @bind-Value="chosen" Width="NhswInputWidth.TwoThirds" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
 
         @code {
             private readonly SelectField reason = new("reason", "Reason for your visit",
@@ -66,6 +71,8 @@
             private string? chosen;
 
             protected override void OnInitialized() => reason.Require("Select a reason for your visit");
+
+            private void Continue() => reason.Validate();
         }
         """;
 }

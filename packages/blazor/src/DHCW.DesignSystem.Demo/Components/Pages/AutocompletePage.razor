@@ -1,0 +1,92 @@
+@page "/autocomplete"
+
+<PageTitle>Autocomplete: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Autocomplete</h1>
+<p class="nhsw-lede-text">
+    <code class="nhsw-code">NhswAutocomplete</code> draws a core <code class="nhsw-code">AutocompleteField</code>: the user types, then picks a match.
+</p>
+<NotInLiveMenu LivePage="https://dhcw-design-system.nhs.wales/components/autocomplete.html" />
+
+<h2 class="nhsw-h2">Example with a fixed list</h2>
+<p class="nhsw-body">Type "car", then choose from the list. Only an item from the list is accepted.</p>
+<form novalidate @onsubmit="Continue">
+    <NhswAutocomplete Field="town" ValueChanged="(string? _) => status = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@status</p>
+
+<CodeExample Code="@Code" />
+
+<h2 class="nhsw-h2">Searching in C#</h2>
+<p class="nhsw-body">
+    For long lists, give it a <code class="nhsw-code">Search</code> method that looks in your database. This one waits half a second,
+    as a real search might. The schools are made up.
+</p>
+<NhswAutocomplete Field="school" Search="FindSchoolsAsync" MinLength="2" SearchDelay="300" @bind-Value="schoolCode" />
+<p class="nhsw-body" role="status">The school's code: @(schoolCode ?? "none yet")</p>
+
+<CodeExample Code="@SearchCode" />
+
+@code {
+    private static readonly string[] Towns =
+        ["Aberystwyth", "Bangor", "Caernarfon", "Cardiff", "Cardigan", "Carmarthen", "Llandudno", "Newport", "Swansea", "Wrexham"];
+
+    private static readonly AutocompleteOption[] Schools =
+    [
+        new("S1", "Example Hill Primary School") { SecondaryText = "Example Street, Cardiff" },
+        new("S2", "Example Park Primary School") { SecondaryText = "Example Road, Swansea" },
+        new("S3", "Sample Bay High School") { SecondaryText = "Sample Lane, Newport" },
+    ];
+
+    private readonly AutocompleteField town = new("town", "Nearest town", Towns.Select(t => new AutocompleteOption(t.ToLowerInvariant(), t)))
+    {
+        NotChosenErrorMessage = "Select a town from the list",
+    };
+
+    private readonly AutocompleteField school = new("school", "School") { Hint = "Try \"example\"" };
+    private string? schoolCode;
+    private string? status;
+
+    protected override void OnInitialized() => town.Require("Enter your nearest town");
+
+    private void Continue() => status = town.Validate() ? $"No errors. You chose {town.Text}." : null;
+
+    private static async Task<IReadOnlyList<AutocompleteOption>> FindSchoolsAsync(string typed)
+    {
+        await Task.Delay(500);
+        return Schools.Where(s => s.Text.Contains(typed, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
+
+    private const string Code = """
+        <form novalidate @onsubmit="Continue">
+            <NhswAutocomplete Field="town" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
+
+        @code {
+            private readonly AutocompleteField town = new("town", "Nearest town",
+            [
+                new("cardiff", "Cardiff"),
+                new("swansea", "Swansea"),
+            ])
+            { NotChosenErrorMessage = "Select a town from the list" };
+
+            private void Continue() => town.Validate();
+        }
+        """;
+
+    private const string SearchCode = """
+        <NhswAutocomplete Field="school" Search="FindSchoolsAsync" MinLength="2" SearchDelay="300" />
+
+        @code {
+            private readonly AutocompleteField school = new("school", "School");
+
+            private async Task<IReadOnlyList<AutocompleteOption>> FindSchoolsAsync(string typed)
+            {
+                var schools = await Database.FindSchoolsAsync(typed);
+                return schools.Select(s => new AutocompleteOption(s.Code, s.Name) { SecondaryText = s.Address }).ToList();
+            }
+        }
+        """;
+}

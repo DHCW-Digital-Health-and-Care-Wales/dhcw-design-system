@@ -8,8 +8,8 @@ namespace DHCW.DesignSystem.Blazor;
 public static class NhswFieldTargets
 {
     /// <summary>
-    /// The id to focus: the input itself for a text input or select, the first checkbox
-    /// in a group, and the first wrong box of a date (so a missing month focuses the month box).
+    /// The id to focus: the input itself when there's only one, the first radio or checkbox that isn't
+    /// disabled in a group, and the first wrong box of a date (so a missing month focuses the month box).
     /// </summary>
     public static string FocusTargetId(IFormField field)
     {
@@ -17,10 +17,25 @@ public static class NhswFieldTargets
 
         return field switch
         {
-            CheckboxesField => NhswCheckboxes.ItemIdFor(field.Id, 0),
+            RadiosField radios => NhswRadios.ItemIdFor(field.Id, FirstEnabled(radios.Options)),
+            CheckboxesField checkboxes => NhswCheckboxes.ItemIdFor(field.Id, FirstEnabled(checkboxes.Options)),
+            DatePickerField { HasSeparateBoxes: false } => field.Id,
             DateField date => NhswDateInput.PartIdFor(date.Id, FirstPart(date.InvalidParts)),
             _ => field.Id,
         };
+    }
+
+    private static int FirstEnabled(IReadOnlyList<FieldOption> options)
+    {
+        for (var i = 0; i < options.Count; i++)
+        {
+            if (!options[i].IsDisabled)
+            {
+                return i;
+            }
+        }
+
+        return 0;
     }
 
     private static DateParts FirstPart(DateParts parts) =>

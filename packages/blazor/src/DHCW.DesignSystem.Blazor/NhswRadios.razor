@@ -1,0 +1,67 @@
+@*
+    NhswRadios: the DHCW design system radios, drawn from a core RadiosField.
+    Same HTML as the nhswRadios macro (packages/web/src/components/radios/macro.njk).
+    The field's label is the question, shown as the fieldset's legend.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswChoicesBase<RadiosField, string>
+
+<div class="@FormGroupCss">
+    <NhswFieldset Legend="@Field.Label" LegendStyle="LegendStyle" DescribedBy="@DescribedBy">
+        @HintAndError
+        <div class="@Css("nhsw-radios", Small ? "nhsw-radios--small" : null, Inline ? "nhsw-radios--inline" : null)" @attributes="OtherAttributes">
+            @for (var i = 0; i < Field.Options.Count; i++)
+            {
+                var option = Field.Options[i];
+                var isChosen = option.Value == Field.Value;
+                var itemId = ItemIdFor(Field.Id, i);
+                var itemHintId = $"{itemId}-hint";
+                var followUpId = HasFollowUp(option) ? FollowUpId(itemId) : null;
+
+                @if (!string.IsNullOrWhiteSpace(option.DividerBefore))
+                {
+                    <div class="nhsw-radios__divider">@option.DividerBefore</div>
+                }
+                <div class="nhsw-radios__item">
+                    <input class="nhsw-radios__input"
+                           id="@itemId"
+                           name="@ResolvedName"
+                           type="radio"
+                           value="@option.Value"
+                           checked="@isChosen"
+                           disabled="@(option.IsDisabled || CannotChange)"
+                           aria-describedby="@(option.Hint is null ? null : itemHintId)"
+                           aria-invalid="@AriaInvalid"
+                           aria-controls="@followUpId"
+                           data-aria-controls="@followUpId"
+                           @onchange="() => ChooseAsync(option.Value)" />
+                    <label class="nhsw-label nhsw-radios__label" for="@itemId">@option.Text</label>
+                    @if (option.Hint is not null)
+                    {
+                        <div class="nhsw-hint nhsw-radios__hint" id="@itemHintId">@option.Hint</div>
+                    }
+                </div>
+                @if (followUpId is not null)
+                {
+                    <div class="@NhswCss.Join("nhsw-radios__conditional", isChosen ? null : "nhsw-radios__conditional--hidden")" id="@followUpId">@FollowUp(option)</div>
+                }
+            }
+        </div>
+    </NhswFieldset>
+</div>
+
+@code {
+    /// <summary>The id of each radio: the field's id, then its position from 1, as the macro does.</summary>
+    public static string ItemIdFor(string fieldId, int index) => OptionId(fieldId, index);
+
+    private async Task ChooseAsync(string value)
+    {
+        if (CannotChange || !Field.IsAllowed(value))
+        {
+            return;
+        }
+
+        Field.Value = value;
+        await NotifyValueChangedAsync();
+    }
+}

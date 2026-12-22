@@ -1,0 +1,48 @@
+@page "/buttons"
+
+<PageTitle>Buttons: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Buttons</h1>
+<p class="nhsw-lede-text">Buttons do something. To go somewhere, use a link.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">Use one primary button on a page, for the main thing to do. <code class="nhsw-code">NhswButtonGroup</code> puts buttons side by side.</p>
+<NhswButtonGroup>
+    <NhswButton Text="Save and continue" Style="NhswButtonStyle.Primary" @onclick="() => pressed++" />
+    <NhswButton Text="Save for later" Style="NhswButtonStyle.Secondary" @onclick="() => pressed++" />
+    <NhswButton Text="Cancel" Style="NhswButtonStyle.Link" @onclick="() => pressed++" />
+</NhswButtonGroup>
+<p class="nhsw-body" role="status">You've pressed a button @(pressed == 1 ? "once" : $"{pressed} times").</p>
+
+<h2 class="nhsw-h2">Every style</h2>
+<NhswButtonGroup>
+    @foreach (var style in Enum.GetValues<NhswButtonStyle>().Where(s => s is not NhswButtonStyle.Default))
+    {
+        <NhswButton Text="@style.ToString()" Style="style" />
+    }
+    <NhswButton Text="Small" Style="NhswButtonStyle.Primary" Small="true" />
+    <NhswButton Text="Disabled" Style="NhswButtonStyle.Primary" Disabled="true" />
+</NhswButtonGroup>
+
+<h2 class="nhsw-h2">A link that looks like a button</h2>
+<p class="nhsw-body">Set <code class="nhsw-code">Href</code>, for example to start a service.</p>
+<NhswButton Text="Start now" Href="/error-summary" Style="NhswButtonStyle.Primary" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private int pressed;
+
+    private const string Code = """
+        <NhswButtonGroup>
+            <NhswButton Text="Save and continue" Style="NhswButtonStyle.Primary" @onclick="SaveAsync" />
+            <NhswButton Text="Save for later" Style="NhswButtonStyle.Secondary" @onclick="SaveForLaterAsync" />
+        </NhswButtonGroup>
+
+        @* In a form *@
+        <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+
+        @* A link *@
+        <NhswButton Text="Start now" Href="/start" Style="NhswButtonStyle.Primary" />
+        """;
+}

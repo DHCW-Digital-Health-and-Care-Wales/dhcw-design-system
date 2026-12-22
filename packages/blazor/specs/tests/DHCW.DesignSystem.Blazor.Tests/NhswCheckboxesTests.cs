@@ -36,7 +36,7 @@ public class NhswCheckboxesTests : BunitContext
                   </div>
                   <div class="nhsw-checkboxes__divider">or</div>
                   <div class="nhsw-checkboxes__item">
-                    <input class="nhsw-checkboxes__input" id="contact-3" name="contact" type="checkbox" value="none">
+                    <input class="nhsw-checkboxes__input" id="contact-3" name="contact" type="checkbox" value="none" data-checkbox-exclusive>
                     <label class="nhsw-label nhsw-checkboxes__label" for="contact-3">Do not contact me</label>
                   </div>
                 </div>

@@ -20,15 +20,15 @@ public class RuleTests
     {
         var result = new MaxLengthRule(5).Validate("123456", FullName);
 
-        Assert.Equal("Full name must be 5 characters or fewer", result.ErrorMessage);
+        Assert.Equal("Full name must be 5 characters or less", result.ErrorMessage);
     }
 
     [Fact]
     public void MaxLength_uses_a_message_you_give_it()
     {
-        var result = new MaxLengthRule(5, "Enter 5 characters or fewer").Validate("123456", FullName);
+        var result = new MaxLengthRule(5, "Enter 5 characters or less").Validate("123456", FullName);
 
-        Assert.Equal("Enter 5 characters or fewer", result.ErrorMessage);
+        Assert.Equal("Enter 5 characters or less", result.ErrorMessage);
     }
 
     [Theory]

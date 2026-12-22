@@ -1,30 +1,24 @@
 @page "/error-summary"
 
-<PageTitle>@(submitted ? "Thank you" : (hasErrors ? "Error: " : "") + "Error summary and forms: DHCW design system for Blazor")</PageTitle>
+<PageTitle>@(submitted ? "Thank you" : (hasErrors ? "Error: " : "") + "Error summary: DHCW design system for Blazor")</PageTitle>
 
 @if (submitted)
 {
-    <div class="nhsw-panel">
-        <svg class="nhsw-panel__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-            <path d="M4 12l5 5L20 6" />
-        </svg>
-        <h1 class="nhsw-panel__title">Details sent</h1>
-        <div class="nhsw-panel__body">This is the end of the example. No details were sent anywhere.</div>
-    </div>
+    <NhswPanel Title="Details sent" Text="This is the end of the example. No details were sent anywhere." />
     <p class="nhsw-body"><button type="button" class="nhsw-button nhsw-button--secondary" @onclick="StartAgain">Try the example again</button></p>
 }
 else
 {
-    <h1 class="nhsw-h1">Error summary and forms</h1>
+    <h1 class="nhsw-h1">Error summary</h1>
     <p class="nhsw-lede-text">
-        A whole form using Blazor's <code class="nhsw-code">EditForm</code>, with the design system's error summary.
+        Lists everything that needs fixing, at the top of the page. Here it's in a whole form, using Blazor's <code class="nhsw-code">EditForm</code>.
     </p>
     <p class="nhsw-body">
         Select Continue without filling anything in. The error summary appears at the top, takes focus,
         and each link moves you to the field with the problem.
     </p>
 
-    <EditForm Model="this" OnValidSubmit="() => submitted = true" OnInvalidSubmit="() => hasErrors = true" FormName="example">
+    <EditForm Model="this" OnValidSubmit="() => submitted = true" OnInvalidSubmit="() => hasErrors = true" FormName="example" novalidate>
         <NhswFormValidator Fields="fields" />
         <NhswErrorSummary Fields="fields" />
 
@@ -42,6 +36,7 @@ else
     <ul class="nhsw-body">
         <li><code class="nhsw-code">NhswFormValidator</code> runs every field's core rules when the form is submitted and passes the errors to the <code class="nhsw-code">EditForm</code>, so <code class="nhsw-code">OnValidSubmit</code> and <code class="nhsw-code">OnInvalidSubmit</code> work as usual.</li>
         <li><code class="nhsw-code">NhswErrorSummary</code> lists every error in the order of the fields, and links to the right place: the first checkbox, or the first wrong box of a date.</li>
+        <li><code class="nhsw-code">novalidate</code> stops the browser showing its own messages, which would hide the design system's errors.</li>
         <li>The page title starts with "Error: " while there are errors, as the design system advises.</li>
     </ul>
 }
@@ -62,7 +57,7 @@ else
     [
         new FieldOption("email", "Email"),
         new FieldOption("phone", "Phone"),
-        new FieldOption("none", "Do not contact me") { IsExclusive = true },
+        new FieldOption("none", "Do not contact me") { IsExclusive = true, DividerBefore = "or" },
     ]);
 
     private IFormField[] fields = [];
@@ -89,7 +84,7 @@ else
     }
 
     private const string Code = """
-        <EditForm Model="this" OnValidSubmit="Save" FormName="example">
+        <EditForm Model="this" OnValidSubmit="Save" FormName="example" novalidate>
             <NhswFormValidator Fields="fields" />
             <NhswErrorSummary Fields="fields" />
 

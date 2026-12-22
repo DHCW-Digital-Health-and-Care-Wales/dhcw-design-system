@@ -15,4 +15,7 @@ public enum NhswLegendStyle
 
     /// <summary>Normal text size, for a question among several on a page.</summary>
     Body,
+
+    /// <summary>The same style as a text input's label, for questions in a filter or a follow-up question.</summary>
+    Label,
 }

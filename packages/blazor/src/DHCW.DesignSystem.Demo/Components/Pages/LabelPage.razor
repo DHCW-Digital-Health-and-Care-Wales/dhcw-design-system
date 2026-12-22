@@ -1,0 +1,23 @@
+@page "/label"
+
+<PageTitle>Label: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Label</h1>
+<p class="nhsw-lede-text">The question or name for a box. Every box needs one.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">The field components include one already. Use it yourself to build a question the library doesn't have. Here it's on an ordinary HTML input, joined up with <code class="nhsw-code">for</code>.</p>
+<div class="nhsw-form-group">
+    <NhswLabel For="colour" Text="Choose a colour for your calendar" />
+    <input type="color" id="colour" value="#005aa8" />
+</div>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswLabel For="colour" Text="Choose a colour for your calendar" />
+        <input type="color" id="colour" />
+        """;
+}

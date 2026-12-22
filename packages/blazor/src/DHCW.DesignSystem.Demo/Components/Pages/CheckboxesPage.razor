@@ -13,8 +13,10 @@
     "Do not contact me" is an exclusive option: ticking it unticks the others, and ticking another
     option unticks it. The rule lives in the core field, so it's tested without a browser.
 </p>
-<NhswCheckboxes Field="contact" ValueChanged="(IReadOnlyList<string>? _) => status = null" />
-<button type="button" class="nhsw-button nhsw-button--primary" @onclick="Continue">Continue</button>
+<form novalidate @onsubmit="Continue">
+    <NhswCheckboxes Field="contact" ValueChanged="(IReadOnlyList<string>? _) => status = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
 <p class="nhsw-body" role="status">@status</p>
 
 <CodeExample Code="@Code" />
@@ -29,7 +31,7 @@
         new FieldOption("email", "Email"),
         new FieldOption("phone", "Phone") { Hint = "We'll call between 9am and 5pm" },
         new FieldOption("text", "Text message"),
-        new FieldOption("none", "Do not contact me") { IsExclusive = true },
+        new FieldOption("none", "Do not contact me") { IsExclusive = true, DividerBefore = "or" },
     ])
     { Hint = "Select all that apply" };
 
@@ -51,18 +53,23 @@
     }
 
     private const string Code = """
-        <NhswCheckboxes Field="contact" />
+        <form novalidate @onsubmit="Continue">
+            <NhswCheckboxes Field="contact" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
 
         @code {
             private readonly CheckboxesField contact = new("contact", "How would you like to be contacted?",
             [
                 new FieldOption("email", "Email"),
                 new FieldOption("phone", "Phone") { Hint = "We'll call between 9am and 5pm" },
-                new FieldOption("none", "Do not contact me") { IsExclusive = true },
+                new FieldOption("none", "Do not contact me") { IsExclusive = true, DividerBefore = "or" },
             ])
             { Hint = "Select all that apply" };
 
             protected override void OnInitialized() => contact.Require("Select how you would like to be contacted");
+
+            private void Continue() => contact.Validate();
         }
         """;
 }

@@ -1,0 +1,22 @@
+@page "/phase-banner"
+
+<PageTitle>Phase banner: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Phase banner</h1>
+<p class="nhsw-lede-text">Tells users that a service is still being worked on.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">The header can show one too, as in the <a class="nhsw-link" href="/examples/service">example of a public service</a>.</p>
+<NhswPhaseBanner Tag="Alpha" Text="This is a new service." />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswPhaseBanner Tag="Alpha" Text="This is a new service." />
+
+        @* In the header *@
+        <NhswHeader ServiceName="Example service" PhaseTag="Alpha" PhaseText="This is a new service." />
+        """;
+}

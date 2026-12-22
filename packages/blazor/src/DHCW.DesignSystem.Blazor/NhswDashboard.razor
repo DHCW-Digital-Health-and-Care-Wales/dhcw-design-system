@@ -1,0 +1,115 @@
+@*
+    The page layout for services that staff use: navigation down the left, a bar along the top, the page and
+    the footer. Same HTML as the nhswDashboard macro. Use it in your app's layout, with @Body inside.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-dashboard")" @attributes="OtherAttributes">
+    <div class="nhsw-dashboard__sidebar">
+        <a class="nhsw-dashboard__brand" href="@ServiceHref">
+            <img src="@LogoSrc" alt="" />
+            <span>@ServiceName</span>
+        </a>
+        <nav aria-label="@AriaLabel">
+            @foreach (var group in Navigation)
+            {
+                @if (group.Text is not null)
+                {
+                    <p class="nhsw-dashboard__nav-text">@group.Text</p>
+                }
+                else
+                {
+                    <ul class="nhsw-dashboard__nav-group">
+                        @foreach (var link in group.Links)
+                        {
+                            <li><a class="@NhswCss.Join("nhsw-dashboard__nav-link", link.IsCurrent ? "nhsw-dashboard__nav-link--current" : null, link.IsDisabled ? "nhsw-dashboard__nav-link--disabled" : null)" href="@(link.IsDisabled ? null : link.Href)" aria-disabled="@(link.IsDisabled ? "true" : null)" aria-current="@(link.IsCurrent ? "page" : null)">@if (link.Icon is { } icon){<svg class="nhsw-dashboard__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="@PathOf(icon)" /></svg>}<span>@link.Text</span></a></li>
+                        }
+                    </ul>
+                }
+            }
+        </nav>
+    </div>
+    <div class="nhsw-dashboard__main">
+        @if (Chips.Count > 0 || ExitHref is not null)
+        {
+            <div class="nhsw-dashboard__topbar">
+                @foreach (var chip in Chips)
+                {
+                    <span class="nhsw-dashboard__chip"><span class="nhsw-dashboard__chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="@PathOf(chip.Icon)" /></svg></span>@chip.Text</span>
+                }
+                @if (ExitHref is not null)
+                {
+                    <a class="nhsw-dashboard__exit nhsw-link" href="@ExitHref">@ExitText</a>
+                }
+            </div>
+        }
+        <main class="nhsw-dashboard__content" id="maincontent">@ChildContent</main>
+        @if (Footer is not null)
+        {
+            @Footer
+        }
+        else
+        {
+            <NhswFooter />
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string ServiceName { get; set; } = default!;
+
+    /// <summary>Where the logo and service name go: your service's home page.</summary>
+    [Parameter]
+    public string ServiceHref { get; set; } = "/";
+
+    /// <summary>Where you've put the design system's DHCW icon (from its assets folder).</summary>
+    [Parameter]
+    public string LogoSrc { get; set; } = "/assets/dhcw-icon.svg";
+
+    /// <summary>The groups of links down the left.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<NhswDashboardGroup> Navigation { get; set; } = [];
+
+    /// <summary>The name screen readers give the navigation. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string AriaLabel { get; set; } = "Service navigation";
+
+    /// <summary>What the top bar shows about the user, such as their name and organisation.</summary>
+    [Parameter]
+    public IReadOnlyList<NhswDashboardChip> Chips { get; set; } = [];
+
+    /// <summary>Adds a link in the top bar to leave the service.</summary>
+    [Parameter]
+    public string? ExitHref { get; set; }
+
+    /// <summary>Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string ExitText { get; set; } = "Exit";
+
+    /// <summary>The page. It goes in a main element with the id "maincontent", ready for a <see cref="NhswSkipLink"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Your <see cref="NhswFooter"/>, with your own links. Without one there's only a copyright line. (The macro's
+    /// own default has example links that go nowhere, so it isn't copied here.)
+    /// </summary>
+    [Parameter]
+    public RenderFragment? Footer { get; set; }
+
+    private static string PathOf(NhswDashboardIcon icon) => icon switch
+    {
+        NhswDashboardIcon.Home => "M12 3 2 12h3v8h5v-6h4v6h5v-8h3z",
+        NhswDashboardIcon.School => "M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z",
+        NhswDashboardIcon.Building => "M4 21V3h10v6h6v12H4zm3-3h2v-2H7v2zm0-4h2v-2H7v2zm0-4h2V8H7v2zm4 8h2v-2h-2v2zm0-4h2v-2h-2v2zm0-4h2V8h-2v2zm4 8h2v-2h-2v2zm0-4h2v-2h-2v2z",
+        NhswDashboardIcon.People => "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM9 13c-3 0-6 1.5-6 4v2h12v-2c0-2.5-3-4-6-4zm7 0c-.4 0-.8 0-1.2.1 1.2.9 2 2.2 2 3.9v2h5v-2c0-2.5-3-4-5.8-4z",
+        NhswDashboardIcon.Search => "M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z",
+        NhswDashboardIcon.Calendar => "M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 10h14v10H5V10z",
+        NhswDashboardIcon.Envelope => "M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7l-7 4.5L5 7z",
+        NhswDashboardIcon.User => "M12 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 11c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z",
+        NhswDashboardIcon.Pin => "M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm-1 4h2v2h2v2h-2v2h-2v-2H9V8h2z",
+        _ => throw new ArgumentOutOfRangeException(nameof(icon)),
+    };
+}

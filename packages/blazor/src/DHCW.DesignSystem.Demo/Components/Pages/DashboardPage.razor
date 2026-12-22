@@ -1,0 +1,32 @@
+@page "/dashboard"
+
+<PageTitle>Dashboard: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Dashboard</h1>
+<p class="nhsw-lede-text">The layout of a whole page in a staff service, with a menu down the side.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">To see it at its full size, <a class="nhsw-link" href="/examples/dashboard">open the example of a staff service</a>.</p>
+@* No scripts can run in the frame, so its page can't take focus away from this one. *@
+<iframe class="nhsw-example-preview__frame" src="/examples/dashboard" title="Example of a staff service" sandbox="allow-same-origin" loading="lazy"></iframe>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        @* In a layout *@
+        <NhswDashboard ServiceName="Example staff service" LogoSrc="/assets/dhcw-icon-white.svg" Navigation="navigation" ExitHref="/log-out">
+            @Body
+        </NhswDashboard>
+
+        @code {
+            private readonly NhswDashboardGroup[] navigation =
+            [
+                new(
+                    new("Today", "/today") { Icon = NhswDashboardIcon.Home, IsCurrent = true },
+                    new("Results", "/results") { Icon = NhswDashboardIcon.Search }),
+            ];
+        }
+        """;
+}

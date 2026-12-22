@@ -90,6 +90,12 @@ public abstract class FieldBase<TValue> : IFormField
     /// <summary>True when the field currently has no error.</summary>
     public bool IsValid => ErrorMessage is null;
 
+    /// <inheritdoc />
+    public virtual IEnumerable<IFormField> FollowUps => [];
+
+    /// <inheritdoc />
+    public virtual IEnumerable<IFormField> ActiveFollowUps => [];
+
     /// <summary>
     /// Makes the field required.
     /// </summary>
@@ -138,6 +144,17 @@ public abstract class FieldBase<TValue> : IFormField
 
     /// <summary>Removes any error, for example when the form is reset.</summary>
     public void ClearError() => ErrorMessage = null;
+
+    /// <inheritdoc />
+    public virtual Action Remember()
+    {
+        var (value, error) = (Value, ErrorMessage);
+        return () =>
+        {
+            Value = value;
+            ErrorMessage = error;
+        };
+    }
 
     /// <summary>
     /// Decides whether a value counts as "nothing entered".

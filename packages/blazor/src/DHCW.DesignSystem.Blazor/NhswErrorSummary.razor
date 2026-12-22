@@ -7,25 +7,25 @@
     link moves focus to its field.
 *@
 @namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
 @using Microsoft.AspNetCore.Components.Forms
-@using Microsoft.JSInterop
 @implements IAsyncDisposable
 @inject IJSRuntime JS
 @inject NavigationManager Navigation
 
 @if (_errors.Count > 0)
 {
-    <div class="nhsw-error-summary" aria-labelledby="@TitleId" role="alert" tabindex="-1" @ref="_summary" @attributes="AdditionalAttributes">
+    <div class="@Css("nhsw-error-summary")" aria-labelledby="@TitleId" role="alert" tabindex="-1" @ref="_summary" @attributes="OtherAttributes">
         <h2 class="nhsw-h3 nhsw-error-summary__title" id="@TitleId">@TitleText</h2>
-        @if (!string.IsNullOrWhiteSpace(Description))
+        @if (DescriptionContent is not null || !string.IsNullOrWhiteSpace(Description))
         {
-            <p class="nhsw-body">@Description</p>
+            <p class="nhsw-body">@Show(DescriptionContent, Description)</p>
         }
         <ul class="nhsw-error-summary__list">
             @foreach (var field in _errors)
             {
                 var target = NhswFieldTargets.FocusTargetId(field);
-                <li><a class="nhsw-link nhsw-error-summary__link" href="@LinkTo(target)" @onclick="() => FocusFieldAsync(target)" @onclick:preventDefault>@field.ErrorMessage</a></li>
+                <li><a class="nhsw-link nhsw-error-summary__link" href="@NhswPageAddress.Resolve(Navigation, $"#{target}")" @onclick="() => FocusFieldAsync(target)" @onclick:preventDefault>@field.ErrorMessage</a></li>
             }
         </ul>
     </div>
@@ -36,7 +36,7 @@
     private ElementReference _summary;
     private bool _focusPending;
     private EditContext? _subscribedTo;
-    private IJSObjectReference? _module;
+    private NhswScript? _script;
 
     /// <summary>The fields on the page, in the order they appear. Required.</summary>
     [Parameter, EditorRequired]
@@ -53,12 +53,13 @@
     [Parameter]
     public string? Description { get; set; }
 
+    /// <summary>Markup to use instead of <see cref="Description"/>.</summary>
+    [Parameter]
+    public RenderFragment? DescriptionContent { get; set; }
+
     /// <summary>Set false to stop the summary taking focus when errors appear.</summary>
     [Parameter]
     public bool AutoFocus { get; set; } = true;
-
-    [Parameter(CaptureUnmatchedValues = true)]
-    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     /// <summary>Set automatically inside an EditForm: the summary then takes focus after every submit with errors.</summary>
     [CascadingParameter]
@@ -141,20 +142,10 @@
         StateHasChanged();
     }
 
-    // Blazor apps set <base href="/">, so a bare "#id" would point at the home page.
-    // Include this page's own address so the link works even before the focus script loads.
-    // Start it with "./" so an address with a colon in it, such as "javascript:...", is always
-    // read as a page on this site, never as a different kind of link.
-    private string LinkTo(string id)
-    {
-        var page = Navigation.ToBaseRelativePath(Navigation.Uri).Split('#')[0];
-        return $"./{page}#{id}";
-    }
-
     private async Task FocusFieldAsync(string id)
     {
-        _module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./_content/DHCW.DesignSystem.Blazor/nhsw-blazor.js");
-        await _module.InvokeVoidAsync("focusField", id);
+        _script ??= new(JS);
+        await _script.CallAsync("focusField", id);
     }
 
     private void Unsubscribe()
@@ -171,16 +162,9 @@
     {
         Unsubscribe();
 
-        if (_module is not null)
+        if (_script is not null)
         {
-            try
-            {
-                await _module.DisposeAsync();
-            }
-            catch (JSDisconnectedException)
-            {
-                // The browser has gone, so there's nothing to clean up.
-            }
+            await _script.DisposeAsync();
         }
     }
 }

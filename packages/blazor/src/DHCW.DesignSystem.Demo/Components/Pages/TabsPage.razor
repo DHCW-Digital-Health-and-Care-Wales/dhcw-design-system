@@ -1,0 +1,36 @@
+@page "/tabs"
+
+<PageTitle>Tabs: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Tabs</h1>
+<p class="nhsw-lede-text">Sections of content, one at a time. Don't use tabs if people need to compare what's in them.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">Move between the tabs with the left and right arrow keys.</p>
+<NhswTabs IdPrefix="results" Items="tabs" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private int read;
+    private NhswTab[] tabs = [];
+
+    protected override void OnInitialized() => Update();
+
+    private void Update() => tabs =
+    [
+        new("New")
+        {
+            Count = 2 - read,
+            Content = @<div>
+                <p class="nhsw-body">You have @(2 - read) new results.</p>
+                <NhswButton Text="Mark one as read" Style="NhswButtonStyle.Secondary" Disabled="@(read == 2)" @onclick="() => { read++; Update(); }" />
+            </div>,
+        },
+        new("Read", $"You've read {read} results."),
+    ];
+
+    private const string Code = """
+        <NhswTabs IdPrefix="results" Items="@([new("New", "You have 2 new results.") { Count = 2 }, new("Read", "Nothing here yet.")])" />
+        """;
+}

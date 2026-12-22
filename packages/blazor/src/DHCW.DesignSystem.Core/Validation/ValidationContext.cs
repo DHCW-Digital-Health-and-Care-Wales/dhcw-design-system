@@ -2,7 +2,7 @@ namespace DHCW.DesignSystem.Core.Validation;
 
 /// <summary>
 /// Information about the field being checked, passed to every rule so it can
-/// build a helpful default message (for example "Full name must be 35 characters or fewer").
+/// build a helpful default message (for example "Full name must be 35 characters or less").
 /// </summary>
 public sealed class ValidationContext
 {

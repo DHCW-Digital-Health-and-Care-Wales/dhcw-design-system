@@ -20,6 +20,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\parity\design-system-examples.json" LogicalName="design-system-examples.json" />
+    <EmbeddedResource Include="..\..\..\..\..\preview\dist\nhsw.css" LogicalName="nhsw.css" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\..\src\DHCW.DesignSystem.Blazor\DHCW.DesignSystem.Blazor.csproj" />
   </ItemGroup>
 

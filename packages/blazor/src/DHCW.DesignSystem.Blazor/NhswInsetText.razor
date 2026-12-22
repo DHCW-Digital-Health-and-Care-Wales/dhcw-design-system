@@ -1,0 +1,40 @@
+@* Text set apart from the rest of the page. Same HTML as the nhswInsetText macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-inset-text", ColourCss)" @attributes="OtherAttributes">
+    @if (!string.IsNullOrEmpty(HiddenPrefix))
+    {
+        <span class="nhsw-visually-hidden">@($"{HiddenPrefix}: ")</span>
+    }
+    @ShowBody(ChildContent, Text)
+</div>
+
+@code {
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>. Include your own headings and paragraphs.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public NhswInsetTextColour Colour { get; set; }
+
+    /// <summary>
+    /// Read out first by screen readers, so users know the text is set apart. Defaults to
+    /// "Information"; set it to the Welsh wording on Welsh pages, or "" for none.
+    /// </summary>
+    [Parameter]
+    public string HiddenPrefix { get; set; } = "Information";
+
+    private string? ColourCss => Colour switch
+    {
+        NhswInsetTextColour.Navy => "nhsw-inset-text--navy",
+        NhswInsetTextColour.Blue => "nhsw-inset-text--blue",
+        NhswInsetTextColour.Grey => "nhsw-inset-text--grey",
+        NhswInsetTextColour.Red => "nhsw-inset-text--red",
+        NhswInsetTextColour.Yellow => "nhsw-inset-text--yellow",
+        _ => null,
+    };
+}

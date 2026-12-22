@@ -1,0 +1,47 @@
+@* A warning with a heading, for something users must not miss. Same HTML as the nhswWarningCallout macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-warning-callout", Important ? "nhsw-warning-callout--important" : null)" @attributes="OtherAttributes">
+    <h3 class="nhsw-warning-callout__heading">
+        <span class="nhsw-warning-callout__icon" aria-hidden="true">!</span>
+        <span class="nhsw-warning-callout__heading-text">@if (!string.IsNullOrEmpty(Prefix)){<span class="nhsw-visually-hidden">@($"{Prefix}: ")</span>}@Show(HeadingContent, Heading)</span>
+    </h3>
+    <div class="nhsw-warning-callout__content">@ShowBody(ChildContent, Text)</div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Heading { get; set; } = default!;
+
+    /// <summary>Markup to show instead of <see cref="Heading"/>. Set that as well, to the same words.</summary>
+    [Parameter]
+    public RenderFragment? HeadingContent { get; set; }
+
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// The navy "important information" style, for something that isn't urgent and won't seriously harm anyone
+    /// who misses it. Don't use it for a real warning.
+    /// </summary>
+    [Parameter]
+    public bool Important { get; set; }
+
+    /// <summary>
+    /// Read out before the heading by screen readers. If you don't set it, it's "Important", unless the
+    /// heading already says "important" or "warning". Set it to the Welsh wording on Welsh pages, or "" for none.
+    /// </summary>
+    [Parameter]
+    public string? HiddenPrefix { get; set; }
+
+    private string Prefix => HiddenPrefix ?? (HeadingSaysSo ? "" : "Important");
+
+    private bool HeadingSaysSo =>
+        Heading.Contains("important", StringComparison.OrdinalIgnoreCase)
+        || Heading.Contains("warning", StringComparison.OrdinalIgnoreCase);
+}

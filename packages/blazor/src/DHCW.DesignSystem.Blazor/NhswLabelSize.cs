@@ -1,12 +1,15 @@
 namespace DHCW.DesignSystem.Blazor;
 
 /// <summary>
-/// How large a field's label is. These map to the design system's nhsw-label-- size classes.
+/// How a field's label looks. These map to the design system's nhsw-label-- classes.
 /// </summary>
 public enum NhswLabelSize
 {
     /// <summary>The normal label size.</summary>
     Default,
+
+    /// <summary>The normal size, but not bold.</summary>
+    Regular,
     Small,
     Medium,
     Large,

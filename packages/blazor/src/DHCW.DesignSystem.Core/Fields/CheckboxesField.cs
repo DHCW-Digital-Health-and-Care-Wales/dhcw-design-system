@@ -9,23 +9,18 @@ public class CheckboxesField : FieldBase<IReadOnlyList<string>>
     public CheckboxesField(string id, string label, IEnumerable<FieldOption> options)
         : base(id, label)
     {
-        ArgumentNullException.ThrowIfNull(options);
-        Options = options.ToList();
-
-        if (Options.Count == 0)
-        {
-            throw new ArgumentException("A checkboxes field needs at least one option.", nameof(options));
-        }
-
-        if (Options.Select(o => o.Value).Distinct(StringComparer.Ordinal).Count() != Options.Count)
-        {
-            throw new ArgumentException("Each option must have a different value.", nameof(options));
-        }
-
+        Options = FieldOption.CheckList(options);
         Value = [];
     }
 
     public IReadOnlyList<FieldOption> Options { get; }
+
+    /// <inheritdoc />
+    public override IEnumerable<IFormField> FollowUps => Options.SelectMany(o => o.FollowUpFields);
+
+    /// <inheritdoc />
+    public override IEnumerable<IFormField> ActiveFollowUps =>
+        Options.Where(o => IsChecked(o.Value)).SelectMany(o => o.FollowUpFields);
 
     /// <summary>True when the option with this value is ticked.</summary>
     public bool IsChecked(string value) => Value?.Contains(value) == true;

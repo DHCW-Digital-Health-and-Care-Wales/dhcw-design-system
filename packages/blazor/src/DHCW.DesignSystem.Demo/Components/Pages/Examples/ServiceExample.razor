@@ -1,0 +1,47 @@
+@page "/examples/service"
+@layout ExampleLayout
+
+<PageTitle>Example of a public service: DHCW design system for Blazor</PageTitle>
+
+<NhswHeader ServiceName="Example service" ServiceHref="/examples/service" LogoSrc="nhsw-assets/nhsw-logo.svg"
+            PhaseText="This is an example page. Nothing here is real." PhaseTag="Example"
+            UserName="Alex Jones" LogOutHref="/" LogOutText="Leave the example" OnSearch="text => searched = text" />
+<NhswSiteNavigation Items="links" />
+<NhswHero Title="Manage your appointments" Text="Book, change or cancel an appointment."
+          Action="@(new("Back to the components", "/"))" />
+
+<main class="nhsw-main-wrapper" id="maincontent">
+    <div class="nhsw-width-container">
+        <p class="nhsw-body" role="status">@(searched is null ? null : $"You searched for \"{searched}\".")</p>
+        <h2 class="nhsw-h2">What you can do</h2>
+        <div class="nhsw-grid-row">
+            <div class="nhsw-grid-column-one-half">
+                <NhswCard Title="Book an appointment" Href="/error-summary" Description="Choose a time that suits you." />
+            </div>
+            <div class="nhsw-grid-column-one-half">
+                <NhswCard Title="See your results" Href="/filter" Description="Find results from your last tests." />
+            </div>
+        </div>
+    </div>
+</main>
+
+<NhswFooter Links="@([new("Accessibility statement", "/"), new("Privacy policy", "/")])" />
+<NhswBottomNav Items="bottomLinks" />
+
+@code {
+    private string? searched;
+
+    private readonly NhswNavigationItem[] links =
+    [
+        new("Home", "/examples/service") { IsCurrent = true },
+        new("Appointments", "/error-summary") { Badge = "2" },
+        new("Results", "/filter"),
+        new("Your details", "/summary-list"),
+    ];
+
+    private readonly NhswNavigationItem[] bottomLinks =
+    [
+        new("Home", "/examples/service") { IsCurrent = true, Icon = @<svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="currentColor" d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z" /></svg> },
+        new("Results", "/filter") { Icon = @<svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="currentColor" d="M4 4h16v3H4zm0 6h16v3H4zm0 6h10v3H4z" /></svg> },
+    ];
+}

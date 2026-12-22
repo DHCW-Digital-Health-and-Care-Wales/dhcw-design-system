@@ -13,8 +13,10 @@
     Try leaving out the month, entering 30 2 2024, a 2-number year, or a date in the future.
     Each gives its own message, and only the wrong boxes are marked.
 </p>
-<NhswDateInput Field="dateOfBirth" @bind-Value="chosen" />
-<button type="button" class="nhsw-button nhsw-button--primary" @onclick="Continue">Continue</button>
+<form novalidate @onsubmit="Continue">
+    <NhswDateInput Field="dateOfBirth" @bind-Value="chosen" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
 <p class="nhsw-body" role="status">@status</p>
 
 <CodeExample Code="@Code" />
@@ -51,7 +53,10 @@
     }
 
     private const string Code = """
-        <NhswDateInput Field="dateOfBirth" @bind-Value="chosen" />
+        <form novalidate @onsubmit="Continue">
+            <NhswDateInput Field="dateOfBirth" @bind-Value="chosen" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
 
         @code {
             private readonly DateField dateOfBirth = new("dob", "What is your date of birth?")
@@ -69,6 +74,8 @@
                     "Date of birth must be in the past",
                     latest: DateOnly.FromDateTime(DateTime.Today).AddDays(-1)));
             }
+
+            private void Continue() => dateOfBirth.Validate();
         }
         """;
 }

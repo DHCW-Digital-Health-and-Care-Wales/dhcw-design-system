@@ -1,0 +1,119 @@
+@*
+    The header at the top of every page. Same HTML as the nhswHeader macro. Put a NhswSiteNavigation
+    after it for the main navigation, and then a NhswHero for a large introduction.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<header class="@Css("nhsw-site-header", Light ? "nhsw-site-header--light" : null)" @attributes="OtherAttributes">
+    <div class="@NhswCss.HeaderContainer(Width, FullWidth)">
+        @if (PhaseContent is not null || !string.IsNullOrEmpty(PhaseText))
+        {
+            <NhswPhaseBanner Tag="@PhaseTag" Reverse>@Show(PhaseContent, PhaseText)</NhswPhaseBanner>
+        }
+        <div class="nhsw-site-header__top">
+            <a class="nhsw-site-header__brand" href="@ServiceHref">
+                <span class="nhsw-site-header__logo">
+                    <img src="@LogoSrc" alt="@LogoAlt" />
+                </span>
+                <span class="nhsw-site-header__title">@ServiceName</span>
+            </a>
+            @if (!string.IsNullOrEmpty(UserName))
+            {
+                <div class="nhsw-site-header__account">
+                    <div class="nhsw-site-header__account-info"><span class="nhsw-site-header__user"><span class="nhsw-site-header__user-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 11c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z" /></svg></span><span class="nhsw-site-header__user-name">@UserName</span></span></div>
+                    @if (LogOutHref is not null)
+                    {
+                        <a class="nhsw-site-header__logout" href="@LogOutHref">@LogOutText</a>
+                    }
+                </div>
+            }
+            @if (SearchHref is not null || OnSearch.HasDelegate)
+            {
+                <form class="nhsw-site-header__search" role="search" action="@SearchHref" @onsubmit="SearchAsync" @onsubmit:preventDefault="OnSearch.HasDelegate">
+                    <label class="nhsw-visually-hidden" for="@SearchInputId">@SearchText</label>
+                    <input id="@SearchInputId" class="nhsw-site-header__search-input" type="search" name="@(SearchHref is null ? null : SearchName)" placeholder="@SearchText" @bind="_search" @bind:event="oninput" />
+                    <button class="nhsw-site-header__search-button" type="submit" aria-label="@SearchText"></button>
+                </form>
+            }
+        </div>
+    </div>
+</header>
+
+@code {
+    private string? _search;
+
+    [Parameter, EditorRequired]
+    public string ServiceName { get; set; } = default!;
+
+    /// <summary>Where the logo and service name go: your service's home page.</summary>
+    [Parameter]
+    public string ServiceHref { get; set; } = "/";
+
+    /// <summary>Where you've put the design system's logo (from its assets folder).</summary>
+    [Parameter]
+    public string LogoSrc { get; set; } = "/assets/nhsw-logo.svg";
+
+    /// <summary>The logo's words. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string LogoAlt { get; set; } = "Digital Health and Care Wales";
+
+    /// <summary>
+    /// Shows a search box, and sends what the user typed to this address, as "?q=". It works even when the
+    /// header isn't interactive, which is usual in a Blazor layout.
+    /// </summary>
+    [Parameter]
+    public string? SearchHref { get; set; }
+
+    /// <summary>The name to use instead of "q".</summary>
+    [Parameter]
+    public string SearchName { get; set; } = "q";
+
+    /// <summary>Shows a search box, and is called with what the user typed. Only works when the header is interactive.</summary>
+    [Parameter]
+    public EventCallback<string> OnSearch { get; set; }
+
+    [Parameter]
+    public string SearchInputId { get; set; } = "site-search";
+
+    /// <summary>The search box's label and button. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string SearchText { get; set; } = "Search";
+
+    /// <summary>The signed-in user's name.</summary>
+    [Parameter]
+    public string? UserName { get; set; }
+
+    /// <summary>The page that logs the user out. Without it there's no log out link.</summary>
+    [Parameter]
+    public string? LogOutHref { get; set; }
+
+    /// <summary>Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string LogOutText { get; set; } = "Log out";
+
+    /// <summary>Shows a phase banner, such as "This is a new service."</summary>
+    [Parameter]
+    public string? PhaseText { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="PhaseText"/>, for example with a link to give feedback.</summary>
+    [Parameter]
+    public RenderFragment? PhaseContent { get; set; }
+
+    /// <summary>"Beta" or "Alpha". Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string PhaseTag { get; set; } = "Beta";
+
+    /// <summary>A light background. Set <see cref="LogoSrc"/> to the design system's dark logo as well.</summary>
+    [Parameter]
+    public bool Light { get; set; }
+
+    [Parameter]
+    public NhswContainerWidth Width { get; set; }
+
+    /// <summary>Fills the width of the screen, whatever the <see cref="Width"/>.</summary>
+    [Parameter]
+    public bool FullWidth { get; set; }
+
+    private Task SearchAsync() => OnSearch.InvokeAsync(_search ?? "");
+}

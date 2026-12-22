@@ -9,38 +9,37 @@
     and the component shows the result.
 *@
 @namespace DHCW.DesignSystem.Blazor
-@inherits NhswFieldBase<TextField, string>
+@inherits NhswTextFieldBase<TextField>
 
-<div class="@FormGroupCss">
-    <label class="@NhswCss.Label(LabelSize)" for="@Field.Id">@Field.Label</label>
-    @if (HasHint)
+<div class="@FormGroupCss" @ref="Root" @key="RootKey">
+    <NhswLabel For="@Field.Id" Text="@Field.Label" Size="LabelSize" />
+    @HintAndError
+    @if (Prefix is null && Suffix is null)
     {
-        <div class="nhsw-hint" id="@HintId">@Field.Hint</div>
+        @Input
     }
-    @if (HasError)
+    else
     {
-        <NhswErrorMessage Id="@ErrorId" Text="@Field.ErrorMessage" Prefix="@ErrorPrefix" />
+        @* Hidden from screen readers, so the label must say the unit too, such as "Cost, in pounds". *@
+        <div class="nhsw-input-wrapper">
+            @if (Prefix is not null)
+            {
+                <div class="nhsw-input-wrapper__prefix" aria-hidden="true">@Prefix</div>
+            }
+            @Input
+            @if (Suffix is not null)
+            {
+                <div class="nhsw-input-wrapper__suffix" aria-hidden="true">@Suffix</div>
+            }
+        </div>
     }
-    <input class="@InputCss"
-           id="@Field.Id"
-           name="@ResolvedName"
-           type="@Type"
-           value="@Field.Value"
-           aria-describedby="@DescribedBy"
-           aria-invalid="@(HasError ? "true" : null)"
-           autocomplete="@Field.AutoComplete"
-           inputmode="@InputMode"
-           disabled="@Field.IsDisabled"
-           readonly="@Field.IsReadOnly"
-           @oninput="OnInputAsync"
-           @attributes="AdditionalAttributes" />
+    @if (ShowCharacterCount)
+    {
+        <NhswHint Id="@CountId" Text="@CountText" />
+    }
 </div>
 
 @code {
-    /// <summary>The input's name when the form is posted. Defaults to the field's id.</summary>
-    [Parameter]
-    public string? Name { get; set; }
-
     /// <summary>The HTML input type. Defaults to "text"; "email" and "tel" are also common.</summary>
     [Parameter]
     public string Type { get; set; } = "text";
@@ -52,21 +51,35 @@
     [Parameter]
     public NhswInputWidth Width { get; set; } = NhswInputWidth.Default;
 
+    /// <summary>A symbol or unit shown before the input, such as "£". Say it in the label as well.</summary>
     [Parameter]
-    public NhswLabelSize LabelSize { get; set; } = NhswLabelSize.Default;
+    public string? Prefix { get; set; }
 
-    /// <summary>Extra classes for the input, added after the design system's own.</summary>
+    /// <summary>A symbol or unit shown after the input, such as "kg". Say it in the label as well.</summary>
     [Parameter]
-    public string? InputClass { get; set; }
-
-    private string ResolvedName => string.IsNullOrWhiteSpace(Name) ? Field.Id : Name;
+    public string? Suffix { get; set; }
 
     private string InputCss =>
-        JoinClasses("nhsw-input", HasError ? "nhsw-is-invalid" : null, NhswCss.Width("nhsw-input", Width), InputClass);
+        Css("nhsw-input", HasError ? "nhsw-is-invalid" : null, NhswCss.Width("nhsw-input", Width));
 
-    private async Task OnInputAsync(ChangeEventArgs e)
-    {
-        Field.Value = e.Value?.ToString();
-        await NotifyValueChangedAsync();
-    }
+    // @bind, rather than value and @oninput, tells Blazor what's already in the box. Without it, a fast
+    // typist on a slow connection could have newer letters replaced by an older value.
+    private RenderFragment Input =>
+        @<input class="@InputCss"
+                id="@Field.Id"
+                name="@ResolvedName"
+                type="@Type"
+                @bind:get="Field.Value"
+                @bind:set="SetValueAsync"
+                @bind:event="oninput"
+                aria-describedby="@DescribedBy"
+                aria-invalid="@AriaInvalid"
+                autocomplete="@Field.AutoComplete"
+                inputmode="@InputMode"
+                maxlength="@CountedLength"
+                data-max-length="@CountedLength"
+                data-max-length-target="@(ShowCharacterCount ? CountId : null)"
+                disabled="@Field.IsDisabled"
+                readonly="@Field.IsReadOnly"
+                @attributes="OtherAttributes" />;
 }

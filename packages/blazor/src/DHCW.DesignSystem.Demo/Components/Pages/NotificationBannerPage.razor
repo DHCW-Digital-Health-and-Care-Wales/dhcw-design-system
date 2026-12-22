@@ -1,0 +1,23 @@
+@page "/notification-banner"
+
+<PageTitle>Notification banner: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Notification banner</h1>
+<p class="nhsw-lede-text">For something about the whole service, or to say that something worked.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<NhswNotificationBanner Text="This service will be closed on Sunday from 8am to 10am." TitleHeadingLevel="3" />
+
+<h2 class="nhsw-h2">Success</h2>
+<p class="nhsw-body">Screen readers read it out as soon as it appears.</p>
+<NhswNotificationBanner Success="true" Text="Your details have been saved." TitleHeadingLevel="3" TitleId="saved-title" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswNotificationBanner Text="This service will be closed on Sunday from 8am to 10am." />
+
+        <NhswNotificationBanner Success="true" Text="Your details have been saved." />
+        """;
+}

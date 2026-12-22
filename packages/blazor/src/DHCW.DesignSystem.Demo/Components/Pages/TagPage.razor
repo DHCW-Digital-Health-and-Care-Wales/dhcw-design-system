@@ -1,0 +1,31 @@
+@page "/tag"
+
+<PageTitle>Tag: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Tag</h1>
+<p class="nhsw-lede-text">Shows the status of something. The words must make sense without the colour.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body"><NhswTag Text="Active" /> <NhswTag Text="Completed" Colour="NhswTagColour.Green" /> <NhswTag Text="Overdue" Colour="NhswTagColour.Red" /></p>
+
+<h2 class="nhsw-h2">Every colour</h2>
+<p class="nhsw-body">
+    @foreach (var colour in Enum.GetValues<NhswTagColour>())
+    {
+        <NhswTag Text="@colour.ToString()" Colour="colour" />
+        @(" ")
+    }
+</p>
+
+<h2 class="nhsw-h2">Tag group</h2>
+<p class="nhsw-body">A category and its status, together.</p>
+<p class="nhsw-body"><NhswTagGroup Category="Blood test" Status="Ready" StatusColour="NhswTagColour.Green" /></p>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswTag Text="Completed" Colour="NhswTagColour.Green" />
+        <NhswTagGroup Category="Blood test" Status="Ready" StatusColour="NhswTagColour.Green" />
+        """;
+}

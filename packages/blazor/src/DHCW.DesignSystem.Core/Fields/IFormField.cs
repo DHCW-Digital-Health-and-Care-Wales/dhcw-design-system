@@ -22,10 +22,22 @@ public interface IFormField
 
     bool IsValid { get; }
 
+    /// <summary>Every question that depends on this answer, whether or not it's being asked.</summary>
+    IEnumerable<IFormField> FollowUps => [];
+
+    /// <summary>The follow-up questions being asked now, because their option is chosen.</summary>
+    IEnumerable<IFormField> ActiveFollowUps => [];
+
     /// <summary>Checks the current value. Returns true when it's acceptable.</summary>
     bool Validate();
 
     void SetError(string errorMessage);
 
     void ClearError();
+
+    /// <summary>
+    /// Remembers the answer and error as they are now. Call the action it returns to put them
+    /// back, for example when the user closes a filter panel without applying it.
+    /// </summary>
+    Action Remember();
 }

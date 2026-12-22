@@ -1,0 +1,113 @@
+@*
+    NhswFileUpload: the DHCW design system file upload, drawn from a core FileUploadField.
+    Same HTML as the nhswFileUpload macro (packages/web/src/components/file-upload/macro.njk).
+
+    The field knows each file's name, size and type, for validation. To read what's in a file, handle
+    OnFilesChosen. Never trust the name, type or contents: check them on the server before you store or
+    open a file.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@using DHCW.DesignSystem.Core.Validation.Rules
+@inherits NhswFieldBase<FileUploadField, IReadOnlyList<ChosenFile>>
+
+<div class="@FormGroupCss">
+    <NhswLabel For="@Field.Id" Text="@Field.Label" Size="LabelSize" />
+    @HintAndError
+    <div class="@Css("nhsw-file-upload", FirstFile is null ? null : "nhsw-file-upload--has-file", Reverse ? "nhsw-file-upload--reverse" : null, FullWidth ? "nhsw-file-upload--full" : null)" @attributes="OtherAttributes">
+        @* Inside tabs and expanders, the design system's script changes this text too. The key makes Blazor draw it afresh, so ours always wins. *@
+        <span class="@NhswCss.Join("nhsw-file-upload__status", FirstFile is null ? null : "nhsw-file-upload__status--filled")" @key="Status">@Status</span>
+        <div class="nhsw-file-upload__actions">
+            <InputFile class="@NhswCss.Join("nhsw-file-upload__input", HasError ? "nhsw-is-invalid" : null)"
+                       id="@Field.Id"
+                       name="@ResolvedName"
+                       multiple="@Field.AllowMultiple"
+                       accept="@ResolvedAccept"
+                       disabled="@CannotChange"
+                       aria-describedby="@DescribedBy"
+                       aria-invalid="@AriaInvalid"
+                       OnChange="OnChangeAsync"
+                       @key="_inputVersion" />
+            <NhswButton For="@Field.Id" Text="@ChooseFileText" Style="NhswButtonStyle.Secondary" Inline class="nhsw-file-upload__button" />
+            @if (!string.IsNullOrEmpty(DropHintText))
+            {
+                <span class="nhsw-file-upload__hint">@DropHintText</span>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>
+    /// Called when the user chooses files, after the field is updated. Use it to read them, with
+    /// <see cref="IBrowserFile.OpenReadStream"/>. They can't be read after you clear the field's value.
+    /// </summary>
+    [Parameter]
+    public EventCallback<IReadOnlyList<IBrowserFile>> OnFilesChosen { get; set; }
+
+    [Parameter]
+    public NhswLabelSize LabelSize { get; set; } = NhswLabelSize.Default;
+
+    /// <summary>
+    /// The files to offer, such as ".jpg,.png,.pdf". If you don't set it, it comes from the field's
+    /// <see cref="FileTypeRule"/>. Users can still choose others, so keep the rule.
+    /// </summary>
+    [Parameter]
+    public string? Accept { get; set; }
+
+    /// <summary>Shown until a file is chosen. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string StatusText { get; set; } = "No file chosen";
+
+    /// <summary>The button. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string ChooseFileText { get; set; } = "Choose file";
+
+    /// <summary>Shown after the button. Set it to the Welsh wording on Welsh pages, or "" for none.</summary>
+    [Parameter]
+    public string DropHintText { get; set; } = "or drop file";
+
+    /// <summary>Puts the button before the file's name.</summary>
+    [Parameter]
+    public bool Reverse { get; set; }
+
+    [Parameter]
+    public bool FullWidth { get; set; }
+
+    // The files the browser's own input holds, and how many times we've replaced that input.
+    private IReadOnlyList<ChosenFile> _inBrowser = [];
+    private int _inputVersion;
+
+    private string Status => FirstFile?.Name ?? StatusText;
+
+    // Only the first name is shown, as in the design system's script.
+    private ChosenFile? FirstFile => Field.Value is [var first, ..] ? first : null;
+
+    private string? ResolvedAccept =>
+        Accept ?? (Field.Rules.OfType<FileTypeRule>().FirstOrDefault() is { } rule ? string.Join(",", rule.Extensions) : null);
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+
+        // When the app clears or changes the files, the browser's input still holds the old ones, and wouldn't
+        // tell us if the user chose the same file again. Its files can't be changed from here, so draw a new input.
+        if (_inBrowser.Count > 0 && !_inBrowser.SequenceEqual(Field.Value ?? []))
+        {
+            _inBrowser = [];
+            _inputVersion++;
+        }
+    }
+
+    private async Task OnChangeAsync(InputFileChangeEventArgs e)
+    {
+        if (CannotChange)
+        {
+            return;
+        }
+
+        var files = e.FileCount == 0 ? [] : e.GetMultipleFiles(e.FileCount);
+        Field.Value = _inBrowser = files.Select(f => new ChosenFile(f.Name, f.Size, f.ContentType)).ToList();
+        await NotifyValueChangedAsync();
+        await OnFilesChosen.InvokeAsync(files);
+    }
+}
