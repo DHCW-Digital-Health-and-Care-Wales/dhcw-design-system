@@ -119,7 +119,9 @@ public class FieldComponentTests : BunitContext
     [Fact]
     public async Task Autocomplete_only_accepts_items_your_search_returned()
     {
+#if NET9_0_OR_GREATER
         SetRendererInfo(new("Server", isInteractive: true));
+#endif
         var field = new AutocompleteField("school", "School");
         var auto = Render<NhswAutocomplete>(p => p.Add(x => x.Field, field)
             .Add(x => x.Search, query => Task.FromResult<IReadOnlyList<AutocompleteOption>>([new("1", $"{query} Primary")])));
@@ -131,6 +133,22 @@ public class FieldComponentTests : BunitContext
         await auto.InvokeAsync(() => auto.Instance.SearchFromBrowserAsync("Abergele"));
         await auto.InvokeAsync(() => auto.Instance.ChooseFromBrowserAsync("1", "Changed"));
         Assert.Equal(("1", "Abergele Primary"), (field.Value, field.Text));
+    }
+
+    [Fact]
+    public void Autocomplete_starts_its_script_once_after_naming_your_search()
+    {
+#if NET9_0_OR_GREATER
+        SetRendererInfo(new("Server", isInteractive: true));
+#endif
+        var module = Scripts();
+
+        var auto = Render<NhswAutocomplete>(p => p.Add(x => x.Field, new AutocompleteField("school", "School"))
+            .Add(x => x.Search, _ => Task.FromResult<IReadOnlyList<AutocompleteOption>>([])));
+        auto.Render();
+
+        var start = Assert.Single(module.Invocations, i => i.Identifier == "start");
+        Assert.Equal(start.Arguments[0], auto.Find(".nhsw-autocomplete").GetAttribute("data-source"));
     }
 
     [Fact]

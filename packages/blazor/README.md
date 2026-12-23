@@ -7,6 +7,14 @@ same HTML, classes and accessibility patterns as the Nunjucks macros in
 > **Status:** version 0.1.0, not published yet. It covers all 44 components that the design system has
 > a template for. [Not built yet](#not-built-yet) lists what's left out, and why.
 
+## Supported .NET versions
+
+The library works in apps on **.NET 8** and **.NET 10**. Each package has a build for both, and NuGet picks the
+right one. The demo runs on .NET 10.
+
+When you change a component, keep it working on both. If you need something that .NET 8 doesn't have, put it
+inside `#if NET9_0_OR_GREATER` and give .NET 8 another way to do the same thing, as `NhswAutocomplete` does.
+
 ## The components
 
 | Group | Components |
@@ -311,7 +319,8 @@ The HTML is the same as the macros', apart from these deliberate differences. Th
 
 ## Running it
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). From `packages/blazor`:
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), which builds both versions. `dotnet test` runs
+every test on both, so it also needs the .NET 8 runtime. From `packages/blazor`:
 
 ```
 dotnet build

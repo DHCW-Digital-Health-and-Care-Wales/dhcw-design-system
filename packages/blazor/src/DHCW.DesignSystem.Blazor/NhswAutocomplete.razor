@@ -142,11 +142,18 @@
 
     // The script looks for a search function with this name. It only exists once the page is interactive,
     // so until then the script leaves the input as an ordinary text box.
-    private string? SearchName => Search is not null && RendererInfo.IsInteractive ? _script.Key : null;
+    private string? SearchName => Search is not null && IsInteractive ? _script.Key : null;
+
+#if NET9_0_OR_GREATER
+    private bool IsInteractive => RendererInfo.IsInteractive;
+#else
+    // .NET 8 can't say whether the page is interactive, but only an interactive page gets as far as OnAfterRender.
+    private bool IsInteractive { get; set; }
+#endif
 
     // The design system's script reads these once, when it starts. As the element's key, they make Blazor draw
     // it afresh when one changes, so the script starts again and never offers an old list.
-    private object ScriptSettings => (Field.Id, _optionsVersion, SourceUrl, SearchName, MinLength, SearchDelay);
+    private object ScriptSettings => (Field.Id, _optionsVersion, SourceUrl, Search is not null, MinLength, SearchDelay);
 
     // Blazor doesn't allow a script element in markup, because it wouldn't run. This one is only data, which
     // the design system's script reads. JsonSerializer writes <, > and & as codes, so an option's text can't
@@ -189,8 +196,22 @@
         UpdateOptionsForScript();
     }
 
-    protected override Task OnAfterRenderAsync(bool firstRender) =>
-        _script.StartAsync(_root, _callbacks ??= DotNetObjectReference.Create(this));
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+#if !NET9_0_OR_GREATER
+        if (firstRender)
+        {
+            IsInteractive = true;
+            if (Search is not null)
+            {
+                // Draw the search function's name first. The script reads it when it starts, after that render.
+                StateHasChanged();
+                return Task.CompletedTask;
+            }
+        }
+#endif
+        return _script.StartAsync(_root, _callbacks ??= DotNetObjectReference.Create(this));
+    }
 
     private async Task SetTextAsync(string? text)
     {

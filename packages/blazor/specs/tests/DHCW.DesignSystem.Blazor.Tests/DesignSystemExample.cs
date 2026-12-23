@@ -14,7 +14,7 @@ public sealed record DesignSystemExample(string Component, string Name, JsonElem
     private static readonly Lazy<IReadOnlyList<DesignSystemExample>> Examples = new(() =>
     {
         using var file = typeof(DesignSystemExample).Assembly.GetManifestResourceStream("design-system-examples.json")!;
-        return JsonSerializer.Deserialize<List<DesignSystemExample>>(file, JsonSerializerOptions.Web)!;
+        return JsonSerializer.Deserialize<List<DesignSystemExample>>(file, new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
     });
 
     public static IReadOnlyList<DesignSystemExample> All => Examples.Value;
