@@ -15,6 +15,18 @@ right one. The demo runs on .NET 10.
 When you change a component, keep it working on both. If you need something that .NET 8 doesn't have, put it
 inside `#if NET9_0_OR_GREATER` and give .NET 8 another way to do the same thing, as `NhswAutocomplete` does.
 
+## Supported render modes
+
+The components work in **Interactive Server** and **WebAssembly**. They don't use anything that only exists on
+the server.
+
+| Mode | How it's tested |
+|---|---|
+| Interactive Server | The demo runs this way, so the browser tests cover it. |
+| WebAssembly | Not part of the automated tests. They were run once against a standalone WebAssembly copy of the demo, on .NET 8 and .NET 10. |
+| Static server rendering | Works, with limits. See [Using the components](#using-the-components). |
+| Interactive Auto | Not tested. |
+
 ## The components
 
 | Group | Components |
@@ -123,7 +135,8 @@ Add these to your `_Imports.razor`:
 ```
 
 Your app must also load the design system's CSS, font and scripts from the [`packages/web`](../web) npm
-package. Copy them to your app's `wwwroot`, then add them to `App.razor`:
+package. Copy them to your app's `wwwroot`, then add them to `App.razor` (or `wwwroot/index.html` in a standalone
+WebAssembly app):
 
 ```html
 <!-- In the head -->
