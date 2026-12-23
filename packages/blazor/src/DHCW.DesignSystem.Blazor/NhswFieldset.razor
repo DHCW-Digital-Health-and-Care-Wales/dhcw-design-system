@@ -1,0 +1,38 @@
+@*
+    Groups related fields under one question, such as the parts of an address. Same HTML as the
+    nhswFieldset macro. Radios, checkboxes and dates draw their own.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<fieldset class="@Css("nhsw-fieldset")" role="@Role" aria-describedby="@DescribedBy" @attributes="OtherAttributes">
+    @if (LegendContent is not null || !string.IsNullOrEmpty(Legend))
+    {
+        <legend class="@NhswCss.Legend(LegendStyle)">@Show(LegendContent, Legend)</legend>
+    }
+    @ChildContent
+</fieldset>
+
+@code {
+    /// <summary>The question or heading for the group.</summary>
+    [Parameter]
+    public string? Legend { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Legend"/>.</summary>
+    [Parameter]
+    public RenderFragment? LegendContent { get; set; }
+
+    [Parameter]
+    public NhswLegendStyle LegendStyle { get; set; } = NhswLegendStyle.Heading2;
+
+    [Parameter]
+    public string? Role { get; set; }
+
+    /// <summary>The ids of the group's hint and error message, with a space between them.</summary>
+    [Parameter]
+    public string? DescribedBy { get; set; }
+
+    /// <summary>The fields.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

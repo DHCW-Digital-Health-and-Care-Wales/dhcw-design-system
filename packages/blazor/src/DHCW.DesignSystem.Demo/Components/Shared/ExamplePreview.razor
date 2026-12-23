@@ -1,0 +1,10 @@
+@* A box around an example, for parts of a page that are normally the full width of the screen. It uses the design system's example styles. *@
+
+<div class="nhsw-example-preview">
+    <div class="nhsw-example-preview__body">@ChildContent</div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public RenderFragment ChildContent { get; set; } = default!;
+}

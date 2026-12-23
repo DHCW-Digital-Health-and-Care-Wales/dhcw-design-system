@@ -1,0 +1,18 @@
+@* The note on components that are missing from the menu on the design system's own site. *@
+
+<NhswInsetText>
+    @if (LivePage is null)
+    {
+        <text>The design system has a template for this, but no page about it on its site yet.</text>
+    }
+    else
+    {
+        <text>The design system's site has <a class="nhsw-link" href="@LivePage">a page about this</a>, but it isn't in the menu there yet.</text>
+    }
+</NhswInsetText>
+
+@code {
+    /// <summary>Its page on the design system's site, if it has one.</summary>
+    [Parameter]
+    public string? LivePage { get; set; }
+}

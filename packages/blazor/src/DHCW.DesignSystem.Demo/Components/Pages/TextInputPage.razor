@@ -1,0 +1,160 @@
+@page "/text-input"
+
+<PageTitle>Text input: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Text input</h1>
+<p class="nhsw-lede-text">
+    Each example is an <code class="nhsw-code">NhswTextInput</code> drawing a core <code class="nhsw-code">TextField</code>.
+    The field holds the label, hint, value and validation; the component only draws it.
+</p>
+
+@* 1. Standard *@
+<h2 class="nhsw-h2">1. Standard text input</h2>
+<p class="nhsw-body">A label and nothing else. The value is bound to a property with <code class="nhsw-code">@@bind-Value</code>.</p>
+<NhswTextInput Field="standard" @bind-Value="standardValue" />
+<p class="nhsw-body" role="status">You typed: @(string.IsNullOrEmpty(standardValue) ? "nothing yet" : standardValue)</p>
+
+@* 2. Required *@
+<h2 class="nhsw-h2">2. Required text input</h2>
+<p class="nhsw-body">Leave it empty, then select Continue or press Enter. The error comes from the core field's <code class="nhsw-code">Require</code> message. Answers are only checked when the form is submitted, not while you type, which is the GOV.UK and DHCW pattern.</p>
+<form novalidate @onsubmit="() => Check(required, ref requiredStatus)">
+    <NhswTextInput Field="required" Width="NhswInputWidth.TwoThirds" ValueChanged="(string? _) => requiredStatus = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@requiredStatus</p>
+
+<CodeExample Code="@Code" />
+
+@* 3. Hint *@
+<h2 class="nhsw-h2">3. Text input with hint text</h2>
+<p class="nhsw-body">The hint is linked to the input with <code class="nhsw-code">aria-describedby</code>, so screen readers read it after the label. Try <strong>name.example.com</strong> to see a <code class="nhsw-code">PatternRule</code>'s error.</p>
+<form novalidate @onsubmit="() => Check(withHint, ref withHintStatus)">
+    <NhswTextInput Field="withHint" Type="email" Width="NhswInputWidth.TwoThirds" ValueChanged="(string? _) => withHintStatus = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@withHintStatus</p>
+
+@* 4. Disabled *@
+<h2 class="nhsw-h2">4. Disabled text input</h2>
+<p class="nhsw-body">A disabled field can't be changed, isn't sent with the form and is never validated.</p>
+<NhswTextInput Field="disabled" Width="NhswInputWidth.Half" />
+
+@* 5. Validation error *@
+<h2 class="nhsw-h2">5. Text input with a validation error</h2>
+<p class="nhsw-body">This field was validated when the page loaded, so it already shows its error. Type something and select Continue to clear it.</p>
+<form novalidate @onsubmit="() => Check(withError, ref withErrorStatus)">
+    <NhswTextInput Field="withError" Width="NhswInputWidth.TwoThirds" ValueChanged="(string? _) => withErrorStatus = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@withErrorStatus</p>
+
+@* 6. Custom rule *@
+<h2 class="nhsw-h2">6. Text input with a custom validation rule</h2>
+<p class="nhsw-body">
+    A <code class="nhsw-code">CustomRule</code> checks the NHS number has 10 digits (spaces are allowed).
+    Try <strong>123</strong>, then <strong>485 777 3456</strong>.
+</p>
+<form novalidate @onsubmit="() => Check(nhsNumber, ref nhsNumberStatus)">
+    <NhswTextInput Field="nhsNumber" Width="NhswInputWidth.Characters10" InputMode="numeric" ValueChanged="(string? _) => nhsNumberStatus = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@nhsNumberStatus</p>
+
+@* 7. Prefix and suffix *@
+<h2 class="nhsw-h2">7. Text input with a prefix or suffix</h2>
+<p class="nhsw-body">Screen readers don't read a prefix or suffix, so say the unit in the label or hint too.
+    Some people type the unit as well, so accept that: try <strong>72.5kg</strong>, then <strong>heavy</strong>.</p>
+<form novalidate @onsubmit="() => Check(weight, ref weightStatus)">
+    <NhswTextInput Field="weight" Suffix="kg" InputMode="decimal" Width="NhswInputWidth.Characters5" ValueChanged="(string? _) => weightStatus = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@weightStatus</p>
+
+@* 8. Character count *@
+<h2 class="nhsw-h2">8. Text input with a character count</h2>
+<p class="nhsw-body">The limit comes from the field's <code class="nhsw-code">MaxLengthRule</code>, so the count and the error always agree.</p>
+<form novalidate @onsubmit="() => Check(reference, ref referenceStatus)">
+    <NhswTextInput Field="reference" ShowCharacterCount="true" Width="NhswInputWidth.TwoThirds" ValueChanged="(string? _) => referenceStatus = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@referenceStatus</p>
+
+@code {
+    private readonly TextField standard = new("standard-name", "Name");
+    private string? standardValue;
+
+    private readonly TextField required = new("required-name", "What is your full name?") { AutoComplete = "name" };
+    private string? requiredStatus;
+
+    private readonly TextField withHint = new("email", "Email address")
+    {
+        Hint = "We'll only use this to send you a confirmation",
+        AutoComplete = "email",
+    };
+    private string? withHintStatus;
+
+    private readonly TextField disabled = new("country", "Country") { Value = "Wales", IsDisabled = true };
+
+    private readonly TextField withError = new("town", "Town or city") { AutoComplete = "address-level2" };
+    private string? withErrorStatus;
+
+    private readonly TextField nhsNumber = new("nhs-number", "NHS number")
+    {
+        Hint = "This is a 10 digit number, like 485 777 3456",
+    };
+    private string? nhsNumberStatus;
+
+    private readonly TextField weight = new("weight", "Weight in kilograms");
+    private string? weightStatus;
+
+    private readonly TextField reference = new("reference", "Your reference") { Hint = "Something to help you find this later" };
+    private string? referenceStatus;
+
+    protected override void OnInitialized()
+    {
+        required.Require("Enter your full name");
+
+        withHint.Require("Enter your email address");
+        withHint.AddRule(new PatternRule(@"[^@\s]+@[^@\s]+\.[^@\s]+", "Enter an email address in the correct format, like name@example.com"));
+
+        weight.Require("Enter your weight in kilograms");
+        weight.AddRule(new PatternRule(@"\s*[0-9]+(\.[0-9]+)?\s*([kK][gG])?\s*", "Weight in kilograms must be a number, like 72.5"));
+
+        withError.Require("Enter your town or city");
+        withError.Validate();
+
+        reference.AddRule(new MaxLengthRule(20, "Your reference must be 20 characters or less"));
+
+        nhsNumber.Require("Enter your NHS number");
+        nhsNumber.AddRule(new CustomRule<string>(
+            value => value.Replace(" ", "") is { Length: 10 } digits && digits.All(char.IsDigit),
+            "NHS number must be 10 digits"));
+    }
+
+    /// Validates one field, as a form would on submit, and says what happened.
+    private static void Check(TextField field, ref string? status)
+    {
+        status = field.Validate() ? $"No errors. The value is \"{field.Value}\"." : null;
+    }
+
+    private const string Code = """
+        <form novalidate @onsubmit="Continue">
+            <NhswTextInput Field="fullName" Width="NhswInputWidth.TwoThirds" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
+
+        @code {
+            private readonly TextField fullName = new("full-name", "What is your full name?") { AutoComplete = "name" };
+
+            protected override void OnInitialized() => fullName.Require("Enter your full name");
+
+            private void Continue()
+            {
+                if (fullName.Validate())
+                {
+                    // Save fullName.Value, or go to the next page.
+                }
+            }
+        }
+        """;
+}

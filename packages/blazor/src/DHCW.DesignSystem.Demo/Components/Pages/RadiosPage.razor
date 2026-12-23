@@ -1,0 +1,80 @@
+@page "/radios"
+
+<PageTitle>Radios: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Radios</h1>
+<p class="nhsw-lede-text">
+    <code class="nhsw-code">NhswRadios</code> draws a core <code class="nhsw-code">RadiosField</code>: a question with one answer from a short list.
+</p>
+
+<h2 class="nhsw-h2">Example with follow-up questions</h2>
+<p class="nhsw-body">
+    Choosing "Email" or "Phone" asks for the details. The follow-up questions belong to the option, so they're only
+    checked while it's chosen. Checkboxes work in the same way.
+</p>
+<form novalidate @onsubmit="Continue">
+    <NhswErrorSummary Fields="[contact]" />
+    <NhswRadios Field="contact" ValueChanged="(string? _) => status = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@status</p>
+
+<CodeExample Code="@Code" />
+
+<h2 class="nhsw-h2">Inline radios</h2>
+<p class="nhsw-body">Use <code class="nhsw-code">Inline</code> for two short options, such as yes and no.</p>
+<NhswRadios Field="smoker" Inline="true" LegendStyle="NhswLegendStyle.Body" />
+
+@code {
+    private readonly RadiosField contact;
+    private readonly RadiosField smoker = new("smoker", "Do you smoke?", [new("yes", "Yes"), new("no", "No")]);
+    private string? status;
+
+    public RadiosPage()
+    {
+        var email = new TextField("contact-email", "Email address") { AutoComplete = "email" };
+        email.Require("Enter your email address");
+        email.AddRule(new PatternRule(@"[^@\s]+@[^@\s]+\.[^@\s]+", "Enter an email address in the correct format, like name@example.com"));
+        var phone = new TextField("contact-phone", "Phone number") { AutoComplete = "tel" };
+        phone.Require("Enter your phone number");
+        phone.AddRule(new PatternRule(@"\+?[\d\s()-]{10,20}", "Enter a phone number in the correct format, like 01632 960 001"));
+
+        contact = new("contact", "How should we contact you?",
+        [
+            new("email", "Email") { FollowUpFields = [email] },
+            new("phone", "Phone") { FollowUpFields = [phone] },
+            new("post", "Post") { Hint = "This can take 5 working days" },
+            new("none", "Do not contact me") { DividerBefore = "or" },
+        ]);
+        contact.Require("Select how we should contact you");
+    }
+
+    private void Continue() => status = FormFields.ValidateAll([contact]) ? $"No errors. You chose: {contact.Value}." : null;
+
+    private const string Code = """
+        <form novalidate @onsubmit="Continue">
+            <NhswRadios Field="contact" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
+
+        @code {
+            private readonly TextField email = new("contact-email", "Email address");
+            private RadiosField contact = default!;
+
+            protected override void OnInitialized()
+            {
+                email.Require("Enter your email address");
+                contact = new("contact", "How should we contact you?",
+                [
+                    new("email", "Email") { FollowUpFields = [email] },
+                    new("post", "Post") { Hint = "This can take 5 working days" },
+                    new("none", "Do not contact me") { DividerBefore = "or" },
+                ]);
+                contact.Require("Select how we should contact you");
+            }
+
+            // Checks the follow-up questions too, but only the ones being asked.
+            private void Continue() => FormFields.ValidateAll([contact]);
+        }
+        """;
+}

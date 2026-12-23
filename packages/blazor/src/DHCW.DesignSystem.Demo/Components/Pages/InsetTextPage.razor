@@ -1,0 +1,24 @@
+@page "/inset-text"
+
+<PageTitle>Inset text: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Inset text</h1>
+<p class="nhsw-lede-text">Makes something stand out from the text around it. It's the quietest way to do that.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<NhswInsetText Text="You can bring someone with you to your appointment." />
+
+<h2 class="nhsw-h2">Every colour</h2>
+@foreach (var colour in Enum.GetValues<NhswInsetTextColour>())
+{
+    <NhswInsetText Text="@colour.ToString()" Colour="colour" />
+}
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswInsetText Text="You can bring someone with you to your appointment." />
+        <NhswInsetText Text="The clinic has moved to the first floor." Colour="NhswInsetTextColour.Blue" />
+        """;
+}

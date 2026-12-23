@@ -1,0 +1,170 @@
+@*
+    NhswErrorSummary: the DHCW design system error summary, listing every field that has an error.
+    Same HTML as the nhswErrorSummary macro (packages/web/src/components/error-summary/macro.njk).
+
+    Put it at the top of the page's main content. It shows nothing while every field is valid.
+    When errors appear it takes keyboard focus, as the design system's script does, and each
+    link moves focus to its field.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+@using Microsoft.AspNetCore.Components.Forms
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+@if (_errors.Count > 0)
+{
+    <div class="@Css("nhsw-error-summary")" aria-labelledby="@TitleId" role="alert" tabindex="-1" @ref="_summary" @attributes="OtherAttributes">
+        <h2 class="nhsw-h3 nhsw-error-summary__title" id="@TitleId">@TitleText</h2>
+        @if (DescriptionContent is not null || !string.IsNullOrWhiteSpace(Description))
+        {
+            <p class="nhsw-body">@Show(DescriptionContent, Description)</p>
+        }
+        <ul class="nhsw-error-summary__list">
+            @foreach (var field in _errors)
+            {
+                var target = NhswFieldTargets.FocusTargetId(field);
+                <li><a class="nhsw-link nhsw-error-summary__link" href="@NhswPageAddress.Resolve(Navigation, $"#{target}")" @onclick="() => FocusFieldAsync(target)" @onclick:preventDefault>@field.ErrorMessage</a></li>
+            }
+        </ul>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<IFormField> _errors = [];
+    private ElementReference _summary;
+    private bool _focusPending;
+    private EditContext? _subscribedTo;
+    private NhswScript? _script;
+
+    /// <summary>The fields on the page, in the order they appear. Required.</summary>
+    [Parameter, EditorRequired]
+    public IEnumerable<IFormField> Fields { get; set; } = default!;
+
+    /// <summary>The heading. Defaults to "There is a problem"; set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string TitleText { get; set; } = "There is a problem";
+
+    [Parameter]
+    public string TitleId { get; set; } = "error-summary-title";
+
+    /// <summary>Optional text between the heading and the list.</summary>
+    [Parameter]
+    public string? Description { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Description"/>.</summary>
+    [Parameter]
+    public RenderFragment? DescriptionContent { get; set; }
+
+    /// <summary>Set false to stop the summary taking focus when errors appear.</summary>
+    [Parameter]
+    public bool AutoFocus { get; set; } = true;
+
+    /// <summary>Set automatically inside an EditForm: the summary then takes focus after every submit with errors.</summary>
+    [CascadingParameter]
+    public EditContext? EditContext { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Fields is null)
+        {
+            throw new InvalidOperationException($"{nameof(NhswErrorSummary)} needs {nameof(Fields)}.");
+        }
+
+        if (!ReferenceEquals(EditContext, _subscribedTo))
+        {
+            Unsubscribe();
+            if (EditContext is not null)
+            {
+                EditContext.OnValidationRequested += OnValidationRequested;
+                EditContext.OnValidationStateChanged += OnValidationStateChanged;
+                _subscribedTo = EditContext;
+            }
+        }
+
+        RefreshErrors();
+    }
+
+    /// <summary>
+    /// Moves focus to the summary after the next render. Call it after validating on submit when
+    /// you're not using an EditForm, so focus moves even when the same errors are shown again.
+    /// </summary>
+    public void FocusAfterRender()
+    {
+        _focusPending = true;
+        StateHasChanged();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_focusPending)
+        {
+            return;
+        }
+
+        // Only the render straight after a request moves focus, so a request that found no
+        // errors can't move focus later when errors appear another way.
+        _focusPending = false;
+        if (_errors.Count > 0)
+        {
+            await _summary.FocusAsync();
+        }
+    }
+
+    private void RefreshErrors()
+    {
+        var wasShown = _errors.Count > 0;
+        _errors = FormFields.WithErrors(Fields);
+
+        // Outside an EditForm, take focus when errors first appear. Inside one, focus moves only
+        // after a submit (OnValidationRequested), so it never moves while the user is typing.
+        if (AutoFocus && EditContext is null && !wasShown && _errors.Count > 0)
+        {
+            _focusPending = true;
+        }
+    }
+
+    // The form is being submitted (or the app called EditContext.Validate). Take focus after the
+    // next render if there are errors then, even when they're the same errors as before.
+    private void OnValidationRequested(object? sender, ValidationRequestedEventArgs e)
+    {
+        _focusPending = AutoFocus;
+        RefreshErrors();
+        StateHasChanged();
+    }
+
+    // Raised after a submit, but also on every field change by validators such as
+    // DataAnnotationsValidator, so it updates the list without moving focus.
+    private void OnValidationStateChanged(object? sender, ValidationStateChangedEventArgs e)
+    {
+        RefreshErrors();
+        StateHasChanged();
+    }
+
+    private async Task FocusFieldAsync(string id)
+    {
+        _script ??= new(JS);
+        await _script.CallAsync("focusField", id);
+    }
+
+    private void Unsubscribe()
+    {
+        if (_subscribedTo is not null)
+        {
+            _subscribedTo.OnValidationRequested -= OnValidationRequested;
+            _subscribedTo.OnValidationStateChanged -= OnValidationStateChanged;
+            _subscribedTo = null;
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        Unsubscribe();
+
+        if (_script is not null)
+        {
+            await _script.DisposeAsync();
+        }
+    }
+}

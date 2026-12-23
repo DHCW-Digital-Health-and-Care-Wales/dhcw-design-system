@@ -1,0 +1,34 @@
+@page "/site-navigation"
+
+<PageTitle>Site navigation: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Site navigation</h1>
+<p class="nhsw-lede-text">Links to the main parts of a service. It goes straight after the header.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">Links that don't fit go into a "More" menu. To see it across a whole page, open the <a class="nhsw-link" href="/examples/service">example of a public service</a>.</p>
+<ExamplePreview>
+    @* The example box makes a navigation only as wide as its links, which would leave the "More" menu no room to measure. *@
+    <NhswSiteNavigation style="width: 100%" AriaLabel="Example navigation" Items="@([new("Site navigation", "/site-navigation") { IsCurrent = true }, new("Header", "/header"), new("Footer", "/footer")])" />
+</ExamplePreview>
+
+<h2 class="nhsw-h2">Secondary navigation</h2>
+<p class="nhsw-body">Between the parts of a section, inside the page's content.</p>
+<NhswSiteNavigation Secondary="true" Items="@([new("Site navigation", "/site-navigation") { IsCurrent = true }, new("Filter", "/filter"), new("Tabs", "/tabs") { Badge = "2" }])" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswSiteNavigation Items="links" />
+        <NhswSiteNavigation Secondary="true" Items="sections" />
+
+        @code {
+            private readonly NhswNavigationItem[] links =
+            [
+                new("Home", "/") { IsCurrent = true },
+                new("Appointments", "/appointments") { Badge = "2" },
+            ];
+        }
+        """;
+}

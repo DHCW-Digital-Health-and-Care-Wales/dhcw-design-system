@@ -1,0 +1,10 @@
+@* A key or keyboard shortcut. Same HTML as the nhswKbd macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<kbd class="@Css("nhsw-kbd")" @attributes="OtherAttributes">@Text</kbd>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Text { get; set; } = default!;
+}

@@ -1,0 +1,89 @@
+@*
+    The main navigation, under the header, or a row of links to the parts of a section. Same HTML as the
+    nhswSiteNavigation macro. Links that don't fit on the screen move into a "More" menu, which is the
+    design system's own script.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<nav class="@Css("nhsw-site-header__nav", Secondary ? "nhsw-site-header__nav--secondary" : null, OverflowMenu ? null : "nhsw-site-header__nav--no-menu", Reverse ? "nhsw-site-header__nav--reverse" : null, FullWidth ? "nhsw-site-header__nav--full" : null)"
+     aria-label="@(AriaLabel ?? (Secondary ? "Secondary navigation" : "Primary navigation"))"
+     @ref="_root"
+     @key="ItemsKey"
+     @attributes="OtherAttributes">
+    <div class="@NhswCss.Container("nhsw-site-header__nav-container", Width)">
+        <ul class="nhsw-site-header__nav-list">
+            @foreach (var item in Items)
+            {
+                <li><a class="@NhswCss.Join("nhsw-site-header__nav-link", item.IsCurrent ? "nhsw-site-header__nav-link--current" : null)" href="@item.Href" aria-current="@(item.IsCurrent ? "page" : null)"><span>@item.Text</span>@if (item.Badge is not null){<span class="nhsw-tag nhsw-tag--blue nhsw-site-header__nav-badge">@item.Badge</span>}</a></li>
+            }
+            @if (OverflowMenu)
+            {
+                <li class="nhsw-site-header__menu" hidden><button type="button" class="nhsw-site-header__menu-toggle nhsw-site-header__nav-link" aria-expanded="false"><span><span class="nhsw-visually-hidden">@(MenuVisuallyHiddenText + " ")</span>@MenuText</span></button></li>
+            }
+        </ul>
+    </div>
+</nav>
+
+@code {
+    private ElementReference _root;
+    private NhswScript? _script;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<NhswNavigationItem> Items { get; set; } = [];
+
+    /// <summary>A row of links inside the page's content, to the parts of a section.</summary>
+    [Parameter]
+    public bool Secondary { get; set; }
+
+    /// <summary>
+    /// Moves links that don't fit into a menu. Without it the navigation is hidden on phones, so only turn it
+    /// off when there's another way to get around, such as a <see cref="NhswBottomNav"/>.
+    /// </summary>
+    [Parameter]
+    public bool OverflowMenu { get; set; } = true;
+
+    /// <summary>The menu's button. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string MenuText { get; set; } = "More";
+
+    /// <summary>Read out before the button's text by screen readers. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string MenuVisuallyHiddenText { get; set; } = "Browse";
+
+    /// <summary>The name screen readers give it: "Primary navigation" or "Secondary navigation" unless you change it, as you should on Welsh pages.</summary>
+    [Parameter]
+    public string? AriaLabel { get; set; }
+
+    /// <summary>White, for under a white header.</summary>
+    [Parameter]
+    public bool Reverse { get; set; }
+
+    [Parameter]
+    public bool FullWidth { get; set; }
+
+    [Parameter]
+    public NhswContainerWidth Width { get; set; }
+
+    // The script moves links between the bar and the menu, so Blazor mustn't add, remove or resize them while
+    // it's running. When they change, the key does too, and the navigation is drawn again from the start.
+    // Which link is current isn't part of the key, so going to another page doesn't redraw it.
+    private string ItemsKey =>
+        string.Join("\n", Items.Select(i => $"{i.Text}\t{i.Href}\t{i.Badge}").Prepend($"{OverflowMenu}"));
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (OverflowMenu)
+        {
+            await (_script ??= new(JS)).StartAsync(_root);
+        }
+        else if (_script is not null)
+        {
+            await _script.StopAsync();
+        }
+    }
+
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
+}

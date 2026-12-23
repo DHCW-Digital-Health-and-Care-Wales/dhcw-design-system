@@ -1,0 +1,72 @@
+@*
+    A message about the service, or to say something worked. Same HTML as the nhswNotificationBanner
+    macro. A success banner is read out by screen readers as soon as it appears.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-notification-banner", Success ? "nhsw-notification-banner--success" : null, FullWidth ? "nhsw-notification-banner--full" : null)"
+     role="@(Success ? "alert" : "region")"
+     aria-labelledby="@TitleId"
+     @attributes="OtherAttributes">
+    <div class="nhsw-notification-banner__header">
+        @DrawHeading(TitleHeadingLevel, "nhsw-notification-banner__title", Show(null, Title ?? (Success ? "Success" : "Important")), TitleId)
+    </div>
+    <div class="nhsw-notification-banner__content">
+        @if (ContentIsHeading)
+        {
+            <h3 class="nhsw-notification-banner__heading">@Show(ChildContent, Text)</h3>
+        }
+        else
+        {
+            <p class="nhsw-notification-banner__heading">@Show(ChildContent, Text)</p>
+        }
+        @if (BodyContent is not null || !string.IsNullOrEmpty(BodyText))
+        {
+            <p class="nhsw-body">@Show(BodyContent, BodyText)</p>
+        }
+    </div>
+</div>
+
+@code {
+    /// <summary>The green style, for when something has worked.</summary>
+    [Parameter]
+    public bool Success { get; set; }
+
+    /// <summary>Defaults to "Important", or "Success" for a success banner. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string? Title { get; set; }
+
+    /// <summary>The id of the title. Set it when a page has more than one banner.</summary>
+    [Parameter]
+    public string TitleId { get; set; } = "notification-title";
+
+    [Parameter]
+    public int TitleHeadingLevel { get; set; } = 2;
+
+    /// <summary>The message.</summary>
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>
+    /// Markup to use instead of <see cref="Text"/>. It goes inside a paragraph, so use only text and links.
+    /// Give links the class nhsw-notification-banner__link.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Makes the message a heading, for when there's more below it.</summary>
+    [Parameter]
+    public bool ContentIsHeading { get; set; }
+
+    /// <summary>More text below the message.</summary>
+    [Parameter]
+    public string? BodyText { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="BodyText"/>. It goes inside a paragraph too.</summary>
+    [Parameter]
+    public RenderFragment? BodyContent { get; set; }
+
+    [Parameter]
+    public bool FullWidth { get; set; }
+}

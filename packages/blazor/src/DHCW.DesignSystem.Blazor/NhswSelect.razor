@@ -1,0 +1,50 @@
+@*
+    NhswSelect: the DHCW design system select (drop-down list), drawn from a core SelectField.
+    Same HTML as the nhswSelect macro (packages/web/src/components/select/macro.njk).
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswFieldBase<SelectField, string>
+
+<div class="@FormGroupCss">
+    <NhswLabel For="@Field.Id" Text="@Field.Label" Size="LabelSize" />
+    @HintAndError
+    <select class="@SelectCss"
+            id="@Field.Id"
+            name="@ResolvedName"
+            aria-describedby="@DescribedBy"
+            aria-invalid="@AriaInvalid"
+            disabled="@CannotChange"
+            value="@(Field.Value ?? "")"
+            @onchange="OnChangeAsync"
+            @attributes="OtherAttributes">
+        @foreach (var option in Field.Options)
+        {
+            <option value="@option.Value" disabled="@option.IsDisabled">@option.Text</option>
+        }
+    </select>
+</div>
+
+@code {
+    [Parameter]
+    public NhswInputWidth Width { get; set; } = NhswInputWidth.Default;
+
+    [Parameter]
+    public NhswLabelSize LabelSize { get; set; } = NhswLabelSize.Default;
+
+    private string SelectCss =>
+        Css("nhsw-select", HasError ? "nhsw-is-invalid" : null, NhswCss.Width("nhsw-select", Width));
+
+    private async Task OnChangeAsync(ChangeEventArgs e)
+    {
+        var value = e.Value?.ToString();
+
+        // Ignore anything that isn't one of the options, such as a value from a tampered page.
+        if (CannotChange || !Field.IsAllowed(value))
+        {
+            return;
+        }
+
+        Field.Value = value;
+        await NotifyValueChangedAsync();
+    }
+}

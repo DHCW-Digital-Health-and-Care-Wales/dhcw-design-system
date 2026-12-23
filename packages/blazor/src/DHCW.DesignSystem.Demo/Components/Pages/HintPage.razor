@@ -1,0 +1,25 @@
+@page "/hint"
+
+<PageTitle>Hint: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Hint</h1>
+<p class="nhsw-lede-text">Help with a question that most people will need, between the label and the box.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">The field components include one already. Use it yourself to build a question the library doesn't have. Here it's on an ordinary HTML input, joined up with <code class="nhsw-code">aria-describedby</code>.</p>
+<div class="nhsw-form-group">
+    <NhswLabel For="colour" Text="Colour" />
+    <NhswHint Id="colour-hint" Text="Choose a colour for your calendar" />
+    <input type="color" id="colour" aria-describedby="colour-hint" value="#005aa8" />
+</div>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswLabel For="colour" Text="Colour" />
+        <NhswHint Id="colour-hint" Text="Choose a colour for your calendar" />
+        <input type="color" id="colour" aria-describedby="colour-hint" />
+        """;
+}

@@ -1,0 +1,91 @@
+@*
+    NhswDateInput: the DHCW design system date input (day, month and year boxes), drawn from a
+    core DateField. Same HTML as the nhswDateInput macro (packages/web/src/components/date-input/macro.njk).
+    The field's label is the question, shown as the fieldset's legend.
+
+    Only the boxes the field reports as wrong are marked invalid: a missing month marks
+    just the month box.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswFieldBase<DateField, DateOnly?>
+
+<div class="@FormGroupCss">
+    <NhswFieldset Legend="@Field.Label" LegendStyle="LegendStyle" Role="group" DescribedBy="@DescribedBy">
+        @HintAndError
+        <div class="@Css("nhsw-date-input")" @attributes="OtherAttributes">
+            @foreach (var part in Parts)
+            {
+                var partId = PartIdFor(Field.Id, part.Part);
+                var invalid = (Field.InvalidParts & part.Part) != 0;
+                <div class="nhsw-date-input__item">
+                    <label class="nhsw-label nhsw-date-input__label" for="@partId">@part.Label</label>
+                    <input id="@partId"
+                           name="@PartIdFor(ResolvedName, part.Part)"
+                           class="@NhswCss.Join("nhsw-input", "nhsw-date-input__input", $"nhsw-date-input__input--{part.Name}", invalid ? "nhsw-is-invalid" : null)"
+                           type="text"
+                           inputmode="numeric"
+                           maxlength="@part.MaxLength"
+                           autocomplete="@(Field.AutoComplete == DateAutoComplete.BirthDate ? $"bday-{part.Name}" : "off")"
+                           @bind:get="part.Text"
+                           @bind:set="text => SetPartAsync(part.Part, text)"
+                           @bind:event="oninput"
+                           aria-invalid="@(invalid ? "true" : null)"
+                           disabled="@Field.IsDisabled"
+                           readonly="@Field.IsReadOnly" />
+                </div>
+            }
+        </div>
+    </NhswFieldset>
+</div>
+
+@code {
+    [Parameter]
+    public NhswLegendStyle LegendStyle { get; set; } = NhswLegendStyle.Heading2;
+
+    /// <summary>The labels of the boxes. Set them to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string DayLabel { get; set; } = "Day";
+
+    [Parameter]
+    public string MonthLabel { get; set; } = "Month";
+
+    [Parameter]
+    public string YearLabel { get; set; } = "Year";
+
+    /// <summary>The id of one box: the field's id then -day, -month or -year, as the macro does.</summary>
+    public static string PartIdFor(string fieldId, DateParts part) => part switch
+    {
+        DateParts.Day => $"{fieldId}-day",
+        DateParts.Month => $"{fieldId}-month",
+        DateParts.Year => $"{fieldId}-year",
+        _ => throw new ArgumentException("Choose one part: Day, Month or Year.", nameof(part)),
+    };
+
+    private IEnumerable<(DateParts Part, string Name, string Label, int MaxLength, string? Text)> Parts =>
+    [
+        (DateParts.Day, "day", DayLabel, 2, Field.Day),
+        (DateParts.Month, "month", MonthLabel, 2, Field.Month),
+        (DateParts.Year, "year", YearLabel, 4, Field.Year),
+    ];
+
+    private async Task SetPartAsync(DateParts part, string? text)
+    {
+        if (CannotChange)
+        {
+            return;
+        }
+
+        var before = Field.Value;
+        Field.SetPart(part, text);
+
+        // The value only changes when the three boxes start or stop making a real date.
+        if (before != Field.Value)
+        {
+            await NotifyValueChangedAsync();
+        }
+        else
+        {
+            EditContext?.NotifyFieldChanged(FieldIdentifier);
+        }
+    }
+}

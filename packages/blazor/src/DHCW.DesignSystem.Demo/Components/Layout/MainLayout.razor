@@ -1,0 +1,34 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+
+<NhswSkipLink />
+<NhswHeader ServiceName="Design system for Blazor" LogoSrc="nhsw-assets/nhsw-logo.svg" Width="NhswContainerWidth.Wide" />
+
+<main class="nhsw-main-wrapper" id="maincontent">
+    <div class="nhsw-wide-container">
+        <div class="nhsw-layout">
+            <CatalogueNav />
+            <div class="nhsw-layout__content nhsw-layout__content--component">
+                @if (!IsOverview)
+                {
+                    @* The menu is hidden on phones, so this is the way back to the list of components, as on the design system's site. *@
+                    <NhswBreadcrumb Items="@([new("Components", "/")])" Flush="true" />
+                }
+                @Body
+            </div>
+        </div>
+    </div>
+</main>
+
+<NhswFooter Width="NhswContainerWidth.Wide" />
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    // The layout is drawn again each time the page inside it changes.
+    private bool IsOverview => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].Length == 0;
+}

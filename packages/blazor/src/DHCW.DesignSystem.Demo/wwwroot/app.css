@@ -1,0 +1,26 @@
+/* The demo's own styles. Everything visible comes from the DHCW design system (nhsw.css);
+   this file only adds space in the catalogue, and styles Blazor's built-in error boundary. */
+
+h1:focus {
+    outline: none;
+}
+
+/* The design system's side navigation has one list. The catalogue's has several. */
+.nhsw-side-nav__list + .nhsw-side-nav__heading {
+    margin-top: var(--nhsw-space-24);
+}
+
+/* "Show the code", which can follow an example that has no space under it. */
+.catalogue-code {
+    margin-top: var(--nhsw-space-24);
+}
+
+.blazor-error-boundary {
+    background: #b32121;
+    padding: 1rem;
+    color: white;
+}
+
+.blazor-error-boundary::after {
+    content: "An error has occurred.";
+}

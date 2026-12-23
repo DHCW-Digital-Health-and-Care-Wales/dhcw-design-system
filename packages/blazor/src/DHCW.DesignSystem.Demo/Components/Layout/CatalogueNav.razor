@@ -1,0 +1,34 @@
+@* The catalogue's side navigation, using the design system's side navigation styles. *@
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<nav class="nhsw-side-nav" aria-label="Components">
+    @* The first list has no heading and starts with "All components", like the menu on the design system's site. *@
+    @List([Catalogue.Overview, .. Catalogue.Groups[0].Pages])
+    @foreach (var group in Catalogue.Groups.Skip(1))
+    {
+        <p class="nhsw-side-nav__heading">@group.Title</p>
+        @List(group.Pages)
+    }
+</nav>
+
+@code {
+    private RenderFragment List(IEnumerable<Catalogue.Page> pages) =>
+        @<ul class="nhsw-side-nav__list">
+            @foreach (var entry in pages)
+            {
+                var isCurrent = IsCurrent(entry.Path);
+                <li><a class="nhsw-side-nav__link @(isCurrent ? "nhsw-side-nav__link--current" : null)" href="@entry.Path" aria-current="@(isCurrent ? "page" : null)"><span>@entry.Title</span></a></li>
+            }
+        </ul>;
+
+    // The layout stays on screen between pages, so redraw when the address changes.
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    private bool IsCurrent(string path) =>
+        string.Equals("/" + Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0], path, StringComparison.OrdinalIgnoreCase);
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}

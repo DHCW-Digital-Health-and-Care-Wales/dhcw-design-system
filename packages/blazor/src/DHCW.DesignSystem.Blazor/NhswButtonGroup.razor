@@ -1,0 +1,11 @@
+@* Keeps related buttons together, with the right gaps. Same HTML as the nhswButtonGroup macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-button-group")" @attributes="OtherAttributes">@ChildContent</div>
+
+@code {
+    /// <summary>The buttons, such as 2 <see cref="NhswButton"/> components.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

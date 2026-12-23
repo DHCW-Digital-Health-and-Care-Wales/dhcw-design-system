@@ -1,0 +1,19 @@
+@page "/expander"
+
+<PageTitle>Expander: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Expander</h1>
+<p class="nhsw-lede-text">Easier to notice than details, for a group of questions and answers.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<NhswExpander Heading="How to book" Text="Call the clinic between 9am and 5pm, Monday to Friday." />
+<NhswExpander Heading="How to cancel" Text="Tell the clinic at least 24 hours before your appointment." />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswExpander Heading="How to book" Text="Call the clinic between 9am and 5pm, Monday to Friday." />
+        <NhswExpander Heading="How to cancel" Text="Tell the clinic at least 24 hours before your appointment." />
+        """;
+}

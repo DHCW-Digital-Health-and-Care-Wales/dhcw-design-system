@@ -1,0 +1,35 @@
+@page "/summary-list"
+
+<PageTitle>Summary list: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Summary list</h1>
+<p class="nhsw-lede-text">Shows what the user entered, or details about something, with links to change them.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">The person here is made up. To show more than one list on a page, put each in a <a class="nhsw-link" href="/summary-card">summary card</a>.</p>
+<NhswSummaryList Rows="rows" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private static NhswLink Change(string what) => new("Change", "/error-summary") { VisuallyHiddenText = what };
+
+    private readonly NhswSummaryRow[] rows =
+    [
+        new("Name", "Alex Jones") { Actions = [Change("name")] },
+        new("Date of birth", "15 March 1984") { Actions = [Change("date of birth")] },
+        new("Contact", "Email") { Actions = [Change("how we contact you")] },
+    ];
+
+    private const string Code = """
+        <NhswSummaryList Rows="rows" />
+
+        @code {
+            private readonly NhswSummaryRow[] rows =
+            [
+                // The hidden text tells screen reader users what each "Change" link is for.
+                new("Name", "Alex Jones") { Actions = [new("Change", "/name") { VisuallyHiddenText = "name" }] },
+            ];
+        }
+        """;
+}

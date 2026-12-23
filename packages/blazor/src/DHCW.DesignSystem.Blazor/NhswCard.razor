@@ -1,0 +1,148 @@
+@*
+    A box for one item, often a link to somewhere else. Same HTML as the nhswCard macro. Set Href to
+    make the whole card a link.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@CardCss" @attributes="OtherAttributes">
+    @if (PreviewSrc is not null)
+    {
+        <div class="nhsw-card__preview">
+            <img class="nhsw-card__preview-image" src="@PreviewSrc" alt="@PreviewAlt">
+        </div>
+    }
+    else if (ImageSrc is not null)
+    {
+        <img class="nhsw-card__image" src="@ImageSrc" alt="@ImageAlt">
+    }
+    @if (Stat is not null)
+    {
+        @ActionList
+        <span class="nhsw-card__stat">@Stat</span>
+        <a class="nhsw-card__title-link" href="@Href">@Title</a>
+    }
+    else if (Actions.Count > 0)
+    {
+        <div class="nhsw-card__header">
+            @CardHeading
+            @ActionList
+        </div>
+    }
+    else
+    {
+        @CardHeading
+    }
+    @if (ChildContent is not null)
+    {
+        @ChildContent
+    }
+    else if (!string.IsNullOrEmpty(Description))
+    {
+        <p class="nhsw-card__description">@Description</p>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public string? Title { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Title"/>, such as a link when only the title should be clickable.</summary>
+    [Parameter]
+    public RenderFragment? TitleContent { get; set; }
+
+    /// <summary>Makes the whole card a link to this address.</summary>
+    [Parameter]
+    public string? Href { get; set; }
+
+    /// <summary>The level of the title in the page's structure. It doesn't change how it looks.</summary>
+    [Parameter]
+    public int HeadingLevel { get; set; } = 3;
+
+    [Parameter]
+    public NhswCardTitleSize TitleSize { get; set; }
+
+    [Parameter]
+    public string? Description { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Description"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>A large number, shown above the title. Needs <see cref="Href"/>.</summary>
+    [Parameter]
+    public string? Stat { get; set; }
+
+    /// <summary>A small picture before the title. It's hidden from screen readers.</summary>
+    [Parameter]
+    public RenderFragment? Icon { get; set; }
+
+    /// <summary>A picture that fills the top of the card.</summary>
+    [Parameter]
+    public string? ImageSrc { get; set; }
+
+    /// <summary>What the picture shows. Leave it empty if the picture is only decoration.</summary>
+    [Parameter]
+    public string ImageAlt { get; set; } = "";
+
+    /// <summary>A picture in a frame, such as a screenshot. Used instead of <see cref="ImageSrc"/>.</summary>
+    [Parameter]
+    public string? PreviewSrc { get; set; }
+
+    /// <summary>What the picture shows. Leave it empty if the picture is only decoration.</summary>
+    [Parameter]
+    public string PreviewAlt { get; set; } = "";
+
+    /// <summary>Links shown next to the title, such as "Edit" and "Delete".</summary>
+    [Parameter]
+    public IReadOnlyList<NhswLink> Actions { get; set; } = [];
+
+    [Parameter]
+    public NhswCardStyle Style { get; set; }
+
+    /// <summary>Adds an arrow. Only for a card with an <see cref="Href"/>.</summary>
+    [Parameter]
+    public bool Chevron { get; set; }
+
+    private string CardCss => Css(
+        "nhsw-card",
+        Style switch
+        {
+            NhswCardStyle.Flat => "nhsw-card--flat",
+            NhswCardStyle.Secondary => "nhsw-card--secondary",
+            NhswCardStyle.TopTask => "nhsw-card--top-task",
+            _ => null,
+        },
+        Chevron ? "nhsw-card--chevron" : null);
+
+    private string TitleCss => NhswCss.Join("nhsw-card__title", TitleSize switch
+    {
+        NhswCardTitleSize.Large => "nhsw-card__title--l",
+        NhswCardTitleSize.Medium => "nhsw-card__title--m",
+        NhswCardTitleSize.Small => "nhsw-card__title--s",
+        _ => null,
+    });
+
+    protected override void OnParametersSet()
+    {
+        if (Stat is not null && Href is null)
+        {
+            throw new InvalidOperationException($"A {nameof(NhswCard)} with a {nameof(Stat)} needs an {nameof(Href)}.");
+        }
+    }
+
+    private RenderFragment CardHeading => DrawHeading(HeadingLevel, TitleCss,
+        @<text>@if (Icon is not null){<span class="nhsw-card__icon" aria-hidden="true">@Icon</span>}@if (TitleContent is not null){@TitleContent}else if (Href is not null){<a class="nhsw-card__title-link" href="@Href">@Title</a>}else{@Title}</text>);
+
+    private RenderFragment ActionList => @<text>
+        @if (Actions.Count > 0)
+        {
+            <ul class="nhsw-card__actions">
+                @foreach (var action in Actions)
+                {
+                    <li><a class="nhsw-link" href="@action.Href">@action.Text@if (!string.IsNullOrEmpty(action.VisuallyHiddenText)){<span class="nhsw-visually-hidden">@($" {action.VisuallyHiddenText}")</span>}</a></li>
+                }
+            </ul>
+        }
+    </text>;
+}

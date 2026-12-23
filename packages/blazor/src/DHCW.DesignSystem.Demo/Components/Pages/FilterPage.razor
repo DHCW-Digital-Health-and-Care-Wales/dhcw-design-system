@@ -1,0 +1,96 @@
+@page "/filter"
+@inject NavigationManager Navigation
+
+<PageTitle>Filter: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Filter</h1>
+<p class="nhsw-lede-text">
+    <code class="nhsw-code">NhswFilter</code> narrows down a list. Each filter is a core field, so it works like the rest of a form.
+</p>
+<NotInLiveMenu LivePage="https://dhcw-design-system.nhs.wales/components/filter.html" />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">
+    The filters are in the page's address, so users can go back, or save a link. Closing the panel without applying puts the
+    answers back as they were. The results are made up.
+</p>
+<NhswFilter Id="results-filter" Groups="groups" Applied="applied" OnApply="Apply" />
+<NhswTable Caption="@($"{results.Count} {(results.Count == 1 ? "result" : "results")}")" Head="@(["Test", "Date", "Status"])"
+           Rows="@(results.Select(r => new NhswTableCell[] { r.Test, r.Date.ToString("d MMMM yyyy"), r.Status }).ToList())" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private sealed record Result(string Test, DateOnly Date, string Status);
+
+    private static readonly Result[] AllResults =
+    [
+        new("Blood test", new(2026, 1, 12), "Final"),
+        new("ECG", new(2026, 1, 9), "Draft"),
+        new("X-ray", new(2025, 12, 18), "Final"),
+        new("Blood test", new(2025, 11, 3), "Draft"),
+    ];
+
+    private readonly SelectField status = new("status", "Status", [new("", "Any status"), new("Final", "Final"), new("Draft", "Draft")]);
+    private readonly CheckboxesField test = new("test", "Test", [new("Blood test", "Blood test"), new("ECG", "ECG"), new("X-ray", "X-ray")]);
+    private NhswFilterGroup[] groups = [];
+    private List<NhswAppliedFilter> applied = [];
+    private List<Result> results = [];
+
+    [SupplyParameterFromQuery]
+    private string? Status { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string[]? Test { get; set; }
+
+    protected override void OnInitialized() => groups = [new(status), new(test)];
+
+    // The address says which filters are applied. The fields drop any value that isn't one of their options.
+    protected override void OnParametersSet()
+    {
+        status.Value = Status ?? "";
+        test.Value = Test ?? [];
+
+        applied = [];
+        if (!string.IsNullOrEmpty(status.Value))
+        {
+            applied.Add(new(status.Value, Address(null, test.Value!)));
+        }
+
+        applied.AddRange(test.Value!.Select(t => new NhswAppliedFilter(t, Address(status.Value, test.Value!.Where(other => other != t)))));
+
+        results = AllResults
+            .Where(r => string.IsNullOrEmpty(status.Value) || r.Status == status.Value)
+            .Where(r => test.Value!.Count == 0 || test.Value.Contains(r.Test)).ToList();
+    }
+
+    private void Apply() => Navigation.NavigateTo("filter" + Address(status.Value, test.Value!));
+
+    private static string Address(string? status, IEnumerable<string> tests) =>
+        "?" + string.Join('&', tests.Select(t => $"test={Uri.EscapeDataString(t)}")
+            .Concat(string.IsNullOrEmpty(status) ? [] : [$"status={Uri.EscapeDataString(status)}"]));
+
+    private const string Code = """
+        <NhswFilter Id="results-filter" Groups="groups" Applied="applied" OnApply="Apply" />
+
+        @code {
+            private readonly SelectField status = new("status", "Status", [new("", "Any status"), new("Final", "Final")]);
+            private NhswFilterGroup[] groups = [];
+            private List<NhswAppliedFilter> applied = [];
+
+            [SupplyParameterFromQuery]
+            private string? Status { get; set; }
+
+            protected override void OnInitialized() => groups = [new(status)];
+
+            protected override void OnParametersSet()
+            {
+                status.Value = Status ?? "";
+                applied = status.Value is "" or null ? [] : [new(status.Value, RemoveHref: "?")];
+                // ...find the results that match...
+            }
+
+            private void Apply() => Navigation.NavigateTo($"results?status={status.Value}");
+        }
+        """;
+}

@@ -1,0 +1,104 @@
+@page "/error-summary"
+
+<PageTitle>@(submitted ? "Thank you" : (hasErrors ? "Error: " : "") + "Error summary: DHCW design system for Blazor")</PageTitle>
+
+@if (submitted)
+{
+    <NhswPanel Title="Details sent" Text="This is the end of the example. No details were sent anywhere." />
+    <p class="nhsw-body"><button type="button" class="nhsw-button nhsw-button--secondary" @onclick="StartAgain">Try the example again</button></p>
+}
+else
+{
+    <h1 class="nhsw-h1">Error summary</h1>
+    <p class="nhsw-lede-text">
+        Lists everything that needs fixing, at the top of the page. Here it's in a whole form, using Blazor's <code class="nhsw-code">EditForm</code>.
+    </p>
+    <p class="nhsw-body">
+        Select Continue without filling anything in. The error summary appears at the top, takes focus,
+        and each link moves you to the field with the problem.
+    </p>
+
+    <EditForm Model="this" OnValidSubmit="() => submitted = true" OnInvalidSubmit="() => hasErrors = true" FormName="example" novalidate>
+        <NhswFormValidator Fields="fields" />
+        <NhswErrorSummary Fields="fields" />
+
+        <NhswTextInput Field="fullName" Width="NhswInputWidth.TwoThirds" />
+        <NhswDateInput Field="dateOfBirth" LegendStyle="NhswLegendStyle.Body" />
+        <NhswSelect Field="reason" />
+        <NhswCheckboxes Field="contact" LegendStyle="NhswLegendStyle.Body" />
+
+        <button type="submit" class="nhsw-button nhsw-button--primary">Continue</button>
+    </EditForm>
+
+    <CodeExample Code="@Code" />
+
+    <h2 class="nhsw-h2">How it works</h2>
+    <ul class="nhsw-body">
+        <li><code class="nhsw-code">NhswFormValidator</code> runs every field's core rules when the form is submitted and passes the errors to the <code class="nhsw-code">EditForm</code>, so <code class="nhsw-code">OnValidSubmit</code> and <code class="nhsw-code">OnInvalidSubmit</code> work as usual.</li>
+        <li><code class="nhsw-code">NhswErrorSummary</code> lists every error in the order of the fields, and links to the right place: the first checkbox, or the first wrong box of a date.</li>
+        <li><code class="nhsw-code">novalidate</code> stops the browser showing its own messages, which would hide the design system's errors.</li>
+        <li>The page title starts with "Error: " while there are errors, as the design system advises.</li>
+    </ul>
+}
+
+@code {
+    private readonly TextField fullName = new("full-name", "Full name") { AutoComplete = "name" };
+
+    private readonly DateField dateOfBirth = new("dob", "Date of birth") { Hint = "For example, 15 3 1984" };
+
+    private readonly SelectField reason = new("reason", "Reason for your visit",
+    [
+        new FieldOption("", "Select a reason"),
+        new FieldOption("check-up", "Check-up"),
+        new FieldOption("injury", "Injury"),
+    ]);
+
+    private readonly CheckboxesField contact = new("contact", "How would you like to be contacted?",
+    [
+        new FieldOption("email", "Email"),
+        new FieldOption("phone", "Phone"),
+        new FieldOption("none", "Do not contact me") { IsExclusive = true, DividerBefore = "or" },
+    ]);
+
+    private IFormField[] fields = [];
+    private bool submitted;
+    private bool hasErrors;
+
+    protected override void OnInitialized()
+    {
+        fullName.Require("Enter your full name");
+        fullName.AddRule(new MaxLengthRule(70));
+        dateOfBirth.Require("Enter your date of birth");
+        dateOfBirth.AddRule(new DateRangeRule("Date of birth must be in the past",
+            latest: DateOnly.FromDateTime(DateTime.Today).AddDays(-1)));
+        reason.Require("Select a reason for your visit");
+        contact.Require("Select how you would like to be contacted");
+
+        fields = [fullName, dateOfBirth, reason, contact];
+    }
+
+    private void StartAgain()
+    {
+        submitted = false;
+        hasErrors = false;
+    }
+
+    private const string Code = """
+        <EditForm Model="this" OnValidSubmit="Save" FormName="example" novalidate>
+            <NhswFormValidator Fields="fields" />
+            <NhswErrorSummary Fields="fields" />
+
+            <NhswTextInput Field="fullName" />
+            <NhswDateInput Field="dateOfBirth" />
+            <NhswSelect Field="reason" />
+            <NhswCheckboxes Field="contact" />
+
+            <button type="submit" class="nhsw-button nhsw-button--primary">Continue</button>
+        </EditForm>
+
+        @code {
+            // ...the four fields, each with Require(...) and any rules...
+            private IFormField[] fields => [fullName, dateOfBirth, reason, contact];
+        }
+        """;
+}

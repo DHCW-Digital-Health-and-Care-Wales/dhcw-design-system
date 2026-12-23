@@ -1,0 +1,270 @@
+@*
+    NhswAutocomplete: the DHCW design system autocomplete, for choosing one item from a long list by
+    typing, drawn from a core AutocompleteField. Same HTML as the nhswAutocomplete macro
+    (packages/web/src/components/autocomplete/macro.njk). The design system's own script shows the
+    matches and handles the keyboard and screen readers. When a form is posted, the chosen item's value has
+    the field's name, then "-value".
+
+    The items come from one of these:
+      - the field's Options, when they're all known
+      - Search, your own C# search
+      - SourceUrl, an address that returns matches as JSON
+*@
+@namespace DHCW.DesignSystem.Blazor
+@using System.Text.Json
+@using System.Text.Json.Serialization
+@inherits NhswFieldBase<AutocompleteField, string>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="@NhswCss.Join(FormGroupCss, "nhsw-autocomplete")"
+     data-module="nhsw-autocomplete"
+     data-min-length="@(MinLength == 1 ? null : MinLength)"
+     data-search-delay="@(SearchDelay == 0 ? null : SearchDelay)"
+     data-source-url="@SourceUrl"
+     data-source="@SearchName"
+     data-nhsw-autocomplete-no-results="@NoResultsText"
+     data-nhsw-autocomplete-loading="@LoadingText"
+     data-nhsw-autocomplete-failed="@FailedText"
+     data-nhsw-autocomplete-retry="@RetryText"
+     data-nhsw-autocomplete-results-one="@ResultsOneText"
+     data-nhsw-autocomplete-results-other="@ResultsOtherText"
+     data-nhsw-autocomplete-selected="@SelectedText"
+     @ref="_root"
+     @key="ScriptSettings">
+    <NhswLabel For="@Field.Id" Text="@Field.Label" Size="LabelSize" />
+    @HintAndError
+    <div class="nhsw-autocomplete__wrapper">
+        <input class="@Css("nhsw-input", "nhsw-autocomplete__input", HasError ? "nhsw-is-invalid" : null, NhswCss.Width("nhsw-input", Width))"
+               id="@Field.Id"
+               name="@ResolvedName"
+               type="text"
+               autocomplete="off"
+               spellcheck="false"
+               @bind:get="Field.Text"
+               @bind:set="SetTextAsync"
+               @bind:event="oninput"
+               aria-describedby="@DescribedBy"
+               aria-invalid="@AriaInvalid"
+               disabled="@Field.IsDisabled"
+               readonly="@Field.IsReadOnly"
+               @attributes="OtherAttributes" />
+        <ul class="nhsw-autocomplete__listbox" id="@($"{Field.Id}-listbox")" role="listbox" aria-label="@Field.Label" hidden></ul>
+        <div class="nhsw-autocomplete__status" hidden></div>
+    </div>
+    <input class="nhsw-autocomplete__value" type="hidden" name="@($"{ResolvedName}-value")" value="@(Field.Value ?? "")" disabled />
+    <span class="nhsw-autocomplete__instructions nhsw-visually-hidden" id="@InstructionsId" hidden>@InstructionsText</span>
+    <div class="nhsw-autocomplete__live nhsw-visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    @_options
+</div>
+
+@code {
+    private static readonly JsonSerializerOptions WithoutBlanks = new(JsonSerializerDefaults.Web)
+    {
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+    };
+
+    private readonly Dictionary<string, AutocompleteOption> _found = [];
+    private ElementReference _root;
+    private NhswScript _script = default!;
+    private DotNetObjectReference<NhswAutocomplete>? _callbacks;
+    private AutocompleteField? _optionsFrom;
+    private MarkupString _options;
+    private int _optionsVersion;
+
+    /// <summary>
+    /// Your own search. It's given what the user typed and returns the matches, in the order to show them.
+    /// Only needed when the field has no <see cref="AutocompleteField.Options"/>.
+    /// </summary>
+    [Parameter]
+    public Func<string, Task<IReadOnlyList<AutocompleteOption>>>? Search { get; set; }
+
+    /// <summary>
+    /// An address that returns matches as JSON: a list of value, text and secondaryText. The typed text
+    /// is added as "?q=". The chosen value comes from the browser, so check it before you use it.
+    /// </summary>
+    [Parameter]
+    public string? SourceUrl { get; set; }
+
+    /// <summary>How many characters to type before matches show.</summary>
+    [Parameter]
+    public int MinLength { get; set; } = 1;
+
+    /// <summary>How long to wait after the last key before searching, in milliseconds. Try 300 for a server search.</summary>
+    [Parameter]
+    public int SearchDelay { get; set; }
+
+    [Parameter]
+    public NhswInputWidth Width { get; set; } = NhswInputWidth.Default;
+
+    [Parameter]
+    public NhswLabelSize LabelSize { get; set; } = NhswLabelSize.Default;
+
+    /// <summary>Read out by screen readers when the user reaches the input. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string InstructionsText { get; set; } =
+        "When results are available, use the up and down arrows to review them and Enter to select. "
+        + "On a touch device, explore by touch or swipe.";
+
+    /// <summary>"No results found" unless you change it, as you should on Welsh pages. The same goes for the rest of the texts.</summary>
+    [Parameter]
+    public string? NoResultsText { get; set; }
+
+    /// <summary>"Searching" unless you change it.</summary>
+    [Parameter]
+    public string? LoadingText { get; set; }
+
+    /// <summary>"The search is not working at the moment." unless you change it.</summary>
+    [Parameter]
+    public string? FailedText { get; set; }
+
+    /// <summary>"Try again" unless you change it.</summary>
+    [Parameter]
+    public string? RetryText { get; set; }
+
+    /// <summary>"1 result is available." unless you change it.</summary>
+    [Parameter]
+    public string? ResultsOneText { get; set; }
+
+    /// <summary>"{count} results are available." unless you change it.</summary>
+    [Parameter]
+    public string? ResultsOtherText { get; set; }
+
+    /// <summary>"{name} selected." unless you change it.</summary>
+    [Parameter]
+    public string? SelectedText { get; set; }
+
+    private string InstructionsId => $"{Field.Id}-instructions";
+
+    // The script adds the instructions to the input's description when it starts. They're here as well,
+    // so they aren't lost when Blazor updates the description to add or remove an error.
+    protected override string? DescribedBy => NhswCss.Join(base.DescribedBy, InstructionsId);
+
+    // The script looks for a search function with this name. It only exists once the page is interactive,
+    // so until then the script leaves the input as an ordinary text box.
+    private string? SearchName => Search is not null && IsInteractive ? _script.Key : null;
+
+#if NET9_0_OR_GREATER
+    private bool IsInteractive => RendererInfo.IsInteractive;
+#else
+    // .NET 8 can't say whether the page is interactive, but only an interactive page gets as far as OnAfterRender.
+    private bool IsInteractive { get; set; }
+#endif
+
+    // The design system's script reads these once, when it starts. As the element's key, they make Blazor draw
+    // it afresh when one changes, so the script starts again and never offers an old list.
+    private object ScriptSettings => (Field.Id, _optionsVersion, SourceUrl, Search is not null, MinLength, SearchDelay);
+
+    // Blazor doesn't allow a script element in markup, because it wouldn't run. This one is only data, which
+    // the design system's script reads. JsonSerializer writes <, > and & as codes, so an option's text can't
+    // end the element early or add HTML to the page.
+    private void UpdateOptionsForScript()
+    {
+        if (ReferenceEquals(_optionsFrom, Field))
+        {
+            return;
+        }
+
+        // A new field with the same items isn't a change, so the user keeps their place.
+        var isSame = _optionsFrom is { } before && (before.Options is { } old && Field.Options is { } now
+            ? old.SequenceEqual(now)
+            : before.Options is null && Field.Options is null);
+        _optionsFrom = Field;
+        if (isSame)
+        {
+            return;
+        }
+
+        _optionsVersion++;
+        _options = Field.Options is null
+            ? default
+            : new($"""<script class="nhsw-autocomplete__options" type="application/json">{JsonSerializer.Serialize(Field.Options, WithoutBlanks)}</script>""");
+    }
+
+    protected override void OnInitialized() => _script = new(JS);
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+
+        if (Field.Options is null && Search is null && SourceUrl is null)
+        {
+            throw new InvalidOperationException(
+                $"The autocomplete \"{Field.Id}\" has nothing to search. Give its field options, or set {nameof(Search)} or {nameof(SourceUrl)}.");
+        }
+
+        UpdateOptionsForScript();
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+#if !NET9_0_OR_GREATER
+        if (firstRender)
+        {
+            IsInteractive = true;
+            if (Search is not null)
+            {
+                // Draw the search function's name first. The script reads it when it starts, after that render.
+                StateHasChanged();
+                return Task.CompletedTask;
+            }
+        }
+#endif
+        return _script.StartAsync(_root, _callbacks ??= DotNetObjectReference.Create(this));
+    }
+
+    private async Task SetTextAsync(string? text)
+    {
+        if (CannotChange)
+        {
+            return;
+        }
+
+        Field.SetText(text);
+        await NotifyValueChangedAsync();
+    }
+
+    /// <summary>For the browser code to call: runs <see cref="Search"/>.</summary>
+    [JSInvokable("Search")]
+    public async Task<IReadOnlyList<AutocompleteOption>> SearchFromBrowserAsync(string query)
+    {
+        var results = Search is null ? [] : await Search(query);
+        foreach (var option in results)
+        {
+            _found[option.Value] = option;
+        }
+
+        return results;
+    }
+
+    /// <summary>For the browser code to call: the user picked an item.</summary>
+    [JSInvokable("Chosen")]
+    public async Task ChooseFromBrowserAsync(string value, string text)
+    {
+        if (CannotChange)
+        {
+            return;
+        }
+
+        // Take the item from the list or our own search results rather than trusting what the browser sent.
+        // With SourceUrl, there's nothing here to check it against.
+        var option = Field.Options is { } options ? options.FirstOrDefault(o => o.Value == value)
+            : Search is not null ? _found.GetValueOrDefault(value)
+            : new AutocompleteOption(value, text);
+
+        if (option is null)
+        {
+            return;
+        }
+
+        Field.Choose(option);
+        await NotifyValueChangedAsync();
+        StateHasChanged();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await _script.DisposeAsync();
+        _callbacks?.Dispose();
+    }
+}

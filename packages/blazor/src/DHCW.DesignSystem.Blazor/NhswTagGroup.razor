@@ -1,0 +1,28 @@
+@*
+    A tag in 2 parts, such as a vaccine and its status. Screen readers hear one phrase,
+    "Tag: Flu: Due vaccination". Same HTML as the nhswTagGroup macro.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<span class="@Css("nhsw-tag-group")" @attributes="OtherAttributes">@if (!string.IsNullOrEmpty(HiddenPrefix)){<span class="nhsw-visually-hidden">@($"{HiddenPrefix}: ")</span>}<NhswTag Text="@Category" Colour="CategoryColour" /><span class="nhsw-visually-hidden">@(": ")</span><NhswTag Text="@Status" Colour="StatusColour" /></span>
+
+@code {
+    /// <summary>The first part, such as "Flu".</summary>
+    [Parameter, EditorRequired]
+    public string Category { get; set; } = default!;
+
+    [Parameter]
+    public NhswTagColour CategoryColour { get; set; } = NhswTagColour.White;
+
+    /// <summary>The second part, such as "Due vaccination".</summary>
+    [Parameter, EditorRequired]
+    public string Status { get; set; } = default!;
+
+    [Parameter]
+    public NhswTagColour StatusColour { get; set; }
+
+    /// <summary>Read out first by screen readers. Defaults to "Tag"; set it to the Welsh wording on Welsh pages, or "" for none.</summary>
+    [Parameter]
+    public string HiddenPrefix { get; set; } = "Tag";
+}

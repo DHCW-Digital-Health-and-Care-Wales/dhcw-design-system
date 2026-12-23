@@ -1,0 +1,31 @@
+@page "/timeout"
+
+<PageTitle>Timeout: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Timeout</h1>
+<p class="nhsw-lede-text">Warns the user that they're about to be logged out.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">Your app decides when to show it, and what happens when the time runs out.</p>
+@if (showTimeout)
+{
+    <NhswTimeout Title="You're about to be logged out" CountdownSeconds="120" CountdownText="2 minutes" OnDismiss="() => showTimeout = false" />
+}
+else
+{
+    <NhswButton Text="Show the timeout warning" Style="NhswButtonStyle.Secondary" @onclick="() => showTimeout = true" />
+}
+
+<CodeExample Code="@Code" />
+
+@code {
+    private bool showTimeout;
+
+    private const string Code = """
+        @if (nearlyOutOfTime)
+        {
+            <NhswTimeout Title="You're about to be logged out" CountdownSeconds="120" CountdownText="2 minutes" OnDismiss="StayLoggedInAsync" />
+        }
+        """;
+}

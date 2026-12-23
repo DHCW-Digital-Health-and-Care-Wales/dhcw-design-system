@@ -1,0 +1,21 @@
+@* A label for a form field. Same HTML as the nhswLabel macro. The field components draw their own. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<label class="@Css(NhswCss.Label(Size))" for="@For" @attributes="OtherAttributes">@Show(ChildContent, Text)</label>
+
+@code {
+    /// <summary>The id of the field it labels.</summary>
+    [Parameter, EditorRequired]
+    public string For { get; set; } = default!;
+
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public NhswLabelSize Size { get; set; } = NhswLabelSize.Default;
+}

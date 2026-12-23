@@ -1,0 +1,52 @@
+@*
+    A large introduction to a service, with the page's h1. Same HTML as the hero option of the nhswHeader
+    macro. Put it after the header and the site navigation.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-site-header__hero-band")" @attributes="OtherAttributes">
+    <div class="@NhswCss.Join(NhswCss.HeaderContainer(Width, FullWidth), Centered ? "nhsw-site-header__container--centered" : null)">
+        <div class="@NhswCss.Join("nhsw-site-header__hero", Large ? "nhsw-site-header__hero--large" : null)">
+            <h1 class="nhsw-site-header__hero-title">@Title</h1>
+            @if (ChildContent is not null || !string.IsNullOrEmpty(Text))
+            {
+                <p class="nhsw-site-header__hero-text">@Show(ChildContent, Text)</p>
+            }
+            @if (Action is not null)
+            {
+                <a class="nhsw-button nhsw-button--secondary nhsw-button--inline" href="@Action.Href">@Action.Text</a>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>The page's main heading (its h1).</summary>
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = default!;
+
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>. It goes inside a paragraph.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>A link that looks like a button, for the main thing to do.</summary>
+    [Parameter]
+    public NhswLink? Action { get; set; }
+
+    [Parameter]
+    public bool Centered { get; set; }
+
+    [Parameter]
+    public bool Large { get; set; }
+
+    [Parameter]
+    public NhswContainerWidth Width { get; set; }
+
+    /// <summary>Fills the width of the screen, whatever the <see cref="Width"/>.</summary>
+    [Parameter]
+    public bool FullWidth { get; set; }
+}

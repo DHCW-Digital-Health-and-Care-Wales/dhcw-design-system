@@ -1,0 +1,20 @@
+@* A numbered list of steps. Same HTML as the nhswStepList macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<ol class="@Css("nhsw-step-list", Tight ? "nhsw-step-list--tight" : null)" role="list" @attributes="OtherAttributes">
+    @foreach (var step in Steps)
+    {
+        <li class="nhsw-step-list__item">@step.Show</li>
+    }
+</ol>
+
+@code {
+    /// <summary>The steps, in order. Each can be a string.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<NhswContent> Steps { get; set; } = [];
+
+    /// <summary>A smaller gap below the list, for a note that belongs to it.</summary>
+    [Parameter]
+    public bool Tight { get; set; }
+}

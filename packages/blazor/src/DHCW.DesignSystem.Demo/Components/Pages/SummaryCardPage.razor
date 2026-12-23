@@ -1,0 +1,21 @@
+@page "/summary-card"
+
+<PageTitle>Summary card: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Summary card</h1>
+<p class="nhsw-lede-text">A summary list in a card with a title. Use it when there's more than one on a page.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<NhswSummaryCard Title="Appointment" HeadingLevel="3" Rows="@([new("Clinic", "Example clinic"), new("Date", "12 January 2026")])"
+                 Actions="@([new NhswLink("Cancel", "/summary-card") { VisuallyHiddenText = "appointment on 12 January 2026" }])" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswSummaryCard Title="Appointment"
+                         Rows="@([new("Clinic", "Example clinic"), new("Date", "12 January 2026")])"
+                         Actions="@([new NhswLink("Cancel", "/cancel/1") { VisuallyHiddenText = "appointment on 12 January 2026" }])" />
+        """;
+}

@@ -1,0 +1,55 @@
+@page "/file-upload"
+
+<PageTitle>File upload: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">File upload</h1>
+<p class="nhsw-lede-text">
+    <code class="nhsw-code">NhswFileUpload</code> draws a core <code class="nhsw-code">FileUploadField</code>: choose a file, or drop one on it.
+</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">This example only reads the file's name and size. Nothing is saved.</p>
+<form novalidate @onsubmit="Continue">
+    <NhswFileUpload Field="letter" ValueChanged="(IReadOnlyList<ChosenFile>? _) => status = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@status</p>
+
+<CodeExample Code="@Code" />
+
+<NhswWarningText Text="The browser reports a file's name, type and size, and all three can be faked. Check the contents on your server before you store or open a file." />
+
+@code {
+    private readonly FileUploadField letter = new("letter", "Upload your referral letter") { Hint = "PDF, JPG or PNG, up to 5MB" };
+    private string? status;
+
+    protected override void OnInitialized()
+    {
+        letter.Require("Select a file");
+        letter.AddRule(new FileTypeRule("The selected file must be a PDF, JPG or PNG", ".pdf", ".jpg", ".jpeg", ".png"));
+        letter.AddRule(new MaxFileSizeRule(5 * 1024 * 1024, "The selected file must be smaller than 5MB"));
+    }
+
+    private void Continue() => status = letter.Validate() ? $"No errors. You chose {letter.Value![0].Name}." : null;
+
+    private const string Code = """
+        <form novalidate @onsubmit="Continue">
+            <NhswFileUpload Field="letter" OnFilesChosen="files => chosen = files" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
+
+        @code {
+            private readonly FileUploadField letter = new("letter", "Upload your referral letter");
+            private IReadOnlyList<IBrowserFile> chosen = [];
+
+            protected override void OnInitialized()
+            {
+                letter.Require("Select a file");
+                letter.AddRule(new FileTypeRule("The selected file must be a PDF, JPG or PNG", ".pdf", ".jpg", ".jpeg", ".png"));
+                letter.AddRule(new MaxFileSizeRule(5 * 1024 * 1024, "The selected file must be smaller than 5MB"));
+            }
+
+            private void Continue() => letter.Validate();
+        }
+        """;
+}

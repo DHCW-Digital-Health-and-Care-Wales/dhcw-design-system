@@ -1,0 +1,78 @@
+@page "/select"
+
+<PageTitle>Select: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Select</h1>
+<p class="nhsw-lede-text">
+    <code class="nhsw-code">NhswSelect</code> draws a core <code class="nhsw-code">SelectField</code>: a choice of one
+    option from a drop-down list.
+</p>
+<p class="nhsw-body">
+    The design system advises using a select only as a last resort, for long lists. For a few options,
+    radios are usually easier to use.
+</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">Select Continue without choosing to see the error.</p>
+<form novalidate @onsubmit="Continue">
+    <NhswSelect Field="reason" @bind-Value="chosen" Width="NhswInputWidth.TwoThirds" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@status</p>
+
+<CodeExample Code="@Code" />
+
+<h2 class="nhsw-h2">How it behaves</h2>
+<ul class="nhsw-body">
+    <li>Start the list with an option whose value is empty, such as "Select a reason", so nothing is chosen by accident. That option counts as no answer.</li>
+    <li>A value that isn't one of the options, such as one from a tampered page, is ignored.</li>
+    <li>Disabled options are shown but can't be chosen.</li>
+</ul>
+
+@code {
+    private readonly SelectField reason = new("reason", "Reason for your visit",
+    [
+        new FieldOption("", "Select a reason"),
+        new FieldOption("check-up", "Check-up"),
+        new FieldOption("injury", "Injury"),
+        new FieldOption("illness", "Illness"),
+        new FieldOption("prescription", "Repeat prescription"),
+        new FieldOption("other", "Something else"),
+    ])
+    { Hint = "Choose the main reason" };
+
+    private string? chosen;
+    private string? status;
+
+    protected override void OnInitialized() => reason.Require("Select a reason for your visit");
+
+    private void Continue()
+    {
+        status = reason.Validate()
+            ? $"No errors. You chose \"{reason.Options.First(o => o.Value == chosen).Text}\"."
+            : null;
+    }
+
+    private const string Code = """
+        <form novalidate @onsubmit="Continue">
+            <NhswSelect Field="reason" @bind-Value="chosen" Width="NhswInputWidth.TwoThirds" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
+
+        @code {
+            private readonly SelectField reason = new("reason", "Reason for your visit",
+            [
+                new FieldOption("", "Select a reason"),
+                new FieldOption("check-up", "Check-up"),
+                new FieldOption("injury", "Injury"),
+            ])
+            { Hint = "Choose the main reason" };
+
+            private string? chosen;
+
+            protected override void OnInitialized() => reason.Require("Select a reason for your visit");
+
+            private void Continue() => reason.Validate();
+        }
+        """;
+}

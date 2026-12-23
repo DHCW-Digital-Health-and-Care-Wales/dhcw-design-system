@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <ResourcePreloader />
+    @* DHCW font and styles, served from the design system in this repo (see Program.cs). *@
+    <link rel="stylesheet" href="nhsw-assets/nhsw-fonts.css" />
+    <link rel="stylesheet" href="nhsw/nhsw.css" />
+    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="stylesheet" href="@Assets["DHCW.DesignSystem.Demo.styles.css"]" />
+    <ImportMap />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+
+<body>
+    <Routes @rendermode="InteractiveServer" />
+    <ReconnectModal />
+    @* The design system's own scripts, for components such as tabs and the date picker. Before Blazor's. *@
+    <script src="nhsw/nhsw-behaviours.js"></script>
+    <script src="nhsw/nhsw-date-picker.js"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+@page "/checkboxes"
+
+<PageTitle>Checkboxes: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Checkboxes</h1>
+<p class="nhsw-lede-text">
+    <code class="nhsw-code">NhswCheckboxes</code> draws a core <code class="nhsw-code">CheckboxesField</code>:
+    a question where the user can choose any number of options.
+</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">
+    "Do not contact me" is an exclusive option: ticking it unticks the others, and ticking another
+    option unticks it. The rule lives in the core field, so it's tested without a browser.
+</p>
+<form novalidate @onsubmit="Continue">
+    <NhswCheckboxes Field="contact" ValueChanged="(IReadOnlyList<string>? _) => status = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@status</p>
+
+<CodeExample Code="@Code" />
+
+<h2 class="nhsw-h2">Small and inline checkboxes</h2>
+<p class="nhsw-body">Use <code class="nhsw-code">Small</code> in filter panels and <code class="nhsw-code">Inline</code> for two short options.</p>
+<NhswCheckboxes Field="filters" Small="true" Inline="true" LegendStyle="NhswLegendStyle.Body" />
+
+@code {
+    private readonly CheckboxesField contact = new("contact", "How would you like to be contacted?",
+    [
+        new FieldOption("email", "Email"),
+        new FieldOption("phone", "Phone") { Hint = "We'll call between 9am and 5pm" },
+        new FieldOption("text", "Text message"),
+        new FieldOption("none", "Do not contact me") { IsExclusive = true, DividerBefore = "or" },
+    ])
+    { Hint = "Select all that apply" };
+
+    private readonly CheckboxesField filters = new("status", "Show",
+    [
+        new FieldOption("open", "Open"),
+        new FieldOption("closed", "Closed"),
+    ]);
+
+    private string? status;
+
+    protected override void OnInitialized() => contact.Require("Select how you would like to be contacted");
+
+    private void Continue()
+    {
+        status = contact.Validate()
+            ? $"No errors. You chose: {string.Join(", ", contact.Value!)}."
+            : null;
+    }
+
+    private const string Code = """
+        <form novalidate @onsubmit="Continue">
+            <NhswCheckboxes Field="contact" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
+
+        @code {
+            private readonly CheckboxesField contact = new("contact", "How would you like to be contacted?",
+            [
+                new FieldOption("email", "Email"),
+                new FieldOption("phone", "Phone") { Hint = "We'll call between 9am and 5pm" },
+                new FieldOption("none", "Do not contact me") { IsExclusive = true, DividerBefore = "or" },
+            ])
+            { Hint = "Select all that apply" };
+
+            protected override void OnInitialized() => contact.Require("Select how you would like to be contacted");
+
+            private void Continue() => contact.Validate();
+        }
+        """;
+}

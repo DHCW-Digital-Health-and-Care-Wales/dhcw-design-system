@@ -1,0 +1,50 @@
+@* The big confirmation at the end of a task. Same HTML as the nhswPanel macro. Its title is the page's h1. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-panel", Small ? "nhsw-panel--small" : null, Navy ? "nhsw-panel--navy" : null, FullWidth ? "nhsw-panel--full" : null)" @attributes="OtherAttributes">
+    @if (ShowIcon ?? TitleSize != NhswPanelTitleSize.Large)
+    {
+        <svg class="nhsw-panel__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+            <path d="M4 12l5 5L20 6" />
+        </svg>
+    }
+    <h1 class="@TitleCss">@Title</h1>
+    <div class="nhsw-panel__body">@Show(ChildContent, Text)</div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = default!;
+
+    [Parameter]
+    public NhswPanelTitleSize TitleSize { get; set; }
+
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Whether to show the tick. If you don't set it, every size but large has one.</summary>
+    [Parameter]
+    public bool? ShowIcon { get; set; }
+
+    /// <summary>A more compact panel, for when space is limited.</summary>
+    [Parameter]
+    public bool Small { get; set; }
+
+    [Parameter]
+    public bool Navy { get; set; }
+
+    [Parameter]
+    public bool FullWidth { get; set; }
+
+    private string TitleCss => NhswCss.Join("nhsw-panel__title", TitleSize switch
+    {
+        NhswPanelTitleSize.Large => "nhsw-panel__title--l",
+        NhswPanelTitleSize.Medium => "nhsw-panel__title--m",
+        _ => null,
+    });
+}

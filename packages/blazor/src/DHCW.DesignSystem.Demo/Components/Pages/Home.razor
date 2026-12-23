@@ -1,0 +1,50 @@
+@page "/"
+
+<PageTitle>All components: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">All components</h1>
+<p class="nhsw-lede-text">
+    Blazor components for the DHCW design system, with the same HTML, styles and accessibility
+    as the design system's own templates.
+</p>
+
+@foreach (var group in Catalogue.Groups)
+{
+    <h2 class="nhsw-h2">@group.Title</h2>
+    <p class="nhsw-body">@group.Note</p>
+    <ul class="nhsw-body">
+        @foreach (var entry in group.Pages)
+        {
+            <li><a class="nhsw-link" href="@entry.Path">@entry.Title</a>: @entry.Description</li>
+        }
+    </ul>
+}
+
+<h2 class="nhsw-h2">How it works</h2>
+<p class="nhsw-body">
+    Most components only show what you give them. Form fields have two parts. A <strong>core field</strong> (for example <code class="nhsw-code">TextField</code>)
+    holds the label, hint, value and validation rules, and has no Blazor code in it. A
+    <strong>component</strong> (for example <code class="nhsw-code">NhswTextInput</code>) draws that field
+    in the design system's markup.
+</p>
+<p class="nhsw-body">
+    Components never validate by themselves. Validate the fields when the form is submitted and
+    the components show the result, as the DHCW and GOV.UK patterns expect.
+</p>
+
+<CodeExample SummaryText="Show a short example" Code="@Example" />
+
+@code {
+    private const string Example = """
+        <NhswTextInput Field="fullName" />
+
+        @code {
+            private readonly TextField fullName = new("full-name", "What is your full name?")
+            {
+                AutoComplete = "name",
+            };
+
+            protected override void OnInitialized() => fullName.Require("Enter your full name");
+        }
+        """;
+}

@@ -1,0 +1,85 @@
+@*
+    NhswTextInput: the DHCW design system text input, drawn from a core TextField.
+
+    The TextField holds the label, hint, value, state and validation. This component only
+    decides how that looks and how it's announced, using the same HTML as the design
+    system's nhswInput macro (packages/web/src/components/input/macro.njk).
+
+    It never validates by itself. Call field.Validate() (usually when the form is submitted)
+    and the component shows the result.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswTextFieldBase<TextField>
+
+<div class="@FormGroupCss" @ref="Root" @key="RootKey">
+    <NhswLabel For="@Field.Id" Text="@Field.Label" Size="LabelSize" />
+    @HintAndError
+    @if (Prefix is null && Suffix is null)
+    {
+        @Input
+    }
+    else
+    {
+        @* Hidden from screen readers, so the label must say the unit too, such as "Cost, in pounds". *@
+        <div class="nhsw-input-wrapper">
+            @if (Prefix is not null)
+            {
+                <div class="nhsw-input-wrapper__prefix" aria-hidden="true">@Prefix</div>
+            }
+            @Input
+            @if (Suffix is not null)
+            {
+                <div class="nhsw-input-wrapper__suffix" aria-hidden="true">@Suffix</div>
+            }
+        </div>
+    }
+    @if (ShowCharacterCount)
+    {
+        <NhswHint Id="@CountId" Text="@CountText" />
+    }
+</div>
+
+@code {
+    /// <summary>The HTML input type. Defaults to "text"; "email" and "tel" are also common.</summary>
+    [Parameter]
+    public string Type { get; set; } = "text";
+
+    /// <summary>Which on-screen keyboard to show, for example "numeric" for whole numbers.</summary>
+    [Parameter]
+    public string? InputMode { get; set; }
+
+    [Parameter]
+    public NhswInputWidth Width { get; set; } = NhswInputWidth.Default;
+
+    /// <summary>A symbol or unit shown before the input, such as "£". Say it in the label as well.</summary>
+    [Parameter]
+    public string? Prefix { get; set; }
+
+    /// <summary>A symbol or unit shown after the input, such as "kg". Say it in the label as well.</summary>
+    [Parameter]
+    public string? Suffix { get; set; }
+
+    private string InputCss =>
+        Css("nhsw-input", HasError ? "nhsw-is-invalid" : null, NhswCss.Width("nhsw-input", Width));
+
+    // @bind, rather than value and @oninput, tells Blazor what's already in the box. Without it, a fast
+    // typist on a slow connection could have newer letters replaced by an older value.
+    private RenderFragment Input =>
+        @<input class="@InputCss"
+                id="@Field.Id"
+                name="@ResolvedName"
+                type="@Type"
+                @bind:get="Field.Value"
+                @bind:set="SetValueAsync"
+                @bind:event="oninput"
+                aria-describedby="@DescribedBy"
+                aria-invalid="@AriaInvalid"
+                autocomplete="@Field.AutoComplete"
+                inputmode="@InputMode"
+                maxlength="@CountedLength"
+                data-max-length="@CountedLength"
+                data-max-length-target="@(ShowCharacterCount ? CountId : null)"
+                disabled="@Field.IsDisabled"
+                readonly="@Field.IsReadOnly"
+                @attributes="OtherAttributes" />;
+}

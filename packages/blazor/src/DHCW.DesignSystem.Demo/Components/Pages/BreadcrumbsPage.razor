@@ -1,0 +1,18 @@
+@page "/breadcrumbs"
+
+<PageTitle>Breadcrumbs: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Breadcrumbs</h1>
+<p class="nhsw-lede-text">Show users where they are. They go above the page's main content.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">On a phone they become one link, to the page above.</p>
+<NhswBreadcrumb AriaLabel="Example breadcrumb" Items="@([new("All components", "/"), new("Breadcrumbs", "/breadcrumbs")])" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswBreadcrumb Items="@([new("Home", "/"), new("Appointments", "/appointments")])" />
+        """;
+}

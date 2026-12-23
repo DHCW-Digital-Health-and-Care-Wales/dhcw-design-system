@@ -1,0 +1,32 @@
+@*
+    A navigation bar fixed to the bottom of the screen, on phones only. Same HTML as the nhswBottomNav macro.
+    Add the class nhsw-has-bottom-nav to the page's body, so the bar never covers the end of the content.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<nav class="@Css("nhsw-bottom-nav")" aria-label="@AriaLabel" @attributes="OtherAttributes">
+    <ul class="nhsw-bottom-nav__list">
+        @foreach (var item in Items)
+        {
+            <li class="nhsw-bottom-nav__item">
+                <a class="@NhswCss.Join("nhsw-bottom-nav__link", item.IsCurrent ? "nhsw-bottom-nav__link--current" : null)" href="@item.Href" aria-current="@(item.IsCurrent ? "page" : null)">
+                    @if (item.Icon is not null)
+                    {
+                        <span class="nhsw-bottom-nav__icon" aria-hidden="true">@item.Icon</span>
+                    }
+                    <span class="nhsw-bottom-nav__label">@item.Text</span>
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<NhswNavigationItem> Items { get; set; } = [];
+
+    /// <summary>The name screen readers give it. Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string AriaLabel { get; set; } = "Mobile navigation";
+}

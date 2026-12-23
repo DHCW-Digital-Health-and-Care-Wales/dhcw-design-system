@@ -1,0 +1,6 @@
+<Project>
+  <!-- Put the README in each package. This is a .targets file so it runs after each project has set IsPackable. -->
+  <ItemGroup Condition="'$(IsPackable)' != 'false'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

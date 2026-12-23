@@ -1,0 +1,148 @@
+@*
+    NhswDatePicker: the DHCW design system date picker, for a date that's easier to choose from a
+    calendar, drawn from a core DatePickerField. Same HTML as the nhswDatePicker macro
+    (packages/web/src/components/date-picker/macro.njk). For a date the user knows, such as their date of
+    birth, use NhswDateInput.
+
+    The design system's own script draws the boxes and the calendar. On Welsh pages, set its words on the
+    component, for example data-nhsw-date-month-names (12 names with commas between them),
+    data-nhsw-date-ok and data-nhsw-date-cancel. The full list is in nhsw-date-picker.js.
+*@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswFieldBase<DatePickerField, DateOnly?>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="@FormGroupCss" @key="ScriptSettings">
+    @if (Field.HasSeparateBoxes)
+    {
+        <NhswFieldset Legend="@Field.Label" LegendStyle="LegendStyle" Role="group" DescribedBy="@DescribedBy">
+            @HintAndError
+            @Hook
+        </NhswFieldset>
+    }
+    else
+    {
+        <NhswLabel For="@Field.Id" Text="@Field.Label" Size="LabelSize" />
+        @HintAndError
+        @Hook
+    }
+</div>
+
+@code {
+    private ElementReference _hook;
+    private NhswScript? _script;
+    private DotNetObjectReference<NhswDatePicker>? _callbacks;
+
+    // What's in the boxes, as far as we know, so they're only changed when the app changes the date.
+    private BoxValues? _inBoxes;
+
+    /// <summary>For the single box.</summary>
+    [Parameter]
+    public NhswLabelSize LabelSize { get; set; } = NhswLabelSize.Default;
+
+    /// <summary>For separate boxes.</summary>
+    [Parameter]
+    public NhswLegendStyle LegendStyle { get; set; } = NhswLegendStyle.Body;
+
+    private sealed record BoxValues(string? Text, string? Day, string? Month, string? Year);
+
+    private BoxValues FieldValues => new(Field.Text, Field.Day, Field.Month, Field.Year);
+
+    // The script draws everything inside this. Blazor must leave it empty, or the two would clash.
+    private RenderFragment Hook =>
+        @<div class="@Css("nhsw-date-picker")"
+              data-module="nhsw-date-picker"
+              data-input-id="@Field.Id"
+              data-input-name="@ResolvedName"
+              data-variant="@(Field.HasSeparateBoxes ? "separated" : null)"
+              data-describedby="@(Field.HasSeparateBoxes ? null : DescribedBy)"
+              data-value="@Field.Text"
+              data-disabled="@CannotChange"
+              data-invalid="@HasError"
+              data-nhsw-date-short-month-names="@ShortMonthNames"
+              @ref="_hook"
+              @attributes="OtherAttributes"></div>;
+
+    // The script reads these once, when it draws the boxes. As the element's key, they make Blazor draw it
+    // afresh when one changes, so the script starts again.
+    private object ScriptSettings => (Field.Id, Field.Label, ResolvedName, Field.HasSeparateBoxes, ShortMonthNames);
+
+    // Only needed when they aren't the English ones, which the script already knows.
+    private string? ShortMonthNames =>
+        Field.ShortMonthNames is ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+            ? null
+            : string.Join(",", Field.ShortMonthNames);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        _script ??= new(JS);
+        _callbacks ??= DotNetObjectReference.Create(this);
+
+        // Work out what to send before waiting for the browser, because the user can type while we wait.
+        var values = FieldValues;
+        var changedByApp = values != _inBoxes;
+        _inBoxes = values;
+
+        // The first values go with the call that draws the boxes. Sent after it, they could wipe out what
+        // the user had already typed. The script reads its settings once, so later changes are sent too.
+        if (!await _script.StartAsync(_hook, _callbacks, state: Boxes(values, setValue: true)))
+        {
+            await _script.CallAsync("updateDatePicker", _script.Key, Boxes(values, changedByApp));
+        }
+    }
+
+    private object Boxes(BoxValues values, bool setValue) => new
+    {
+        SetValue = setValue,
+        values.Text,
+        values.Day,
+        values.Month,
+        values.Year,
+        Disabled = CannotChange,
+        Invalid = HasError,
+        DescribedBy,
+    };
+
+    /// <summary>For the browser code to call: the user typed or picked a date in the single box.</summary>
+    [JSInvokable("TextChanged")]
+    public Task TextChangedAsync(string? text) => ChangeAsync(() => Field.SetText(text));
+
+    /// <summary>For the browser code to call: the user typed or picked a date in the separate boxes.</summary>
+    [JSInvokable("PartsChanged")]
+    public Task PartsChangedAsync(string? day, string? month, string? year) => ChangeAsync(() => Field.SetParts(day, month, year));
+
+    private async Task ChangeAsync(Action change)
+    {
+        if (CannotChange)
+        {
+            return;
+        }
+
+        var before = Field.Value;
+        change();
+        _inBoxes = FieldValues;
+
+        // The value only changes when what's in the boxes starts or stops being a real date.
+        if (before != Field.Value)
+        {
+            await NotifyValueChangedAsync();
+        }
+        else
+        {
+            EditContext?.NotifyFieldChanged(FieldIdentifier);
+        }
+
+        StateHasChanged();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_script is not null)
+        {
+            await _script.DisposeAsync();
+        }
+
+        _callbacks?.Dispose();
+    }
+}

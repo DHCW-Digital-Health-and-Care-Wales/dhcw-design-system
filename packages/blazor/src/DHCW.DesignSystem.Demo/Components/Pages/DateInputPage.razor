@@ -1,0 +1,81 @@
+@page "/date-input"
+
+<PageTitle>Date input: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Date input</h1>
+<p class="nhsw-lede-text">
+    <code class="nhsw-code">NhswDateInput</code> draws a core <code class="nhsw-code">DateField</code>:
+    a date entered as day, month and year.
+</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">
+    Try leaving out the month, entering 30 2 2024, a 2-number year, or a date in the future.
+    Each gives its own message, and only the wrong boxes are marked.
+</p>
+<form novalidate @onsubmit="Continue">
+    <NhswDateInput Field="dateOfBirth" @bind-Value="chosen" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@status</p>
+
+<CodeExample Code="@Code" />
+
+<h2 class="nhsw-h2">How it behaves</h2>
+<ul class="nhsw-body">
+    <li>What's typed in each box is kept, so a half-finished date isn't lost. The value is only set once the boxes make a real date.</li>
+    <li>Automatic messages follow the GOV.UK pattern, such as "Date of birth must include a month" and "Date of birth must be a real date".</li>
+    <li>Every message can be replaced, for example with Welsh, through <code class="nhsw-code">DateFieldMessages</code>.</li>
+    <li>The boxes suggest the user's date of birth by default, as the design system's template does. Set <code class="nhsw-code">AutoComplete = DateAutoComplete.Off</code> for any other date.</li>
+</ul>
+
+@code {
+    private readonly DateField dateOfBirth = new("dob", "What is your date of birth?")
+    {
+        Hint = "For example, 15 3 1984",
+        NameInErrors = "Date of birth",
+    };
+
+    private DateOnly? chosen;
+    private string? status;
+
+    protected override void OnInitialized()
+    {
+        dateOfBirth.Require("Enter your date of birth");
+        dateOfBirth.AddRule(new DateRangeRule(
+            "Date of birth must be in the past",
+            latest: DateOnly.FromDateTime(DateTime.Today).AddDays(-1)));
+    }
+
+    private void Continue()
+    {
+        status = dateOfBirth.Validate() ? $"No errors. The date is {chosen:d MMMM yyyy}." : null;
+    }
+
+    private const string Code = """
+        <form novalidate @onsubmit="Continue">
+            <NhswDateInput Field="dateOfBirth" @bind-Value="chosen" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
+
+        @code {
+            private readonly DateField dateOfBirth = new("dob", "What is your date of birth?")
+            {
+                Hint = "For example, 15 3 1984",
+                NameInErrors = "Date of birth",
+            };
+
+            private DateOnly? chosen;
+
+            protected override void OnInitialized()
+            {
+                dateOfBirth.Require("Enter your date of birth");
+                dateOfBirth.AddRule(new DateRangeRule(
+                    "Date of birth must be in the past",
+                    latest: DateOnly.FromDateTime(DateTime.Today).AddDays(-1)));
+            }
+
+            private void Continue() => dateOfBirth.Validate();
+        }
+        """;
+}

@@ -1,0 +1,32 @@
+@* Shows that a service is still being worked on. Same HTML as the nhswPhaseBanner macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-phase-banner", Reverse ? "nhsw-phase-banner--reverse" : null)" @attributes="OtherAttributes">
+    <div class="@NhswCss.Container("nhsw-phase-banner__container", Width)">
+        <p class="nhsw-phase-banner__content">
+            <strong class="nhsw-phase-banner__tag">@Tag</strong>
+            <span class="nhsw-phase-banner__text">@Show(ChildContent, Text)</span>
+        </p>
+    </div>
+</div>
+
+@code {
+    /// <summary>The phase, "Beta" or "Alpha". Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string Tag { get; set; } = "Beta";
+
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>, for example with a link to give feedback.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>For a dark background, such as the header.</summary>
+    [Parameter]
+    public bool Reverse { get; set; }
+
+    [Parameter]
+    public NhswContainerWidth Width { get; set; }
+}

@@ -1,0 +1,32 @@
+@* A link that shows more text when it's selected. Same HTML as the nhswDetails macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<details class="@Css("nhsw-details")" open="@Open" @attributes="OtherAttributes">
+    <summary class="nhsw-details__summary">
+        <span class="nhsw-details__summary-text">@Show(SummaryContent, Summary)</span>
+    </summary>
+    <div class="nhsw-details__text">@ShowBody(ChildContent, Text)</div>
+</details>
+
+@code {
+    /// <summary>The text that's always shown.</summary>
+    [Parameter]
+    public string? Summary { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Summary"/>.</summary>
+    [Parameter]
+    public RenderFragment? SummaryContent { get; set; }
+
+    /// <summary>What's shown when it's open.</summary>
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Start open.</summary>
+    [Parameter]
+    public bool Open { get; set; }
+}

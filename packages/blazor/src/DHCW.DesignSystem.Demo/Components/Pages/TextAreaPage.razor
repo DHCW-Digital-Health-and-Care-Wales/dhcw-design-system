@@ -1,0 +1,58 @@
+@page "/textarea"
+
+<PageTitle>Textarea: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Textarea</h1>
+<p class="nhsw-lede-text">
+    <code class="nhsw-code">NhswTextArea</code> draws a core <code class="nhsw-code">TextAreaField</code>: a question with a longer answer.
+</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">
+    The count of characters left comes from the field's <code class="nhsw-code">MaxLengthRule</code>. It updates as you type, and
+    screen readers hear it when you pause.
+</p>
+<form novalidate @onsubmit="Continue">
+    <NhswTextArea Field="reason" ShowCharacterCount="true" ValueChanged="(string? _) => status = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@status</p>
+
+<CodeExample Code="@Code" />
+
+<h2 class="nhsw-h2">Size</h2>
+<p class="nhsw-body">Set <code class="nhsw-code">Rows</code> or <code class="nhsw-code">Size</code> to suit the length of answer you expect.</p>
+<NhswTextArea Field="note" Size="NhswTextAreaSize.Small" Resizable="false" />
+
+@code {
+    private readonly TextAreaField reason = new("reason", "Why do you need an appointment?") { Hint = "Do not include your NHS number" };
+    private readonly TextAreaField note = new("note", "Short note");
+    private string? status;
+
+    protected override void OnInitialized()
+    {
+        reason.Require("Enter why you need an appointment");
+        reason.AddRule(new MaxLengthRule(100, "Your reason must be 100 characters or less"));
+    }
+
+    private void Continue() => status = reason.Validate() ? $"No errors. You entered {reason.Value!.Length} characters." : null;
+
+    private const string Code = """
+        <form novalidate @onsubmit="Continue">
+            <NhswTextArea Field="reason" ShowCharacterCount="true" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
+
+        @code {
+            private readonly TextAreaField reason = new("reason", "Why do you need an appointment?");
+
+            protected override void OnInitialized()
+            {
+                reason.Require("Enter why you need an appointment");
+                reason.AddRule(new MaxLengthRule(100, "Your reason must be 100 characters or less"));
+            }
+
+            private void Continue() => reason.Validate();
+        }
+        """;
+}

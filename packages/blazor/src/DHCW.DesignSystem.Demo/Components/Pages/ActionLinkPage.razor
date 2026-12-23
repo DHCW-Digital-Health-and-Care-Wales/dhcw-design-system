@@ -1,0 +1,17 @@
+@page "/action-link"
+
+<PageTitle>Action link: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Action link</h1>
+<p class="nhsw-lede-text">A link to the main thing to do next, when it's on another page.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<NhswActionLink Text="See the example form" Href="/error-summary" />
+
+<CodeExample Code="@Code" />
+
+@code {
+    private const string Code = """
+        <NhswActionLink Text="Find a pharmacy" Href="/pharmacies" />
+        """;
+}

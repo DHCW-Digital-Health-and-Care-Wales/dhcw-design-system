@@ -1,0 +1,37 @@
+@page "/bottom-nav"
+
+<PageTitle>Bottom navigation: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Bottom navigation</h1>
+<p class="nhsw-lede-text">Links to the main parts of a service, for phones only.</p>
+<NotInLiveMenu />
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">
+    On a phone it's fixed to the bottom of the screen, and on anything wider it's hidden. Here it's kept in the box so you can see it on any screen.
+    To see it in place, open the <a class="nhsw-link" href="/examples/service">example of a public service</a> on a phone, or in a narrow window.
+</p>
+<ExamplePreview><NhswBottomNav Items="links" style="position: static; display: block" /></ExamplePreview>
+
+<CodeExample Code="@Code" />
+
+@code {
+    private readonly NhswNavigationItem[] links =
+    [
+        new("Home", "/bottom-nav") { IsCurrent = true, Icon = @<svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="currentColor" d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z" /></svg> },
+        new("Results", "/filter") { Icon = @<svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="currentColor" d="M4 4h16v3H4zm0 6h16v3H4zm0 6h10v3H4z" /></svg> },
+    ];
+
+    private const string Code = """
+        @* In your layout, after the footer. Add the class nhsw-has-bottom-nav to the page's body, so it never covers the end of the content. *@
+        <NhswBottomNav Items="links" />
+
+        @code {
+            private readonly NhswNavigationItem[] links =
+            [
+                new("Home", "/") { IsCurrent = true, Icon = @<svg viewBox="0 0 24 24" focusable="false">...</svg> },
+                new("Results", "/results") { Icon = @<svg viewBox="0 0 24 24" focusable="false">...</svg> },
+            ];
+        }
+        """;
+}

@@ -1,0 +1,51 @@
+@page "/date-picker"
+
+<PageTitle>Date picker: DHCW design system for Blazor</PageTitle>
+
+<h1 class="nhsw-h1">Date picker</h1>
+<p class="nhsw-lede-text">
+    <code class="nhsw-code">NhswDatePicker</code> draws a core <code class="nhsw-code">DatePickerField</code>: a date near today, such as an appointment.
+</p>
+<NotInLiveMenu />
+<p class="nhsw-body">For a date the user already knows, such as a date of birth, use the <a class="nhsw-link" href="/date-input">date input</a>.</p>
+
+<h2 class="nhsw-h2">Example</h2>
+<p class="nhsw-body">Type a date like 27-Jun-2025, or choose one from the calendar.</p>
+<form novalidate @onsubmit="Continue">
+    <NhswDatePicker Field="booking" ValueChanged="(DateOnly? _) => status = null" />
+    <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+</form>
+<p class="nhsw-body" role="status">@status</p>
+
+<CodeExample Code="@Code" />
+
+<h2 class="nhsw-h2">With separate boxes</h2>
+<p class="nhsw-body">Set <code class="nhsw-code">HasSeparateBoxes</code> on the field for day, month and year boxes beside the calendar button.</p>
+<NhswDatePicker Field="followUp" @bind-Value="followUpDate" />
+<p class="nhsw-body" role="status">The date: @(followUpDate?.ToString("d MMMM yyyy") ?? "none yet")</p>
+
+@code {
+    private readonly DatePickerField booking = new("booking", "Booking date") { Hint = "For example, 27-Jun-2025" };
+    private readonly DatePickerField followUp = new("follow-up", "Follow-up date") { HasSeparateBoxes = true };
+    private DateOnly? followUpDate;
+    private string? status;
+
+    protected override void OnInitialized() => booking.Require("Enter a booking date");
+
+    private void Continue() => status = booking.Validate() ? $"No errors. You chose {booking.Value:d MMMM yyyy}." : null;
+
+    private const string Code = """
+        <form novalidate @onsubmit="Continue">
+            <NhswDatePicker Field="booking" />
+            <NhswButton Text="Continue" Type="submit" Style="NhswButtonStyle.Primary" />
+        </form>
+
+        @code {
+            private readonly DatePickerField booking = new("booking", "Booking date") { Hint = "For example, 27-Jun-2025" };
+
+            protected override void OnInitialized() => booking.Require("Enter a booking date");
+
+            private void Continue() => booking.Validate();
+        }
+        """;
+}

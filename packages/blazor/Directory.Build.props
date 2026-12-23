@@ -1,0 +1,16 @@
+<Project>
+  <!-- Shared settings for every .NET project under packages/blazor. -->
+  <PropertyGroup>
+    <!-- NuGet package details. Only the Core and Blazor projects are packed; the others set IsPackable to false. -->
+    <Version>0.1.0</Version>
+    <Authors>Digital Health and Care Wales</Authors>
+    <Company>Digital Health and Care Wales</Company>
+    <Copyright>Copyright (c) 2026 Digital Health and Care Wales</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>dhcw;nhs-wales;design-system;blazor;accessibility;forms</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+</Project>

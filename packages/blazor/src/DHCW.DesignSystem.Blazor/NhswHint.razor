@@ -1,0 +1,18 @@
+@* Help for answering a question. Same HTML as the nhswHint macro. The field components draw their own. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<div class="@Css("nhsw-hint")" id="@Id" @attributes="OtherAttributes">@Show(ChildContent, Text)</div>
+
+@code {
+    /// <summary>Its id, for the field's aria-describedby, so screen readers read it with the field.</summary>
+    [Parameter]
+    public string? Id { get; set; }
+
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

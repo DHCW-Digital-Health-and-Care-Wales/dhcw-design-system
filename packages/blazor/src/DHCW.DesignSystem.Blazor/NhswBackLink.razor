@@ -1,0 +1,22 @@
+@* A link back to the previous page, at the top of a page. Same HTML as the nhswBackLink macro. *@
+@namespace DHCW.DesignSystem.Blazor
+@inherits NhswComponentBase
+
+<a class="@Css("nhsw-back-link", Reverse ? "nhsw-back-link--reverse" : null)" href="@Href" @attributes="OtherAttributes">@Show(ChildContent, Text)</a>
+
+@code {
+    /// <summary>Defaults to "Back". Set it to the Welsh wording on Welsh pages.</summary>
+    [Parameter]
+    public string Text { get; set; } = "Back";
+
+    /// <summary>Markup to use instead of <see cref="Text"/>.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Href { get; set; } = default!;
+
+    /// <summary>For use on a dark background.</summary>
+    [Parameter]
+    public bool Reverse { get; set; }
+}
