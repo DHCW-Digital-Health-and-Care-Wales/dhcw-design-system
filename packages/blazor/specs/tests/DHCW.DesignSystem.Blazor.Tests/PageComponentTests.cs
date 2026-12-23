@@ -137,4 +137,24 @@ public class PageComponentTests : BunitContext
 
         Assert.True(dismissed);
     }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(6)]
+    public void The_highest_and_lowest_heading_levels_are_allowed(int level)
+    {
+        var card = Render<NhswCard>(p => p.Add(x => x.Title, "Card").Add(x => x.HeadingLevel, level));
+
+        Assert.Equal("Card", card.Find($"h{level}").TextContent.Trim());
+    }
+
+    [Theory]
+    [InlineData(NhswContainerWidth.Page, "nhsw-phase-banner__container nhsw-phase-banner__container--width")]
+    [InlineData(NhswContainerWidth.Wide, "nhsw-phase-banner__container nhsw-phase-banner__container--wide")]
+    public void Container_width_adds_the_design_system_width_class(NhswContainerWidth width, string expectedClass)
+    {
+        var banner = Render<NhswPhaseBanner>(p => p.Add(x => x.Text, "This is a new service").Add(x => x.Width, width));
+
+        Assert.Equal(expectedClass, banner.Find(".nhsw-phase-banner__container").ClassName);
+    }
 }

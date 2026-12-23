@@ -100,4 +100,14 @@ public class AutocompleteFieldTests
 
         Assert.Equal(("S1", null), (school.Value, school.Text));
     }
+
+    [Fact]
+    public void Something_typed_but_not_chosen_has_a_default_message()
+    {
+        var field = new AutocompleteField("country", "Country", [new("cym", "Wales")]);
+        field.SetText("Narnia");
+
+        Assert.False(field.Validate());
+        Assert.Equal("Select an option from the list", field.ErrorMessage);
+    }
 }

@@ -50,4 +50,22 @@ public class FileUploadFieldTests
         Assert.Throws<ArgumentException>(() => new FileTypeRule("Message", "pdf"));
         Assert.Throws<ArgumentOutOfRangeException>(() => new MaxFileSizeRule(0, "Message"));
     }
+
+    [Theory]
+    [InlineData(1, 1001)]
+    [InlineData(1001, 1)]
+    public void One_file_that_is_too_big_is_an_error_even_with_others_that_are_not(long first, long second)
+    {
+        var field = Letter();
+        field.Value = [new("a.pdf", first), new("b.pdf", second)];
+
+        Assert.False(field.Validate());
+        Assert.Equal("The selected file must be smaller than 1KB", field.ErrorMessage);
+    }
+
+    [Fact]
+    public void Every_file_extension_must_start_with_a_dot()
+    {
+        Assert.Throws<ArgumentException>(() => new FileTypeRule("Message", ".pdf", "jpg"));
+    }
 }

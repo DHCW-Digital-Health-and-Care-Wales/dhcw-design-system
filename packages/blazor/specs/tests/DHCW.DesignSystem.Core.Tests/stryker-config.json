@@ -1,0 +1,7 @@
+{
+  "stryker-config": {
+    "project": "DHCW.DesignSystem.Core.csproj",
+    "target-framework": "net10.0",
+    "reporters": ["html", "json", "cleartext"]
+  }
+}

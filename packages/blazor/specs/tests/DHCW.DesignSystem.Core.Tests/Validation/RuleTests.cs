@@ -83,4 +83,12 @@ public class RuleTests
     {
         Assert.Throws<ArgumentException>(() => ValidationResult.Fail(" "));
     }
+
+    [Fact]
+    public void MinLength_uses_a_message_you_give_it()
+    {
+        var result = new MinLengthRule(2, "Enter 2 characters or more").Validate("1", FullName);
+
+        Assert.Equal("Enter 2 characters or more", result.ErrorMessage);
+    }
 }

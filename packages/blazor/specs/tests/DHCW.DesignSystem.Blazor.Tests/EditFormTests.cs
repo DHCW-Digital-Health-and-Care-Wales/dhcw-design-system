@@ -204,4 +204,61 @@ public class EditFormTests : BunitContext
 
         Assert.StartsWith("./", summary.Find("a").GetAttribute("href"));
     }
+
+    [Fact]
+    public void The_error_summary_links_to_the_year_when_only_the_year_is_wrong()
+    {
+        var page = Render<TestForm>();
+        page.Find("#dob-day").Input("7");
+        page.Find("#dob-month").Input("3");
+
+        page.Find("form").Submit();
+
+        var link = page.FindAll(".nhsw-error-summary__link").Single(a => a.TextContent == "Date of birth must include a year");
+        Assert.Equal("./#dob-year", link.GetAttribute("href"));
+    }
+
+    private static TextField RequiredName()
+    {
+        var name = new TextField("name", "Full name");
+        name.Require("Enter your full name");
+        return name;
+    }
+
+    private static Action<ComponentParameterCollectionBuilder<CascadingValue<EditContext>>> Validator(EditContext form, IFormField field) =>
+        p => p.Add(x => x.Value, form).AddChildContent<NhswFormValidator>(v => v.Add(x => x.Fields, [field]));
+
+    [Fact]
+    public async Task The_validator_stops_checking_and_clears_its_errors_when_it_is_removed()
+    {
+        var name = RequiredName();
+        var form = new EditContext(new object());
+        Render(Validator(form, name));
+        Assert.False(form.Validate());
+        Assert.Equal(["Enter your full name"], form.GetValidationMessages());
+
+        await DisposeComponentsAsync();
+
+        Assert.Empty(form.GetValidationMessages());
+        name.ClearError();
+        Assert.True(form.Validate());
+        Assert.True(name.IsValid);
+    }
+
+    [Fact]
+    public void The_validator_moves_to_the_new_form_when_the_form_changes()
+    {
+        var name = RequiredName();
+        var (before, after) = (new EditContext(new object()), new EditContext(new object()));
+        var page = Render(Validator(before, name));
+        Assert.False(before.Validate());
+
+        var validator = page.FindComponent<NhswFormValidator>().Instance;
+
+        page.Render(Validator(after, name));
+
+        Assert.Same(validator, page.FindComponent<NhswFormValidator>().Instance);
+        Assert.True(before.Validate());
+        Assert.False(after.Validate());
+    }
 }

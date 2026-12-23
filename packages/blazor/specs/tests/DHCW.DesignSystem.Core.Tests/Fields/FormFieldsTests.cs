@@ -63,4 +63,22 @@ public class FormFieldsTests
     {
         Assert.Throws<ArgumentException>(() => new DateRangeRule("Message"));
     }
+
+    [Fact]
+    public void DateRangeRule_can_allow_a_single_day()
+    {
+        var day = new DateOnly(2027, 1, 1);
+        var rule = new DateRangeRule("Choose 1 January", earliest: day, latest: day);
+        var context = new DHCW.DesignSystem.Core.Validation.ValidationContext("d", "Date");
+
+        Assert.True(rule.Validate(day, context).IsValid);
+        Assert.False(rule.Validate(day.AddDays(1), context).IsValid);
+    }
+
+    [Fact]
+    public void DateRangeRule_rejects_limits_the_wrong_way_round()
+    {
+        Assert.Throws<ArgumentException>(() => new DateRangeRule("Message",
+            earliest: new DateOnly(2027, 1, 2), latest: new DateOnly(2027, 1, 1)));
+    }
 }

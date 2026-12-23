@@ -60,4 +60,52 @@ public class DatePickerFieldTests
 
         Assert.Throws<ArgumentException>(() => new DatePickerField("date", "Date") { ShortMonthNames = ["Jan"] });
     }
+
+    [Theory]
+    [InlineData("Jan", 1)]
+    [InlineData("Feb", 2)]
+    [InlineData("Mar", 3)]
+    [InlineData("Apr", 4)]
+    [InlineData("May", 5)]
+    [InlineData("Jun", 6)]
+    [InlineData("Jul", 7)]
+    [InlineData("Aug", 8)]
+    [InlineData("Sep", 9)]
+    [InlineData("Oct", 10)]
+    [InlineData("Nov", 11)]
+    [InlineData("Dec", 12)]
+    public void Reads_and_writes_every_short_month_name(string name, int month)
+    {
+        var field = new DatePickerField("date", "Booking date");
+
+        field.SetText($"15-{name}-2026");
+
+        Assert.Equal(new DateOnly(2026, month, 15), field.Value);
+        Assert.Equal($"15-{name}-2026", field.Text);
+    }
+
+    [Theory]
+    [InlineData("tomorrow")]
+    [InlineData("27-Xyz-2025")]
+    public void Typing_something_unreadable_forgets_the_date_before(string typed)
+    {
+        var field = new DatePickerField("date", "Booking date");
+        field.SetText("27-Jun-2025");
+
+        field.SetText(typed);
+
+        Assert.Null(field.Value);
+        Assert.Equal(typed, field.Text);
+        Assert.Equal((null, null, null), (field.Day, field.Month, field.Year));
+    }
+
+    [Fact]
+    public void Setting_the_value_fills_the_separate_boxes()
+    {
+        var field = new DatePickerField("date", "Booking date") { HasSeparateBoxes = true };
+
+        field.Value = new DateOnly(2025, 6, 27);
+
+        Assert.Equal(("27", "6", "2025"), (field.Day, field.Month, field.Year));
+    }
 }

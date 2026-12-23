@@ -438,3 +438,24 @@ published anywhere yet.
 - **Showing the timeout warning over the page.** The design system doesn't say how, so `NhswTimeout` appears where you
   put it, as the macro does.
 - **Publishing the NuGet packages** to a feed.
+
+## Checking the tests with Stryker
+
+[Stryker.NET](https://stryker-mutator.io/docs/stryker-net/introduction/) checks how good the tests are. It makes small
+changes to a copy of the code, such as `<=` to `<`, and runs the tests against each one. If the tests still pass, they
+might have a gap. It's set up for the Core and Blazor projects, on .NET 10. From `packages/blazor`:
+
+```
+dotnet tool restore
+cd specs/tests/DHCW.DesignSystem.Core.Tests
+dotnet stryker
+```
+
+For the Blazor project, use `specs/tests/DHCW.DesignSystem.Blazor.Tests` instead. Stryker only changes its `.cs` files, not
+the `.razor` files, so the score doesn't cover most of the component code.
+
+It takes a few minutes, and the report goes in `StrykerOutput`, which Git ignores. Don't aim for 100%: some changes make no
+difference to how the code behaves, so no test can catch them.
+
+On Windows, a "testhost.exe - System Error" message can appear while it runs. One of Stryker's changes has crashed the
+tests, which counts as caught. Choose OK to carry on.

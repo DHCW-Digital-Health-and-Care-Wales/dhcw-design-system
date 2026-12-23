@@ -153,4 +153,11 @@ public class FilterTests : BunitContext
         Assert.Equal("divider", filter.Find(".nhsw-checkboxes__divider").TextContent);
         Assert.Empty(filter.FindAll(".nhsw-checkboxes--small"));
     }
+
+    [Fact]
+    public void Checkboxes_are_small_unless_the_group_says_otherwise()
+    {
+        Assert.Single(Draw(groups: [new(_test)]).FindAll(".nhsw-checkboxes--small"));
+        Assert.Empty(Draw(groups: [new(_test) { Small = false }]).FindAll(".nhsw-checkboxes--small"));
+    }
 }

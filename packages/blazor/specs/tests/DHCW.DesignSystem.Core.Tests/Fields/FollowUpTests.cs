@@ -128,4 +128,16 @@ public class FollowUpTests
 
         Assert.Equal(DateParts.Month, date.InvalidParts);
     }
+
+    [Fact]
+    public void A_question_comes_before_its_follow_ups()
+    {
+        var (contact, email, _) = Contact();
+        contact.Value = "by-email";
+        FormFields.ValidateAll([contact]);
+        contact.SetError("Choose another way to contact you");
+
+        Assert.Equal([contact, email], FormFields.Asked([contact]));
+        Assert.Equal([contact, email], FormFields.WithErrors([contact]));
+    }
 }

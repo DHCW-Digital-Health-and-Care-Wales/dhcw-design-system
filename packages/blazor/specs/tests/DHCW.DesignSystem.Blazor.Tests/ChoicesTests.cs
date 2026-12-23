@@ -108,4 +108,17 @@ public class ChoicesTests : BunitContext
         Assert.Equal("Enter your email address", Assert.Single(summary.FindAll("a")).TextContent);
         Assert.Equal("./#email-address", summary.Find("a").GetAttribute("href"));
     }
+
+    [Fact]
+    public void A_follow_up_uses_the_translated_error_prefix_and_a_normal_size_question()
+    {
+        var date = new DateField("date", "Dyddiad");
+        date.SetError("Rhowch ddyddiad");
+        var field = new RadiosField("known", "Known", [new("yes", "Yes") { FollowUpFields = [date] }, new("no", "No")]) { Value = "yes" };
+
+        var radios = Render<NhswRadios>(p => p.Add(x => x.Field, field).Add(x => x.ErrorPrefix, "Gwall"));
+
+        Assert.Equal("Gwall: Rhowch ddyddiad", radios.Find("#date-error").TextContent);
+        Assert.Equal("nhsw-fieldset__legend nhsw-label", radios.Find("#conditional-known-1 legend").ClassName);
+    }
 }

@@ -122,4 +122,14 @@ public class NhswDateInputTests : BunitContext
         Assert.Equal(["Diwrnod", "Mis", "Blwyddyn"], date.FindAll("label").Select(l => l.TextContent));
         Assert.All(date.FindAll("input"), input => Assert.Equal("off", input.GetAttribute("autocomplete")));
     }
+
+    [Theory]
+    [InlineData(NhswLegendStyle.Heading1, "nhsw-fieldset__legend nhsw-h1")]
+    [InlineData(NhswLegendStyle.Heading3, "nhsw-fieldset__legend nhsw-h3")]
+    public void Legend_style_adds_the_design_system_heading_class(NhswLegendStyle style, string expectedClass)
+    {
+        var date = Render<NhswDateInput>(p => p.Add(x => x.Field, DateOfBirth()).Add(x => x.LegendStyle, style));
+
+        Assert.Equal(expectedClass, date.Find("legend").ClassName);
+    }
 }

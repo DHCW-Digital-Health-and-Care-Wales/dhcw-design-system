@@ -298,4 +298,15 @@ public class NhswTextInputTests : BunitContext
     {
         Assert.Throws<InvalidOperationException>(() => Render<NhswTextInput>());
     }
+
+    [Theory]
+    [InlineData(NhswLabelSize.Small, "nhsw-label nhsw-label--s")]
+    [InlineData(NhswLabelSize.Medium, "nhsw-label nhsw-label--m")]
+    [InlineData(NhswLabelSize.Large, "nhsw-label nhsw-label--l")]
+    public void Every_label_size_has_its_own_class(NhswLabelSize size, string expectedClass)
+    {
+        var input = RenderInput(FullName(), p => p.Add(x => x.LabelSize, size));
+
+        Assert.Equal(expectedClass, input.Find("label").ClassName);
+    }
 }

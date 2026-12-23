@@ -137,4 +137,15 @@ public class CheckboxesFieldTests
         Assert.False(field.Validate());
         Assert.Equal("Select how you would like to be contacted", field.ErrorMessage);
     }
+
+    [Fact]
+    public void Ticking_an_option_works_after_the_value_is_cleared()
+    {
+        var field = new CheckboxesField("contact", "Contact", [new("email", "Email"), new("phone", "Phone")]);
+
+        field.Value = null;
+        field.SetChecked("phone", true);
+
+        Assert.Equal(["phone"], field.Value!);
+    }
 }

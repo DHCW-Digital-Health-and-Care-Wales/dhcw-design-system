@@ -195,4 +195,54 @@ public class DateFieldTests
     {
         Assert.Throws<ArgumentException>(() => DateOfBirth().SetPart(DateParts.All, "1"));
     }
+
+    [Theory]
+    [InlineData("31", "12", "2026")]
+    [InlineData("1", "1", "0001")]
+    public void The_highest_day_and_month_and_the_first_year_are_allowed(string day, string month, string year)
+    {
+        var field = DateOfBirth();
+        field.SetParts(day, month, year);
+
+        Assert.True(field.Validate());
+        Assert.Equal(new DateOnly(int.Parse(year), int.Parse(month), int.Parse(day)), field.Value);
+    }
+
+    [Theory]
+    [InlineData("1a", "3", DateParts.Day)]
+    [InlineData("7", "1a", DateParts.Month)]
+    [InlineData("12345678901", "3", DateParts.Day)]
+    public void A_day_or_month_with_letters_or_too_many_numbers_is_not_a_real_date(
+        string day, string month, DateParts expectedParts)
+    {
+        var field = DateOfBirth();
+        field.SetParts(day, month, "1990");
+
+        Assert.False(field.Validate());
+        Assert.Equal("Date of birth must be a real date", field.ErrorMessage);
+        Assert.Equal(expectedParts, field.InvalidParts);
+    }
+
+    [Fact]
+    public void Setting_the_value_replaces_what_was_typed()
+    {
+        var field = DateOfBirth();
+        field.SetParts("7", "3", "1990");
+
+        field.Value = new DateOnly(987, 12, 25);
+
+        Assert.Equal(("25", "12", "0987"), (field.Day, field.Month, field.Year));
+    }
+
+    [Fact]
+    public void Clearing_the_error_unmarks_every_box()
+    {
+        var field = DateOfBirth();
+        field.SetParts("7", null, "1990");
+        field.Validate();
+
+        field.ClearError();
+
+        Assert.Equal(DateParts.None, field.InvalidParts);
+    }
 }
